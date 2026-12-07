@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # privacy-policy
 
 - URL: https://log-ai.ru/privacy-policy/

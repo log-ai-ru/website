@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Миграция больших объёмов данных без потерь и простоя | LOG-AI
 
 - URL: https://log-ai.ru/kak-perelit-terabayty-dannyh-iz-staroy-it-sistemy-v-novuyu-i-nichego-ne-poteryat-po-doroge/

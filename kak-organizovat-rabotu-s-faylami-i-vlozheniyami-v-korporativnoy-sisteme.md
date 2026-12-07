@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Файлы и вложения в ИС: S3, presigned URL, версии и бэкапы | LOG-AI
 
 - URL: https://log-ai.ru/kak-organizovat-rabotu-s-faylami-i-vlozheniyami-v-korporativnoy-sisteme/

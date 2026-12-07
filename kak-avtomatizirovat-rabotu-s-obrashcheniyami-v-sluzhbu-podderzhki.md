@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация службы поддержки: обращения, SLA и интеграции | LOG-AI
 
 - URL: https://log-ai.ru/kak-avtomatizirovat-rabotu-s-obrashcheniyami-v-sluzhbu-podderzhki/

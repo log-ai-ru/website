@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как объединить системы в единый контур | LOG-AI
 
 - URL: https://log-ai.ru/kak-obedinit-neskolko-sistem-v-odin-kontur/

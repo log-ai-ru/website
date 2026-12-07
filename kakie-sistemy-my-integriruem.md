@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Какие системы мы интегрируем | CRM, 1С, ERP, маркетплейсы
 
 - URL: https://log-ai.ru/kakie-sistemy-my-integriruem/

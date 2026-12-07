@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # ИИ-агенты в корпоративных системах: права и контроль действий | LOG-AI
 
 - URL: https://log-ai.ru/ii-agenty-v-korporativnyh-sistemah-prava-i-kontrol-deystviy/

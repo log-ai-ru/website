@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как посчитать эффект от автоматизации: формулы и расчёт | LOG-AI
 
 - URL: https://log-ai.ru/kak-poschitat-ekonomicheskiy-effekt-ot-avtomatizacii/

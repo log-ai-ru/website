@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как перейти со старой системы на новую без остановки работы | LOG-AI
 
 - URL: https://log-ai.ru/kak-pereyti-so-staroy-sistemy-na-novuyu-bez-ostanovki-raboty/

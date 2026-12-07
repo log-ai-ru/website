@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # BIM и ERP: интеграция цифровой модели здания с учётом | LOG-AI
 
 - URL: https://log-ai.ru/bim-i-erp-integraciya-cifrovoy-modeli-zdaniya/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Интеграция касс и товароучётной системы: продажи и остатки | LOG-AI
 
 - URL: https://log-ai.ru/integraciya-kass-tovarouchyotnoy-sistemy-i-magazinov/

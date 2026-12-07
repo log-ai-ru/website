@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Где хранить API-ключи, токены и сервисные учётные данные | LOG-AI
 
 - URL: https://log-ai.ru/gde-hranit-api-klyuchi-tokeny-i-servisnye-uchyotnye-dannye/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Инфраструктура и размещение решений для бизнеса | LOG-AI
 
 - URL: https://log-ai.ru/infrastruktura-i-razmeshchenie/

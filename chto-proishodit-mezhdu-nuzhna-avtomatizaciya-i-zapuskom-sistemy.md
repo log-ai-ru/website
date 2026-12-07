@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # От идеи до запуска: этапы создания системы автоматизации | LOG-AI
 
 - URL: https://log-ai.ru/chto-proishodit-mezhdu-nuzhna-avtomatizaciya-i-zapuskom-sistemy/

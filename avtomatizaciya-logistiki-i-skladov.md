@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация логистики и складов — системы, ТСД, интеграции
 
 - URL: https://log-ai.ru/avtomatizaciya-logistiki-i-skladov/

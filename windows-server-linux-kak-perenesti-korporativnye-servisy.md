@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Windows Server → Linux: миграция корпоративных сервисов | LOG-AI
 
 - URL: https://log-ai.ru/windows-server-linux-kak-perenesti-korporativnye-servisy/

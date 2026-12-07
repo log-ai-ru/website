@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как соединить производство и корпоративные системы | LOG-AI
 
 - URL: https://log-ai.ru/kak-soedinit-proizvodstvo-i-korporativnye-sistemy/

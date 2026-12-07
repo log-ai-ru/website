@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему пароля недостаточно: доступ в корпоративных системах | Log-AI
 
 - URL: https://log-ai.ru/pochemu-parolya-nedostatochno/

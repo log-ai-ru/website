@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Разработка специализированных цифровых систем для бизнеса | LOG-AI
 
 - URL: https://log-ai.ru/specializirovannye-cifrovye-sistemy/

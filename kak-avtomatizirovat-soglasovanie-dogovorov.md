@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как автоматизировать согласование договоров: этапы и контроль — LOG-AI
 
 - URL: https://log-ai.ru/kak-avtomatizirovat-soglasovanie-dogovorov/

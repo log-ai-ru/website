@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему интеграции между системами ломаются | LOG-AI
 
 - URL: https://log-ai.ru/pochemu-integracii-mezhdu-sistemami-lomayutsya/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Многоарендная архитектура SaaS: изоляция данных, RLS и CDC | LOG-AI
 
 - URL: https://log-ai.ru/kak-organizovat-mnogoarendnuyu-arhitekturu-saas-platformy/

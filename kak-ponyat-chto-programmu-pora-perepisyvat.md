@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как понять, что программу пора переписывать: признаки — LOG-AI
 
 - URL: https://log-ai.ru/kak-ponyat-chto-programmu-pora-perepisyvat/

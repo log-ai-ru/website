@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Стоимость разработки индивидуальных решений и автоматизации | LOG-AI
 
 - URL: https://log-ai.ru/stoimost-razrabotki/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # API, Webhook или очередь сообщений: что выбрать | интеграция | LOG-AI
 
 - URL: https://log-ai.ru/api-webhook-ili-ochered-soobshcheniy/

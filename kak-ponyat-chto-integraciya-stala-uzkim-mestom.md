@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как найти узкое место интеграции: 7 признаков и диагностика | LOG-AI
 
 - URL: https://log-ai.ru/kak-ponyat-chto-integraciya-stala-uzkim-mestom/

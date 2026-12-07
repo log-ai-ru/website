@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # RAG без магии: как ИИ работает с корпоративными данными | LOG-AI
 
 - URL: https://log-ai.ru/rag-bez-magii/

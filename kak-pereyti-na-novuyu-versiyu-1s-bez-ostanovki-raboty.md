@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как обновить 1С без остановки работы | LOG-AI
 
 - URL: https://log-ai.ru/kak-pereyti-na-novuyu-versiyu-1s-bez-ostanovki-raboty/

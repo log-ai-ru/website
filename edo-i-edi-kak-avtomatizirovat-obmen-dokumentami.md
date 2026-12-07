@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # ЭДО и EDI: интеграция с ERP и автоматизация обмена документами LOG-AI
 
 - URL: https://log-ai.ru/edo-i-edi-kak-avtomatizirovat-obmen-dokumentami/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему после автоматизации растёт нагрузка на сотрудников — LOG-AI
 
 - URL: https://log-ai.ru/pochemu-posle-vnedreniya-avtomatizacii-nagruzka-na-lyudey-inogda-rastyot/

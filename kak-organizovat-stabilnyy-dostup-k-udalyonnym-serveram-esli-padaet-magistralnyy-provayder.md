@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как сохранить доступ к серверам при отказе провайдера — LOG-AI
 
 - URL: https://log-ai.ru/kak-organizovat-stabilnyy-dostup-k-udalyonnym-serveram-esli-padaet-magistralnyy-provayder/

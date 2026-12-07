@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # 1С, CRM и сайт: как системы обмениваются данными | LOG-AI
 
 - URL: https://log-ai.ru/1s-crm-i-sayt-kak-sistemy-obmenivayutsya-dannymi/

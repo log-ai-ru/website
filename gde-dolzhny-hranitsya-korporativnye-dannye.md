@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Где хранить корпоративные данные: облако, сервер или гибрид — LOG-AI
 
 - URL: https://log-ai.ru/gde-dolzhny-hranitsya-korporativnye-dannye/

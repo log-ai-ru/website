@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Миграция с Active Directory: переход на другие службы каталогов.
 
 - URL: https://log-ai.ru/kak-pereyti-s-active-directory-na-alternativnuyu-sluzhbu-kataloga/

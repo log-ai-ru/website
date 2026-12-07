@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация бизнес-процессов и ИИ под ключ
 
 - Published: 2026-04-05T10:46:10.720Z

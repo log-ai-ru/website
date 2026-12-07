@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация e-commerce и цифровых процессов интернет-продаж
 
 - URL: https://log-ai.ru/avtomatizaciya-e-commerce/

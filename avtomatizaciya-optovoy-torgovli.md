@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация оптовой торговли — B2B, 1С, ERP и интеграции
 
 - URL: https://log-ai.ru/avtomatizaciya-optovoy-torgovli/

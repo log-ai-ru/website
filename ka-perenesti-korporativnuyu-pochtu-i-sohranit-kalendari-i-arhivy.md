@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Перенос корпоративной почты: письма, календари, права и DNS | LOG-AI
 
 - URL: https://log-ai.ru/ka-perenesti-korporativnuyu-pochtu-i-sohranit-kalendari-i-arhivy/

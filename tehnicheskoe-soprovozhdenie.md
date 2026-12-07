@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Техническое сопровождение и развитие систем | LOG-AI
 
 - URL: https://log-ai.ru/tehnicheskoe-soprovozhdenie/

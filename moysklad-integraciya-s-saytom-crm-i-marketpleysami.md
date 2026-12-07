@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # МойСклад: интеграция с сайтом, CRM и маркетплейсами | LOG-AI
 
 - URL: https://log-ai.ru/moysklad-integraciya-s-saytom-crm-i-marketpleysami/

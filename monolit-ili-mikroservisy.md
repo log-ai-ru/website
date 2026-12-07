@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Монолит или микросервисы: какую архитектуру выбрать | LOG-AI
 
 - URL: https://log-ai.ru/monolit-ili-mikroservisy/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Инженерный состав Log-AI // Распределенная инфраструктура систем
 
 - URL: https://log-ai.ru/inzhenernyy-sostav/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как автоматизировать проверку документов перед загрузкой в 1С и ERP
 
 - URL: https://log-ai.ru/kak-avtomatizirovat-proverku-dokumentov-pered-zagruzkoy-v-1s-i-erp/

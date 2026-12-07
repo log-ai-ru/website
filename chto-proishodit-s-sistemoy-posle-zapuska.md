@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Что происходит с системой после запуска: эксплуатация — LOG-AI
 
 - URL: https://log-ai.ru/chto-proishodit-s-sistemoy-posle-zapuska/

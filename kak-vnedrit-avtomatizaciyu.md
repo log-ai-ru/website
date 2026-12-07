@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как внедрить автоматизацию в бизнесе — LOG-AI
 
 - URL: https://log-ai.ru/kak-vnedrit-avtomatizaciyu/

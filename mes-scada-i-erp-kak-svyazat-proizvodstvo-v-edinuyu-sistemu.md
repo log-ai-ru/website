@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # MES, SCADA и ERP: отличия, задачи и интеграция систем - LOG-AI
 
 - URL: https://log-ai.ru/mes-scada-i-erp-kak-svyazat-proizvodstvo-v-edinuyu-sistemu/

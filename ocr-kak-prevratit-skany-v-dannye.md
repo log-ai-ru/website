@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # OCR: как превратить сканы в данные для ERP и CRM | Log-AI
 
 - URL: https://log-ai.ru/ocr-kak-prevratit-skany-v-dannye/

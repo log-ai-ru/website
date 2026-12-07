@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # SBOM: состав ПО, уязвимости и лицензии компонентов | LOG-AI
 
 - URL: https://log-ai.ru/sbom-kak-proverit-sostav-korporativnogo-programmnogo-obespecheniya/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему данные в разных системах расходятся: причины | LOG-AI
 
 - URL: https://log-ai.ru/pochemu-dannye-v-raznyh-sistemah-rashodyatsya/

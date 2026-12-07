@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как тестировать интеграции перед запуском — LOG-AI
 
 - URL: https://log-ai.ru/kak-testirovat-integracii-pered-zapuskom/

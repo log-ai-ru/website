@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему появляются дубликаты и несовпадения | LOG-AI
 
 - URL: https://log-ai.ru/pochemu-v-sisteme-poyavlyayutsya-dublikaty-i-nesovpadeniya/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # API против RPA: что выбрать для интеграции систем | LOG-AI
 
 - URL: https://log-ai.ru/integraciya-sistem-api-protiv-rpa-chto-vybrat/

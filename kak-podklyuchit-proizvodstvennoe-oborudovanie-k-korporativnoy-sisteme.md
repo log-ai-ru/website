@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Подключение оборудования к ERP и MES | LOG-AI
 
 - URL: https://log-ai.ru/kak-podklyuchit-proizvodstvennoe-oborudovanie-k-korporativnoy-sisteme/

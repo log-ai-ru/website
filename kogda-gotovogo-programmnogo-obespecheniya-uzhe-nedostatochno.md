@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Когда готового ПО уже недостаточно | LOG-AI
 
 - URL: https://log-ai.ru/kogda-gotovogo-programmnogo-obespecheniya-uzhe-nedostatochno/

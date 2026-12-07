@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Deadlock в 1С и PostgreSQL: поиск и устранение блокировок | LOG-AI
 
 - URL: https://log-ai.ru/deadlock-v-1s-i-postgresql-kak-nayti-i-ustranit-vzaimoblokirovki-v-bolshoy-baze/

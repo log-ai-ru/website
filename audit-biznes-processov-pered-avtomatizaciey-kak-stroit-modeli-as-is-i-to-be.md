@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Аудит бизнес-процессов перед автоматизацией: AS-IS и TO-BE | LOG-AI
 
 - URL: https://log-ai.ru/audit-biznes-processov-pered-avtomatizaciey-kak-stroit-modeli-as-is-i-to-be/

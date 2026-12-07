@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему в автоматизированной системе появляются ошибки в данных LOG-AI
 
 - URL: https://log-ai.ru/pochemu-v-avtomatizirovannoy-sisteme-poyavlyayutsya-oshibki-v-dannyh/

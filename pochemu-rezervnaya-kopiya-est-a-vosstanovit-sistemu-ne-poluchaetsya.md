@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему резервная копия не восстанавливает систему — LOG-AI
 
 - URL: https://log-ai.ru/pochemu-rezervnaya-kopiya-est-a-vosstanovit-sistemu-ne-poluchaetsya/

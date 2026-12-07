@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как подключить документы к ИИ-ассистенту: RAG и безопасность | LOG-AI
 
 - URL: https://log-ai.ru/kak-podklyuchit-korporativnye-dokumenty-k-ii-assistentu/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему нейросеть не знает вашу компанию: LLM, RAG и данные | Log-AI
 
 - URL: https://log-ai.ru/pochemu-neyroset-ne-znaet-vashu-kompaniyu/

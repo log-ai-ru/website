@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Индивидуальные корпоративные системы под ключ | Log-AI
 
 - URL: https://log-ai.ru/individualnye-korporativnye-sistemy/

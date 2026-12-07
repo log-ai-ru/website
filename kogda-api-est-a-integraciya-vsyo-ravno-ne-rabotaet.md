@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Когда API есть, а интеграция не работает: причины | Log-AI
 
 - URL: https://log-ai.ru/kogda-api-est-a-integraciya-vsyo-ravno-ne-rabotaet/

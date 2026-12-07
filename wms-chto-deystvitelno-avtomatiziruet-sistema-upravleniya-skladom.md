@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # WMS: система управления складом — функции и внедрение | LOG-AI
 
 - URL: https://log-ai.ru/wms-chto-deystvitelno-avtomatiziruet-sistema-upravleniya-skladom/

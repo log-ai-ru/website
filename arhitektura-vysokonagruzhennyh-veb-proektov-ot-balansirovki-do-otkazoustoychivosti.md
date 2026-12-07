@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Архитектура высоконагруженных веб-проектов | LOG-AI
 
 - URL: https://log-ai.ru/arhitektura-vysokonagruzhennyh-veb-proektov-ot-balansirovki-do-otkazoustoychivosti/

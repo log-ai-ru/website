@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как защитить мобильный доступ к корпоративной системе — LOG-AI
 
 - URL: https://log-ai.ru/kak-zashchitit-mobilnyy-dostup-k-korporativnoy-sisteme/

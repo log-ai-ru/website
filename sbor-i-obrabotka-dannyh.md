@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Сбор и обработка данных для бизнеса — автоматизация | LOG-AI
 
 - URL: https://log-ai.ru/sbor-i-obrabotka-dannyh/

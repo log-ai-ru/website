@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Рабочее место сотрудника: когда создавать отдельно | LOG-AI
 
 - URL: https://log-ai.ru/rabochee-mesto-sotrudnika-kogda-ego-stoit-sozdavat-otdelno/

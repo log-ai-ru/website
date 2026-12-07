@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Data Lake vs Data Warehouse: различия и выбор архитектуры | LOG-AI
 
 - URL: https://log-ai.ru/data-lake-i-data-warehouse-v-chem-raznica/

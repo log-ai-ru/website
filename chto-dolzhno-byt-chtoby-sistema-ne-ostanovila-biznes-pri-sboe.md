@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Отказоустойчивость системы: защита бизнеса от сбоев — LOG-AI
 
 - URL: https://log-ai.ru/chto-dolzhno-byt-chtoby-sistema-ne-ostanovila-biznes-pri-sboe/

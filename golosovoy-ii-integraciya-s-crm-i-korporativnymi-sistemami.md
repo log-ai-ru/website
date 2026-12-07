@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Голосовой ИИ: интеграция с CRM и корпоративными системами | LOG-AI
 
 - URL: https://log-ai.ru/golosovoy-ii-integraciya-s-crm-i-korporativnymi-sistemami/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Компьютерное зрение для контроля качества | LOG-AI
 
 - URL: https://log-ai.ru/kompyuternoe-zrenie-dlya-kontrolya-kachestva-kogda-ono-opravdano/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Локальный ИИ: когда он действительно нужен бизнесу | LOG-AI
 
 - URL: https://log-ai.ru/lokalnyy-ii-kogda-on-deystvitelno-nuzhen/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Мобильное приложение или веб-интерфейс? | LOG-AI
 
 - URL: https://log-ai.ru/mobilnoe-prilozhenie-ili-veb-interfeys/

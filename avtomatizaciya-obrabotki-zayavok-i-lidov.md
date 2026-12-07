@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация обработки заявок и лидов: сбор заявок и интеграция с CRM
 
 - URL: https://log-ai.ru/avtomatizaciya-obrabotki-zayavok-i-lidov/

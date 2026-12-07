@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Безопасность систем, данных и инфраструктуры | LOG-AI
 
 - URL: https://log-ai.ru/bezopasnost-sistem-dannyh-i-infrastruktury/

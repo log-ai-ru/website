@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Когда не стоит автоматизировать процесс | LOG-AI
 
 - URL: https://log-ai.ru/kogda-avtomatizirovat-process-ne-nuzhno/

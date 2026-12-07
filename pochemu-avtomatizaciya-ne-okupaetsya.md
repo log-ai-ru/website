@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему автоматизация не окупается: как оценить эффект | LOG-AI
 
 - URL: https://log-ai.ru/pochemu-avtomatizaciya-ne-okupaetsya/

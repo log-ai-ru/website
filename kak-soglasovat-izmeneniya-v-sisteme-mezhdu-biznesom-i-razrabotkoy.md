@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как согласовать изменения между бизнесом и разработкой — LOG-AI
 
 - URL: https://log-ai.ru/kak-soglasovat-izmeneniya-v-sisteme-mezhdu-biznesom-i-razrabotkoy/

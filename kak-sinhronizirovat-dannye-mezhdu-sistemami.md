@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Синхронизация данных между системами: методы и ошибки | LOG-AI
 
 - URL: https://log-ai.ru/kak-sinhronizirovat-dannye-mezhdu-sistemami/

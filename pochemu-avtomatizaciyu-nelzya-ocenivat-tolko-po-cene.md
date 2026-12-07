@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему автоматизацию нельзя оценивать только по цене — LOG-AI
 
 - URL: https://log-ai.ru/pochemu-avtomatizaciyu-nelzya-ocenivat-tolko-po-cene/

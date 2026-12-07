@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Передача здания в эксплуатацию: автоматизация документации | LOG-AI
 
 - URL: https://log-ai.ru/peredacha-zdaniya-v-ekspluataciyu-avtomatizaciya-tehnicheskoy-dokumentacii/

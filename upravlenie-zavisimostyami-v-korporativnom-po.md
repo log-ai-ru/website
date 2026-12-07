@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Управление зависимостями в корпоративном ПО: версии и безопасность.
 
 - URL: https://log-ai.ru/upravlenie-zavisimostyami-v-korporativnom-po/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # ТСД, WMS и штрихкод: как устроена автоматизация склада — LOG-AI
 
 - URL: https://log-ai.ru/tsd-wms-i-shtrihkod-kak-ustroena-avtomatizaciya-sklada/

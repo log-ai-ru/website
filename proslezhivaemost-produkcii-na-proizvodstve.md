@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Прослеживаемость продукции на производстве | LOG-AI
 
 - URL: https://log-ai.ru/proslezhivaemost-produkcii-na-proizvodstve/

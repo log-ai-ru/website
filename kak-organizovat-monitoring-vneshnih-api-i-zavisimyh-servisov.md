@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Мониторинг внешних API: ошибки, SLA, таймауты и надёжность | LOG-AI
 
 - URL: https://log-ai.ru/kak-organizovat-monitoring-vneshnih-api-i-zavisimyh-servisov/

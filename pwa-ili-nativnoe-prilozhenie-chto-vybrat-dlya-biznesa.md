@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # PWA или нативное приложение: что выбрать бизнесу | LOG-AI
 
 - URL: https://log-ai.ru/pwa-ili-nativnoe-prilozhenie-chto-vybrat-dlya-biznesa/

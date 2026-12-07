@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему тормозит 1С: диагностика и оптимизация | LOG-AI
 
 - URL: https://log-ai.ru/kogda-1s-nachinaet-tormozit-iz-za-rosta-nagruzki/

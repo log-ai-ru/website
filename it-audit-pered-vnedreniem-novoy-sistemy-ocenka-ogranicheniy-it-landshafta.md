@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # ИТ-аудит перед внедрением системы: оценка ИТ-ландшафта | LOG-AI
 
 - URL: https://log-ai.ru/it-audit-pered-vnedreniem-novoy-sistemy-ocenka-ogranicheniy-it-landshafta/

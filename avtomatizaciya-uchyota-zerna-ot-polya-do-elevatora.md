@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация учёта зерна: от поля до элеватора | LOG-AI
 
 - URL: https://log-ai.ru/avtomatizaciya-uchyota-zerna-ot-polya-do-elevatora/

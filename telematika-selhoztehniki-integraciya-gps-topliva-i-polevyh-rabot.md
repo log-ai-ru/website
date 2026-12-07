@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Телематика сельхозтехники: интеграция GPS, топлива и полевых работ.
 
 - URL: https://log-ai.ru/telematika-selhoztehniki-integraciya-gps-topliva-i-polevyh-rabot/

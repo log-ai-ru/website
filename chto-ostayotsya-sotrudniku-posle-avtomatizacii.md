@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Что остаётся сотруднику после автоматизации | LOG-AI
 
 - URL: https://log-ai.ru/chto-ostayotsya-sotrudniku-posle-avtomatizacii/

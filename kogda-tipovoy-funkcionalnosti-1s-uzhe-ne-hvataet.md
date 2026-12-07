@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Когда типового функционала 1С недостаточно | LOG-AI
 
 - URL: https://log-ai.ru/kogda-tipovoy-funkcionalnosti-1s-uzhe-ne-hvataet/

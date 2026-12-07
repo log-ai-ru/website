@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Решения по задачам — автоматизация бизнеса и ИИ | Log-AI
 
 - URL: https://log-ai.ru/resheniya-po-zadacham/

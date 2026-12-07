@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Поиск по большому каталогу товаров: архитектура и технологии | LOG-AI
 
 - URL: https://log-ai.ru/kak-organizovat-poisk-po-bolshomu-katalogu-tovarov/

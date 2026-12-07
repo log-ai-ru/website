@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Готовая система или разработка: что выбрать компании — LOG-AI
 
 - URL: https://log-ai.ru/kak-ponyat-chto-nuzhno-kompanii-gotovaya-sistema-ili-razrabotka/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # IT и OT: разделение корпоративной и промышленной сетей | LOG-AI
 
 - URL: https://log-ai.ru/it-i-ot-kak-razdelit-korporativnuyu-i-promyshlennuyu-seti/

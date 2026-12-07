@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Open Source в корпоративных системах: стоимость и риски | LOG-AI
 
 - URL: https://log-ai.ru/open-source-v-korporativnyh-sistemah-stoimost-i-riski/

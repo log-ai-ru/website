@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Адресное хранение на складе: принципы и WMS | LOG-AI
 
 - URL: https://log-ai.ru/adresnoe-hranenie-na-sklade-kogda-ono-deystvitelno-nuzhno/

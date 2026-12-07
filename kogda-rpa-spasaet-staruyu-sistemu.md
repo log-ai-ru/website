@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Когда RPA спасает старую систему | LOG-AI
 
 - URL: https://log-ai.ru/kogda-rpa-spasaet-staruyu-sistemu/

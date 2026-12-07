@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # CI/CD в корпоративных системах: безопасный выпуск изменений | LOG-AI
 
 - URL: https://log-ai.ru/cicd-kak-vypuskat-izmeneniya-korporativnoy-sistemy-bezopasno/

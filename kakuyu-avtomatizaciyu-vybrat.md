@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Какую автоматизацию выбрать для бизнеса | Log-AI
 
 - URL: https://log-ai.ru/kakuyu-avtomatizaciyu-vybrat/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация данных для маркетплейсов: товары и цены | LOG-AI
 
 - URL: https://log-ai.ru/avtomatizaciya-dannyh-dlya-marketpleysov/

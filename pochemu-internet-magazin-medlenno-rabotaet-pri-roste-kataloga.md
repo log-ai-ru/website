@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему интернет-магазин медленно работает при росте каталога | LOG-AI
 
 - URL: https://log-ai.ru/pochemu-internet-magazin-medlenno-rabotaet-pri-roste-kataloga/

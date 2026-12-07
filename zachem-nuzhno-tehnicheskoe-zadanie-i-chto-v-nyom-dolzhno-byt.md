@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Техническое задание: что должно быть в ТЗ и зачем оно нужно | LOG-AI
 
 - URL: https://log-ai.ru/zachem-nuzhno-tehnicheskoe-zadanie-i-chto-v-nyom-dolzhno-byt/

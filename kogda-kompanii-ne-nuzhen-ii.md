@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Когда компании не нужен ИИ | LOG-AI
 
 - URL: https://log-ai.ru/kogda-kompanii-ne-nuzhen-ii/

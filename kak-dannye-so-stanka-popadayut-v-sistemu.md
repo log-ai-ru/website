@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как данные со станка попадают в систему: OPC UA, MQTT | LOG-AI
 
 - URL: https://log-ai.ru/kak-dannye-so-stanka-popadayut-v-sistemu/

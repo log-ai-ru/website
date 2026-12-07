@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему «просто добавить функцию» дорого: технический долг | Log-AI
 
 - URL: https://log-ai.ru/pochemu-prosto-dobavit-funkciyu-inogda-oznachaet-peredelat-polsistemy/

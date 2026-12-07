@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Версионирование API для нескольких приложений: совместимость | LOG-AI
 
 - URL: https://log-ai.ru/kak-organizovat-versionirovanie-api-dlya-neskolkih-klientskih-prilozheniy/

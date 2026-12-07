@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Что делать, если система работает, но пользователи жалуются на тормоза
 
 - URL: https://log-ai.ru/chto-delat-esli-sistema-rabotaet-no-polzovateli-zhaluyutsya-na-tormoza/

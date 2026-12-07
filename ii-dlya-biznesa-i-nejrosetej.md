@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # ИИ для бизнеса и нейросети — внедрение ИИ под ключ | Log-AI
 
 - URL: https://log-ai.ru/ii-dlya-biznesa-i-nejrosetej/

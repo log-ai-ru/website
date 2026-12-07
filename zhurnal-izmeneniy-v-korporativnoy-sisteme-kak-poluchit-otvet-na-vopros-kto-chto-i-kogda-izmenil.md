@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Журнал изменений (Audit Trail) в БД: CDC, триггеры и 152-ФЗ | LOG-AI
 
 - URL: https://log-ai.ru/zhurnal-izmeneniy-v-korporativnoy-sisteme-kak-poluchit-otvet-na-vopros-kto-chto-i-kogda-izmenil/

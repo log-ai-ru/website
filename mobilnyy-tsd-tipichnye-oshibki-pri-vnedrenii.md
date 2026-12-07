@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # ТСД: типичные ошибки при внедрении и работе с WMS и 1С | LOG-AI
 
 - URL: https://log-ai.ru/mobilnyy-tsd-tipichnye-oshibki-pri-vnedrenii/

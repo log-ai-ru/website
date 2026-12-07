@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Корпоративный ИИ или автоматизация: что выбрать | LOG-AI
 
 - URL: https://log-ai.ru/nuzhen-li-kompanii-korporativnyy-ii-ili-dostatochno-obychnoy-avtomatizacii/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Голосовые ИИ-агенты: оценка качества и стоимости звонков | LOG-AI
 
 - URL: https://log-ai.ru/golosovye-ii-agenty-ocenka-kachestva-i-stoimosti-zvonkov/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как перенести сайт на новую платформу без потери SEO-трафика | LOG-AI
 
 - URL: https://log-ai.ru/kak-perenesti-sayt-na-novuyu-platformu-bez-poteri-seo-trafika/

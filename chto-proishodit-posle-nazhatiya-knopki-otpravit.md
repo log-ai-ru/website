@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как работает HTTP-запрос: путь от браузера до сервера | Log-AI
 
 - URL: https://log-ai.ru/chto-proishodit-posle-nazhatiya-knopki-otpravit/

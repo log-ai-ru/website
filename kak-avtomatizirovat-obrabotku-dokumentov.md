@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как автоматизировать обработку документов | LOG-AI
 
 - URL: https://log-ai.ru/kak-avtomatizirovat-obrabotku-dokumentov/

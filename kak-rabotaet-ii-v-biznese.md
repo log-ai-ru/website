@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как работает ИИ в бизнесе — интеграции, автоматизация и ИИ-системы
 
 - URL: https://log-ai.ru/kak-rabotaet-ii-v-biznese/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему быстрое решение становится дорогим | LOG-AI
 
 - URL: https://log-ai.ru/pochemu-bystroe-reshenie-potom-stanovitsya-dorogim/

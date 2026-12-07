@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Подготовка камер и данных для нейросети | LOG-AI
 
 - URL: https://log-ai.ru/kompyuternoe-zrenie-kak-podgotovit-kamery-i-dannye-dlya-neyroseti/

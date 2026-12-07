@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как оценить результат автоматизации — LOG-AI
 
 - URL: https://log-ai.ru/kak-ocenit-rezultat-avtomatizacii/

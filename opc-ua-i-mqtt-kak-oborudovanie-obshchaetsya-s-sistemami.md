@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # OPC UA и MQTT: как оборудование общается с системами — LOG-AI
 
 - URL: https://log-ai.ru/opc-ua-i-mqtt-kak-oborudovanie-obshchaetsya-s-sistemami/

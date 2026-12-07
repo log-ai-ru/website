@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация приёмки и отгрузки товара на складе | LOG-AI
 
 - URL: https://log-ai.ru/kak-avtomatizirovat-priyomku-i-otgruzku-tovara-na-sklade/

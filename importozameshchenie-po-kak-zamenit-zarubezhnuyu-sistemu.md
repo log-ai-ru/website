@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Импортозамещение ПО: замена зарубежной системы | LOG-AI
 
 - URL: https://log-ai.ru/importozameshchenie-po-kak-zamenit-zarubezhnuyu-sistemu/

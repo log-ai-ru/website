@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Перенос интернет-магазина на другую CMS: заказы и клиенты | LOG-AI
 
 - URL: https://log-ai.ru/kak-perenesti-internet-magazin-mezhdu-cms-bez-poteri-zakazov-i-klientov/

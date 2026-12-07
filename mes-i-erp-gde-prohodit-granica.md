@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # MES и ERP: в чём разница и где проходит граница | Log-AI
 
 - URL: https://log-ai.ru/mes-i-erp-gde-prohodit-granica/

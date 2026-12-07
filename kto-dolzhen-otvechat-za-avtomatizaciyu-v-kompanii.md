@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Кто отвечает за автоматизацию в компании | LOG-AI
 
 - URL: https://log-ai.ru/kto-dolzhen-otvechat-za-avtomatizaciyu-v-kompanii/

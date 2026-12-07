@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как выбрать архитектуру интернет-магазина при сложном каталоге. LOG-AI
 
 - URL: https://log-ai.ru/kak-vybrat-arhitekturu-internet-magazina-pri-slozhnom-kataloge/

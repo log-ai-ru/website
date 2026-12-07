@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # PLM и ERP: передача спецификаций и управление изменениями | LOG-AI
 
 - URL: https://log-ai.ru/kak-perenesti-konstruktorskie-dannye-iz-plm-v-erp/

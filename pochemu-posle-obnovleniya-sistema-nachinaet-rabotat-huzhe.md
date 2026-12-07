@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Почему после обновления система работает хуже: причины и диагностика
 
 - URL: https://log-ai.ru/pochemu-posle-obnovleniya-sistema-nachinaet-rabotat-huzhe/

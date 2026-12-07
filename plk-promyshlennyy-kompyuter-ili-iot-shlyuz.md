@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # ПЛК, промышленный компьютер или IoT-шлюз: отличия и выбор.
 
 - URL: https://log-ai.ru/plk-promyshlennyy-kompyuter-ili-iot-shlyuz/

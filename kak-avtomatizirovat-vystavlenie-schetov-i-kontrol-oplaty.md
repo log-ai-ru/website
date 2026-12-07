@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как автоматизировать выставление счетов и контроль оплаты | LOG-AI
 
 - URL: https://log-ai.ru/kak-avtomatizirovat-vystavlenie-schetov-i-kontrol-oplaty/

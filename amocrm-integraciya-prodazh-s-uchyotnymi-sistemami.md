@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Интеграция amoCRM с 1С: сделки, договоры, счета и оплаты | LOG-AI
 
 - URL: https://log-ai.ru/amocrm-integraciya-prodazh-s-uchyotnymi-sistemami/

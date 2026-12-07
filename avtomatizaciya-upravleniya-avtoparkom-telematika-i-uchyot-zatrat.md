@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация управления автопарком: телематика и учёт затрат | LOG-AI
 
 - URL: https://log-ai.ru/avtomatizaciya-upravleniya-avtoparkom-telematika-i-uchyot-zatrat/

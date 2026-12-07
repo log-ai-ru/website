@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Глоссарий — термины автоматизации, ИИ и разработки | LOG-AI
 
 - URL: https://log-ai.ru/glossariy/

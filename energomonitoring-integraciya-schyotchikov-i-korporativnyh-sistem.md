@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Энергомониторинг предприятия: интеграция счётчиков и систем учёта.
 
 - URL: https://log-ai.ru/energomonitoring-integraciya-schyotchikov-i-korporativnyh-sistem/

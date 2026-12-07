@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Что автоматизировать в бизнесе в первую очередь — LOG-AI
 
 - URL: https://log-ai.ru/chto-avtomatizirovat-v-biznese-v-pervuyu-ochered/

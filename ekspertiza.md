@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Экспертиза — ИИ, интеграции, автоматизация и разработка | LOG-AI
 
 - URL: https://log-ai.ru/ekspertiza/

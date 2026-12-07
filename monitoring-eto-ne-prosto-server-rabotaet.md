@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Мониторинг IT-систем: как выявить проблемы до сбоя | LOG-AI
 
 - URL: https://log-ai.ru/monitoring-eto-ne-prosto-server-rabotaet/

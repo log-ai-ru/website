@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как собирать данные с производственного оборудования — LOG-AI
 
 - URL: https://log-ai.ru/kak-sobirat-dannye-s-proizvodstvennogo-oborudovaniya/

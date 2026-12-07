@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Интеграция сайта с CRM, телефонией и учётной системой | LOG-AI
 
 - URL: https://log-ai.ru/kak-integrirovat-sayt-s-crm-telefoniey-i-uchyotnoy-sistemoy/

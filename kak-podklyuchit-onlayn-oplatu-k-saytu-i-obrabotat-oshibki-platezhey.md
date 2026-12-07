@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как подключить онлайн-оплату к сайту и избежать ошибок платежей.
 
 - URL: https://log-ai.ru/kak-podklyuchit-onlayn-oplatu-k-saytu-i-obrabotat-oshibki-platezhey/

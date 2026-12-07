@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # SAML, OAuth 2.0 и OpenID Connect: корпоративная авторизация | LOG-AI
 
 - URL: https://log-ai.ru/saml-oauth-20-i-openid-connect-kak-ustroena-korporativnaya-avtorizaciya/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # От данных к решению: что происходит до дашборда | LOG-AI
 
 - URL: https://log-ai.ru/ot-dannyh-k-resheniyu-chto-proishodit-do-dashborda/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Инвентаризация на складе: автоматизация и контроль | LOG-AI
 
 - URL: https://log-ai.ru/kak-avtomatizirovat-inventarizaciyu-na-sklade/

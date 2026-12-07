@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как мы работаем — от анализа задачи до внедрения решения | LOG-AI
 
 - URL: https://log-ai.ru/kak-my-rabotaem/

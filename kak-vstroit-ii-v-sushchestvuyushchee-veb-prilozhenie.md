@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # ИИ в веб-приложении: интеграция и отказоустойчивость | LOG-AI
 
 - URL: https://log-ai.ru/kak-vstroit-ii-v-sushchestvuyushchee-veb-prilozhenie/

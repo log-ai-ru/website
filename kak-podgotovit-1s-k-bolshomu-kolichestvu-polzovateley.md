@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как подготовить 1С к большому количеству пользователей | LOG-AI
 
 - URL: https://log-ai.ru/kak-podgotovit-1s-k-bolshomu-kolichestvu-polzovateley/

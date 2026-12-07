@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Архитектура B2B-портала: матрица цен, расчёт и обмен с 1С | LOG-AI
 
 - URL: https://log-ai.ru/arhitektura-b2b-portala-so-slozhnoy-matricey-cen/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как оценить качество ИИ-ответов перед запуском: тестирование | LOG-AI
 
 - URL: https://log-ai.ru/kak-ocenit-kachestvo-ii-otvetov-pered-zapuskom/

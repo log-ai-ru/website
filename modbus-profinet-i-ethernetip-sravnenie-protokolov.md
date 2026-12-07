@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Modbus, PROFINET и EtherNet/IP: сравнение промышленных протоколов.
 
 - URL: https://log-ai.ru/modbus-profinet-i-ethernetip-sravnenie-protokolov/

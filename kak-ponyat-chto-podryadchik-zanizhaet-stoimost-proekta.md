@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как понять, что подрядчик занижает стоимость проекта — LOG-AI
 
 - URL: https://log-ai.ru/kak-ponyat-chto-podryadchik-zanizhaet-stoimost-proekta/

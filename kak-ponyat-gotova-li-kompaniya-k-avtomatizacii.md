@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как понять, готова ли компания к автоматизации — LOG-AI
 
 - URL: https://log-ai.ru/kak-ponyat-gotova-li-kompaniya-k-avtomatizacii/

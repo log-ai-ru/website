@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Мультиагентные ИИ-системы: архитектура и тестирование | LOG-AI
 
 - URL: https://log-ai.ru/multiagentnye-ii-sistemy-arhitektura-i-testirovanie/

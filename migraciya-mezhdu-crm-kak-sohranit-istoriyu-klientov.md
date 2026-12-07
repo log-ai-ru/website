@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Миграция между CRM: перенос данных и истории клиентов | LOG-AI
 
 - URL: https://log-ai.ru/migraciya-mezhdu-crm-kak-sohranit-istoriyu-klientov/

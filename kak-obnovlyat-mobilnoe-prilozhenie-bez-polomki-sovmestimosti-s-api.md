@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Совместимость мобильного приложения с API при обновлениях | LOG-AI
 
 - URL: https://log-ai.ru/kak-obnovlyat-mobilnoe-prilozhenie-bez-polomki-sovmestimosti-s-api/

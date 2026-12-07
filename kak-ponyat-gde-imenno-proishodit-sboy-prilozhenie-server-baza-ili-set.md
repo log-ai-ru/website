@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Как найти причину сбоя: приложение, сервер, база или сеть | LOG-AI
 
 - URL: https://log-ai.ru/kak-ponyat-gde-imenno-proishodit-sboy-prilozhenie-server-baza-ili-set/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Переход на новый фреймворк без переписывания системы | LOG-AI
 
 - URL: https://log-ai.ru/kak-pereyti-s-ustarevshego-freymvorka-na-sovremennyy-bez-perepisyvaniya-vsey-sistemy/

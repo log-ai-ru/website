@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Отказоустойчивость систем: что будет при сбое сервера | Log-AI
 
 - URL: https://log-ai.ru/chto-proizoydyot-esli-odin-server-vnezapno-otklyuchitsya/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Компьютерное зрение на производстве: возможности и пределы | Log-AI
 
 - URL: https://log-ai.ru/chto-mozhet-kompyuternoe-zrenie-na-proizvodstve/

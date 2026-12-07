@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Что действительно стоит автоматизировать: простые сценарии | Log-AI
 
 - URL: https://log-ai.ru/chto-deystvitelno-stoit-avtomatizirovat/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Реестр российского ПО: проверка перед внедрением | LOG-AI
 
 - URL: https://log-ai.ru/reestr-rossiyskogo-po-chto-nuzhno-proverit-pered-vnedreniem/

@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # IT-аудит и предпроектное обследование — LOG-AI
 
 - URL: https://log-ai.ru/it-audit-i-predproektnoe-obsledovanie/

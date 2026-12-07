@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Фоновые задачи в веб-приложении: очереди, повторы и надёжность. LOG-AI
 
 - URL: https://log-ai.ru/kak-organizovat-fonovye-zadachi-v-veb-prilozhenii/

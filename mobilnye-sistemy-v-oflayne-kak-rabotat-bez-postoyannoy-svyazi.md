@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Мобильные системы в офлайне: архитектура и синхронизация — LOG-AI
 
 - URL: https://log-ai.ru/mobilnye-sistemy-v-oflayne-kak-rabotat-bez-postoyannoy-svyazi/

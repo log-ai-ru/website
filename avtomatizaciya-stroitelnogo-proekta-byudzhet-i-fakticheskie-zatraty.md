@@ -1,3 +1,6 @@
+> ## Content Index
+> See [/llms.txt](/llms.txt) for an index of available Markdown resources.
+
 # Автоматизация строительного проекта: контроль бюджета и затрат- LOG-AI
 
 - URL: https://log-ai.ru/avtomatizaciya-stroitelnogo-proekta-byudzhet-i-fakticheskie-zatraty/

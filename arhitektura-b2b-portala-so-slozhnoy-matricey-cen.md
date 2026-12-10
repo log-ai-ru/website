@@ -15,7 +15,7 @@
 
  
 
-![](https://log-ai.ru/media/posts/194/Tovarnyi-znak.png)
+![](https://log-ai.ru/media/posts/194/logo-log-ai.png)
  
 
  

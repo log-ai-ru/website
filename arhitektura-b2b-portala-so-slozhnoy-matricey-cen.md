@@ -15,6 +15,13 @@
 
  
 
+![](https://log-ai.ru/media/posts/194/Tovarnyi-znak.png)
+ 
+
+ 
+
+ 
+
  
 
 LOG-AI / B2B SYSTEM ARCHITECTURE PRICING ENGINEERING

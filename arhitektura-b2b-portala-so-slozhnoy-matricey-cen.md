@@ -15,9 +15,6 @@
 
  
 
-![](https://log-ai.ru/media/posts/194/logo-log-ai.png)
- 
-
  
 
  

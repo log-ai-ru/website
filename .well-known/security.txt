@@ -1,0 +1,4 @@
+Contact: mailto:info@log-ai.ru
+Expires: 2027-11-10T00:00:00Z
+Preferred-Languages: ru, en
+Canonical: https://log-ai.ru/.well-known/security.txt

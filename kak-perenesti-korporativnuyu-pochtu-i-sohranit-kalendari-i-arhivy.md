@@ -3,7 +3,7 @@
 
 # Перенос корпоративной почты: письма, календари, права и DNS | LOG-AI
 
-- URL: https://log-ai.ru/ka-perenesti-korporativnuyu-pochtu-i-sohranit-kalendari-i-arhivy/
+- URL: https://log-ai.ru/kak-perenesti-korporativnuyu-pochtu-i-sohranit-kalendari-i-arhivy/
 
 - Description: Как перенести корпоративную почту и сохранить календари и архивы: миграция писем, серий встреч, прав доступа, DNS (SPF, DKIM, DMARC), сверка и локализация.
 

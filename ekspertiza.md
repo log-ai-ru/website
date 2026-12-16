@@ -3066,7 +3066,7 @@ ARTICLE / 164
 Как собирать и обрабатывать телеметрию промышленного оборудования, включая вибрацию, температуру и рабочие режимы. Как объединять данные датчиков с историей отказов и ремонтов, применять статистические методы и машинное обучение для оценки риска неисправностей и проверять точность прогнозов перед внедрением в производственный процесс.
 
  
-ЧИТАТЬ →](/prediktivnoe-obsluzhivanie-oborudovaniya-iot-ml/) [INPUT_FACTORS PRIME_COST_VAL COMPETITOR_POOL STOCK_ELASTICITY   RECALC_SCHEDULE       PRICING_ENGINE ALGORITHMIC_RULES MARGIN_LIMIT_HARD   ANTI_LOSS_LOCK ⛔     OMNI_CHANNELS STOREFRONT_ROUTER 1C_CORE_LEDGER  SYNC_COMPLETE ✔
+ЧИТАТЬ →](/prediktivnoe-obsluzhivanie-oborudovaniya-ot-iot-datchikov-k-ml-modelyam/) [INPUT_FACTORS PRIME_COST_VAL COMPETITOR_POOL STOCK_ELASTICITY   RECALC_SCHEDULE       PRICING_ENGINE ALGORITHMIC_RULES MARGIN_LIMIT_HARD   ANTI_LOSS_LOCK ⛔     OMNI_CHANNELS STOREFRONT_ROUTER 1C_CORE_LEDGER  SYNC_COMPLETE ✔
 PRICE_OPTIMIZATION_HUB // 165
 DYNAMIC_PRICING · MARGIN_SAFETY · OMNICHANNEL_SYNC
 

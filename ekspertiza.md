@@ -3078,7 +3078,7 @@ ARTICLE / 165
 Как автоматизировать пересчёт цен на основе себестоимости, складских остатков, спроса, сезонности и цен конкурентов. Как учитывать ограничения по маржинальности, правила изменения цен, эластичность спроса и синхронизацию стоимости между сайтом, учётной системой и каналами продаж.
 
  
-ЧИТАТЬ →](/avtomatizaciya-dinamicheskogo-cenoobrazovaniya/) [LEGACY_SRC UNKNOWN_CODE HIDDEN_RISKS  NO_DOCS // DEBT        AUDIT_CHECK BUILD_TEST_FAIL ACCESS_VERIFY  TEST_STAGE_OK ✔        PRODUCTION STABLE_DEPLOY OWN_CONTROL  SLA_SUPPORT ✔
+ЧИТАТЬ →](/avtomatizaciya-dinamicheskogo-cenoobrazovaniya-na-osnove-dannyh/) [LEGACY_SRC UNKNOWN_CODE HIDDEN_RISKS  NO_DOCS // DEBT        AUDIT_CHECK BUILD_TEST_FAIL ACCESS_VERIFY  TEST_STAGE_OK ✔        PRODUCTION STABLE_DEPLOY OWN_CONTROL  SLA_SUPPORT ✔
 SYSTEM_TRANSFER // 166
 LEGACY_CODE_AUDIT · ACCESS_TRANSFER · TEST_ENVIRONMENT
 

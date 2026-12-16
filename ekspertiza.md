@@ -3054,7 +3054,7 @@ ARTICLE / 163
 Как организовать многошаговые бизнес-операции между сайтом, платёжным сервисом, складом и учётной системой при частичных сбоях. Как проектировать компенсирующие действия, повторные попытки, идемпотентность и контроль промежуточных состояний, чтобы предотвращать потерю заказов, двойные списания и расхождения между системами.
 
  
-ЧИТАТЬ →](/raspredelyonnye-tranzakcii-i-shablon-saga/) [SENSORS_RAW VIBRATION // HZ TEMP_THERMAL_C        TIME_WINDOW_AGG    ROLLING_MEAN_VARIANCE        ML_PREDICTOR HISTORICAL_FIT_RUN FAIL_PROBABILITY   ANOMALY_DETECTED ⚠️
+ЧИТАТЬ →](/raspredelyonnye-tranzakcii-i-pattern-saga-kak-sohranit-celostnost-dannyh-v-e-commerce/) [SENSORS_RAW VIBRATION // HZ TEMP_THERMAL_C        TIME_WINDOW_AGG    ROLLING_MEAN_VARIANCE        ML_PREDICTOR HISTORICAL_FIT_RUN FAIL_PROBABILITY   ANOMALY_DETECTED ⚠️
 PREDICTIVE_MAINT_CONTOUR // 164
 TELEMETRY_SERIES · ROLLING_WINDOW · ML_ANOMALY_SCORING
 

@@ -5,15 +5,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Распределённые транзакции и паттерн Saga: как сохранить целостность данных в e-commerce - LOG-AI </title>
+        <title>Паттерн Saga: распределённые транзакции и LOG-AI</title>
 
-    
+    <meta name="description" content="Разбор Saga в распределённых транзакциях: оркестрация, компенсации, идемпотентность, outbox, повторы, тайм-ауты, сверка и восстановление после сбоев в сервисах.">
     
     <meta name="generator" content="Publii Open-Source CMS for Static Site">
 
     <link rel="canonical" href="https://log-ai.ru/raspredelyonnye-tranzakcii-i-pattern-saga-kak-sohranit-celostnost-dannyh-v-e-commerce/">
     
-    <meta property="og:title" content="Распределённые транзакции и паттерн Saga: как сохранить целостность данных в e-commerce - LOG-AI "><meta property="og:image" content="https://log-ai.ru/media/website/Log-ai-Logo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="LOG-AI"><meta property="og:description" content=""><meta property="og:url" content="https://log-ai.ru/raspredelyonnye-tranzakcii-i-pattern-saga-kak-sohranit-celostnost-dannyh-v-e-commerce/"><meta property="og:type" content="article">
+    <meta property="og:title" content="Паттерн Saga: распределённые транзакции и LOG-AI"><meta property="og:image" content="https://log-ai.ru/media/website/Log-ai-Logo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="LOG-AI"><meta property="og:description" content="Разбор Saga в распределённых транзакциях: оркестрация, компенсации, идемпотентность, outbox, повторы, тайм-ауты, сверка и восстановление после сбоев в сервисах."><meta property="og:url" content="https://log-ai.ru/raspredelyonnye-tranzakcii-i-pattern-saga-kak-sohranit-celostnost-dannyh-v-e-commerce/"><meta property="og:type" content="article">
 
 
 
@@ -36,9 +36,9 @@
                         "@type": "WebPage",
                         "@id": "https://log-ai.ru/raspredelyonnye-tranzakcii-i-pattern-saga-kak-sohranit-celostnost-dannyh-v-e-commerce/"
                     },
-                    "headline": "Распределённые транзакции и паттерн Saga: как сохранить целостность данных в e-commerce - LOG-AI ",
+                    "headline": "Паттерн Saga: распределённые транзакции и LOG-AI",
                     "datePublished": "2026-12-15T20:11+05:00",
-                    "dateModified": "2026-12-15T20:11+05:00",
+                    "dateModified": "2026-12-16T17:02+05:00",
                     "author": {
                         "@id": "https://log-ai.ru/#organization"
                     },
@@ -447,10 +447,843 @@
 <p> </p>
 <p> </p>
 <p> </p>
+<div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #d5dcdf; font-family: Arial,Helvetica,sans-serif; font-size: 15px; line-height: 1.75;">
+<p style="margin: 0 0 18px; color: #e0e6e8; font-size: 17px; line-height: 1.8;">В распределённой системе отката не существует в том смысле, в котором он работает внутри одной базы данных. Локальная транзакция позволяет вернуть изменения к состоянию до фиксации, используя журнал самой СУБД. Но как только заказ интернет-магазина прошёл через платёжный сервис, склад и учётную систему, часть его следов оказалась в чужих хранилищах, к журналам которых нет доступа. А часть последствий вообще вышла за пределы программных систем: деньги списаны, письмо отправлено, кассовый чек сформирован, товар передан курьеру. Удалить эти действия из истории нельзя. Можно выполнить новые операции, которые исправят их последствия.</p>
+<p style="margin: 0 0 18px; color: #d5dcdf; font-size: 15px; line-height: 1.8;">Паттерн <strong style="color: #f0f4f5;">Saga (сага)</strong> описывает, как организовать такие многошаговые процессы: разбить их на локальные транзакции, определить компенсирующие действия, сохранить состояние выполнения и предусмотреть восстановление после отказов. При этом Saga не превращает распределённую операцию в обычную ACID-транзакцию. Промежуточные результаты остаются видимыми, компенсации могут завершиться ошибкой, а некоторые последствия вообще невозможно полностью устранить.</p>
+<p style="margin: 0 0 34px; color: #aab8bd; font-size: 15px; line-height: 1.8;">Дальше разберём, как устроена сага, почему порядок шагов определяет стоимость отказа, как обеспечить идемпотентность и обработать неизвестный результат платежа, где заканчивается автоматическое восстановление и когда введение этого паттерна не окупается.</p>
+<div style="height: 1px; margin: 34px 0; background: #344148;"> </div>
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #35454b; color: #f3f6f7; font-size: 24px; line-height: 1.35; font-weight: bold;">Откатить нельзя: граница локальной транзакции</h2>
+<p style="margin: 0 0 18px;">Транзакция в реляционной базе данных обладает четырьмя свойствами, которые обозначают аббревиатурой <strong style="color: #f0f4f5;">ACID</strong>: атомарность (atomicity) — изменения применяются целиком или не применяются вовсе; согласованность (consistency) — транзакция сохраняет заданные ограничения целостности и переводит данные из одного допустимого состояния в другое; изолированность (isolation) — параллельные транзакции взаимодействуют в соответствии с выбранным уровнем изоляции; долговечность (durability) — зафиксированные изменения сохраняются после завершения транзакции и предусмотренных моделью отказов. Эти гарантии обеспечивает СУБД в пределах собственных транзакционных ресурсов.</p>
+<p style="margin: 0 0 22px;">Заказ в электронной торговле (e-commerce) в такую границу не помещается. Сайт хранит заказ и корзину, платёжный сервис — состояние платежа, система управления складом (WMS, warehouse management system) — остатки и резервы, учётная система класса 1С:Предприятие — документы реализации и проводки. Четыре хранилища, четыре владельца, четыре модели отказа. Общего журнала транзакций и единой команды «зафиксировать всё» нет.</p>
+<div style="margin: 26px 0 30px; padding: 20px; border: 1px solid #35464c; background: #0b1114; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">TRANSACTION BOUNDARY / 001</span> <span style="font-family: monospace; font-size: 10px; color: #829196;">LOCAL ACID vs DISTRIBUTED PROCESS</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение локальной транзакции внутри базы данных и распределённого бизнес-процесса"> <defs> <marker id="sagaArr1" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> <marker id="sagaArr2" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#718187" stroke-width="1.2"></path></marker> </defs> <rect x="10" y="12" width="880" height="174" rx="3" fill="#10191d" stroke="#28796f" stroke-width="1.2"></rect> <text x="30" y="39" fill="#14b8a6" font-size="12" font-family="monospace" letter-spacing="1.5">01 / LOCAL TRANSACTION</text> <text x="868" y="39" fill="#819095" font-size="10" text-anchor="end" font-family="monospace">ONE DATABASE</text> <rect x="32" y="57" width="836" height="107" rx="2" fill="#0b1215" stroke="#42635f" stroke-dasharray="5 4"></rect> <text x="50" y="78" fill="#8ca29f" font-size="10" font-family="monospace">ACID BOUNDARY</text> <rect x="55" y="91" width="178" height="51" rx="2" fill="#17272a" stroke="#14b8a6"></rect> <text x="144" y="112" text-anchor="middle" fill="#eef5f5" font-size="13" font-weight="bold">BEGIN</text> <text x="144" y="129" text-anchor="middle" fill="#91aaa7" font-size="10">Изменения</text> <path d="M233 116 H280" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#sagaArr1)"></path> <rect x="285" y="91" width="178" height="51" rx="2" fill="#17272a" stroke="#42635f"></rect> <text x="374" y="112" text-anchor="middle" fill="#eef5f5" font-size="13" font-weight="bold">COMMIT</text> <text x="374" y="129" text-anchor="middle" fill="#91aaa7" font-size="10">Фиксация</text> <path d="M463 116 H510" stroke="#718187" stroke-width="1.5" marker-end="url(#sagaArr2)"></path> <rect x="515" y="91" width="178" height="51" rx="2" fill="#17272a" stroke="#42635f"></rect> <text x="604" y="112" text-anchor="middle" fill="#eef5f5" font-size="13" font-weight="bold">ROLLBACK</text> <text x="604" y="129" text-anchor="middle" fill="#91aaa7" font-size="10">Отмена до фиксации</text> <text x="710" y="110" fill="#8c9a9e" font-size="10">Один журнал</text> <text x="710" y="125" fill="#8c9a9e" font-size="10">один владелец</text> <rect x="10" y="202" width="880" height="216" rx="3" fill="#101519" stroke="#536168"></rect> <text x="30" y="229" fill="#14b8a6" font-size="12" font-family="monospace" letter-spacing="1.5">02 / DISTRIBUTED BUSINESS PROCESS</text> <text x="868" y="229" fill="#819095" font-size="10" text-anchor="end" font-family="monospace">MULTIPLE OWNERS</text> <rect x="30" y="252" width="190" height="70" rx="2" fill="#172329" stroke="#14b8a6"></rect> <text x="125" y="278" text-anchor="middle" fill="#f1f5f6" font-size="13" font-weight="bold">ORDER</text> <text x="125" y="298" text-anchor="middle" fill="#93a5aa" font-size="10">Система магазина</text> <path d="M220 287 H247" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#sagaArr1)"></path> <rect x="252" y="252" width="190" height="70" rx="2" fill="#172329" stroke="#536168"></rect> <text x="347" y="278" text-anchor="middle" fill="#f1f5f6" font-size="13" font-weight="bold">PAYMENT</text> <text x="347" y="298" text-anchor="middle" fill="#93a5aa" font-size="10">Платёжный сервис</text> <path d="M442 287 H469" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#sagaArr1)"></path> <rect x="474" y="252" width="190" height="70" rx="2" fill="#172329" stroke="#536168"></rect> <text x="569" y="278" text-anchor="middle" fill="#f1f5f6" font-size="13" font-weight="bold">WAREHOUSE</text> <text x="569" y="298" text-anchor="middle" fill="#93a5aa" font-size="10">Складская система</text> <path d="M664 287 H691" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#sagaArr1)"></path> <rect x="696" y="252" width="172" height="70" rx="2" fill="#172329" stroke="#536168"></rect> <text x="782" y="278" text-anchor="middle" fill="#f1f5f6" font-size="13" font-weight="bold">ACCOUNTING</text> <text x="782" y="298" text-anchor="middle" fill="#93a5aa" font-size="10">Учётная система</text> <path d="M347 324 V350 H782 V324" fill="none" stroke="#bd9150" stroke-width="1.2" stroke-dasharray="5 4"></path> <text x="564" y="367" fill="#d0a76a" font-size="11" text-anchor="middle">Нет общего глобального rollback</text> <text x="30" y="397" fill="#a5b1b5" font-size="11">Каждый участник фиксирует изменения самостоятельно.</text> <text x="868" y="397" fill="#14b8a6" font-size="11" text-anchor="end">COMPENSATION ≠ ROLLBACK</text> </svg>
+<div style="margin-top: 13px; padding-top: 12px; border-top: 1px solid #28383e; color: #a7b5b9; font-size: 12px; line-height: 1.65;">Принципиальная граница: локальная транзакция управляет собственными изменениями, распределённый процесс — последствиями уже зафиксированных операций в независимых системах.</div>
+</div>
+<p style="margin: 0 0 18px;">На этой границе путают три понятия, у которых разная цена. <strong style="color: #f0f4f5;">Откат</strong> (rollback) — отмена изменений незавершённой транзакции силами самой базы данных. <strong style="color: #f0f4f5;">Отмена</strong> (cancel) — предусмотренная бизнес-операция над действием, которое ещё можно прекратить без полноценного исправления уже наступивших последствий. Например, снятие авторизации платежа до подтверждения списания. <strong style="color: #f0f4f5;">Компенсация</strong> (compensation) — новая операция, исправляющая эффект уже выполненного шага: возврат денег, сторно проводки, возвратный чек, отмена отгрузки с обратной логистикой.</p>
+<p style="margin: 0 0 22px;">Компенсация не стирает прошлое, а дополняет его новой записью. В платёжной системе остаются исходное списание и возврат, в учёте — первоначальная проводка и её исправление. Это важно не только для аудита: повторное выполнение компенсации само может создать ошибку, поэтому для неё нужны идентификатор, идемпотентность и контроль состояния.</p>
+<h3 style="margin: 30px 0 15px; color: #eaf0f1; font-size: 19px; line-height: 1.4;">Почему не двухфазная фиксация</h3>
+<p style="margin: 0 0 18px;">Для распределённых транзакционных ресурсов существует двухфазная фиксация (two-phase commit, 2PC). Координатор сначала просит всех участников подготовиться (prepare) и сохранить возможность последующей фиксации. Если каждый участник подтвердил подготовку, координатор рассылает команду фиксации (commit). Если участник не смог подготовиться, транзакция отменяется.</p>
+<p style="margin: 0 0 18px;">2PC решает задачу атомарного решения о фиксации между ресурсами, которые действительно поддерживают этот протокол. Но он не превращает произвольные внешние действия в транзакционные ресурсы. Платёжный API, отправка письма, фискализация и физическая передача товара не становятся участниками 2PC автоматически.</p>
+<p style="margin: 0 0 15px;">Для интернет-магазина такой подход неудобен по трём причинам.</p>
+<div style="display: flex; flex-direction: column; gap: 12px; margin: 18px 0 22px;">
+<div style="display: flex; gap: 15px; padding: 15px 16px; border: 1px solid #35434a; background: #0d1418; box-sizing: border-box;">
+<div style="flex: 0 0 30px; color: #14b8a6; font-family: monospace; font-size: 17px; font-weight: bold;">A</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 5px; color: #f0f4f5; font-weight: bold;">Участники должны поддерживать протокол</div>
+<div style="color: #b4c0c4; font-size: 14px; line-height: 1.7;">У баз данных такая поддержка существует, в частности через стандартный интерфейс XA для распределённых транзакций. Но платёжный шлюз обычно предоставляет API, в котором нет фазы prepare с гарантированным удержанием результата до общей фиксации. У складских и учётных систем поддержка распределённых транзакций также встречается не всегда.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 16px; border: 1px solid #35434a; background: #0d1418; box-sizing: border-box;">
+<div style="flex: 0 0 30px; color: #14b8a6; font-family: monospace; font-size: 17px; font-weight: bold;">B</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 5px; color: #f0f4f5; font-weight: bold;">Подготовленные транзакции удерживают ресурсы</div>
+<div style="color: #b4c0c4; font-size: 14px; line-height: 1.7;">Если координатор упал между фазами, участники могут остаться в состоянии неопределённости (in-doubt). Они сохраняют блокировки, пока не получат команду commit или rollback. В PostgreSQL, например, подготовленные транзакции продолжают удерживать блокировки и способны мешать очистке старых версий строк. Поэтому оставлять их без работающего координатора опасно.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 16px; border: 1px solid #35434a; background: #0d1418; box-sizing: border-box;">
+<div style="flex: 0 0 30px; color: #14b8a6; font-family: monospace; font-size: 17px; font-weight: bold;">C</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 5px; color: #f0f4f5; font-weight: bold;">Общая доступность ограничивается самым слабым звеном</div>
+<div style="color: #b4c0c4; font-size: 14px; line-height: 1.7;">Если для завершения операции обязательны четыре независимые системы с доступностью 99,9% каждая, вероятность одновременной доступности всех при условии независимости отказов составит:</div>
+</div>
+</div>
+</div>
+<div style="margin: 20px 0 22px; padding: 22px; border: 1px solid #28796f; background: #0c1919; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6; margin-bottom: 12px;">AVAILABILITY / CALCULATION</div>
+<div style="font-size: 27px; font-weight: bold; line-height: 1.4; color: #f1f6f6; text-align: center; overflow-wrap: anywhere;">0,999⁴ ≈ 0,996006</div>
+<div style="margin-top: 9px; text-align: center; color: #14b8a6; font-size: 15px; font-weight: bold;">≈ 99,6% общей доступности</div>
+<div style="height: 1px; background: #29423f; margin: 18px 0;"> </div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 180px; padding: 12px; background: #111f21; border: 1px solid #314744;">
+<div style="color: #91a5a4; font-family: monospace; font-size: 10px;">ONE SYSTEM</div>
+<div style="color: #eaf0f1; font-size: 21px; font-weight: bold; margin-top: 4px;">8,76 ч</div>
+<div style="color: #91a5a4; font-size: 11px;">недоступности в год</div>
+</div>
+<div style="flex: 1 1 180px; padding: 12px; background: #111f21; border: 1px solid #314744;">
+<div style="color: #91a5a4; font-family: monospace; font-size: 10px;">FOUR SYSTEMS</div>
+<div style="color: #eaf0f1; font-size: 21px; font-weight: bold; margin-top: 4px;">≈ 35 ч</div>
+<div style="color: #91a5a4; font-size: 11px;">недоступности в год</div>
+</div>
+</div>
+<div style="margin-top: 13px; color: #9eadaf; font-size: 12px; line-height: 1.65;">Это упрощённая модель: общие причины отказов, инфраструктурные зависимости и работа координатора могут изменить результат. Но она показывает, почему синхронное ожидание всех участников увеличивает зависимость процесса от доступности каждого из них.</div>
+</div>
+<p style="margin: 0 0 18px;">2PC остаётся уместным там, где участники однородны, транзакционны и находятся под общим администрированием, например несколько баз данных в одном контролируемом контуре. Для долгих бизнес-процессов, проходящих через API разных организаций и внешние системы, обычно выбирают сагу.</p>
+<h2 style="margin: 40px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #35454b; color: #f3f6f7; font-size: 24px; line-height: 1.35; font-weight: bold;">Сага: цепочка локальных транзакций и их исправлений</h2>
+<p style="margin: 0 0 18px;">Идея состоит в том, чтобы разбить длинную операцию на последовательность локальных транзакций. Каждая фиксируется сразу в своей системе, а для компенсируемых шагов заранее определено действие, исправляющее их результат.</p>
+<p style="margin: 0 0 18px;">Если следующий шаг окончательно не удался, запускается последовательность компенсаций уже выполненных шагов. Обычно они выполняются в обратном порядке: сначала исправляется последний успешный шаг, затем предыдущий и так далее. Однако это не универсальный автоматический откат: конкретный порядок и допустимость компенсаций зависят от бизнес-процесса.</p>
+<p style="margin: 0 0 18px;">Исходная работа о Saga (Гарсиа-Молина и Селем, 1987) рассматривала долгие транзакции внутри одной СУБД. Позже этот подход стал широко применяться для координации операций между распределёнными сервисами.</p>
+<div style="margin: 24px 0 26px; padding: 19px; border: 1px solid #35464c; background: #0b1114; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.3px;">SAGA EXECUTION MODEL</span> <span style="font-family: monospace; font-size: 10px; color: #819196;">FORWARD / COMPENSATION</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Последовательность локальных транзакций и обратное выполнение компенсирующих операций"> <defs> <marker id="sagaForward" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.3"></path></marker> <marker id="sagaBackward" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#d0a267" stroke-width="1.3"></path></marker> </defs> <text x="22" y="27" fill="#14b8a6" font-size="11" font-family="monospace" letter-spacing="1.4">FORWARD EXECUTION</text> <path d="M40 104 H852" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#sagaForward)"></path> <g> <rect x="24" y="51" width="192" height="95" rx="3" fill="#132126" stroke="#14b8a6"></rect> <text x="120" y="76" text-anchor="middle" fill="#14b8a6" font-size="10" font-family="monospace">LOCAL TX / 01</text> <text x="120" y="101" text-anchor="middle" fill="#f0f4f5" font-size="14" font-weight="bold">Создать заказ</text> <text x="120" y="122" text-anchor="middle" fill="#9baeb2" font-size="10">ORDER CREATED</text> </g> <g> <rect x="237" y="51" width="192" height="95" rx="3" fill="#132126" stroke="#14b8a6"></rect> <text x="333" y="76" text-anchor="middle" fill="#14b8a6" font-size="10" font-family="monospace">LOCAL TX / 02</text> <text x="333" y="101" text-anchor="middle" fill="#f0f4f5" font-size="14" font-weight="bold">Зарезервировать</text> <text x="333" y="122" text-anchor="middle" fill="#9baeb2" font-size="10">STOCK RESERVED</text> </g> <g> <rect x="450" y="51" width="192" height="95" rx="3" fill="#132126" stroke="#14b8a6"></rect> <text x="546" y="76" text-anchor="middle" fill="#14b8a6" font-size="10" font-family="monospace">LOCAL TX / 03</text> <text x="546" y="101" text-anchor="middle" fill="#f0f4f5" font-size="14" font-weight="bold">Авторизовать</text> <text x="546" y="122" text-anchor="middle" fill="#9baeb2" font-size="10">PAYMENT AUTHORIZED</text> </g> <g> <rect x="663" y="51" width="213" height="95" rx="3" fill="#182522" stroke="#bd985d" stroke-width="1.4"></rect> <text x="769" y="76" text-anchor="middle" fill="#d4ae73" font-size="10" font-family="monospace">PIVOT / 04</text> <text x="769" y="101" text-anchor="middle" fill="#f0f4f5" font-size="14" font-weight="bold">Списать деньги</text> <text x="769" y="122" text-anchor="middle" fill="#c0a77e" font-size="10">CAPTURE</text> </g> <path d="M769 148 V183 H120 V148" fill="none" stroke="#d0a267" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#sagaBackward)"></path> <text x="450" y="177" fill="#d0a267" text-anchor="middle" font-size="10" font-family="monospace">FAILURE BEFORE PIVOT / COMPENSATION</text> <path d="M120 183 V226 H333 V183" fill="none" stroke="#d0a267" stroke-width="1.2" marker-end="url(#sagaBackward)"></path> <path d="M333 226 H546 V183" fill="none" stroke="#d0a267" stroke-width="1.2" marker-end="url(#sagaBackward)"></path> <path d="M20 253 H880" stroke="#35434a" stroke-width="1"></path> <text x="22" y="279" fill="#d0a267" font-size="11" font-family="monospace" letter-spacing="1.4">COMPENSATION / REVERSE BUSINESS ACTIONS</text> <g> <rect x="24" y="298" width="260" height="91" rx="2" fill="#201b15" stroke="#806a49"></rect> <text x="154" y="324" text-anchor="middle" fill="#d0a267" font-size="10" font-family="monospace">COMPENSATION / 03</text> <text x="154" y="350" text-anchor="middle" fill="#f1f2ef" font-size="14" font-weight="bold">Отменить авторизацию</text> <text x="154" y="372" text-anchor="middle" fill="#b5a68e" font-size="10">RELEASE PAYMENT HOLD</text> </g> <g> <rect x="320" y="298" width="260" height="91" rx="2" fill="#201b15" stroke="#806a49"></rect> <text x="450" y="324" text-anchor="middle" fill="#d0a267" font-size="10" font-family="monospace">COMPENSATION / 02</text> <text x="450" y="350" text-anchor="middle" fill="#f1f2ef" font-size="14" font-weight="bold">Снять резерв</text> <text x="450" y="372" text-anchor="middle" fill="#b5a68e" font-size="10">RELEASE STOCK</text> </g> <g> <rect x="616" y="298" width="260" height="91" rx="2" fill="#201b15" stroke="#806a49"></rect> <text x="746" y="324" text-anchor="middle" fill="#d0a267" font-size="10" font-family="monospace">COMPENSATION / 01</text> <text x="746" y="350" text-anchor="middle" fill="#f1f2ef" font-size="14" font-weight="bold">Отменить заказ</text> <text x="746" y="372" text-anchor="middle" fill="#b5a68e" font-size="10">CANCEL ORDER</text> </g> <path d="M284 344 H316" stroke="#d0a267" stroke-width="1.3" marker-end="url(#sagaBackward)"></path> <path d="M580 344 H612" stroke="#d0a267" stroke-width="1.3" marker-end="url(#sagaBackward)"></path> </svg>
+<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #29383e; color: #a7b5b9; font-size: 12px; line-height: 1.65;">Упрощённая модель: компенсации запускаются только для уже выполненных и компенсируемых шагов. Pivot определяет границу обычного сценария восстановления, а не гарантирует физическую необратимость операции.</div>
+</div>
+<p style="margin: 0 0 18px;">Здесь важно правильно понимать гарантии. <strong style="color: #f0f4f5;">Saga не обеспечивает глобальную атомарность, изоляцию или долговечность всего процесса.</strong> Каждая локальная транзакция может обладать свойствами ACID, но между ними существуют промежутки, когда часть изменений уже зафиксирована, а остальные ещё не выполнены.</p>
+<p style="margin: 0 0 18px;">Сага также не гарантирует, что все последствия обязательно удастся компенсировать. Платёжный возврат может быть отклонён, склад может потерять доступ к резерву, а внешняя система — перестать отвечать. В таком случае процесс остаётся незавершённым и требует повторных попыток, альтернативного действия или ручного вмешательства.</p>
+<div style="margin: 22px 0; padding: 19px 20px; border-left: 3px solid #14b8a6; background: #101a1d; box-sizing: border-box;">
+<div style="margin-bottom: 7px; color: #14b8a6; font-family: monospace; font-size: 10px; letter-spacing: 1.4px;">KEY PROPERTY / EVENTUAL CONSISTENCY</div>
+<p style="margin: 0; color: #e3eaeb; font-size: 15px; line-height: 1.75;">Корректнее говорить о <strong>конечной согласованности</strong>: система должна прийти к одному из предусмотренных бизнес-состояний, например «заказ завершён», «заказ компенсирован» или «требуется ручной разбор».</p>
+</div>
+<p style="margin: 0 0 26px;">Для этого нужны явно заданные переходы, гарантии сохранения состояния, повторяемые операции и контроль расхождений. Само наличие Saga ничего из этого не гарантирует.</p>
+<h3 style="margin: 30px 0 15px; color: #eaf0f1; font-size: 19px; line-height: 1.4;">Оркестрация и хореография</h3>
+<p style="margin: 0 0 18px;">Существует два способа координации саги.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 22px;">
+<div style="flex: 1 1 300px; min-width: 0; padding: 18px; border: 1px solid #35464c; background: #0d1418; box-sizing: border-box;">
+<div style="margin-bottom: 12px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.2px;">01 / CHOREOGRAPHY</div>
+<div style="margin-bottom: 10px; color: #f0f4f5; font-size: 18px; font-weight: bold;">Хореография</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 380 155" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Хореография: сервисы обмениваются событиями напрямую"> <defs><marker id="chorArr" markerwidth="7" markerheight="7" refx="5" refy="3" orient="auto"><path d="M0 0 L5 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1"></path></marker></defs> <rect x="5" y="45" width="100" height="47" rx="2" fill="#172329" stroke="#14b8a6"></rect> <rect x="140" y="45" width="100" height="47" rx="2" fill="#172329" stroke="#14b8a6"></rect> <rect x="275" y="45" width="100" height="47" rx="2" fill="#172329" stroke="#14b8a6"></rect> <text x="55" y="73" text-anchor="middle" fill="#eef4f4" font-size="11">ORDER</text> <text x="190" y="73" text-anchor="middle" fill="#eef4f4" font-size="11">PAYMENT</text> <text x="325" y="73" text-anchor="middle" fill="#eef4f4" font-size="11">STOCK</text> <path d="M105 57 H136" stroke="#14b8a6" marker-end="url(#chorArr)"></path> <path d="M240 57 H271" stroke="#14b8a6" marker-end="url(#chorArr)"></path> <path d="M325 93 V124 H55 V94" fill="none" stroke="#718187" stroke-dasharray="4 3"></path> <text x="190" y="140" fill="#91a2a7" text-anchor="middle" font-size="9">EVENT-DRIVEN COMMUNICATION</text> </svg>
+<div style="color: #b4c0c4; font-size: 13px; line-height: 1.7;">Каждый сервис публикует событие о выполненном шаге, а следующий реагирует на него. Центрального координатора нет.</div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 18px; border: 1px solid #28796f; background: #0d1718; box-sizing: border-box;">
+<div style="margin-bottom: 12px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.2px;">02 / ORCHESTRATION</div>
+<div style="margin-bottom: 10px; color: #f0f4f5; font-size: 18px; font-weight: bold;">Оркестрация</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 380 155" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Оркестрация: координатор управляет участниками саги"> <defs><marker id="orchArr" markerwidth="7" markerheight="7" refx="5" refy="3" orient="auto"><path d="M0 0 L5 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1"></path></marker></defs> <rect x="112" y="5" width="156" height="43" rx="2" fill="#18312e" stroke="#14b8a6"></rect> <text x="190" y="31" text-anchor="middle" fill="#eaf4f2" font-size="11" font-weight="bold">ORCHESTRATOR</text> <path d="M190 48 V70 H55 V94 M190 70 V94 M190 70 H325 V94" fill="none" stroke="#14b8a6" stroke-width="1.2" marker-end="url(#orchArr)"></path> <rect x="5" y="96" width="100" height="43" rx="2" fill="#172329" stroke="#536168"></rect> <rect x="140" y="96" width="100" height="43" rx="2" fill="#172329" stroke="#536168"></rect> <rect x="275" y="96" width="100" height="43" rx="2" fill="#172329" stroke="#536168"></rect> <text x="55" y="122" text-anchor="middle" fill="#eef4f4" font-size="11">ORDER</text> <text x="190" y="122" text-anchor="middle" fill="#eef4f4" font-size="11">PAYMENT</text> <text x="325" y="122" text-anchor="middle" fill="#eef4f4" font-size="11">STOCK</text> </svg>
+<div style="color: #b4c0c4; font-size: 13px; line-height: 1.7;">Координатор отправляет команды участникам, получает результаты и определяет следующий переход.</div>
+</div>
+</div>
+<p style="margin: 0 0 18px;"><strong style="color: #f0f4f5;">Хореография</strong> (choreography) подходит для небольших линейных процессов с двумя-тремя участниками. Её преимущество — отсутствие центрального координатора, который знает весь сценарий. Сервисы реагируют на события и не обязаны напрямую вызывать друг друга.</p>
+<p style="margin: 0 0 18px;">Но связность не исчезает: участники зависят от контрактов событий и их семантики. Если один сервис изменит название или смысл события, остальные могут перестать работать правильно. По мере роста числа участников последовательность реакций становится сложнее для понимания и диагностики. Циклы между событиями и оборванные цепочки обнаруживаются не всегда очевидно.</p>
+<p style="margin: 0 0 18px;"><strong style="color: #f0f4f5;">Оркестрация</strong> (orchestration) удобнее для процессов с несколькими участниками, ветвлениями, таймерами, компенсациями и ручными шагами. Координатор знает, какие действия выполнены, что ожидается дальше и при каких условиях разрешён переход. Состояние заказа можно прочитать в одном месте, а изменение сценария обычно требует правки оркестратора, а не нескольких обработчиков событий.</p>
+<p style="margin: 0 0 18px;">Цена этого подхода — концентрация бизнес-логики. Если координатор превращается в универсальный сервис, который знает все внутренние детали участников и выполняет их работу вместо них, он становится трудноизменяемым и создаёт сильную связанность.</p>
+<p style="margin: 0 0 26px;">В платёжных сценариях часто выбирают оркестрацию: вопросы «где сейчас заказ?» и «почему он завис?» требуют ответа из одного места. Оркестратор не обязательно должен быть отдельным продуктом. В простом варианте это таблица состояний и фоновый процесс, который читает её, отправляет команды и обрабатывает результаты.</p>
+<h3 style="margin: 30px 0 15px; color: #eaf0f1; font-size: 19px; line-height: 1.4;">Где хранится состояние</h3>
+<p style="margin: 0 0 18px;">Состояние саги — самостоятельные данные, а не побочный эффект выполнения кода. Если процесс перезапустится, он должен восстановить выполнение по сохранённому состоянию, а не пытаться угадать его по логам.</p>
+<p style="margin: 0 0 13px;">Минимальный набор полей включает:</p>
+<div style="margin: 16px 0 22px; border: 1px solid #35464c; background: #0c1317; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 15px; border-bottom: 1px solid #35464c;"><span style="font-family: monospace; color: #14b8a6; font-size: 11px; letter-spacing: 1px;">SAGA INSTANCE / STATE MODEL</span> <span style="font-family: monospace; color: #7f9298; font-size: 10px;">PERSISTENT DATA</span></div>
+<div style="padding: 5px 16px;">
+<div style="display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #27343a;"><span style="color: #14b8a6; font-family: monospace;">01</span>идентификатор саги и связь с заказом;</div>
+<div style="display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #27343a;"><span style="color: #14b8a6; font-family: monospace;">02</span>текущее состояние из конечного списка;</div>
+<div style="display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #27343a;"><span style="color: #14b8a6; font-family: monospace;">03</span>номер текущего шага и попытки;</div>
+<div style="display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #27343a;"><span style="color: #14b8a6; font-family: monospace;">04</span>время следующего действия;</div>
+<div style="display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #27343a;"><span style="color: #14b8a6; font-family: monospace;">05</span>предельный срок выполнения (дедлайн);</div>
+<div style="display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #27343a;"><span style="color: #14b8a6; font-family: monospace;">06</span>версию записи для оптимистичной блокировки;</div>
+<div style="display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #27343a;"><span style="color: #14b8a6; font-family: monospace;">07</span>идентификаторы внешних операций и ключи идемпотентности;</div>
+<div style="display: flex; gap: 12px; padding: 9px 0;"><span style="color: #14b8a6; font-family: monospace;">08</span>сведения о последней ошибке и результате внешнего вызова.</div>
+</div>
+</div>
+<p style="margin: 0 0 18px;">Запись состояния должна изменяться в одной локальной транзакции с постановкой исходящей команды. Для этого используют transactional outbox — его схема приведена ниже.</p>
+<p style="margin: 0 0 25px;">Отдельно следует хранить историю переходов: состояние до и после операции, событие или команду, время, идентификатор корреляции, результат и причину отказа. Текущее состояние отвечает на вопрос, что происходит сейчас; история позволяет восстановить, почему процесс оказался именно здесь.</p>
+<h2 style="margin: 40px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #35454b; color: #f3f6f7; font-size: 24px; line-height: 1.35; font-weight: bold;">Порядок шагов определяет цену ошибки</h2>
+<p style="margin: 0 0 18px;">Шаги саги делятся на три группы.</p>
+<div style="display: flex; flex-direction: column; gap: 12px; margin: 20px 0 24px;">
+<div style="display: flex; gap: 16px; padding: 17px; border: 1px solid #28796f; background: #0d1919; box-sizing: border-box;">
+<div style="flex: 0 0 42px; height: 42px; display: flex; align-items: center; justify-content: center; border: 1px solid #28796f; color: #14b8a6; font-family: monospace; font-size: 17px;">C</div>
+<div style="flex: 1; min-width: 0;">
+<div style="color: #eaf1f1; font-size: 16px; font-weight: bold; margin-bottom: 5px;">Компенсируемые <span style="color: #14b8a6; font-family: monospace; font-size: 12px; font-weight: normal;">COMPENSABLE</span></div>
+<div style="color: #b4c0c4; font-size: 14px; line-height: 1.7;">Действия, эффект которых можно исправить приемлемой бизнес-операцией. Например, снять резерв товара или отменить авторизацию платежа.</div>
+</div>
+</div>
+<div style="display: flex; gap: 16px; padding: 17px; border: 1px solid #806a49; background: #191610; box-sizing: border-box;">
+<div style="flex: 0 0 42px; height: 42px; display: flex; align-items: center; justify-content: center; border: 1px solid #806a49; color: #d0a267; font-family: monospace; font-size: 17px;">P</div>
+<div style="flex: 1; min-width: 0;">
+<div style="color: #f0ece4; font-size: 16px; font-weight: bold; margin-bottom: 5px;">Поворотный шаг <span style="color: #d0a267; font-family: monospace; font-size: 12px; font-weight: normal;">PIVOT</span></div>
+<div style="color: #bcb4a7; font-size: 14px; line-height: 1.7;">Граница, после которой процесс, как правило, уже не возвращается к обычному сценарию компенсации. Это последняя точка, после которой бизнес-процесс должен идти вперёд. Сам pivot не обязательно является необратимым физически: например, списанные деньги можно вернуть. Но возврат — отдельная операция с другими сроками, комиссиями и рисками.</div>
+</div>
+</div>
+<div style="display: flex; gap: 16px; padding: 17px; border: 1px solid #35464c; background: #10171b; box-sizing: border-box;">
+<div style="flex: 0 0 42px; height: 42px; display: flex; align-items: center; justify-content: center; border: 1px solid #536168; color: #aab8bd; font-family: monospace; font-size: 17px;">R</div>
+<div style="flex: 1; min-width: 0;">
+<div style="color: #edf1f2; font-size: 16px; font-weight: bold; margin-bottom: 5px;">Повторяемые <span style="color: #aab8bd; font-family: monospace; font-size: 12px; font-weight: normal;">RETRIABLE</span></div>
+<div style="color: #b4c0c4; font-size: 14px; line-height: 1.7;">Действия после pivot, которые в классической модели Saga должны в итоге завершиться успешно. При временной технической ошибке их повторяют, а не запускают обычную компенсацию всей предыдущей цепочки.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 18px;">Здесь важно не смешивать три разных результата. Временный технический отказ — например, недоступность учётной системы — означает, что операцию следует повторить с учётом лимитов и задержек. Окончательный бизнес-отказ — например, некорректные реквизиты документа — требует исправления данных или предусмотренной альтернативной ветви. Если завершить операцию невозможно и автоматического альтернативного пути нет, процесс переводится в ручной разбор. Бесконечные повторы не превращают постоянную ошибку в успешный результат.</p>
+<p style="margin: 0 0 18px;">Из классификации следует принцип размещения: бизнес-условия, способные окончательно остановить процесс, желательно проверять до pivot. После него должны оставаться операции, которые можно безопасно повторить или завершить альтернативным путём.</p>
+<p style="margin: 0 0 17px;">Для заказа типовая последовательность может выглядеть так:</p>
+<div style="margin: 20px 0 26px; padding: 18px; border: 1px solid #35464c; background: #0b1216; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #14b8a6;">ORDER EXECUTION / BUSINESS FLOW</span> <span style="font-family: monospace; font-size: 10px; color: #819196;">5 OPERATIONS</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 440" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Пять этапов оформления заказа с границей pivot между компенсируемыми и повторяемыми операциями"> <defs> <marker id="orderFlowArr" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> </defs> <rect x="12" y="12" width="876" height="180" rx="3" fill="#101c1d" stroke="#28796f"></rect> <text x="30" y="36" fill="#14b8a6" font-size="11" font-family="monospace" letter-spacing="1.2">COMPENSABLE OPERATIONS</text> <rect x="30" y="56" width="250" height="103" rx="3" fill="#142326" stroke="#28796f"></rect> <text x="48" y="79" fill="#14b8a6" font-size="10" font-family="monospace">01 / ORDER</text> <text x="48" y="104" fill="#eef3f4" font-size="14" font-weight="bold">Создание заказа</text> <text x="48" y="125" fill="#9cabad" font-size="11">Ожидает оплаты</text> <text x="48" y="143" fill="#14b8a6" font-size="10">CANCEL ORDER</text> <path d="M280 107 H320" stroke="#14b8a6" stroke-width="1.4" marker-end="url(#orderFlowArr)"></path> <rect x="325" y="56" width="250" height="103" rx="3" fill="#142326" stroke="#28796f"></rect> <text x="343" y="79" fill="#14b8a6" font-size="10" font-family="monospace">02 / INVENTORY</text> <text x="343" y="104" fill="#eef3f4" font-size="14" font-weight="bold">Резервирование</text> <text x="343" y="125" fill="#9cabad" font-size="11">Остатки на складе</text> <text x="343" y="143" fill="#14b8a6" font-size="10">RELEASE RESERVATION</text> <path d="M575 107 H615" stroke="#14b8a6" stroke-width="1.4" marker-end="url(#orderFlowArr)"></path> <rect x="620" y="56" width="250" height="103" rx="3" fill="#142326" stroke="#28796f"></rect> <text x="638" y="79" fill="#14b8a6" font-size="10" font-family="monospace">03 / PAYMENT</text> <text x="638" y="104" fill="#eef3f4" font-size="14" font-weight="bold">Авторизация</text> <text x="638" y="125" fill="#9cabad" font-size="11">Блокировка средств</text> <text x="638" y="143" fill="#14b8a6" font-size="10">VOID AUTHORIZATION</text> <path d="M745 159 V210" stroke="#d0a267" stroke-width="1.5" stroke-dasharray="4 4"></path> <rect x="640" y="211" width="210" height="33" rx="2" fill="#251e14" stroke="#806a49"></rect> <text x="745" y="232" text-anchor="middle" fill="#d0a267" font-size="11" font-family="monospace">PIVOT BOUNDARY</text> <rect x="12" y="263" width="876" height="163" rx="3" fill="#11171b" stroke="#536168"></rect> <text x="30" y="287" fill="#aab8bd" font-size="11" font-family="monospace" letter-spacing="1.2">RETRIABLE / POST-PIVOT OPERATIONS</text> <rect x="30" y="307" width="390" height="95" rx="3" fill="#172329" stroke="#536168"></rect> <text x="49" y="330" fill="#aab8bd" font-size="10" font-family="monospace">04 / CAPTURE</text> <text x="49" y="356" fill="#f0f4f5" font-size="14" font-weight="bold">Подтверждение списания</text> <text x="49" y="380" fill="#9eacb1" font-size="11">После подтверждения требуется REFUND, а не VOID</text> <path d="M420 354 H468" stroke="#14b8a6" stroke-width="1.4" marker-end="url(#orderFlowArr)"></path> <rect x="473" y="307" width="397" height="95" rx="3" fill="#172329" stroke="#536168"></rect> <text x="492" y="330" fill="#aab8bd" font-size="10" font-family="monospace">05 / FULFILLMENT</text> <text x="492" y="356" fill="#f0f4f5" font-size="14" font-weight="bold">Фискализация и учёт</text> <text x="492" y="380" fill="#9eacb1" font-size="11">Документы и передача задания на сборку</text> </svg>
+<div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 13px; font-size: 11px; color: #a4b1b5;">Компенсируемые шагиPivotПовторяемые шаги</div>
+</div>
+<div style="margin: 22px 0; padding: 17px 19px; border-left: 3px solid #d0a267; background: #191710; box-sizing: border-box;">
+<div style="margin-bottom: 7px; color: #d0a267; font-family: monospace; font-size: 10px; letter-spacing: 1.3px;">BUSINESS RULE / IMPORTANT</div>
+<p style="margin: 0; color: #d5cbb9; font-size: 14px; line-height: 1.75;">Такая последовательность — пример, а не универсальный рецепт. Например, фискальный чек может потребоваться уже при получении предоплаты, то есть до передачи товара и до завершения остальных шагов. Тогда фискализация становится частью более ранней ветви процесса, а её исправление проектируется отдельно. Конкретный порядок зависит от способа расчёта и юридической модели продажи.</p>
+</div>
+<p style="margin: 0 0 18px;">Поворотная точка определяется не техническими возможностями, а ценой исправления. Для магазина с самовывозом pivot может находиться на подтверждении оплаты. Для магазина с курьерской доставкой — на передаче посылки курьеру, потому что после этого исправление требует возвратной логистики. Это решение владельца бизнес-процесса: инженер показывает стоимость и последствия вариантов, но не выбирает их вместо бизнеса.</p>
+<p style="margin: 0 0 18px;">Тот же принцип объясняет порядок «резерв, затем оплата». Резерв без оплаты обычно дешевле: его можно снять, а по истечении срока жизни (TTL, time to live) товар возвращается в доступный остаток. Оплата без резерва создаёт риск получить деньги за товар, которого уже нет, и затем оформлять возврат.</p>
+<div style="margin: 21px 0 25px; padding: 19px; border: 1px solid #35464c; background: #0d1519; box-sizing: border-box;">
+<div style="margin-bottom: 14px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.2px;">ORDER VS PAYMENT / FAILURE COST</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 250px; padding: 15px; background: #11201e; border: 1px solid #28796f; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 10px; margin-bottom: 9px;">PREFERRED SEQUENCE</div>
+<div style="color: #edf3f3; font-size: 16px; font-weight: bold; margin-bottom: 9px;">Резерв → Оплата</div>
+<div style="color: #aab9b8; font-size: 13px; line-height: 1.65;">При отказе платежа резерв можно снять. Товар возвращается в доступный остаток.</div>
+</div>
+<div style="flex: 1 1 250px; padding: 15px; background: #1a1713; border: 1px solid #806a49; box-sizing: border-box;">
+<div style="color: #d0a267; font-family: monospace; font-size: 10px; margin-bottom: 9px;">HIGHER RECOVERY COST</div>
+<div style="color: #f0ece4; font-size: 16px; font-weight: bold; margin-bottom: 9px;">Оплата → Резерв</div>
+<div style="color: #bcb3a6; font-size: 13px; line-height: 1.65;">При отсутствии товара после списания требуется финансовый возврат и дополнительная обработка заказа.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 26px;">Компромисс состоит в том, что неоплаченные заказы временно занимают остатки. Его ограничивают коротким TTL, лимитом активных резервов и механизмом продления резерва, если платёж находится в состоянии неопределённости. Последнее особенно важно: нельзя автоматически освободить товар только потому, что истёк обычный срок ожидания, если платёж мог уже пройти.</p>
+<h2 style="margin: 40px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #35454b; color: #f3f6f7; font-size: 24px; line-height: 1.35; font-weight: bold;">Компенсация не равна зеркальному отражению</h2>
+<p style="margin: 0 0 18px;">Компенсация шага — не обратная операция в математическом смысле. У неё есть собственные предусловия, идентификатор, результат и правила повторного выполнения.</p>
+<p style="margin: 0 0 18px;">Снятие удержания и возврат платежа — разные действия. При двухстадийной оплате средства сначала блокируются на счёте клиента, но не списываются. Затем магазин передаёт эквайеру команду подтвердить списание или отменить авторизацию.</p>
+<div style="margin: 23px 0 25px; padding: 19px; border: 1px solid #35464c; background: #0b1216; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 17px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px;">PAYMENT LIFECYCLE</span> <span style="font-family: monospace; font-size: 10px; color: #819196;">TWO-STAGE PAYMENT</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Жизненный цикл двухстадийного платежа: авторизация, подтверждение списания, отмена авторизации и возврат"> <defs> <marker id="payArr1" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> <marker id="payArr2" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#d0a267" stroke-width="1.2"></path></marker> </defs> <rect x="285" y="15" width="330" height="64" rx="3" fill="#142326" stroke="#14b8a6"></rect> <text x="450" y="41" text-anchor="middle" fill="#14b8a6" font-size="10" font-family="monospace">INITIAL REQUEST</text> <text x="450" y="61" text-anchor="middle" fill="#edf3f4" font-size="15" font-weight="bold">Авторизация платежа</text> <path d="M450 79 V119" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#payArr1)"></path> <rect x="285" y="124" width="330" height="66" rx="3" fill="#172329" stroke="#536168"></rect> <text x="450" y="150" text-anchor="middle" fill="#eef3f4" font-size="14" font-weight="bold">Средства заблокированы</text> <text x="450" y="171" text-anchor="middle" fill="#a4b1b5" font-size="11">AUTHORIZATION HELD</text> <path d="M450 190 V216 H185 V249" fill="none" stroke="#d0a267" stroke-width="1.4" marker-end="url(#payArr2)"></path> <path d="M450 216 H715 V249" fill="none" stroke="#14b8a6" stroke-width="1.4" marker-end="url(#payArr1)"></path> <rect x="25" y="253" width="320" height="87" rx="3" fill="#201b15" stroke="#806a49"></rect> <text x="185" y="278" text-anchor="middle" fill="#d0a267" font-size="10" font-family="monospace">VOID AUTHORIZATION</text> <text x="185" y="302" text-anchor="middle" fill="#f0ece4" font-size="14" font-weight="bold">Отмена авторизации</text> <text x="185" y="323" text-anchor="middle" fill="#b9ac96" font-size="11">Снятие блокировки средств</text> <rect x="555" y="253" width="320" height="87" rx="3" fill="#142326" stroke="#28796f"></rect> <text x="715" y="278" text-anchor="middle" fill="#14b8a6" font-size="10" font-family="monospace">CAPTURE PAYMENT</text> <text x="715" y="302" text-anchor="middle" fill="#eef3f4" font-size="14" font-weight="bold">Подтверждение списания</text> <text x="715" y="323" text-anchor="middle" fill="#a5b6b7" font-size="11">Средства списаны</text> <path d="M715 340 V365 H450 V340" fill="none" stroke="#d0a267" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#payArr2)"></path> <text x="583" y="383" text-anchor="middle" fill="#d0a267" font-size="10" font-family="monospace">REFUND PAYMENT / ОТДЕЛЬНАЯ ОПЕРАЦИЯ</text> </svg>
+<div style="margin-top: 11px; padding-top: 12px; border-top: 1px solid #29383e; color: #a7b5b9; font-size: 12px; line-height: 1.65;">VOID отменяет ещё не завершённую авторизацию. REFUND возвращает деньги после подтверждённого списания. Эти операции имеют разные финансовые последствия и не взаимозаменяемы.</div>
+</div>
+<p style="margin: 0 0 18px;">Отмена до capture снимает блокировку, если платёжный провайдер и банк ещё допускают такую операцию. Возврат после capture — отдельная финансовая операция: деньги направляются обратно клиенту, а фактический срок зачисления зависит от платёжной системы и банка. Возможность частичного возврата, отмены, повторного capture и условия возврата комиссии определяются конкретным провайдером и договором.</p>
+<p style="margin: 0 0 18px;">В интерфейсах платёжных шлюзов эти действия могут называться похожими словами. Поэтому для Saga нужны разные команды и разные состояния: <code style="padding: 2px 5px; background: #172329; color: #14b8a6; font-family: monospace; font-size: 13px;">VOID_AUTHORIZATION</code> и <code style="padding: 2px 5px; background: #172329; color: #14b8a6; font-family: monospace; font-size: 13px;">REFUND_PAYMENT</code> — не взаимозаменяемые операции. Нельзя запускать возврат только потому, что запрос на списание завершился тайм-аутом: сначала необходимо установить фактический результат исходной операции.</p>
+<h3 style="margin: 32px 0 16px; color: #eaf0f1; font-size: 19px; line-height: 1.4;">Фискальный чек — отдельный бизнес-процесс</h3>
+<p style="margin: 0 0 18px;">Кассовый чек устроен иначе, чем резерв или авторизация. По Федеральному закону № 54-ФЗ расчётом признаются в том числе получение предоплаты, её зачёт и возврат. Поэтому формирование чека зависит не только от факта списания денег, но и от способа расчёта, момента передачи товара и роли участников операции.</p>
+<p style="margin: 0 0 18px;">В типовом сценарии, когда магазин получает предоплату, а товар передаётся покупателю позднее, формируются два чека: первый — при получении предоплаты, второй — при передаче товара с зачётом ранее внесённой суммы. Это общий сценарий, а не универсальное правило для любой интернет-продажи. Например, ФНС отдельно разъясняет порядок для интернет-магазинов, которые принимают полную предоплату дистанционно и самостоятельно не передают товар покупателю, а также для случаев, когда расчёты принимает агент.</p>
+<p style="margin: 0 0 18px;">Есть и специальный вариант для самого пользователя ККТ, который признаёт доходы кассовым методом для целей налогообложения. В разъяснении ФНС от 6 сентября 2023 года допускается формирование одного чека на полный расчёт при получении полной предоплаты с согласия покупателя и при соблюдении описанных условий. Это не общее исключение для интернет-магазинов и не следствие одного лишь факта применения кассового метода: нужно учитывать, кто принимает оплату, кто передаёт товар, как отражается операция в налоговом учёте и какие условия установлены разъяснением.</p>
+<div style="margin: 22px 0; padding: 18px; border: 1px solid #806a49; background: #191610; box-sizing: border-box;">
+<div style="margin-bottom: 12px; color: #d0a267; font-family: monospace; font-size: 10px; letter-spacing: 1.4px;">FISCAL PROCESS / TWO EVENTS</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 220px; padding: 14px; border: 1px solid #66583e; background: #211d16; box-sizing: border-box;">
+<div style="font-family: monospace; color: #d0a267; font-size: 10px; margin-bottom: 8px;">EVENT 01</div>
+<div style="color: #f1ece3; font-size: 15px; font-weight: bold; margin-bottom: 5px;">Получение предоплаты</div>
+<div style="color: #bdb29f; font-size: 13px; line-height: 1.6;">Фискальная регистрация получения денежных средств.</div>
+</div>
+<div style="flex: 1 1 220px; padding: 14px; border: 1px solid #66583e; background: #211d16; box-sizing: border-box;">
+<div style="font-family: monospace; color: #d0a267; font-size: 10px; margin-bottom: 8px;">EVENT 02</div>
+<div style="color: #f1ece3; font-size: 15px; font-weight: bold; margin-bottom: 5px;">Передача товара</div>
+<div style="color: #bdb29f; font-size: 13px; line-height: 1.6;">Фискальная регистрация зачёта ранее внесённой предоплаты.</div>
+</div>
+</div>
+<div style="margin-top: 12px; color: #b8ad9a; font-size: 12px; line-height: 1.65;">Схема иллюстрирует типовой сценарий. Конкретный порядок определяется обстоятельствами расчёта и применимыми требованиями законодательства.</div>
+</div>
+<p style="margin: 0 0 18px;">Пробитый чек нельзя удалить из фискальной истории. Ошибка исправляется новым фискальным документом, соответствующим характеру ситуации: возвратом расчёта или коррекцией. Это не одно и то же действие, и выбирать его автоматически по факту любого сбоя нельзя.</p>
+<p style="margin: 0 0 18px;">Для саги это означает, что фискализация должна быть самостоятельным шагом с устойчивым идентификатором операции и проверкой результата. Если запрос завершился тайм-аутом, сначала выясняют, был ли чек зарегистрирован. Повторная отправка без такой проверки может создать дублирующий документ. Если чек уже сформирован, дальнейшее исправление должно идти по предусмотренной фискальной процедуре, а не через повторную команду создания.</p>
+<h2 style="margin: 42px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 24px; line-height: 1.3;">Внешние уведомления и другие необратимые эффекты</h2>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Отправленное письмо или СМС нельзя отозвать. Компенсацией может быть только новое сообщение, исправляющее информацию. Но из этого не следует, что любые уведомления нужно откладывать до pivot.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 24px;">
+<div style="flex: 1 1 250px; min-width: 0; padding: 17px 18px; border: 1px solid #354147; border-left: 3px solid #14b8a6; background: #111719; box-sizing: border-box;">
+<div style="margin-bottom: 9px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Допустимо сразу</div>
+<div style="color: #f0f3f4; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold; line-height: 1.45;">«Заказ создан»</div>
+<p style="margin: 8px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Сообщение отражает уже произошедшее событие и не обещает будущего результата.</p>
+</div>
+<div style="flex: 1 1 250px; min-width: 0; padding: 17px 18px; border: 1px solid #594b32; border-left: 3px solid #d6a34d; background: #171613; box-sizing: border-box;">
+<div style="margin-bottom: 9px; color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Только после подтверждения</div>
+<div style="color: #f0f3f4; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold; line-height: 1.45;">«Заказ оплачен и будет доставлен»</div>
+<p style="margin: 8px 0 0; color: #b9b2a5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Такое утверждение преждевременно, пока платёж и резерв не подтверждены.</p>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Сообщение «заказ создан» допустимо отправить сразу после создания заказа. А вот утверждать, что заказ оплачен и гарантированно будет доставлен, пока платёж и резерв не подтверждены, нельзя. Содержание уведомления должно соответствовать текущему бизнес-состоянию, а не предполагаемому результату всей саги.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Передача товара курьеру, выдача заказа и физическая отгрузка также не являются обычными компенсируемыми действиями. Для них нужны отдельные процедуры отмены доставки, возврата или обратной логистики.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Снятие резерва возвращает товар в доступный остаток, но не возвращает продажи, которых не случилось, пока товар был занят. Упущенную выручку компенсировать нечем; остаётся сокращать срок резерва и управлять количеством одновременно удерживаемых единиц.</p>
+<h3 style="margin: 30px 0 15px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Три свойства надёжной компенсации</h3>
+<p style="margin: 0 0 16px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для любой компенсации важны три свойства.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 22px;">
+<div style="flex: 1 1 250px; min-width: 0; padding: 17px; border: 1px solid #354147; background: #111719; box-sizing: border-box;">
+<div style="margin-bottom: 10px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">01 / IDEMPOTENCY</div>
+<div style="margin-bottom: 8px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 17px; font-weight: bold;">Идемпотентность</div>
+<p style="margin: 0; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Повторный вызов не должен повторно менять бизнес-результат.</p>
+</div>
+<div style="flex: 1 1 250px; min-width: 0; padding: 17px; border: 1px solid #354147; background: #111719; box-sizing: border-box;">
+<div style="margin-bottom: 10px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">02 / MESSAGE ORDER</div>
+<div style="margin-bottom: 8px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 17px; font-weight: bold;">Устойчивость к перестановке</div>
+<p style="margin: 0; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Запоздавшая команда не должна отменять уже зафиксированное решение.</p>
+</div>
+<div style="flex: 1 1 250px; min-width: 0; padding: 17px; border: 1px solid #354147; background: #111719; box-sizing: border-box;">
+<div style="margin-bottom: 10px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">03 / CONTROLLED FAILURE</div>
+<div style="margin-bottom: 8px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 17px; font-weight: bold;">Контролируемый отказ</div>
+<p style="margin: 0; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Неудачная компенсация должна оставлять операцию в состоянии, пригодном для повторной обработки или разбора.</p>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Первое — <strong style="color: #f0f3f4;">идемпотентность</strong>: повторный вызов не должен повторно менять бизнес-результат. Если резерв уже снят, повторная команда снятия не должна увеличивать доступный остаток ещё на единицу.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Второе — <strong style="color: #f0f3f4;">устойчивость к перестановке сообщений</strong>. При потере и задержке сообщений команда «отменить резерв» может прийти раньше команды «создать резерв». Участник должен сохранить факт отмены для конкретного идентификатора операции и отклонить запоздавшее создание. Для этого применяют запись-тумбстоун (tombstone), версию операции или монотонный номер последовательности. Факт отмены нельзя удалять раньше, чем истечёт максимальный срок доставки, повторной публикации и возможного воспроизведения старых сообщений.</p>
+<div style="margin: 20px 0 22px; padding: 17px 18px; border: 1px solid #354147; background: #101719; box-sizing: border-box;">
+<div style="margin-bottom: 12px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Пример перестановки сообщений</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+<div style="flex: 1 1 180px; min-width: 0; padding: 12px; border: 1px solid #594b32; background: #191713; box-sizing: border-box;">
+<div style="color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">СООБЩЕНИЕ 1</div>
+<div style="margin-top: 5px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px;">Отменить резерв</div>
+<div style="margin-top: 4px; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 12px;">Пришло первым</div>
+</div>
+<div style="color: #8c9a9e; font-family: Arial,sans-serif; font-size: 20px;">→</div>
+<div style="flex: 1 1 180px; min-width: 0; padding: 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">СОСТОЯНИЕ</div>
+<div style="margin-top: 5px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px;">Отмена сохранена</div>
+<div style="margin-top: 4px; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 12px;">Запись-тумбстоун</div>
+</div>
+<div style="color: #8c9a9e; font-family: Arial,sans-serif; font-size: 20px;">→</div>
+<div style="flex: 1 1 180px; min-width: 0; padding: 12px; border: 1px solid #594b32; background: #191713; box-sizing: border-box;">
+<div style="color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">СООБЩЕНИЕ 2</div>
+<div style="margin-top: 5px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px;">Создать резерв</div>
+<div style="margin-top: 4px; color: #d6a34d; font-family: Arial,sans-serif; font-size: 12px;">Отклонено как запоздавшее</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Третье — <strong style="color: #f0f3f4;">контролируемый отказ</strong>. Если компенсация не удалась, сага не должна молча останавливаться. Она переходит в состояние повторной обработки или ручного разбора с сохранением контекста: какая операция компенсируется, почему, сколько было попыток и какой ответ вернул внешний участник.</p>
+<h2 style="margin: 44px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 24px; line-height: 1.3;">Сага без глобальной изоляции: что видят соседние заказы</h2>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Каждая локальная транзакция фиксируется сразу, поэтому её результат может быть виден другим операциям ещё до завершения всей саги. Это не дефект реализации, а фундаментальное свойство паттерна.</p>
+<p style="margin: 0 0 16px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">В заказах встречаются две характерные аномалии.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 22px;">
+<div style="flex: 1 1 300px; min-width: 0; padding: 18px; border: 1px solid #354147; background: #111719; box-sizing: border-box;">
+<div style="margin-bottom: 10px; color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">АНОМАЛИЯ 01</div>
+<div style="margin-bottom: 9px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 17px; font-weight: bold;">Предварительное состояние принимают за итоговое</div>
+<p style="margin: 0; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.7;">Заказ А зарезервировал последнюю единицу товара, каталог показывает «нет в наличии», клиент Б уходит к конкуренту. Через минуту заказ А отменяется, единица возвращается в продажу, но клиента уже нет. Сага восстановила остаток, но не устранила последствия временной недоступности товара.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 18px; border: 1px solid #354147; background: #111719; box-sizing: border-box;">
+<div style="margin-bottom: 10px; color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">АНОМАЛИЯ 02</div>
+<div style="margin-bottom: 9px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 17px; font-weight: bold;">Потерянное обновление</div>
+<p style="margin: 0; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.7;">Компенсация записывает в остаток прежнее абсолютное значение, например 5, затирая изменения, которые за это время внесли другие заказы. Для счётчика остатка безопаснее атомарное приращение (+1), чем присваивание старого значения. Но и приращение не становится автоматически безопасным: его нужно защитить от повторного применения и связать с конкретным резервом.</p>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для склада надёжнее моделировать резерв как самостоятельную сущность с уникальным идентификатором и состоянием: создан, подтверждён, снят, истёк. Доступный остаток определяется с учётом активных резервов, а изменение резерва выполняется атомарно с проверкой доступного количества. Тогда компенсация меняет состояние конкретного резерва, а не пытается восстановить прежнее число в общей колонке.</p>
+<h3 style="margin: 30px 0 15px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Способы снижения аномалий</h3>
+<div style="margin: 16px 0 22px; border-top: 1px solid #354147;">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 15px 0; border-bottom: 1px solid #354147;">
+<div style="flex: 0 0 190px; max-width: 100%; color: #14b8a6; font-family: Arial,sans-serif; font-size: 14px; font-weight: bold;">Семантическая блокировка</div>
+<div style="flex: 1 1 300px; min-width: 0; color: #c5ced0; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Признак в записи сообщает, что значение предварительное: например, «резерв создан, ожидает оплаты». Другие операции должны учитывать это состояние, а не трактовать его как окончательное подтверждение заказа.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 15px 0; border-bottom: 1px solid #354147;">
+<div style="flex: 0 0 190px; max-width: 100%; color: #14b8a6; font-family: Arial,sans-serif; font-size: 14px; font-weight: bold;">Коммутативные операции</div>
+<div style="flex: 1 1 300px; min-width: 0; color: #c5ced0; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Изменения, результат которых не зависит от порядка применения, например атомарные приращения вместо присваивания абсолютного значения. Однако арифметическая коммутативность сама по себе не гарантирует соблюдения бизнес-инвариантов. Например, два параллельных списания последней единицы товара не должны оба завершиться успешно. Проверка ограничения и изменение остатка должны выполняться атомарно — например, условным UPDATE, который изменяет остаток, только если его достаточно.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 15px 0; border-bottom: 1px solid #354147;">
+<div style="flex: 0 0 190px; max-width: 100%; color: #14b8a6; font-family: Arial,sans-serif; font-size: 14px; font-weight: bold;">Оптимистическая блокировка</div>
+<div style="flex: 1 1 300px; min-width: 0; color: #c5ced0; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Перед изменением проверяется версия записи. Если её успел изменить другой процесс, операция перечитывает данные и принимает решение заново.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 15px 0; border-bottom: 1px solid #354147;">
+<div style="flex: 0 0 190px; max-width: 100%; color: #14b8a6; font-family: Arial,sans-serif; font-size: 14px; font-weight: bold;">Уникальные идентификаторы операций</div>
+<div style="flex: 1 1 300px; min-width: 0; color: #c5ced0; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Создание и снятие резерва привязаны к одному идентификатору, поэтому повторная команда не создаёт новый эффект.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 15px 0; border-bottom: 1px solid #354147;">
+<div style="flex: 0 0 190px; max-width: 100%; color: #14b8a6; font-family: Arial,sans-serif; font-size: 14px; font-weight: bold;">Перестановка шагов</div>
+<div style="flex: 1 1 300px; min-width: 0; color: #c5ced0; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Проверки, способные выявить бизнес-отказ, выполняются до pivot, пока исправление последствий ещё относительно дёшево.</div>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Эти приёмы уменьшают вероятность аномалий, но не дают глобальной изоляции. Бизнес должен определить допустимые последствия: дозаказ, предложение замены, ожидание поставки или отказ от заказа. Saga обеспечивает управляемое прохождение процесса, а не отсутствие временных конфликтов между заказами.</p>
+<h2 style="margin: 44px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 24px; line-height: 1.3;">Повторы, идемпотентность и состояние «неизвестно»</h2>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Повторы неизбежны. Сеть может потерять ответ; брокер сообщений обычно обеспечивает доставку «как минимум один раз» (at-least-once), поэтому одно сообщение может прийти несколько раз. Обработчик может выполнить действие, упасть до подтверждения и получить ту же команду повторно.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Следовательно, каждое внешнее действие должно быть спроектировано с учётом повторного выполнения. Идемпотентная операция при одинаковом ключе и одинаковых параметрах не создаёт второго бизнес-эффекта, а возвращает или позволяет получить результат первой операции.</p>
+<p style="margin: 0 0 22px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Важно не путать идемпотентность с гарантией однократного исполнения кода. Обработчик может запускаться несколько раз. Требование состоит в том, чтобы повторные запуски не приводили к повторному списанию, созданию второго резерва или дублированию фискального документа.</p>
+<h3 style="margin: 30px 0 14px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Ключ идемпотентности</h3>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Вызывающая сторона передаёт ключ вместе с запросом, а приёмник сохраняет ключ и результат операции. При повторном запросе он возвращает сохранённый результат либо сообщает, что операция уже выполнена.</p>
+<p style="margin: 0 0 12px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Ключ должен быть стабильным в пределах одной бизнес-операции. Например:</p>
+<div style="margin: 14px 0 20px; padding: 15px 18px; border: 1px solid #354147; border-left: 3px solid #14b8a6; background: #101719; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">IDEMPOTENCY KEY</div>
+<code style="display: block; color: #f0f3f4; font-family: Consolas,monospace; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap;">saga_id + step_name + operation_type</code></div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для компенсации используется отдельный тип операции, чтобы отмена авторизации и возврат списания не получили один ключ.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Типовая ошибка — генерировать новый UUID при каждой попытке внутри цикла повторов. Тогда каждый запрос выглядит для приёмника новым, и защита не работает.</p>
+<div style="margin: 20px 0; padding: 16px 18px; border: 1px solid #594b32; background: #171613; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">КРИТИЧЕСКАЯ ОШИБКА</div>
+<p style="margin: 0; color: #e0d9cc; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Новый UUID при каждой попытке превращает повтор одной операции в несколько разных операций. Приёмник не может распознать дубликат, поэтому повторное списание или создание резерва становится возможным.</p>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Второй нюанс: приёмник должен проверять не только ключ, но и существенные параметры запроса. Если тот же ключ пришёл с другой суммой, валютой или идентификатором заказа, это не повтор, а конфликт. Такой запрос необходимо отклонить и зарегистрировать.</p>
+<p style="margin: 0 0 22px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Поддержка ключей зависит от конкретного платёжного шлюза. Если отдельного механизма нет, иногда можно использовать уникальный идентификатор платежа или заказа, но только если документация провайдера гарантирует соответствующее поведение. Само наличие поля <code style="color: #14b8a6; font-family: Consolas,monospace;">order_id</code> ещё не означает, что повторная регистрация будет идемпотентной.</p>
+<h3 style="margin: 32px 0 14px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Двойная запись и исходящая таблица</h3>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Классическая ловушка возникает, когда сервис меняет состояние в базе, а затем отправляет команду в брокер. Падение между этими действиями оставляет состояние изменённым, но команду неотправленной. Если поменять порядок, возможна обратная ошибка: команда отправлена, а локальное изменение не зафиксировано.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Это проблема двойной записи (dual write): два независимых хранилища нельзя обновить одной обычной локальной транзакцией.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Решение — исходящая таблица (transactional outbox). Команда записывается в таблицу в той же локальной транзакции, что и изменение состояния. Отдельный процесс читает таблицу и публикует команды в брокер.</p>
+<div style="margin: 22px 0; padding: 17px 18px; border: 1px solid #354147; background: #101719; box-sizing: border-box;">
+<div style="margin-bottom: 13px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">TRANSACTIONAL OUTBOX / ПРИНЦИП РАБОТЫ</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;">
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">ШАГ 01</div>
+<div style="margin-top: 7px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 15px; font-weight: bold;">Локальная транзакция</div>
+<p style="margin: 6px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.55;">Изменение состояния саги и запись команды в outbox.</p>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">ШАГ 02</div>
+<div style="margin-top: 7px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 15px; font-weight: bold;">Публикатор</div>
+<p style="margin: 6px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.55;">Отдельный процесс забирает сохранённые команды и отправляет их в брокер.</p>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">ШАГ 03</div>
+<div style="margin-top: 7px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 15px; font-weight: bold;">Получатель</div>
+<p style="margin: 6px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.55;">Inbox фиксирует обработанное сообщение вместе с локальным бизнес-эффектом.</p>
+</div>
+</div>
+<div style="margin-top: 12px; padding: 11px 13px; border-left: 2px solid #14b8a6; background: #151d20; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.6;">Согласованность достигается не общей транзакцией между базой и брокером, а устойчивой записью намерения, повторной публикацией и защитой получателя от дубликатов.</div>
+</div>
+<p style="margin: 0 0 12px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Пример для PostgreSQL:</p>
+<div style="margin: 16px 0 22px; padding: 16px 18px; border: 1px solid #354147; background: #0d1214; box-sizing: border-box; overflow: hidden;">
+<div style="margin-bottom: 10px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">POSTGRESQL / TRANSACTIONAL OUTBOX</div>
+<pre style="margin: 0; color: #d4dcde; font-family: Consolas,monospace; font-size: 12px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; box-sizing: border-box;"><code>CREATE TABLE saga_instance (
+  saga_id        uuid PRIMARY KEY,
+  order_id       bigint NOT NULL UNIQUE,
+  state          text NOT NULL,
+  attempt        int NOT NULL DEFAULT 0,
+  next_action_at timestamptz,
+  deadline_at    timestamptz NOT NULL,
+  version        int NOT NULL DEFAULT 0
+);
+
+CREATE TABLE outbox (
+  id              bigserial PRIMARY KEY,
+  saga_id         uuid NOT NULL REFERENCES saga_instance,
+  command         text NOT NULL,
+  idempotency_key text NOT NULL UNIQUE,
+  payload         jsonb NOT NULL,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  published_at    timestamptz
+);
+
+-- Переход состояния и постановка команды в outbox
+-- выполняются одной транзакцией.
+BEGIN;
+
+WITH changed AS (
+  UPDATE saga_instance
+     SET state = 'CAPTURE_REQUESTED',
+         version = version + 1
+   WHERE saga_id = :saga_id
+     AND state = 'PAYMENT_HELD'
+     AND version = :version
+   RETURNING saga_id
+)
+INSERT INTO outbox (
+  saga_id,
+  command,
+  idempotency_key,
+  payload
+)
+SELECT
+  saga_id,
+  'CAPTURE_PAYMENT',
+  saga_id::text || ':capture',
+  :payload::jsonb
+FROM changed
+RETURNING id;
+
+COMMIT;</code></pre>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Здесь вставка команды зависит от результата <code style="color: #14b8a6; font-family: Consolas,monospace;">UPDATE</code>: если переход не состоялся, <code style="color: #14b8a6; font-family: Consolas,monospace;">changed</code> возвращает пустой набор и команда не создаётся. Приложение должно проверить результат <code style="color: #14b8a6; font-family: Consolas,monospace;">RETURNING</code>. Если строка не возвращена, переход не выполнен: возможно, состояние уже изменил другой обработчик или версия устарела. Нельзя считать такую ситуацию успешной отправкой команды.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Уникальность <code style="color: #14b8a6; font-family: Consolas,monospace;">idempotency_key</code> защищает от повторной постановки одной операции. Но здесь есть важный нюанс PostgreSQL: если при <code style="color: #14b8a6; font-family: Consolas,monospace;">INSERT</code> возникает конфликт уникальности, вся транзакция завершается ошибкой. Предшествующий <code style="color: #14b8a6; font-family: Consolas,monospace;">UPDATE</code> также откатывается. Это правильное поведение: нельзя зафиксировать переход состояния, если соответствующая команда не поставлена в outbox.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Поэтому конфликт уникальности нельзя трактовать как обычный успешный переход. Приложение должно обработать ошибку за пределами завершившейся транзакции, прочитать существующую запись outbox и сравнить её идентификатор саги, команду и параметры операции. Если это действительно ранее созданная та же команда, обработчик может распознать повтор и восстановить актуальное состояние. Если параметры отличаются, это конфликт данных, который требует отдельного разбора. Повторять исходный <code style="color: #14b8a6; font-family: Consolas,monospace;">UPDATE</code> без такой проверки нельзя.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Публикатор outbox может захватывать строки пакетами, например с помощью <code style="color: #14b8a6; font-family: Consolas,monospace;">FOR UPDATE SKIP LOCKED</code>, чтобы несколько экземпляров не обрабатывали одну запись одновременно. После публикации он отмечает команду как отправленную. Но между публикацией в брокер и отметкой в базе возможен сбой: сообщение уже доставлено, а <code style="color: #14b8a6; font-family: Consolas,monospace;">published_at</code> ещё не записан. Поэтому после восстановления оно может уйти повторно. Это ожидаемое поведение, и его должен выдерживать получатель.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">На стороне получателя используют зеркальную таблицу обработанных сообщений (inbox). Запись о сообщении и локальный бизнес-эффект фиксируются одной транзакцией. Тогда повторно доставленное сообщение обнаруживается по идентификатору и не применяет действие второй раз.</p>
+<p style="margin: 0 0 22px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Вместо опроса outbox можно использовать захват изменений из журнала базы (CDC, change data capture). Это меняет механизм публикации, но не отменяет необходимость обрабатывать дубликаты и сохранять согласованность между состоянием саги и командами.</p>
+<h3 style="margin: 32px 0 14px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Тайм-аут — это не отказ</h3>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Если запрос на списание завершился тайм-аутом, исход неизвестен. Платёж мог пройти, мог не дойти до шлюза или ещё обрабатываться. Ответ мог потеряться уже после успешного списания.</p>
+<div style="margin: 18px 0 22px; padding: 17px 18px; border: 1px solid #713e3e; border-left: 3px solid #d45d5d; background: #191314; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #e17b7b; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">НЕОПРЕДЕЛЁННОСТЬ РЕЗУЛЬТАТА</div>
+<p style="margin: 0; color: #e0d2d2; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Тайм-аут сообщает об отсутствии своевременного ответа, а не о том, что внешняя операция не состоялась. До проверки статуса нельзя считать платёж ни успешным, ни отклонённым.</p>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Здесь опасны две реакции: считать тайм-аут отказом и запускать компенсацию либо слепо повторять запрос с новым ключом.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Правильное поведение — отдельное состояние неопределённости, например <code style="color: #14b8a6; font-family: Consolas,monospace;">CAPTURE_UNKNOWN</code>. Резерв сохраняется, заказ остаётся в обработке, а система запрашивает статус платежа по идентификатору операции.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Проверки выполняются с нарастающими интервалами (exponential backoff) и случайным разбросом задержки (jitter), чтобы повторы разных заказов не приходили одновременно. Частота запросов должна учитывать ограничения API платёжного провайдера.</p>
+<p style="margin: 0 0 14px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Возможны три результата.</p>
+<div style="margin: 16px 0 22px; border: 1px solid #354147; background: #111719; box-sizing: border-box;">
+<div style="padding: 15px 17px; border-bottom: 1px solid #354147;">
+<div style="margin-bottom: 6px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">РЕЗУЛЬТАТ 01</div>
+<div style="margin-bottom: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Платёж подтверждён</div>
+<p style="margin: 0; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Сага фиксирует <code style="color: #14b8a6; font-family: Consolas,monospace;">PAYMENT_CAPTURED</code> и переходит к следующим шагам.</p>
+</div>
+<div style="padding: 15px 17px; border-bottom: 1px solid #354147;">
+<div style="margin-bottom: 6px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">РЕЗУЛЬТАТ 02</div>
+<div style="margin-bottom: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Платёж достоверно не выполнен</div>
+<p style="margin: 0; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Повтор допускается с тем же ключом идемпотентности, если это разрешено контрактом провайдера. Если повтор нецелесообразен, запускается компенсация авторизации и резерва.</p>
+</div>
+<div style="padding: 15px 17px;">
+<div style="margin-bottom: 6px; color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">РЕЗУЛЬТАТ 03</div>
+<div style="margin-bottom: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Результат по-прежнему неизвестен</div>
+<p style="margin: 0; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Сага сохраняет неопределённость, продлевает резерв в пределах согласованного срока и продолжает сверку. По достижении предельного срока заказ переводится в ручной разбор.</p>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Ответ «платёж не найден» не всегда равнозначен ответу «платёж точно не выполнялся»: у внешней системы может быть задержка обновления статуса. Поэтому нужно учитывать гарантии конкретного API и допустимое время появления операции.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Оповещения от внешних сервисов (webhook — обратный HTTP-вызов, которым сервис сам сообщает о событии) также могут прийти позже, дважды или не в том порядке. Обработчик проверяет идентификатор события, текущую версию и допустимость перехода. Дубликат подтверждается без повторного бизнес-эффекта, а устаревшее событие сохраняется в журнале, но не должно возвращать процесс в предыдущее состояние.</p>
+<h2 style="margin: 44px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 24px; line-height: 1.3;">Один тайм-аут, два исхода: разбор по секундам</h2>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Возьмём заказ на 18 400 рублей из двух позиций стоимостью 12 900 и 5 500 рублей. Последняя единица дорогой позиции лежит на складе. Сага дошла до подтверждения списания. Шлюз провёл операцию, но ответ потерялся по пути.</p>
+<div style="margin: 22px 0; padding: 17px 18px; border: 1px solid #354147; background: #101719; box-sizing: border-box;">
+<div style="margin-bottom: 13px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ИСХОДНЫЕ УСЛОВИЯ</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<div style="flex: 1 1 140px; padding: 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #8f9da1; font-family: Arial,sans-serif; font-size: 11px;">СУММА ЗАКАЗА</div>
+<div style="margin-top: 5px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">18 400 ₽</div>
+</div>
+<div style="flex: 1 1 140px; padding: 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #8f9da1; font-family: Arial,sans-serif; font-size: 11px;">ПОЗИЦИЯ 01</div>
+<div style="margin-top: 5px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 20px; font-weight: bold;">12 900 ₽</div>
+</div>
+<div style="flex: 1 1 140px; padding: 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #8f9da1; font-family: Arial,sans-serif; font-size: 11px;">ПОЗИЦИЯ 02</div>
+<div style="margin-top: 5px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 20px; font-weight: bold;">5 500 ₽</div>
+</div>
+</div>
+<p style="margin: 12px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.6;">Последняя единица дорогой позиции зарезервирована. Платёжный шлюз провёл списание, но ответ не дошёл до оркестратора.</p>
+</div>
+<h3 style="margin: 30px 0 14px; color: #e17b7b; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Сценарий A. Тайм-аут считается отказом</h3>
+<div style="margin: 16px 0 20px; padding: 17px 18px; border: 1px solid #713e3e; background: #171314; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;">
+<div style="flex: 1 1 130px; padding: 11px; border: 1px solid #594143; background: #201819; box-sizing: border-box;">
+<div style="color: #e17b7b; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+0 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">Оркестратор отправляет команду списания.</div>
+</div>
+<div style="flex: 1 1 130px; padding: 11px; border: 1px solid #594143; background: #201819; box-sizing: border-box;">
+<div style="color: #e17b7b; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+3 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">Шлюз проводит списание, ответ теряется.</div>
+</div>
+<div style="flex: 1 1 130px; padding: 11px; border: 1px solid #594143; background: #201819; box-sizing: border-box;">
+<div style="color: #e17b7b; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+10 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">Тайм-аут признаётся отказом. Запускаются компенсации.</div>
+</div>
+<div style="flex: 1 1 130px; padding: 11px; border: 1px solid #594143; background: #201819; box-sizing: border-box;">
+<div style="color: #e17b7b; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+14 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">Другой клиент резервирует освободившуюся единицу.</div>
+</div>
+<div style="flex: 1 1 130px; padding: 11px; border: 1px solid #594143; background: #201819; box-sizing: border-box;">
+<div style="color: #e17b7b; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+55 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">Приходит webhook «оплачено».</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Если обработчик игнорирует событие, деньги остаются списанными при отменённом заказе. Если переводит заказ в «оплачен», получается оплаченный заказ без товара.</p>
+<div style="margin: 18px 0 22px; padding: 16px 18px; border: 1px solid #713e3e; border-left: 3px solid #d45d5d; background: #191314; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #e17b7b; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ПОСЛЕДСТВИЯ</div>
+<p style="margin: 0; color: #e0d2d2; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">В обоих случаях требуется ручной возврат 18 400 рублей, обращение клиента и разбор причин. Ошибка возникла не из-за самого тайм-аута, а из-за неверной трактовки неизвестного результата как окончательного отказа.</p>
+</div>
+<h3 style="margin: 30px 0 14px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Сценарий B. Состояние неопределённости</h3>
+<div style="margin: 16px 0 20px; padding: 17px 18px; border: 1px solid #28665f; background: #111a19; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;">
+<div style="flex: 1 1 140px; padding: 11px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+0 И T+3 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">События происходят так же, как в первом сценарии.</div>
+</div>
+<div style="flex: 1 1 140px; padding: 11px; border: 1px solid #28665f; background: #15201e; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+10 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">Тайм-аут. Состояние CAPTURE_UNKNOWN. Резерв сохранён, заказ остаётся «в обработке».</div>
+</div>
+<div style="flex: 1 1 140px; padding: 11px; border: 1px solid #28665f; background: #15201e; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+15 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">Проверка по идентификатору платежа подтверждает списание.</div>
+</div>
+<div style="flex: 1 1 140px; padding: 11px; border: 1px solid #28665f; background: #15201e; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold;">T+55 С</div>
+<div style="margin-top: 6px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.5;">Webhook «оплачено» распознаётся как дубликат.</div>
+</div>
+</div>
+<div style="margin-top: 13px; padding: 12px 13px; border-left: 2px solid #14b8a6; background: #15201e; color: #c5d5d2; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Сага переходит в PAYMENT_CAPTURED и выполняет последующие шаги. Повторное событие подтверждается без повторного действия.</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Заказ завершён без вмешательства человека, а в журнале осталась запись о пяти секундах неопределённости.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Если бы проверка вернула достоверный результат «не проведено», следующим действием стал бы повтор списания с тем же ключом, если контракт шлюза допускает такой повтор. Иначе система дождалась бы окончательного статуса или перевела операцию на ручную проверку.</p>
+<div style="margin: 20px 0 24px; padding: 17px 18px; border: 1px solid #354147; border-left: 3px solid #14b8a6; background: #101719; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ЦЕНА НАДЁЖНОСТИ</div>
+<p style="margin: 0; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Цена второго сценария — дополнительное состояние, механизм проверки статуса и таблица допустимых переходов. Но именно эти элементы отделяют устойчивый процесс от цепочки вызовов, которая ошибочно принимает отсутствие ответа за отсутствие эффекта.</p>
+</div>
+<h2 style="margin: 44px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 24px; line-height: 1.3;">Застрявшие саги и сверка</h2>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Основной вид инцидента в системе на сагах — процесс, остановившийся в промежуточном состоянии. Поэтому мониторинг строится не только вокруг частоты ошибок, но прежде всего вокруг времени пребывания в состояниях и просроченных действий.</p>
+<p style="margin: 0 0 12px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Базовые показатели:</p>
+<div style="margin: 15px 0 22px; padding: 17px 18px; border: 1px solid #354147; background: #111719; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; gap: 9px;">
+<div style="flex: 1 1 230px; min-width: 0; padding: 11px 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box; color: #cbd3d5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Количество саг с просроченным следующим действием в разрезе состояний.</div>
+<div style="flex: 1 1 230px; min-width: 0; padding: 11px 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box; color: #cbd3d5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Количество незавершённых саг, у которых не назначено следующее действие.</div>
+<div style="flex: 1 1 230px; min-width: 0; padding: 11px 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box; color: #cbd3d5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Доля саг, ушедших в компенсацию.</div>
+<div style="flex: 1 1 230px; min-width: 0; padding: 11px 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box; color: #cbd3d5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Длительность состояний неопределённости.</div>
+<div style="flex: 1 1 230px; min-width: 0; padding: 11px 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box; color: #cbd3d5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Количество заказов в ручном разборе.</div>
+<div style="flex: 1 1 230px; min-width: 0; padding: 11px 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box; color: #cbd3d5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Число повторных попыток и доля окончательно неуспешных операций.</div>
+<div style="flex: 1 1 230px; min-width: 0; padding: 11px 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box; color: #cbd3d5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Глубина очереди недоставленных сообщений (DLQ, dead letter queue).</div>
+<div style="flex: 1 1 230px; min-width: 0; padding: 11px 12px; border: 1px solid #354147; background: #151d20; box-sizing: border-box; color: #cbd3d5; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Количество конфликтов переходов состояния и повторных сообщений.</div>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для надёжного мониторинга нужно определить инвариант: <strong style="color: #f0f3f4;">у каждой незавершённой саги должно быть назначено следующее действие или контрольный срок.</strong> Даже если процесс ждёт webhook, у него должен существовать дедлайн, после которого запускается проверка статуса или эскалация. Состояние ожидания внешнего события не означает отсутствие дальнейшего контроля.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Если <code style="color: #14b8a6; font-family: Consolas,monospace;">next_action_at</code> допускает <code style="color: #14b8a6; font-family: Consolas,monospace;">NULL</code>, запрос, который ищет только просроченные даты, пропустит такие записи: сравнение <code style="color: #14b8a6; font-family: Consolas,monospace;">NULL &lt; now()</code> не возвращает <code style="color: #14b8a6; font-family: Consolas,monospace;">TRUE</code>. Поэтому проверять нужно обе ситуации.</p>
+<p style="margin: 0 0 12px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Пример запроса для PostgreSQL:</p>
+<div style="margin: 15px 0 22px; padding: 16px 18px; border: 1px solid #354147; background: #0d1214; box-sizing: border-box; overflow: hidden;">
+<div style="margin-bottom: 10px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">POSTGRESQL / MONITORING QUERY</div>
+<pre style="margin: 0; color: #d4dcde; font-family: Consolas,monospace; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; box-sizing: border-box;"><code>SELECT
+    state,
+    count(*) AS sagas,
+    count(*) FILTER (
+        WHERE next_action_at IS NULL
+    ) AS without_next_action,
+    min(next_action_at) AS oldest_due
+FROM saga_instance
+WHERE state NOT IN (
+    'COMPLETED',
+    'COMPENSATED',
+    'MANUAL_REVIEW'
+)
+  AND (
+      next_action_at IS NULL
+      OR next_action_at &lt; now()
+  )
+GROUP BY state;</code></pre>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Запрос обнаруживает две категории проблем: незавершённые саги без назначенного следующего действия и саги, у которых время следующего действия уже наступило. Первую категорию нужно считать нарушением инварианта и отдельно поднимать тревогу: отсутствие запланированного действия не означает, что процесс завершился успешно.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;"><code style="color: #14b8a6; font-family: Consolas,monospace;">MANUAL_REVIEW</code> исключён из автоматического планировщика, поскольку такие процессы ожидают решения оператора. Но это не означает, что их можно исключить из мониторинга вообще. Для них нужны отдельные показатели: количество ожидающих разборов, возраст самой старой записи и время нахождения в очереди.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Порог просрочки задаётся отдельно для каждого состояния. Пятнадцать минут могут быть слишком большим интервалом для проверки платежа, ожидаемой за несколько секунд, и слишком маленьким — для процесса, в котором требуется ручное согласование. Поэтому универсальный порог здесь не подходит.</p>
+<h3 style="margin: 30px 0 14px; color: #f0f3f4; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Сверка внешних и внутренних состояний</h3>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Сверка (reconciliation) — независимая проверка, которая сопоставляет состояние бизнес-процесса с данными внешних систем. Реестр операций эквайера сравнивается с платежами в магазине, остатки склада — с активными резервами, документы учётной системы — с завершёнными заказами.</p>
+<div style="margin: 20px 0 22px; padding: 17px 18px; border: 1px solid #354147; background: #101719; box-sizing: border-box;">
+<div style="margin-bottom: 13px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">RECONCILIATION / НЕЗАВИСИМОЕ СОПОСТАВЛЕНИЕ</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;">
+<div style="flex: 1 1 210px; min-width: 0; padding: 13px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #f0f3f4; font-family: Arial,sans-serif; font-size: 15px; font-weight: bold;">Платёжная система</div>
+<p style="margin: 6px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.55;">Реестр операций эквайера.</p>
+</div>
+<div style="flex: 0 0 34px; display: flex; align-items: center; justify-content: center; color: #14b8a6; font-family: Arial,sans-serif; font-size: 20px;">↔</div>
+<div style="flex: 1 1 210px; min-width: 0; padding: 13px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #f0f3f4; font-family: Arial,sans-serif; font-size: 15px; font-weight: bold;">Магазин</div>
+<p style="margin: 6px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.55;">Сохранённые платежи и состояния заказов.</p>
+</div>
+<div style="flex: 1 1 210px; min-width: 0; padding: 13px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #f0f3f4; font-family: Arial,sans-serif; font-size: 15px; font-weight: bold;">Склад</div>
+<p style="margin: 6px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.55;">Фактические остатки и активные резервы.</p>
+</div>
+<div style="flex: 0 0 34px; display: flex; align-items: center; justify-content: center; color: #14b8a6; font-family: Arial,sans-serif; font-size: 20px;">↔</div>
+<div style="flex: 1 1 210px; min-width: 0; padding: 13px; border: 1px solid #354147; background: #151d20; box-sizing: border-box;">
+<div style="color: #f0f3f4; font-family: Arial,sans-serif; font-size: 15px; font-weight: bold;">Система заказов</div>
+<p style="margin: 6px 0 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.55;">Заказы и завершённые бизнес-операции.</p>
+</div>
+</div>
+<div style="margin-top: 13px; padding: 11px 13px; border-left: 2px solid #14b8a6; background: #151d20; color: #b8c2c5; font-family: Arial,sans-serif; font-size: 13px; line-height: 1.6;">Обнаруженное расхождение становится отдельным событием для обработки, а не поводом незаметно переписать одно из состояний.</div>
+</div>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Сага сокращает расхождения, но не заменяет сверку. Она может не получить webhook, не узнать об операции, выполненной вручную в кабинете эквайера, или потерять возможность обработать сообщение из-за ошибки интеграции. Сверка выявляет такие расхождения независимо от основного сценария.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Результат сверки не исправляется молча. Он превращается в событие для саги или запись в очереди ручного разбора с указанием источников данных и обнаруженного противоречия.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Не всё следует автоматизировать. Цена ошибки может быть выше цены задержки: возвраты сверх установленного порога, спорные платежи (chargeback — оспаривание списания держателем карты через банк), частичные отгрузки и случаи, когда два источника правды противоречат друг другу. Для них нужна очередь ручного разбора с полным контекстом: история шагов, запросы и ответы, идентификаторы операций, ключи идемпотентности и результаты сверки.</p>
+<p style="margin: 0 0 18px; color: #d0d7d9; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Оператору следует предоставить ограниченный набор безопасных действий: повторить шаг, запросить состояние внешней операции, подтвердить уже выполненный результат или запустить разрешённую компенсацию. Принудительное изменение статуса без проверки внешнего состояния должно быть отдельной привилегированной операцией с обязательным аудитом.</p>
+<h2 style="margin: 42px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 24px; line-height: 1.3;">Когда сага избыточна и как её вводить</h2>
+<p style="margin: 0 0 18px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Не каждая интеграция требует саги. Выбор зависит от числа участников, характера операций и того, нужно ли компенсировать предыдущие действия при отказе следующего шага.</p>
+<div style="margin: 24px 0; padding: 0; border: 1px solid #354147; border-radius: 8px; overflow: hidden;">
+<div style="padding: 15px 18px; background: #171f22; border-bottom: 1px solid #354147;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase;">Матрица выбора</div>
+<div style="margin-top: 5px; color: #e8eeee; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Сложность процесса определяет необходимый механизм координации</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 1px; background: #354147;">
+<div style="flex: 1 1 260px; min-width: 0; padding: 17px; background: #111719;">
+<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 10px;"><span style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .7px;">ЛОКАЛЬНАЯ ТРАНЗАКЦИЯ</span></div>
+<div style="margin-bottom: 8px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Всё находится в одной базе данных</div>
+<p style="margin: 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Достаточно обычной локальной транзакции. Введение Saga только усложнит процесс, не добавив полезных гарантий.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 17px; background: #111719;">
+<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 10px;"><span style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .7px;">OUTBOX + ПОВТОРЫ</span></div>
+<div style="margin-bottom: 8px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Второй участник только получает данные</div>
+<p style="margin: 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Например, учётная система принимает копию заказа для последующей регистрации. Если её временная недоступность не должна отменять заказ, достаточно outbox с повторами, идемпотентного приёмника и сверки.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 17px; background: #111719;">
+<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 10px;"><span style="color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .7px;">КОНЕЧНЫЙ АВТОМАТ</span></div>
+<div style="margin-bottom: 8px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Второй участник может отказать</div>
+<p style="margin: 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Здесь может хватить конечного автомата статусов заказа с одной или несколькими компенсациями. Отдельный универсальный оркестратор необязателен.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 17px; background: #111719;">
+<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 10px;"><span style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .7px;">ПОЛНОЦЕННАЯ SAGA</span></div>
+<div style="margin-bottom: 8px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Несколько участников, деньги или остатки</div>
+<p style="margin: 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">Полноценная Saga с оркестратором оправданна, поскольку необходимо управлять последовательностью операций, компенсациями и состояниями неопределённости.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 17px; background: #111719;">
+<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 10px;"><span style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .7px;">WORKFLOW ENGINE</span></div>
+<div style="margin-bottom: 8px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Длительные процессы и ветвления</div>
+<p style="margin: 0; color: #aeb9bc; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">При ручных согласованиях и таймерах на часы или сутки стоит рассмотреть Saga на движке рабочих процессов, который предоставляет долговечное хранение состояния, планирование таймеров и управление повторами.</p>
+</div>
+</div>
+</div>
+<p style="margin: 22px 0 16px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Самописный оркестратор на таблице состояний и очереди может быть достаточен для нескольких участников и ограниченного числа сценариев. Но по мере роста процесса увеличивается объём инфраструктурной логики: таймеры, восстановление после перезапуска, версии сценариев, блокировки, история событий, повторная обработка и ручные сигналы.</p>
+<p style="margin: 0 0 16px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Движки рабочих процессов (workflow engines), например Temporal или Camunda, берут на себя значительную часть этой инфраструктуры.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0;">
+<div style="flex: 1 1 300px; min-width: 0; padding: 17px; border: 1px solid #354147; border-left: 3px solid #14b8a6; border-radius: 5px; background: #111719;">
+<div style="margin-bottom: 9px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 12px; font-weight: bold; letter-spacing: 1px;">TEMPORAL</div>
+<p style="margin: 0; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Temporal сохраняет историю выполнения workflow и управляет повторными запусками Activity. Но внешние действия внутри Activity всё равно требуют идемпотентности: Activity может исполниться повторно, даже если внешний эффект уже произошёл, а подтверждение результата не дошло до движка.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 17px; border: 1px solid #354147; border-left: 3px solid #14b8a6; border-radius: 5px; background: #111719;">
+<div style="margin-bottom: 9px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 12px; font-weight: bold; letter-spacing: 1px;">CAMUNDA</div>
+<p style="margin: 0; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Camunda позволяет моделировать процессы с помощью BPMN и управлять их исполнением. При выборе Self-Managed необходимо отдельно проверять лицензию конкретной версии и компонентов. Начиная с Camunda 8.6 основные компоненты Self-Managed распространяются по специальным условиям: производственное использование требует Camunda Self-Managed Enterprise Edition. При этом отдельные инструменты и компоненты могут иметь другие лицензии.</p>
+</div>
+</div>
+<p style="margin: 18px 0; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">В закрытом контуре дополнительно проверяются возможность развёртывания без внешних зависимостей, обновление, хранение истории, требования к инфраструктуре и допустимость лицензии по внутренним правилам организации.</p>
+<p style="margin: 0 0 20px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Брокером сообщений может быть RabbitMQ, Apache Kafka или очередь на таблицах самой базы данных. Последний вариант допустим при небольшом потоке, если база выдерживает нагрузку, а механизм захвата и повторной обработки сообщений реализован корректно. Само наличие брокера не гарантирует правильность Saga: он решает доставку, но не определяет бизнес-переходы и компенсации.</p>
+<h3 style="margin: 30px 0 16px; color: #e9eeee; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4;">Порядок внедрения</h3>
+<div style="margin: 20px 0 26px; border-left: 1px solid #3b5555; padding-left: 19px;">
+<div style="position: relative; margin: 0 0 20px;">
+<div style="position: absolute; left: -25px; top: 2px; width: 10px; height: 10px; border: 2px solid #14b8a6; border-radius: 50%; background: #101719;"> </div>
+<div style="margin-bottom: 5px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ЭТАП 01</div>
+<div style="margin-bottom: 5px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Инвентаризация шагов</div>
+<p style="margin: 0; color: #c0c9cb; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Для каждой операции определить систему-владельца, предусловия, обратимость, цену исправления, идентификатор операции и поддержку идемпотентности. Результат — классификация шагов на компенсируемые, pivot и повторяемые, согласованная с владельцем процесса.</p>
+</div>
+<div style="position: relative; margin: 0 0 20px;">
+<div style="position: absolute; left: -25px; top: 2px; width: 10px; height: 10px; border: 2px solid #14b8a6; border-radius: 50%; background: #101719;"> </div>
+<div style="margin-bottom: 5px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ЭТАП 02</div>
+<div style="margin-bottom: 5px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Модель состояний</div>
+<p style="margin: 0; color: #c0c9cb; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Описать допустимые переходы, события, таймеры, дедлайны и состояния неопределённости. Отдельно указать, какие события могут прийти повторно или не по порядку.</p>
+</div>
+<div style="position: relative; margin: 0 0 20px;">
+<div style="position: absolute; left: -25px; top: 2px; width: 10px; height: 10px; border: 2px solid #14b8a6; border-radius: 50%; background: #101719;"> </div>
+<div style="margin-bottom: 5px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ЭТАП 03</div>
+<div style="margin-bottom: 5px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Идемпотентность и надёжная доставка</div>
+<p style="margin: 0; color: #c0c9cb; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Реализовать стабильные ключи, outbox и inbox там, где есть двойная запись. Проверить поведение внешних API при повторном запросе с тем же идентификатором.</p>
+</div>
+<div style="position: relative; margin: 0 0 20px;">
+<div style="position: absolute; left: -25px; top: 2px; width: 10px; height: 10px; border: 2px solid #14b8a6; border-radius: 50%; background: #101719;"> </div>
+<div style="margin-bottom: 5px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ЭТАП 04</div>
+<div style="margin-bottom: 5px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Оркестратор основного пути</div>
+<p style="margin: 0; color: #c0c9cb; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Сначала реализовать успешный сценарий, затем обработку временных и окончательных отказов. Не смешивать повтор технической ошибки с компенсацией бизнес-действия.</p>
+</div>
+<div style="position: relative; margin: 0 0 20px;">
+<div style="position: absolute; left: -25px; top: 2px; width: 10px; height: 10px; border: 2px solid #14b8a6; border-radius: 50%; background: #101719;"> </div>
+<div style="margin-bottom: 5px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ЭТАП 05</div>
+<div style="margin-bottom: 5px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Компенсации</div>
+<p style="margin: 0; color: #c0c9cb; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Реализовать и проверить каждую по отдельности. Начать с операций, связанных с деньгами и остатками. Учитывать перестановку команд, повторное выполнение и поздние ответы.</p>
+</div>
+<div style="position: relative; margin: 0 0 20px;">
+<div style="position: absolute; left: -25px; top: 2px; width: 10px; height: 10px; border: 2px solid #14b8a6; border-radius: 50%; background: #101719;"> </div>
+<div style="margin-bottom: 5px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ЭТАП 06</div>
+<div style="margin-bottom: 5px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Тестирование отказов</div>
+<p style="margin: 0; color: #c0c9cb; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Проверить обрыв после внешнего действия, но до сохранения результата; дубли и перестановку сообщений; падение оркестратора между переходом и публикацией команды; недоступность участника на сутки; истечение авторизации; отказ компенсации; повторное получение старого webhook.</p>
+</div>
+<div style="position: relative; margin: 0;">
+<div style="position: absolute; left: -25px; top: 2px; width: 10px; height: 10px; border: 2px solid #14b8a6; border-radius: 50%; background: #101719;"> </div>
+<div style="margin-bottom: 5px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px;">ЭТАП 07</div>
+<div style="margin-bottom: 5px; color: #f0f3f3; font-family: Arial,sans-serif; font-size: 16px; font-weight: bold;">Мониторинг, сверка и ручной разбор</div>
+<p style="margin: 0; color: #c0c9cb; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">Подготовить средства диагностики до включения на всём потоке. Запустить процесс сначала на ограниченной группе заказов, например в одной товарной категории, и проверить реальные переходы и расхождения.</p>
+</div>
+</div>
+<div style="margin: 24px 0; padding: 19px 20px; border: 1px solid #28665f; border-left: 4px solid #14b8a6; border-radius: 5px; background: #10201f;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase;">Критерий готовности</div>
+<p style="margin: 0; color: #e0e9e8; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Критерий готовности — не обещание, что любой отказ автоматически исправится. Для каждой точки отказа должен существовать определённый результат: безопасный повтор, переход в следующее состояние, компенсация, ожидание подтверждения или ручной разбор. Неопределённость должна быть видимой и ограниченной правилами обработки.</p>
+</div>
+<h2 style="margin: 46px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 24px; line-height: 1.3;">Из чего складывается цена: расчёт на салфетке</h2>
+<p style="margin: 0 0 18px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Все числа ниже — условная оценка, показывающая ход расчёта. Реальные доли проблемных заказов и трудозатраты определяются измерением.</p>
+<div style="margin: 22px 0; padding: 19px; border: 1px solid #354147; border-radius: 7px; background: #111719;">
+<div style="margin-bottom: 13px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Исходные параметры модели</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<div style="flex: 1 1 135px; padding: 12px; border: 1px solid #344044; border-radius: 4px;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 12px;">Заказов в сутки</div>
+<div style="margin-top: 5px; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 23px; font-weight: bold;">4 000</div>
+</div>
+<div style="flex: 1 1 135px; padding: 12px; border: 1px solid #344044; border-radius: 4px;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 12px;">Проблемные заказы</div>
+<div style="margin-top: 5px; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 23px; font-weight: bold;">0,5%</div>
+</div>
+<div style="flex: 1 1 135px; padding: 12px; border: 1px solid #344044; border-radius: 4px;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 12px;">Ручной разбор</div>
+<div style="margin-top: 5px; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 23px; font-weight: bold;">25 мин.</div>
+</div>
+<div style="flex: 1 1 135px; padding: 12px; border: 1px solid #344044; border-radius: 4px;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 12px;">Средний чек</div>
+<div style="margin-top: 5px; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 23px; font-weight: bold;">4 500 ₽</div>
+</div>
+</div>
+</div>
+<p style="margin: 20px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Пусть магазин принимает 4 000 заказов в сутки, и 0,5% заказов сталкиваются с частичным сбоем на каком-либо шаге: тайм-аутом, недоступностью участника или потерянным событием.</p>
+<div style="margin: 14px 0 22px; padding: 15px 18px; border: 1px solid #354147; border-radius: 5px; background: #151d20;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">ПРОБЛЕМНЫЕ ЗАКАЗЫ В СУТКИ</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">4 000 × 0,005 = <span style="color: #14b8a6;">20</span></div>
+<div style="color: #aeb9bc; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Это 20 проблемных заказов в сутки.</div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Ручной разбор одного заказа, включающий сопоставление данных четырёх систем и звонок клиенту, занимает в среднем 25 минут:</p>
+<div style="margin: 14px 0 22px; padding: 15px 18px; border: 1px solid #354147; border-radius: 5px; background: #151d20;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">ЕЖЕДНЕВНАЯ РУЧНАЯ НАГРУЗКА</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">20 × 25 = <span style="color: #14b8a6;">500 минут</span></div>
+<div style="color: #aeb9bc; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Это 8 часов 20 минут ежедневно, или 250 часов за 30 календарных дней. При условной норме 160 рабочих часов в месяце — примерно 1,56 полной ставки.</div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Если 30% этих клиентов, то есть 6 из 20, отказываются от покупки при среднем чеке 4 500 рублей, под угрозой оказывается:</p>
+<div style="margin: 14px 0 22px; padding: 15px 18px; border: 1px solid #725b36; border-left: 3px solid #d6a34d; border-radius: 5px; background: #211d15;">
+<div style="color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">ОБОРОТ ПОД РИСКОМ</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">6 × 4 500 = <span style="color: #e2b765;">27 000 ₽</span></div>
+<div style="color: #c6bdab; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.65;">За 30 дней — 810 000 рублей оборота. Это не чистый убыток и не гарантированно потерянная выручка: расчёт показывает объём продаж, находящихся под риском.</div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">После внедрения пусть ручными остаются 3 заказа в сутки, а разбор занимает 10 минут, поскольку контекст собран в журнале саги:</p>
+<div style="margin: 14px 0 22px; padding: 15px 18px; border: 1px solid #354147; border-radius: 5px; background: #151d20;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">НАГРУЗКА ПОСЛЕ ВНЕДРЕНИЯ</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">3 × 10 = <span style="color: #14b8a6;">30 минут</span></div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Экономия:</p>
+<div style="margin: 14px 0 22px; padding: 16px 18px; border: 1px solid #28665f; border-radius: 5px; background: #10201f;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">ВЫСВОБОЖДЁННОЕ ВРЕМЯ</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">500 − 30 = 470 минут в сутки</div>
+<div style="color: #d1dfdd; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.7;">За 30 дней: 470 × 30 = 14 100 минут = <strong style="color: #14b8a6;">235 часов</strong>.</div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Разработка оценивается в три инженерных месяца по 160 часов:</p>
+<div style="margin: 14px 0 22px; padding: 15px 18px; border: 1px solid #354147; border-radius: 5px; background: #151d20;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">ТРУДОЗАТРАТЫ НА РАЗРАБОТКУ</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">3 × 160 = 480 часов</div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">При условии, что высвобождённое время действительно превращается в экономию трудозатрат, а объём проблем остаётся прежним, одноразовые затраты сопоставимы примерно с двумя месяцами валовой экономии времени:</p>
+<div style="margin: 14px 0 22px; padding: 17px 18px; border: 1px solid #28665f; border-radius: 5px; background: #10201f;">
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">УСЛОВНЫЙ СРОК ОКУПАЕМОСТИ</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 25px; font-weight: bold;">480 / 235 ≈ 2,04</div>
+<div style="color: #c5d5d2; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Около двух месяцев по высвобождённому времени.</div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">При доле проблемных заказов в десять раз меньше — 0,05%, то есть 2 заказа в сутки — исходная ручная нагрузка составит:</p>
+<div style="margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #354147; border-radius: 5px; background: #151d20;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">ИСХОДНАЯ НАГРУЗКА</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 21px; font-weight: bold;">2 × 25 = 50 минут в сутки</div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Если после внедрения сохраняется та же доля ручного разбора, 15%, это в среднем 0,3 заказа в сутки. При 10 минутах на разбор:</p>
+<div style="margin: 14px 0 18px; padding: 15px 18px; border: 1px solid #354147; border-radius: 5px; background: #151d20;">
+<div style="color: #8f9da0; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">НАГРУЗКА ПОСЛЕ ВНЕДРЕНИЯ</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 21px; font-weight: bold;">0,3 × 10 = 3 минуты в сутки</div>
+</div>
+<p style="margin: 18px 0 12px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Экономия — 47 минут в сутки, или 23,5 часа за 30 дней. При тех же 480 часах разработки условный срок окупаемости по высвобождённому времени составит:</p>
+<div style="margin: 14px 0 22px; padding: 17px 18px; border: 1px solid #725b36; border-radius: 5px; background: #211d15;">
+<div style="color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: .8px;">СЦЕНАРИЙ С НИЗКОЙ ДОЛЕЙ СБОЕВ</div>
+<div style="margin: 9px 0; color: #f2f5f5; font-family: Arial,sans-serif; font-size: 25px; font-weight: bold;">480 / 23,5 ≈ 20,43</div>
+<div style="color: #c6bdab; font-family: Arial,sans-serif; font-size: 14px; line-height: 1.6;">Около 20,43 месяца по высвобождённому времени.</div>
+</div>
+<div style="margin: 24px 0; padding: 18px 20px; border: 1px solid #725b36; border-left: 4px solid #d6a34d; border-radius: 5px; background: #211d15;">
+<div style="margin-bottom: 8px; color: #d6a34d; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">Граница расчёта</div>
+<p style="margin: 0; color: #e0d9ca; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.75;">Это <strong>условная оценка окупаемости по высвобождённым трудозатратам</strong>, а не полноценный финансовый ROI. Высвобождение 235 часов не означает автоматического сокращения расходов на персонал: время может быть направлено на другие задачи, а не превращено в денежную экономию.</p>
+</div>
+<p style="margin: 18px 0; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для реальной оценки необходимо учесть стоимость разработки, сопровождения, инфраструктуры, дежурств и изменений сценариев. Также важно установить, какая часть высвобождённой мощности имеет экономическую ценность для бизнеса: позволяет ли она избежать найма дополнительных сотрудников, сократить сверхурочную работу или ускорить обработку заказов.</p>
+<p style="margin: 18px 0; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Вне расчёта остаются постоянные расходы: дежурство и сопровождение мониторинга, нагрузка на внешние API от опроса статусов, хранение истории шагов, поддержка движка процессов и замедление изменений из-за необходимости тестировать сценарии отказов. Также не учтены возможные потери выручки, возвраты, комиссии и стоимость инфраструктуры.</p>
+<p style="margin: 18px 0; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Записывать в эффект полное исчезновение инцидентов не стоит. Часть проблем переходит в автоматическое восстановление, часть остаётся в ручной очереди, но уже с собранным контекстом и меньшим временем разбора.</p>
+<p style="margin: 18px 0 30px; color: #cbd2d4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для контроля пригодны четыре основные метрики: доля саг, завершённых без вмешательства; время пребывания в состоянии неопределённости; количество заказов в ручном разборе; число расхождений, обнаруженных сверкой.</p>
+<h2 style="margin: 42px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 24px; line-height: 1.3; font-weight: bold;">Что происходит между двумя строками кода</h2>
+<p style="margin: 0 0 20px; color: #d4dcde; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Зрелость реализации определяется не наличием оркестратора и не количеством состояний в таблице. Она определяется ответом на вопрос, что случится с заказом, если процесс остановится между любыми двумя последовательными действиями.</p>
+<div style="margin: 24px 0; padding: 18px 20px; border-left: 3px solid #14b8a6; background: #11191b; box-sizing: border-box;">
+<p style="margin: 0; color: #d4dcde; font-family: Arial,sans-serif; font-size: 15px; line-height: 1.8;">После обращения к платёжному шлюзу, но до записи результата. После записи результата, но до постановки следующей команды. После публикации команды в брокер, но до отметки outbox. После компенсации резерва, но до смены статуса заказа. После формирования кассового чека, но до получения подтверждения от фискального сервиса.</p>
+</div>
+<p style="margin: 0 0 20px; color: #d4dcde; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для каждой такой точки должно быть определено, как система восстановит фактическое состояние: повторит безопасную операцию, запросит результат у внешнего участника, обработает дубликат, выполнит компенсацию или передаст заказ оператору.</p>
+<p style="margin: 0 0 20px; color: #d4dcde; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Если переходы, идентификаторы операций, результаты внешних вызовов и следующие действия сохранены, процесс можно продолжить после перезапуска без угадывания. Если ответ на вопрос «что произошло?» звучит как «посмотрим в логах», реализована цепочка вызовов, а не надёжная Saga.</p>
+<div style="margin: 28px 0 36px; padding: 20px 22px; border: 1px solid #28534f; border-left: 3px solid #14b8a6; background: #101819; box-sizing: border-box;">
+<p style="margin: 0; color: #f0f4f4; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Главное свойство этого паттерна — не способность отменить всё сделанное, а способность управлять последствиями частичного выполнения. В распределённой системе это и есть практический способ сохранять целостность бизнес-процесса: не обещать невозможный общий откат, а заранее определить, как система действует при успехе, отказе и неизвестном результате.</p>
+</div>
+</div>
 <p> </p>
-<p> </p>
-<p> </p>
-<p> </p>
+<!-- СЕКЦИЯ: ПЕРЕЛИНКОВКА / СВЯЗАННЫЕ МАТЕРИАЛЫ ЭКСПЕРТИЗЫ -->
+<div style="max-width: 1100px; margin: 60px auto 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">НАВИГАЦИЯ // SUGGESTED_READING</div>
+<!-- Сетка ссылок (Честная ширина 1100px без сужения) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box;"><!-- КАРТОЧКА 1: Про протоколы оборудования -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ИНФРАСТРУКТУРА ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Что должно быть, чтобы система не остановила бизнес при сбое</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/chto-dolzhno-byt-chtoby-sistema-ne-ostanovila-biznes-pri-sboe/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 2: Граница между MES и ERP -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ИНФРАСТРУКТУРА ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Что произойдёт, если один сервер внезапно отключится</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/chto-proizoydyot-esli-odin-server-vnezapno-otklyuchitsya/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 3: Полная связка производства с IT -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ИНФРАСТРУКТУРА ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Мониторинг — это не просто «сервер работает»</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/monitoring-eto-ne-prosto-server-rabotaet/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+</div>
+</div>
+<!-- СЕКЦИЯ: УНИВЕРСАЛЬНАЯ НАВИГАЦИЯ ХАБА (ФИНАЛ СТРАНИЦЫ) -->
+<div style="max-width: 1100px; margin: 20px auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; width: 100%; box-sizing: border-box;"><!-- Левая колонка: Переход в каталог знаний -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ EXPERTISE JOURNAL ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Все инженерные материалы и экспертные статьи</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/ekspertiza/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">перейти к каталогу ──►</a></div>
+</div>
+<!-- Правая колонка: Переход в полный глоссарий -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ CORE GLOSSARY ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Полный алфавитный справочник ИТ-терминов</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/glossariy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">открыть справочник ──►</a></div>
+</div>
+</div>
+</div>
 <p> </p>            
          </div>
 

@@ -3030,7 +3030,7 @@ ARTICLE / 161
 Как интегрировать клиентский портал с CRM, ERP и биллинговыми системами для отображения статусов заказов, финансовых балансов, актов сверки и закрывающих документов. Как разграничить доступ к данным, организовать обновление информации и обрабатывать расхождения между системами без постоянного участия сотрудников бэк-офиса.
 
  
-ЧИТАТЬ →](/lichnyj-kabinet-klienta-v-logistike-i-sfere-uslug/) [API_ROUTER       COMMAND_WRITE_BUS POST/PUT // DB_MUTATION       PROJECTOR_SYNC        QUERY_READ_BUS GET_CATALOG // REPORTS        WRITE_DB (OLTP) ACID_COMPLIANCE   READ_DB (INDEX) DENORMALIZED_VIEW
+ЧИТАТЬ →](/lichnyy-kabinet-klienta-v-logistike-i-sfere-uslug/) [API_ROUTER       COMMAND_WRITE_BUS POST/PUT // DB_MUTATION       PROJECTOR_SYNC        QUERY_READ_BUS GET_CATALOG // REPORTS        WRITE_DB (OLTP) ACID_COMPLIANCE   READ_DB (INDEX) DENORMALIZED_VIEW
 DATA_SEGREGATION_ENGINE // 162
 CQRS_PATTERN · ASYNC_PROJECTIONS · READ_WRITE_ISOLATE
 
@@ -3042,7 +3042,7 @@ ARTICLE / 162
 Как разделение моделей чтения и записи помогает обслуживать каталоги, пользовательские запросы и аналитические отчёты независимо от операций изменения данных. Как проектировать модели чтения, обновлять проекции, обеспечивать согласованность данных и снижать влияние тяжёлых запросов на операционные процессы.
 
  
-ЧИТАТЬ →](/shablon-cqrs-v-korporativnyh-sistemah/) [1. ECOM CREATE_ORD         2. ACQUIR HOLD_CASH         3. WMS STOCK_ERR CRASH ✕        COMPENSATE: REFUND    4. ERP POST_LEDG UNREACHED
+ЧИТАТЬ →](/pattern-cqrs-v-korporativnyh-sistemah-razdelenie-chteniya-i-zapisi/) [1. ECOM CREATE_ORD         2. ACQUIR HOLD_CASH         3. WMS STOCK_ERR CRASH ✕        COMPENSATE: REFUND    4. ERP POST_LEDG UNREACHED
 DISTRIBUTED_TXN_FLOW // 163
 SAGA_ORCHESTRATION · COMPENSATING_ACTIONS · DATA_CONSISTENCY
 

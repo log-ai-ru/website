@@ -3114,7 +3114,7 @@ ARTICLE / 168
 Как организовать смену ИТ-подрядчика и обеспечить передачу исходного кода, репозиториев, документации, учётных записей, инфраструктуры и необходимых прав на программное обеспечение. Как проверить комплектность передаваемых материалов, выявить зависимости от прежнего подрядчика и подготовить переход без остановки разработки и эксплуатации.
 
  
-ЧИТАТЬ →](/kak-smenit-razrabotchika-bez-poteri-kontrolya/)  [SOURCE_DATA ERP_METRIC // v1 CRM_PIPELINE_TXN  RAW_UNFILTERED        METRIC_MATCH AGGREGATION_RULE   Δ_DETECTOR DISCREPANCY_FOUND        BI_ANALYTICS MISMATCH_PERIOD DICT_DESYNC_ERR  DATA_FAULT ✕
+ЧИТАТЬ →](/kak-smenit-razrabotchika-bez-poteri-kontrolya-nad-programmnym-obespecheniem/)  [SOURCE_DATA ERP_METRIC // v1 CRM_PIPELINE_TXN  RAW_UNFILTERED        METRIC_MATCH AGGREGATION_RULE   Δ_DETECTOR DISCREPANCY_FOUND        BI_ANALYTICS MISMATCH_PERIOD DICT_DESYNC_ERR  DATA_FAULT ✕
 ANALYTICS_AUDIT // 169
 METRIC_ALIGNMENT · FILTER_COLLISION · TRUTH_SOURCE_ERR
 

@@ -3102,7 +3102,7 @@ ARTICLE / 167
 Как подготовить сценарии нагрузочного тестирования на основе реального поведения пользователей, определить целевые показатели производительности и проверить систему при обычной, пиковой и предельной нагрузке. Как выявлять узкие места приложения, баз данных, сети и инфраструктуры, оценивать время ответа и проверять устойчивость системы при росте нагрузки.
 
  
-ЧИТАТЬ →](/nagruzochnoe-testirovanie-kak-najti-predel-sistemy/) [OLD_VENDOR HOSTED_REPOS VENDOR_LOCKIN  REVOKE_ACCESS ✕        ASSET_TRANSFER CODE_COMPLETENESS   MIRROR_FLOW ✔ IP_RIGHTS_CHECK        OWNER_CORE SECURE_REPOS OWN_INFRA_LIVE  FULL_CONTROL ✔
+ЧИТАТЬ →](/nagruzochnoe-testirovanie-kak-nayti-predel-proizvoditelnosti-sistemy/) [OLD_VENDOR HOSTED_REPOS VENDOR_LOCKIN  REVOKE_ACCESS ✕        ASSET_TRANSFER CODE_COMPLETENESS   MIRROR_FLOW ✔ IP_RIGHTS_CHECK        OWNER_CORE SECURE_REPOS OWN_INFRA_LIVE  FULL_CONTROL ✔
 VENDOR_MIGRATION // 168
 ACCESS_TRANSFER · REPO_MIRRORING · DECOUPLING_PROCESS
 

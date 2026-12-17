@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>• Нагрузочное тестирование: как найти предел системы | LOG-AI</title>
+
+    <meta name="description" content="Инженерное руководство по нагрузочному тестированию: закон Литтла, открытая модель в k6, Coordinated Omission, поиск узких мест, 152-ФЗ и формула запаса.">
+    
+    <meta name="generator" content="Publii Open-Source CMS for Static Site">
+
+    <link rel="canonical" href="https://log-ai.ru/nagruzochnoe-testirovanie-kak-nayti-predel-proizvoditelnosti-sistemy/">
+    
+    <meta property="og:title" content="• Нагрузочное тестирование: как найти предел системы | LOG-AI"><meta property="og:image" content="https://log-ai.ru/media/website/Log-ai-Logo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="LOG-AI"><meta property="og:description" content="Инженерное руководство по нагрузочному тестированию: закон Литтла, открытая модель в k6, Coordinated Omission, поиск узких мест, 152-ФЗ и формула запаса."><meta property="og:url" content="https://log-ai.ru/nagruzochnoe-testirovanie-kak-nayti-predel-proizvoditelnosti-sistemy/"><meta property="og:type" content="article">
+
+
+
+    
+
+    <link rel="stylesheet" href="https://log-ai.ru/assets/css/style.css?v&#x3D;b1f5980528b3cc19f4018c94aea81f52">
+
+
+
+
+
+
+
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "@id": "https://log-ai.ru/nagruzochnoe-testirovanie-kak-nayti-predel-proizvoditelnosti-sistemy/#article",
+                    "mainEntityOfPage": {
+                        "@type": "WebPage",
+                        "@id": "https://log-ai.ru/nagruzochnoe-testirovanie-kak-nayti-predel-proizvoditelnosti-sistemy/"
+                    },
+                    "headline": "• Нагрузочное тестирование: как найти предел системы | LOG-AI",
+                    "datePublished": "2026-12-17T06:32+05:00",
+                    "dateModified": "2026-12-17T06:36+05:00",
+                    "author": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "publisher": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "inLanguage": "ru-RU"
+                                    }
+                </script>
+
+
+
+
+
+    <noscript>
+        <style>
+            img[loading] {
+                opacity: 1;
+            }
+        </style>
+    </noscript>
+
+    <style>body, html, main, #page, .wrapper, .main { background: #000000 !important; background-color: #000000 !important; }</style>
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="/media/files/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/files/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/files/favicon-180.png">
+<meta name="yandex-verification" content="9d14e10b64f3b76c" />
+<meta name="google-site-verification" content="-rKktnoSCGCLZToW-jcZeKu5WvWFGuLKdLwwyCux0-M" />
+<link rel="alternate" type="text/markdown" href="https://log-ai.ru/nagruzochnoe-testirovanie-kak-nayti-predel-proizvoditelnosti-sistemy.md"><link rel="describedby" href="https://log-ai.ru/llms.txt"></head>
+
+<body class=" page-template">
+    <header class="top js-header">
+   <a class="logo" href="https://log-ai.ru/">
+         LOG-AI
+   </a>
+         <nav class="navbar js-navbar">
+            <button
+               class="navbar__toggle js-toggle"
+               aria-label="Menu"
+               aria-haspopup="true"
+               aria-expanded="false">
+               <span class="navbar__toggle-box">
+                  <span class="navbar__toggle-inner">Menu</span>
+               </span>
+            </button>
+          <ul class="navbar__menu">
+                   <li>
+                     <a
+                        href="https://log-ai.ru/"
+                           target="_self"
+      >
+                        Главная
+                    </a>
+      
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Услуги
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-obrabotki-zayavok-i-lidov/"
+                                          target="_self"
+                     >
+                                       Автоматизация обработки заявок и лидов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-biznes-processov-integracii-dannye-i-skvoznye-scenarii/"
+                                          target="_self"
+                     >
+                                       Автоматизация бизнес-процессов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/sbor-i-obrabotka-dannyh/"
+                                          target="_self"
+                     >
+                                       Сбор и обработка данных
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ii-dlya-biznesa-i-nejrosetej/"
+                                          target="_self"
+                     >
+                                       ИИ для бизнеса и нейросети
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/specializirovannye-cifrovye-sistemy/"
+                                          target="_self"
+                     >
+                                       Специализированные цифровые системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/individualnye-korporativnye-sistemy/"
+                                          target="_self"
+                     >
+                                       Корпоративные системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/tehnicheskoe-soprovozhdenie/"
+                                          target="_self"
+                     >
+                                       Техническое сопровождение
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/it-audit-i-predproektnoe-obsledovanie/"
+                                          title="/it-audit-i-predproektnoe-obsledovanie/"
+                                          target="_self"
+                     >
+                                       ИТ-аудит и предпроектное обследование
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          title="/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          target="_self"
+                     >
+                                       Облачный и инфраструктурный консалтинг
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Решения
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakie-sistemy-my-integriruem/"
+                                          target="_self"
+                     >
+                                       Какие системы мы интегрируем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-rabotaet-ii-v-biznese/"
+                                          target="_self"
+                     >
+                                       Как работает ИИ в бизнесе
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/resheniya-po-zadacham/"
+                                          target="_self"
+                     >
+                                       Решения по задачам
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-proizvodstva/"
+                                          target="_self"
+                     >
+                                       Для производства
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-logistiki-i-skladov/"
+                                          target="_self"
+                     >
+                                       Для логистики и складов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-optovoy-torgovli/"
+                                          target="_self"
+                     >
+                                       Для оптовой торговли
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-e-commerce/"
+                                          target="_self"
+                     >
+                                       Для e-commerce 
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Реализация
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-my-rabotaem/"
+                                          target="_self"
+                     >
+                                       Как мы работаем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/dokumentaciya-sistemy/"
+                                          target="_self"
+                     >
+                                       Документация системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/infrastruktura-i-razmeshchenie/"
+                                          target="_self"
+                     >
+                                       Инфраструктура и размещение
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Выбор
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakuyu-avtomatizaciyu-vybrat/"
+                                          target="_self"
+                     >
+                                       Какую автоматизацию выбрать
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/chto-avtomatizirovat-v-biznese-v-pervuyu-ochered/"
+                                          target="_self"
+                     >
+                                       Что автоматизировать в бизнесе в первую очередь
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-podgotovit-biznes-k-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как подготовить бизнес к автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-vnedrit-avtomatizaciyu/"
+                                          target="_self"
+                     >
+                                       Как внедрить автоматизацию
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-ocenit-rezultat-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как оценить результат автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/stoimost-razrabotki/"
+                                          target="_self"
+                     >
+                                       Стоимость разработки
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="# "
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        О нас
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/inzhenernyy-sostav/"
+                                          target="_self"
+                     >
+                                       Инженерный состав
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/keysy/"
+                                          target="_self"
+                     >
+                                       Кейсы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/glossariy/"
+                                          target="_self"
+                     >
+                                       Глоссарий
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ekspertiza/"
+                                          target="_self"
+                     >
+                                       Экспертиза
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/bezopasnost-sistem-dannyh-i-infrastruktury/"
+                                          target="_self"
+                     >
+                                       Безопасность
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+          </ul>
+         </nav>
+</header>
+<main class="page">
+      <article class="content">
+         <div class="hero hero--noimage">
+            <header class="hero__content hero__content--centered">
+               <div class="wrapper">
+                  <h1>Нагрузочное тестирование: как найти предел производительности системы</h1>
+                </div>
+            </header>
+
+         </div>
+
+         <div class="entry-wrapper content__entry">           
+            <p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<h1 style="font-size: 30px; line-height: 1.2; letter-spacing: -0.8px; color: #ffffff; margin: 0 0 30px; font-weight: 750;">Нагрузочное тестирование</h1>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Пределы производительности и виды тестирования</h2>
+</div>
+<div style="border-left: 2px solid #14b8a6; padding: 4px 0 4px 20px; margin: 0 0 26px; color: #d1d5db;">
+<p style="margin: 0 0 18px;"><strong style="color: #ffffff;">Предел по целям сервиса</strong> — наибольший поток, при котором система ещё укладывается в заданные показатели, например в 300 мс для 95% запросов и менее 1% ошибок. Эта точка отвечает на бизнес-вопрос, и именно от неё считается запас.</p>
+<p style="margin: 0 0 18px;"><strong style="color: #ffffff;">Точка насыщения</strong> — поток, выше которого число успешно обработанных операций в секунду перестаёт расти. Система работает, но дополнительные запросы встают в очередь, и задержки к этому моменту обычно уже далеко за целями.</p>
+<p style="margin: 0;"><strong style="color: #ffffff;">Точка отказа</strong> — поток, при котором начинаются массовые ошибки, перезапуски процессов, исчерпание памяти. Она нужна не для эксплуатации, а чтобы знать характер отказа: деградация плавная или система обрушивается разом.</p>
+</div>
+<div style="margin: 28px 0 26px; padding: 20px; background: #0b1115; border: 1px solid #26343a; border-radius: 4px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;"><span style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #14b8a6; font-weight: bold;">Performance limits / model</span> <span style="font-size: 11px; color: #64748b; font-family: monospace;">LOAD → CAPACITY</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Схема трёх пределов производительности: предел по целям сервиса, точка насыщения и точка отказа"> <defs> <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.22"></stop> <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.01"></stop> <marker id="loadArrow" markerwidth="9" markerheight="9" refx="7" refy="4" orient="auto"> <path d="M0 0 L8 4 L0 8" fill="none" stroke="#64748b" stroke-width="1.2"></path> </marker> </defs> <g stroke="#24343b" stroke-width="1"> <line x1="78" y1="65" x2="78" y2="330"></line> <line x1="78" y1="330" x2="850" y2="330"></line> <line x1="78" y1="110" x2="850" y2="110" stroke-dasharray="4 7"></line> <line x1="78" y1="185" x2="850" y2="185" stroke-dasharray="4 7"></line> <line x1="78" y1="260" x2="850" y2="260" stroke-dasharray="4 7"></line> </g> <g fill="#84939b" font-family="Arial,sans-serif" font-size="12"> <text x="68" y="52" text-anchor="end">Отклик</text> <text x="68" y="114" text-anchor="end">Высокий</text> <text x="68" y="189" text-anchor="end">Средний</text> <text x="68" y="264" text-anchor="end">Низкий</text> <text x="78" y="354">Обычная нагрузка</text> <text x="850" y="354" text-anchor="end">Рост нагрузки</text> </g> <path d="M80 287 C180 285 250 280 340 270 S465 245 520 215 S590 170 630 120 S700 55 830 45 L830 330 L80 330 Z" fill="url(#loadArea)"></path> <path d="M80 287 C180 285 250 280 340 270 S465 245 520 215 S590 170 630 120 S700 55 830 45" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"></path> <g stroke-width="1.5" stroke-dasharray="5 5"> <line x1="430" y1="75" x2="430" y2="330" stroke="#14b8a6"></line> <line x1="600" y1="75" x2="600" y2="330" stroke="#eab308"></line> <line x1="745" y1="75" x2="745" y2="330" stroke="#ef4444"></line> </g> <g> <circle cx="430" cy="253" r="7" fill="#0b1115" stroke="#14b8a6" stroke-width="3"></circle> <circle cx="600" cy="156" r="7" fill="#0b1115" stroke="#eab308" stroke-width="3"></circle> <circle cx="745" cy="53" r="7" fill="#0b1115" stroke="#ef4444" stroke-width="3"></circle> </g> <g font-family="Arial,sans-serif"> <text x="430" y="38" fill="#14b8a6" font-size="13" text-anchor="middle" font-weight="700">SLO</text> <text x="430" y="65" fill="#aab8bf" font-size="11" text-anchor="middle">Предел по целям</text> <text x="600" y="38" fill="#eab308" font-size="13" text-anchor="middle" font-weight="700">SATURATION</text> <text x="600" y="65" fill="#aab8bf" font-size="11" text-anchor="middle">Насыщение</text> <text x="745" y="38" fill="#ef4444" font-size="13" text-anchor="middle" font-weight="700">FAILURE</text> <text x="745" y="73" fill="#aab8bf" font-size="11" text-anchor="middle">Отказ</text> </g> <g fill="#94a3b8" font-family="Arial,sans-serif" font-size="11"> <text x="445" y="385">Допустимая зона</text> <text x="620" y="385">Деградация</text> <text x="760" y="385">Критическая зона</text> </g> <line x1="80" y1="408" x2="845" y2="408" stroke="#52636c" stroke-width="1.2" marker-end="url(#loadArrow)"></line> </svg>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; padding-top: 14px; border-top: 1px solid #26343a;">
+<div style="display: flex; align-items: center; gap: 7px; font-size: 12px; color: #aab8bf;">Целевые показатели</div>
+<div style="display: flex; align-items: center; gap: 7px; font-size: 12px; color: #aab8bf;">Насыщение ресурсов</div>
+<div style="display: flex; align-items: center; gap: 7px; font-size: 12px; color: #aab8bf;">Отказ системы</div>
+</div>
+<div style="font-size: 11px; color: #64748b; margin-top: 12px;">Концептуальная модель. Реальное расположение пределов определяется архитектурой и результатами измерений.</div>
+</div>
+<p style="margin: 0 0 24px; color: #d1d5db;">Расстояние между точками зависит от устройства системы. Жёсткие лимиты (пул соединений, число рабочих потоков) сближают их до резкого излома, гибкие очереди растягивают деградацию. Тест, остановленный на первом нарушении цели, ничего не говорит о запасе прочности. Тест, доведённый до падения, ничего не говорит о том, как система ведёт себя в допустимой зоне.</p>
+<p style="margin: 0 0 18px; color: #d1d5db;">Путаница есть и в названиях: «нагрузочным» нередко называют любой тест производительности. Виды различаются вопросом и формой нагрузки.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); gap: 10px; margin: 20px 0 0;">
+<div style="padding: 17px 18px; background: #0b1115; border: 1px solid #26343a; border-top: 2px solid #14b8a6;">
+<div style="font-size: 11px; color: #14b8a6; font-family: monospace; margin-bottom: 9px;">BASELINE</div>
+<p style="margin: 0; color: #d1d5db;"><strong style="color: #ffffff;">Базовый тест.</strong> Отвечает на вопрос, что считать нормой при обычной работе. Воспроизводится типичный рабочий час с ровным потоком.</p>
+</div>
+<div style="padding: 17px 18px; background: #0b1115; border: 1px solid #26343a; border-top: 2px solid #14b8a6;">
+<div style="font-size: 11px; color: #14b8a6; font-family: monospace; margin-bottom: 9px;">LOAD TEST</div>
+<p style="margin: 0; color: #d1d5db;"><strong style="color: #ffffff;">Нагрузочный тест в узком смысле.</strong> Проверяет, укладывается ли система в цели на расчётном пике. Используется пик из профиля с запасом, который удерживается обычно 30–60 минут.</p>
+</div>
+<div style="padding: 17px 18px; background: #0b1115; border: 1px solid #26343a; border-top: 2px solid #14b8a6;">
+<div style="font-size: 11px; color: #14b8a6; font-family: monospace; margin-bottom: 9px;">STEP TEST</div>
+<p style="margin: 0; color: #d1d5db;"><strong style="color: #ffffff;">Поиск предела (ступенчатый тест).</strong> Определяет, где лежат предел по целям, насыщение и отказ. Нагрузка увеличивается ступенями на 10–25%, каждая ступень удерживается заданное время.</p>
+</div>
+<div style="padding: 17px 18px; background: #0b1115; border: 1px solid #26343a; border-top: 2px solid #eab308;">
+<div style="font-size: 11px; color: #eab308; font-family: monospace; margin-bottom: 9px;">STRESS TEST</div>
+<p style="margin: 0; color: #d1d5db;"><strong style="color: #ffffff;">Стресс-тест.</strong> Показывает, как система ведёт себя при перегрузке и восстанавливается ли после неё. Нагрузка заведомо превышает предел, затем возвращается к норме.</p>
+</div>
+<div style="padding: 17px 18px; background: #0b1115; border: 1px solid #26343a; border-top: 2px solid #eab308;">
+<div style="font-size: 11px; color: #eab308; font-family: monospace; margin-bottom: 9px;">SPIKE TEST</div>
+<p style="margin: 0; color: #d1d5db;"><strong style="color: #ffffff;">Тест всплеска (spike test).</strong> Проверяет, переживает ли система скачок за секунды. Поток вырастает в несколько раз почти мгновенно.</p>
+</div>
+<div style="padding: 17px 18px; background: #0b1115; border: 1px solid #26343a; border-top: 2px solid #64748b;">
+<div style="font-size: 11px; color: #94a3b8; font-family: monospace; margin-bottom: 9px;">SOAK TEST</div>
+<p style="margin: 0; color: #d1d5db;"><strong style="color: #ffffff;">Длительный тест (soak test).</strong> Выявляет утечки и накопление ресурсов. Система работает под нормальной нагрузкой в течение нескольких часов или суток.</p>
+</div>
+</div>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Пик нельзя перенести: во что обходится неизвестный предел</h2>
+</div>
+<p style="margin: 0 0 22px; color: #d1d5db;">Перегрузка проявляется тогда, когда трафик максимален: в последний час приёма заявок, в день закрытия периода, в день массовой рассылки. Операции, не обслуженные в такой момент, чаще всего не повторяются позже. Порядок потерь считается просто. Пусть в пиковый час система принимает 3000 заказов на среднюю сумму 4500 ₽: это 13,5 млн ₽ оборота в час, а двухчасовая деградация затрагивает 27 млн ₽. Какая часть вернётся, а какая уйдёт к другому поставщику, зависит от бизнеса и в расчёт «из воздуха» не берётся. Сам масштаб показывает, с чем сопоставляются стенд и инженерная работа.</p>
+<div style="margin: 26px 0; padding: 24px; background: #0b1115; border: 1px solid #34434a; border-left: 3px solid #14b8a6;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.3px; margin-bottom: 17px;">PEAK EXPOSURE / EXAMPLE</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 22px;">
+<div>
+<div style="font-size: 12px; color: #94a3b8; margin-bottom: 5px;">Заказов в час</div>
+<div style="font-size: 32px; line-height: 1.2; color: #ffffff; font-weight: 750;">3 000</div>
+</div>
+<div>
+<div style="font-size: 12px; color: #94a3b8; margin-bottom: 5px;">Средний чек</div>
+<div style="font-size: 32px; line-height: 1.2; color: #ffffff; font-weight: 750;">4 500 ₽</div>
+</div>
+<div>
+<div style="font-size: 12px; color: #94a3b8; margin-bottom: 5px;">Оборот за час</div>
+<div style="font-size: 32px; line-height: 1.2; color: #14b8a6; font-weight: 750;">13,5 млн ₽</div>
+</div>
+<div>
+<div style="font-size: 12px; color: #94a3b8; margin-bottom: 5px;">Оборот за два часа</div>
+<div style="font-size: 32px; line-height: 1.2; color: #ef7777; font-weight: 750;">27 млн ₽</div>
+</div>
+</div>
+<div style="margin-top: 19px; padding-top: 14px; border-top: 1px solid #26343a; font-size: 12px; color: #84939b;">Иллюстрация масштаба потенциально затронутого оборота, а не оценка фактических или невозвратных потерь.</div>
+</div>
+<p style="margin: 0; color: #d1d5db;">Есть и вторая статья расходов. Мощность, докупленная без знания узкого места, не помогает, если ограничением служит база данных: каждый новый экземпляр приложения приносит собственный пул соединений и усиливает давление на ту же СУБД, а результат иногда оказывается хуже исходного. И третья: исправление, сделанное на стенде, выпускается с откатом и повторной проверкой, а то же исправление в ночь пика делается без них.</p>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Цель записывается числом, и это число не среднее</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Цель теста формулируется как показатели уровня сервиса (SLO, service level objective): для каждой значимой операции задаются допустимое время ответа, доля ошибок и поток, при котором это должно выполняться. Операции различаются. Поиск по справочнику, сохранение документа и выгрузка отчёта живут с разными целями, а одно число на всю систему скрывает больше, чем показывает.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Время ответа задаётся перцентилями (percentile): p95 — значение, которого не превышают 95% запросов, p99 — 99%. Среднее вводит в заблуждение. Пусть из ста запросов 96 выполняются за 200 мс, а четыре — за шесть секунд. Среднее равно (96 × 0,2 + 4 × 6) / 100 = 0,432 с и выглядит приемлемо, p95 составляет 200 мс, зато p99 равен шести секундам. Четыре пользователя из ста ждут столько, что успевают обновить страницу и отправить запрос повторно.</p>
+<div style="margin: 26px 0; padding: 22px; background: #0b1115; border: 1px solid #293940; border-radius: 4px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #14b8a6;">LATENCY DISTRIBUTION</span> <span style="font-size: 11px; color: #64748b;">Модель на 100 запросах</span></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+<div style="width: 72px; flex-shrink: 0; font-size: 12px; color: #94a3b8;">p95</div>
+<div style="flex: 1; height: 30px; background: #17242a; border: 1px solid #34434a; position: relative; overflow: hidden;">
+<div style="width: 96%; height: 100%; background: #14b8a6;"> </div>
+</div>
+<div style="width: 76px; text-align: right; font-size: 13px; color: #14b8a6; font-weight: bold;">200 мс</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+<div style="width: 72px; flex-shrink: 0; font-size: 12px; color: #94a3b8;">p99</div>
+<div style="flex: 1; height: 30px; background: #17242a; border: 1px solid #34434a; position: relative; overflow: hidden;">
+<div style="width: 100%; height: 100%; background: #d97706;"> </div>
+</div>
+<div style="width: 76px; text-align: right; font-size: 13px; color: #fbbf24; font-weight: bold;">6 000 мс</div>
+</div>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: 10px;">
+<div style="padding: 13px; background: #111b20; border: 1px solid #26343a;">
+<div style="font-size: 11px; color: #94a3b8;">Быстрые запросы</div>
+<div style="font-size: 24px; color: #14b8a6; font-weight: 750; margin: 4px 0;">96%</div>
+<div style="font-size: 11px; color: #84939b;">200 мс</div>
+</div>
+<div style="padding: 13px; background: #111b20; border: 1px solid #26343a;">
+<div style="font-size: 11px; color: #94a3b8;">Медленные запросы</div>
+<div style="font-size: 24px; color: #fbbf24; font-weight: 750; margin: 4px 0;">4%</div>
+<div style="font-size: 11px; color: #84939b;">6 секунд</div>
+</div>
+<div style="padding: 13px; background: #111b20; border: 1px solid #26343a;">
+<div style="font-size: 11px; color: #94a3b8;">Среднее время</div>
+<div style="font-size: 24px; color: #ffffff; font-weight: 750; margin: 4px 0;">432 мс</div>
+<div style="font-size: 11px; color: #84939b;">Скрывает длинный хвост</div>
+</div>
+</div>
+<div style="margin-top: 18px; padding-top: 13px; border-top: 1px solid #26343a; font-size: 12px; color: #84939b;">Иллюстрация распределения времени ответа: небольшая доля медленных операций существенно меняет верхние перцентили.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">С перцентилями связан технический нюанс, который портит результаты распределённых тестов: их нельзя усреднять. p95 двух генераторов нагрузки не складывается в общий p95. Корректный итог получается только слиянием исходных распределений — например, совместимых гистограмм — или всех замеров. Усреднение уже рассчитанных перцентилей уничтожает информацию о форме распределения.</p>
+<div style="margin: 22px 0; padding: 20px; background: #10171b; border: 1px solid #34434a; border-left: 3px solid #eab308;">
+<div style="font-family: monospace; font-size: 11px; letter-spacing: 1px; color: #eab308; margin-bottom: 10px;">DISTRIBUTED METRICS / WARNING</div>
+<p style="margin: 0 0 13px; color: #e5e7eb; font-weight: bold;">Перцентиль нельзя получить усреднением перцентилей.</p>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 110px; padding: 12px; background: #0b1115; border: 1px solid #34434a; text-align: center;">
+<div style="font-size: 11px; color: #94a3b8;">Генератор A</div>
+<div style="font-size: 23px; color: #ffffff; font-weight: bold;">200 мс</div>
+<div style="font-size: 10px; color: #64748b;">p95</div>
+</div>
+<div style="font-size: 19px; color: #64748b;">+</div>
+<div style="flex: 1; min-width: 110px; padding: 12px; background: #0b1115; border: 1px solid #34434a; text-align: center;">
+<div style="font-size: 11px; color: #94a3b8;">Генератор B</div>
+<div style="font-size: 23px; color: #ffffff; font-weight: bold;">600 мс</div>
+<div style="font-size: 10px; color: #64748b;">p95</div>
+</div>
+<div style="font-size: 19px; color: #64748b;">≠</div>
+<div style="flex: 1; min-width: 110px; padding: 12px; background: #102521; border: 1px solid #14b8a6; text-align: center;">
+<div style="font-size: 11px; color: #14b8a6;">Общий p95</div>
+<div style="font-size: 16px; color: #ffffff; font-weight: bold;">Объединение</div>
+<div style="font-size: 10px; color: #94a3b8;">Исходных распределений</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; color: #d1d5db;">Помимо времени и ошибок, цель включает запас по ресурсам: при расчётном пике загрузка процессора, памяти, дисков и каналов остаётся ниже порога, который оставляет место для всплесков и отказа отдельного узла. Чем круче излом кривой задержек, тем ниже порог; причина показана в разделе о ступенях. Если формальных целей нет, их не изобретают по ходу теста. За основу берётся измеренное поведение системы при обычной работе, а допустимое ухудшение согласуется с владельцем процесса.</p>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Откуда берётся профиль нагрузки</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Профиль описывает три вещи: состав операций, их интенсивность во времени и данные, с которыми они работают. У действующей системы источники лежат под рукой: журналы обратного прокси или веб-сервера, трассировки APM (application performance monitoring, система наблюдения за приложением), статистика СУБД, календарь бизнеса. У новой системы журналов нет, и профиль строится по аналогам и бизнес-плану с широким запасом и пометкой, что это гипотеза до появления реальных данных.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Главная ошибка — взять среднюю нагрузку. Возьмём площадку приёма заявок со сроком подачи. За период поступает 9000 заявок, а одна заявка — цепочка из 12 запросов: вход, открытие формы, три загрузки файлов, четыре сохранения черновика, две проверки заполнения, отправка. На последний час приходится 40% заявок, а на последние пять минут этого часа — 35% от них, то есть 1260 заявок. Средняя интенсивность за десять рабочих дней по восемь часов составляет 9000 × 12 / 288 000 с ≈ 0,38 запроса в секунду. В последние пять минут картина другая: 1260 / 300 с = 4,2 заявки в секунду, то есть около 50 запросов в секунду. Разница больше чем в сто тридцать раз, и тест на среднем потоке её не обнаружит. Внутри окна поток к тому же неравномерен, последняя минута плотнее, поэтому профиль задаётся формой, а не одним числом.</p>
+<div style="margin: 28px 0; padding: 21px; background: #0b1115; border: 1px solid #293940; border-radius: 4px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.3px;">TRAFFIC PROFILE / PEAK ANALYSIS</span> <span style="font-size: 11px; color: #64748b;">9000 заявок</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 10px; margin-bottom: 24px;">
+<div style="padding: 15px; background: #111b20; border: 1px solid #26343a;">
+<div style="font-size: 11px; color: #94a3b8;">Средний поток</div>
+<div style="font-size: 29px; font-weight: 750; color: #94a3b8; margin: 5px 0;">0,38</div>
+<div style="font-size: 11px; color: #64748b;">Запроса / секунду</div>
+</div>
+<div style="padding: 15px; background: #102521; border: 1px solid #14b8a6;">
+<div style="font-size: 11px; color: #94a3b8;">Пиковый поток</div>
+<div style="font-size: 29px; font-weight: 750; color: #14b8a6; margin: 5px 0;">≈ 50</div>
+<div style="font-size: 11px; color: #64748b;">Запросов / секунду</div>
+</div>
+<div style="padding: 15px; background: #111b20; border: 1px solid #26343a;">
+<div style="font-size: 11px; color: #94a3b8;">Разница</div>
+<div style="font-size: 29px; font-weight: 750; color: #ffffff; margin: 5px 0;">130×</div>
+<div style="font-size: 11px; color: #64748b;">Более чем в 130 раз</div>
+</div>
+</div>
+<div style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">Распределение заявок по временному окну</div>
+<div style="display: flex; gap: 4px; align-items: flex-end; height: 116px; margin-bottom: 9px;">
+<div style="flex: 1; height: 13%; background: #31534f;"> </div>
+<div style="flex: 1; height: 17%; background: #31534f;"> </div>
+<div style="flex: 1; height: 20%; background: #31534f;"> </div>
+<div style="flex: 1; height: 25%; background: #31534f;"> </div>
+<div style="flex: 1; height: 31%; background: #31534f;"> </div>
+<div style="flex: 1; height: 38%; background: #31534f;"> </div>
+<div style="flex: 1; height: 45%; background: #31534f;"> </div>
+<div style="flex: 1; height: 54%; background: #31534f;"> </div>
+<div style="flex: 1; height: 66%; background: #31534f;"> </div>
+<div style="flex: 1; height: 80%; background: #31534f;"> </div>
+<div style="flex: 1; height: 100%; background: #14b8a6;"> </div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 10px; color: #64748b; margin-bottom: 19px;">Начало периодаПоследний час</div>
+<div style="padding: 14px; background: #111b20; border: 1px solid #34434a;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;"><span style="font-size: 12px; color: #e5e7eb; font-weight: bold;">Последние пять минут часа</span> <span style="font-size: 11px; color: #14b8a6;">35% от заявок часа</span></div>
+<div style="height: 9px; background: #26343a; overflow: hidden;">
+<div style="width: 35%; height: 100%; background: #14b8a6;"> </div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 12px;"><span style="color: #94a3b8;">1 260 заявок</span> <span style="color: #ffffff; font-weight: bold;">4,2 заявки / с</span></div>
+</div>
+<div style="margin-top: 16px; font-size: 11px; color: #64748b;">Схематическое представление концентрации трафика. Высота столбцов не является измеренным почасовым рядом.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Нагрузка измеряется не только запросами. Три файла по 5 МБ дают 15 МБ на заявку, при 4,2 заявки в секунду это 63 МБ/с, около 500 Мбит/с. Двукратный запас уже упирается в гигабитный канал, хотя по числу запросов система выглядит почти бездельничающей.</p>
+<div style="margin: 22px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-left: 3px solid #eab308;">
+<div style="font-family: monospace; font-size: 11px; letter-spacing: 1px; color: #eab308; margin-bottom: 12px;">BANDWIDTH / RESOURCE PRESSURE</div>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+<div style="font-size: 31px; color: #ffffff; font-weight: 750;">63 МБ/с</div>
+<div style="font-size: 13px; color: #94a3b8;">≈ 500 Мбит/с</div>
+</div>
+<div style="height: 12px; background: #26343a; margin: 15px 0 9px; overflow: hidden;">
+<div style="width: 50%; height: 100%; background: #14b8a6;"> </div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: #94a3b8;">Расчётный поток файловГигабитный канал</div>
+<p style="margin: 15px 0 0; color: #cbd5e1; font-size: 13px;">При двукратном запасе потребуется около 1 Гбит/с пропускной способности без учёта служебных накладных расходов и другого трафика.</p>
+</div>
+<p style="margin: 0 0 15px; color: #d1d5db;">Остальные параметры профиля берутся из тех же журналов:</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 10px; margin: 18px 0 22px;">
+<div style="padding: 17px; background: #0b1115; border: 1px solid #26343a;">
+<div style="font-family: monospace; color: #14b8a6; font-size: 11px; margin-bottom: 9px;">01 / OPERATION MIX</div>
+<p style="margin: 0; color: #d1d5db;">Соотношение операций определяется по реальной статистике, а не по ощущениям команды.</p>
+</div>
+<div style="padding: 17px; background: #0b1115; border: 1px solid #26343a;">
+<div style="font-family: monospace; color: #14b8a6; font-size: 11px; margin-bottom: 9px;">02 / THINK TIME</div>
+<p style="margin: 0; color: #d1d5db;">Паузы между действиями задаются распределением, а не константой.</p>
+</div>
+<div style="padding: 17px; background: #0b1115; border: 1px solid #26343a;">
+<div style="font-family: monospace; color: #14b8a6; font-size: 11px; margin-bottom: 9px;">03 / DATA DISTRIBUTION</div>
+<p style="margin: 0; color: #d1d5db;">Параметры запросов берутся из обезличенной выборки с сохранением распределения. Если все виртуальные пользователи открывают один и тот же документ, кэш отвечает почти всегда, а в бою распределение запросов имеет длинный хвост и доля попаданий в кэш ниже.</p>
+</div>
+</div>
+<p style="margin: 0; color: #d1d5db;">Ещё одно слепое пятно — фоновая нагрузка: регламентные выгрузки, пересчёты, обмен с другими системами, резервное копирование. Они идут в те же часы и отнимают ресурс у интерактивных операций, а сценарии, записанные «с экрана пользователя», их не содержат. Их добавляют отдельно.</p>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Закрытая и открытая модель: как инструмент молча занижает задержки</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Генератор нагрузки работает одним из двух способов. В закрытой модели задано число виртуальных пользователей: каждый отправляет запрос, ждёт ответ, выдерживает паузу и повторяет. В открытой модели задана интенсивность прихода: новые итерации сценария планируются независимо от того, успела ли система ответить на предыдущие. Выбор определяется тем, кто управляет потоком: ограниченная группа людей, которые физически ждут ответа (закрытая модель), или внешний мир (открытая).</p>
+<div style="margin: 25px 0; padding: 20px; background: #0b1115; border: 1px solid #293940; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.3px; margin-bottom: 18px;">LOAD GENERATION / TWO MODELS</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 440" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение закрытой и открытой модели генерации нагрузки: последовательные запросы и независимое расписание поступления"> <defs> <marker id="modelArrowA" markerwidth="8" markerheight="8" refx="7" refy="4" orient="auto"> <path d="M0 0 L8 4 L0 8" fill="none" stroke="#14b8a6" stroke-width="1.2"></path> </marker> <marker id="modelArrowB" markerwidth="8" markerheight="8" refx="7" refy="4" orient="auto"> <path d="M0 0 L8 4 L0 8" fill="none" stroke="#eab308" stroke-width="1.2"></path> </marker> </defs> <rect x="8" y="8" width="884" height="192" rx="4" fill="#10191e" stroke="#34434a"></rect> <rect x="8" y="216" width="884" height="216" rx="4" fill="#10191e" stroke="#34434a"></rect> <g font-family="Arial,sans-serif"> <text x="30" y="39" fill="#14b8a6" font-size="15" font-weight="700">CLOSED MODEL</text> <text x="30" y="59" fill="#94a3b8" font-size="11">Число пользователей фиксировано</text> <text x="30" y="247" fill="#eab308" font-size="15" font-weight="700">OPEN MODEL</text> <text x="30" y="267" fill="#94a3b8" font-size="11">Интенсивность поступления фиксирована</text> </g> <g stroke="#52636c" stroke-width="1.5" fill="none" marker-end="url(#modelArrowA)"> <path d="M80 105 H195"></path> <path d="M270 105 H385"></path> <path d="M460 105 H575"></path> <path d="M650 105 H765"></path> </g> <g> <rect x="35" y="83" width="45" height="44" rx="3" fill="#173c36" stroke="#14b8a6"></rect> <rect x="195" y="83" width="75" height="44" rx="3" fill="#17242a" stroke="#64748b"></rect> <rect x="385" y="83" width="75" height="44" rx="3" fill="#17242a" stroke="#64748b"></rect> <rect x="575" y="83" width="75" height="44" rx="3" fill="#17242a" stroke="#64748b"></rect> <rect x="765" y="83" width="75" height="44" rx="3" fill="#173c36" stroke="#14b8a6"></rect> <g fill="#e5e7eb" font-family="Arial,sans-serif" font-size="11" text-anchor="middle"> <text x="57" y="109">Запрос</text> <text x="232" y="109">Ожидание</text> <text x="422" y="109">Ответ</text> <text x="612" y="109">Пауза</text> <text x="802" y="109">Повтор</text> </g> </g> <text x="35" y="157" fill="#84939b" font-size="11" font-family="Arial,sans-serif">Следующий запрос зависит от завершения предыдущего и пользовательской паузы.</text> <g stroke="#52636c" stroke-width="1.5" fill="none" marker-end="url(#modelArrowB)"> <path d="M105 318 H225"></path> <path d="M295 318 H415"></path> <path d="M485 318 H605"></path> <path d="M675 318 H795"></path> </g> <g> <rect x="35" y="295" width="70" height="46" rx="3" fill="#403317" stroke="#eab308"></rect> <rect x="225" y="295" width="70" height="46" rx="3" fill="#17242a" stroke="#64748b"></rect> <rect x="415" y="295" width="70" height="46" rx="3" fill="#17242a" stroke="#64748b"></rect> <rect x="605" y="295" width="70" height="46" rx="3" fill="#17242a" stroke="#64748b"></rect> <rect x="795" y="295" width="70" height="46" rx="3" fill="#403317" stroke="#eab308"></rect> <g fill="#e5e7eb" font-family="Arial,sans-serif" font-size="11" text-anchor="middle"> <text x="70" y="323">План</text> <text x="260" y="323">Запрос</text> <text x="450" y="323">Запрос</text> <text x="640" y="323">Запрос</text> <text x="830" y="323">Запрос</text> </g> </g> <g stroke="#eab308" stroke-width="1.2" stroke-dasharray="4 4"> <line x1="260" y1="342" x2="260" y2="373"></line> <line x1="450" y1="342" x2="450" y2="373"></line> <line x1="640" y1="342" x2="640" y2="373"></line> <line x1="830" y1="342" x2="830" y2="373"></line> </g> <text x="35" y="395" fill="#aab8bf" font-size="11" font-family="Arial,sans-serif">Новые операции планируются по расписанию, независимо от предыдущих ответов.</text> <text x="35" y="416" fill="#64748b" font-size="10" font-family="Arial,sans-serif">Схема показывает принцип генерации, а не временной масштаб.</text> </svg></div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Закрытая модель подходит внутренней системе с фиксированным числом сотрудников. Для публичного сервиса, интеграционного интерфейса или площадки с дедлайном она может вводить в заблуждение, потому что саморегулируется. Система замедлилась, виртуальные пользователи ждут, и поток падает ровно тогда, когда должен был расти. Тест показывает аккуратную деградацию, а в бою очередь растёт без ограничения.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">У этой модели есть вторая сторона — упущение скоординированных задержек (coordinated omission). Положим, генератор планирует 10 запросов в секунду в течение 100 секунд, то есть 1000 запросов, и система замирает на 20 секунд. Генератор, который дожидается ответа перед следующей отправкой, замирает вместе с ней. В статистику попадают один запрос на 20 секунд и около 800 нормальных ответов по 50 мс. Двести запросов, которые по расписанию должны были уйти за время простоя и ждать, в данных отсутствуют.</p>
+<div style="margin: 25px 0; padding: 21px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px;">
+<div style="font-family: monospace; font-size: 11px; color: #ef7777; letter-spacing: 1.3px; margin-bottom: 18px;">COORDINATED OMISSION / 20 SEC OUTAGE</div>
+<div style="display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 17px;">
+<div style="padding: 12px 15px; background: #17242a; border: 1px solid #34434a; flex: 1; min-width: 120px;">
+<div style="font-size: 11px; color: #94a3b8;">Плановый поток</div>
+<div style="font-size: 25px; font-weight: 750; color: #ffffff;">10 / с</div>
+</div>
+<div style="padding: 12px 15px; background: #17242a; border: 1px solid #34434a; flex: 1; min-width: 120px;">
+<div style="font-size: 11px; color: #94a3b8;">Продолжительность</div>
+<div style="font-size: 25px; font-weight: 750; color: #ffffff;">100 с</div>
+</div>
+<div style="padding: 12px 15px; background: #17242a; border: 1px solid #34434a; flex: 1; min-width: 120px;">
+<div style="font-size: 11px; color: #94a3b8;">Всего запланировано</div>
+<div style="font-size: 25px; font-weight: 750; color: #14b8a6;">1000</div>
+</div>
+</div>
+<div style="font-size: 12px; color: #94a3b8; margin-bottom: 9px;">Что происходит во время зависания</div>
+<div style="display: flex; height: 35px; overflow: hidden; border: 1px solid #34434a;">
+<div style="width: 40%; background: #315c55;"> </div>
+<div style="width: 20%; background: #9f3434;"> </div>
+<div style="width: 40%; background: #315c55;"> </div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 11px; margin-top: 8px; color: #94a3b8;">Работа системы<span style="color: #ef7777;">20 секунд простоя</span>Восстановление</div>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 10px;">
+<div style="padding: 16px; background: #111b20; border: 1px solid #34434a;">
+<div style="font-size: 11px; color: #94a3b8;">Фактически учтено</div>
+<div style="font-size: 29px; font-weight: 750; color: #ffffff; margin: 4px 0;">~800</div>
+<div style="font-size: 11px; color: #84939b;">Нормальных ответов по 50 мс и один долгий запрос</div>
+</div>
+<div style="padding: 16px; background: #251719; border: 1px solid #693b3b;">
+<div style="font-size: 11px; color: #ef7777;">Не попало в данные</div>
+<div style="font-size: 29px; font-weight: 750; color: #ffffff; margin: 4px 0;">200</div>
+<div style="font-size: 11px; color: #c58d8d;">Запросов, запланированных во время простоя</div>
+</div>
+</div>
+<div style="margin-top: 17px; padding-top: 14px; border-top: 1px solid #26343a; font-size: 12px; color: #94a3b8;">Временная шкала и количества иллюстрируют описанный сценарий. Фактическое распределение зависит от расписания и поведения генератора.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Если считать задержку этих 200 операций от запланированного времени поступления и предположить, что они равномерно распределены по 20-секундному зависанию, их ожидание составит от почти нуля до 20 секунд. Верхний процент всей выборки в таком случае приходится на самые долгие задержки — примерно 19 секунд. Измеренный по фактически отправленным запросам p99 при этом может оставаться в десятках миллисекунд. Это не универсальный пересчёт для любого зависания: результат зависит от распределения запланированных поступлений и от того, как именно учитываются задержки.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Для сервисов с внешним потоком нужен генератор, который планирует запуск итераций независимо от ответов системы. Но открытая модель сама по себе не означает, что каждая запланированная, но не запущенная операция попадёт в распределение задержек. В k6, например, исполнитель <code style="font-family: monospace; color: #14b8a6;">ramping-arrival-rate</code> поддерживает заданную интенсивность запусков итераций, пока хватает доступных виртуальных пользователей. Если свободных VU нет, запланированные итерации учитываются отдельно в метрике <code style="font-family: monospace; color: #14b8a6;">dropped_iterations</code>. Стандартная метрика <code style="font-family: monospace; color: #14b8a6;">http_req_duration</code> измеряет фактическую длительность HTTP-запроса, а не автоматически добавляет к ней время между плановым и реальным запуском итерации.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Поэтому при интерпретации p95 и p99 необходимо отдельно контролировать пропущенные итерации. Если требуется оценить полное ожидание относительно планового времени поступления, такую задержку нужно измерять отдельно — например, собственной метрикой, в которую включается разница между плановым и фактическим временем запуска. Нельзя считать, что открытый исполнитель автоматически исправляет coordinated omission во всех метриках.</p>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Ступенчатый профиль нагрузки на k6</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Ниже фрагмент сценария для k6 (инструмента нагрузочного тестирования со сценариями на JavaScript), который задаёт ступенчатый профиль в открытой модели.</p>
+<div style="margin: 22px 0; background: #080d10; border: 1px solid #34434a; border-radius: 4px; overflow: hidden;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 13px 17px; background: #111b20; border-bottom: 1px solid #34434a;"><span style="font-family: monospace; font-size: 12px; color: #14b8a6;">k6 / arrival-rate.js</span> <span style="font-family: monospace; font-size: 10px; color: #64748b;">JAVASCRIPT</span></div>
+<pre style="margin: 0; padding: 19px 16px; max-width: 100%; box-sizing: border-box; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font-family: Consolas,Monaco,monospace; font-size: 12px; line-height: 1.75; color: #cbd5e1; background: #080d10;"><code><span style="color: #c792ea;">import</span> http <span style="color: #c792ea;">from</span> <span style="color: #a5d6a7;">'k6/http'</span>;
+<span style="color: #c792ea;">import</span> { check } <span style="color: #c792ea;">from</span> <span style="color: #a5d6a7;">'k6'</span>;
+
+<span style="color: #c792ea;">export const</span> options = {
+  scenarios: {
+    steps: {
+      executor: <span style="color: #a5d6a7;">'ramping-arrival-rate'</span>,
+      startRate: <span style="color: #f0ab6b;">200</span>,            <span style="color: #64748b;">// заявок в минуту</span>
+      timeUnit: <span style="color: #a5d6a7;">'1m'</span>,
+      preAllocatedVUs: <span style="color: #f0ab6b;">300</span>,
+      maxVUs: <span style="color: #f0ab6b;">1500</span>,
+      stages: [
+        { target: <span style="color: #f0ab6b;">200</span>, duration: <span style="color: #a5d6a7;">'10m'</span> },
+        { target: <span style="color: #f0ab6b;">300</span>, duration: <span style="color: #a5d6a7;">'1m'</span> }, { target: <span style="color: #f0ab6b;">300</span>, duration: <span style="color: #a5d6a7;">'10m'</span> },
+        { target: <span style="color: #f0ab6b;">400</span>, duration: <span style="color: #a5d6a7;">'1m'</span> }, { target: <span style="color: #f0ab6b;">400</span>, duration: <span style="color: #a5d6a7;">'10m'</span> },
+        { target: <span style="color: #f0ab6b;">500</span>, duration: <span style="color: #a5d6a7;">'1m'</span> }, { target: <span style="color: #f0ab6b;">500</span>, duration: <span style="color: #a5d6a7;">'10m'</span> },
+        { target: <span style="color: #f0ab6b;">600</span>, duration: <span style="color: #a5d6a7;">'1m'</span> }, { target: <span style="color: #f0ab6b;">600</span>, duration: <span style="color: #a5d6a7;">'10m'</span> },
+      ],
+    },
+  },
+  thresholds: {
+    <span style="color: #a5d6a7;">'http_req_duration{op:save}'</span>: [<span style="color: #a5d6a7;">'p(95)&lt;300'</span>],
+    http_req_failed: [<span style="color: #a5d6a7;">'rate&lt;0.01'</span>],
+    checks: [<span style="color: #a5d6a7;">'rate&gt;0.99'</span>],
+    dropped_iterations: [<span style="color: #a5d6a7;">'count&lt;1'</span>],
+  },
+};
+
+<span style="color: #c792ea;">export default function</span> () {
+  <span style="color: #64748b;">// BASE и payload() определяются в опущенной части сценария.</span>
+  <span style="color: #64748b;">// payload() берёт параметры из файла обезличенных заявок.</span>
+  <span style="color: #c792ea;">const</span> res = http.post(<span style="color: #a5d6a7;">`${BASE}/api/drafts`</span>, JSON.stringify(payload()), {
+    headers: { <span style="color: #a5d6a7;">'Content-Type'</span>: <span style="color: #a5d6a7;">'application/json'</span> },
+    tags: { op: <span style="color: #a5d6a7;">'save'</span> },
+  });
+
+  check(res, {
+    <span style="color: #a5d6a7;">'статус 200'</span>: (r) =&gt; r.status === <span style="color: #f0ab6b;">200</span>,
+    <span style="color: #a5d6a7;">'в ответе есть id черновика'</span>: (r) =&gt; r.json(<span style="color: #a5d6a7;">'id'</span>) !== undefined,
+  });
+
+  <span style="color: #64748b;">// Остальные 11 запросов цепочки строятся по тому же принципу.</span>
+}</code></pre>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Единицей нагрузки здесь служит заявка целиком, то есть итерация сценария, а не отдельный HTTP-запрос. <code style="color: #14b8a6; font-family: monospace;">startRate: 200</code> означает 200 запусков итераций в минуту, а не 200 HTTP-запросов. Если одна итерация выполняет полную цепочку из 12 запросов, фактический поток при таком профиле составляет около 40 HTTP-запросов в секунду. Метрика <code style="color: #14b8a6; font-family: monospace;">dropped_iterations</code> показывает, сколько запланированных итераций не удалось запустить из-за нехватки свободных VU. Если порог требует нулевого количества пропусков, любой такой случай делает прогон непригодным для подтверждения заданного потока.</p>
+<p style="margin: 0; color: #d1d5db;">Проверки <code style="color: #14b8a6; font-family: monospace;">check</code> контролируют не только HTTP-статус, но и содержимое ответа. Это важно, потому что ответ с кодом 200 и сообщением об ошибке в теле — типовая причина ложного успеха. При этом сами проверки не заменяют пороги: их результат нужно учитывать через метрику <code style="color: #14b8a6; font-family: monospace;">checks</code>, как в примере.</p>
+<p style="margin: 20px 0 20px; padding: 0; color: #d1d5db;">При выборе инструмента (JMeter, Gatling, k6, Locust, Яндекс.Танк с генератором Pandora — все они могут разворачиваться на собственных серверах и использоваться в закрытом контуре) смотрят не на красоту отчётов, а на три свойства. Первое — держит ли он заданный поток независимо от ответов. Второе — как считает перцентили и какие именно задержки входят в метрики. Третье — сколько ресурсов сам тратит на единицу потока. Многие инструменты поддерживают оба подхода, но режим открытой модели требует отдельного выбора исполнителя или настройки.</p>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Стенд, данные, заглушки и сам генератор</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Результат достоверен настолько, насколько стенд похож на боевую систему там, где это влияет на производительность. Совпадать должны версии и конфигурация (размеры пулов, таймауты, лимиты, параметры СУБД и сборки мусора, то есть автоматического освобождения памяти в среде выполнения), топология (балансировщик, прокси, шифрование) и объём данных.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Данные важнее, чем кажется. На базе в 50 тысяч записей оптимизатор запросов выбирает другие планы выполнения, чем на базе в десятки миллионов, индекс целиком помещается в оперативную память, блокировки возникают реже. Тест на такой «лёгкой» копии подтверждает мощность, которой в бою нет. Равномерно сгенерированные данные тоже вредны: реальные распределения перекошены (несколько крупных контрагентов и множество мелких), и именно перекос создаёт «горячие» строки и неравномерность по разделам.</p>
+<div style="margin: 25px 0; padding: 20px; background: #0b1115; border: 1px solid #293940; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 16px;">DATA DISTRIBUTION / HOTSPOTS</div>
+<div style="display: flex; align-items: flex-end; gap: 5px; height: 116px; padding: 0 4px 8px; border-bottom: 1px solid #43515a;">
+<div style="height: 100%; flex: 5; background: #14b8a6; opacity: .85; border-radius: 2px 2px 0 0;"> </div>
+<div style="height: 58%; flex: 3; background: #287f75; border-radius: 2px 2px 0 0;"> </div>
+<div style="height: 34%; flex: 2; background: #287f75; border-radius: 2px 2px 0 0;"> </div>
+<div style="height: 19%; flex: 2; background: #287f75; border-radius: 2px 2px 0 0;"> </div>
+<div style="height: 12%; flex: 2; background: #287f75; border-radius: 2px 2px 0 0;"> </div>
+<div style="height: 8%; flex: 2; background: #287f75; border-radius: 2px 2px 0 0;"> </div>
+<div style="height: 5%; flex: 2; background: #287f75; border-radius: 2px 2px 0 0;"> </div>
+<div style="height: 3%; flex: 2; background: #287f75; border-radius: 2px 2px 0 0;"> </div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 11px; color: #94a3b8;">Крупные контрагентыМножество мелких</div>
+<div style="margin-top: 16px; padding: 12px 14px; background: #111b20; border-left: 3px solid #14b8a6; color: #cbd5e1; font-size: 13px; line-height: 1.6;">Схематичное представление перекошенного распределения: несколько значений встречаются значительно чаще остальных. Это не данные конкретной базы.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Заглушки внешних систем должны воспроизводить реальные задержки. Заглушка, отвечающая за 1 мс, скрывает проблему, которая в бою возникает, когда внешний сервис отвечает 800 мс. По закону Литтла при 100 запросах в секунду это 100 × 0,8 = 80 запросов, одновременно находящихся в ожидании ответа, против 0,1 при заглушке с задержкой 1 мс. Поэтому заглушка отдаёт ответы с реальным распределением задержек, включая медленный хвост и таймауты.</p>
+<div style="margin: 22px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 16px;">EXTERNAL DEPENDENCY / QUEUE SIZE</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px;">
+<div style="padding: 16px; background: #111b20; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-size: 11px; color: #94a3b8; margin-bottom: 8px;">Реальный сервис</div>
+<div style="font-size: 27px; font-weight: 750; color: #ffffff;">800 мс</div>
+<div style="font-size: 12px; color: #94a3b8; margin-top: 5px;">100 запросов/с × 0,8 с</div>
+<div style="font-size: 34px; font-weight: 750; color: #14b8a6; margin-top: 10px;">80</div>
+<div style="font-size: 11px; color: #94a3b8;">Одновременных ожиданий</div>
+</div>
+<div style="padding: 16px; background: #111b20; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-size: 11px; color: #94a3b8; margin-bottom: 8px;">Быстрая заглушка</div>
+<div style="font-size: 27px; font-weight: 750; color: #ffffff;">1 мс</div>
+<div style="font-size: 12px; color: #94a3b8; margin-top: 5px;">100 запросов/с × 0,001 с</div>
+<div style="font-size: 34px; font-weight: 750; color: #eab308; margin-top: 10px;">0,1</div>
+<div style="font-size: 11px; color: #94a3b8;">Одновременных ожиданий</div>
+</div>
+</div>
+<div style="margin-top: 15px; padding-top: 13px; border-top: 1px solid #293940; font-size: 12px; color: #94a3b8;">Разница в количестве одновременно ожидающих запросов — в 800 раз.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Генератор — тоже система под нагрузкой, и пока не доказано обратное, он считается возможным узким местом. Загрузка его процессора и канала остаётся заметно ниже предела, число соединений остаётся в допустимых границах. Показателен пример с портами. В Linux диапазон локальных портов по умолчанию во многих конфигурациях составляет 32768–60999, то есть около 28 тысяч портов. Конкретный диапазон нужно проверять в <code style="font-family: monospace; color: #14b8a6;">ip_local_port_range</code>: он может отличаться. При создании нового TCP-соединения к одному и тому же адресу и порту сервера закрытое соединение некоторое время остаётся в состоянии TIME_WAIT. В типичной конфигурации это около 60 секунд. Если каждый запрос открывает новое соединение, грубая оценка предела для одного исходящего IP и одного назначения составляет 28 000 / 60 ≈ 470 новых соединений в секунду. Это не универсальный предел числа соединений: доступность локального порта зависит от сочетания адресов и портов, а также от настроек TCP.</p>
+<div style="margin: 22px 0; padding: 19px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 14px;">TCP / EPHEMERAL PORT RANGE</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: #94a3b8; margin-bottom: 9px;">3276860999</div>
+<div style="height: 22px; background: #17242a; border: 1px solid #43515a; position: relative; overflow: hidden;">
+<div style="position: absolute; inset: 0; background: #14b8a6; opacity: .72;"> </div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+<div>
+<div style="font-size: 11px; color: #94a3b8;">Диапазон</div>
+<div style="font-size: 21px; color: #ffffff; font-weight: bold;">≈ 28 000 портов</div>
+</div>
+<div>
+<div style="font-size: 11px; color: #94a3b8;">Условный TIME_WAIT</div>
+<div style="font-size: 21px; color: #ffffff; font-weight: bold;">≈ 60 секунд</div>
+</div>
+<div>
+<div style="font-size: 11px; color: #94a3b8;">Грубая оценка</div>
+<div style="font-size: 21px; color: #14b8a6; font-weight: bold;">≈ 470/с</div>
+</div>
+</div>
+<div style="margin-top: 14px; font-size: 12px; line-height: 1.6; color: #94a3b8;">Оценка относится к одному исходящему IP и одному адресу назначения при указанных предположениях. Фактические ограничения зависят от TCP-конфигурации и сочетания адресов и портов.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Лечится проблема повторным использованием соединений (keep-alive), несколькими исходящими адресами и распределением генераторов по узлам. Настройки TCP проверяют до теста, а не после появления странных результатов. При этом <code style="font-family: monospace; color: #14b8a6;">tcp_fin_timeout</code> не является универсальной настройкой для сокращения TIME_WAIT: он относится к другому состоянию TCP-соединения.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Стенд чаще всего меньше боевой системы, и результат нельзя просто умножить на коэффициент. Общие ресурсы (база данных, блокировки, сетевые устройства) могут масштабироваться нелинейно. Закон Амдала (Amdahl's law) показывает, что доля работы, которую нельзя распараллелить, ограничивает выигрыш от добавления узлов. Но сам по себе он не описывает очереди и конкуренцию за общие ресурсы: их влияние нужно измерять отдельно. Остаётся проверять масштабирование на конфигурациях разного размера, например с одним и двумя узлами приложения, видеть форму зависимости и осторожно экстраполировать на ближайший шаг.</p>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Ступени, излом и что фиксируется на каждой</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Ступенчатый тест ищет три точки из первого раздела. Порядок такой: прогрев (кэши, пулы соединений), базовая ступень на обычном потоке, затем ступени с приростом 10–25% от расчётного пика, каждая с удержанием. Удержание нужно, чтобы система вышла на установившийся режим: заполнились кэши, прошло несколько циклов сборки мусора, сработали пулы и автомасштабирование. Для интерактивных систем на практике берут 5–15 минут на ступень, для систем с медленными процессами дольше. Условия остановки зависят от цели теста. При проверке выполнения SLO фиксируется первое нарушение целевого показателя: например, если p95 должен быть не выше 300 мс, превышение 300 мс означает, что целевой предел достигнут. При поиске насыщения нагрузку можно продолжать увеличивать после нарушения SLO, если это предусмотрено диагностическим сценарием и безопасно для стенда. В этом случае отдельно фиксируются предел по целям и точка насыщения — уровень нагрузки, после которого пропускная способность перестаёт расти или начинает снижаться, а задержки и ошибки существенно увеличиваются.</p>
+<div style="margin: 24px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 18px;">STEP LOAD / TEST SEQUENCE</div>
+<div style="display: flex; align-items: stretch; gap: 5px; height: 116px;">
+<div style="flex: 1; background: #183c36; border: 1px solid #28685e; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;">
+<div style="font-size: 11px; color: #d1fae5;">База</div>
+</div>
+<div style="flex: 1; background: #1a423b; border: 1px solid #28685e; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;">
+<div style="font-size: 11px; color: #d1fae5;">+10%</div>
+</div>
+<div style="flex: 1; background: #22544b; border: 1px solid #347c70; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;">
+<div style="font-size: 11px; color: #d1fae5;">+20%</div>
+</div>
+<div style="flex: 1; background: #3a4639; border: 1px solid #77734a; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;">
+<div style="font-size: 11px; color: #fef3c7;">Излом</div>
+</div>
+<div style="flex: 1; background: #492526; border: 1px solid #814444; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;">
+<div style="font-size: 11px; color: #fecaca;">Насыщение</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 11px; color: #94a3b8;">Рост предложенной нагрузкиУдержание на каждой ступени</div>
+<div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #293940; font-size: 12px; color: #94a3b8; line-height: 1.6;">Схема последовательности ступеней. Конкретный шаг и длительность определяются профилем и целью тестирования.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Форму кривой объясняет простая модель очереди. Для одного обслуживающего устройства со случайным приходом заявок (модель M/M/1) время ответа равно времени обслуживания, делённому на (1 − загрузка). При времени обслуживания 50 мс получается 100 мс при загрузке 50%, 250 мс при 80%, 500 мс при 90% и 1 с при 95%. Реальные системы сложнее, но вывод качественно верен: задержка растёт гиперболически, и последние проценты загрузки стоят дороже всех предыдущих. Поэтому пороги по ресурсам задаются с запасом, а система, которая «в порядке» на 85% загрузки, фактически стоит в шаге от излома.</p>
+<div style="margin: 24px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 16px;">M/M/1 / RESPONSE TIME</div>
+<div style="display: flex; flex-direction: column; gap: 13px;">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #cbd5e1; margin-bottom: 5px;">Загрузка 50%<strong style="color: #ffffff;">100 мс</strong></div>
+<div style="height: 9px; background: #1b292e; border-radius: 2px; overflow: hidden;">
+<div style="width: 10%; height: 100%; background: #14b8a6;"> </div>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #cbd5e1; margin-bottom: 5px;">Загрузка 80%<strong style="color: #ffffff;">250 мс</strong></div>
+<div style="height: 9px; background: #1b292e; border-radius: 2px; overflow: hidden;">
+<div style="width: 25%; height: 100%; background: #14b8a6;"> </div>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #cbd5e1; margin-bottom: 5px;">Загрузка 90%<strong style="color: #ffffff;">500 мс</strong></div>
+<div style="height: 9px; background: #1b292e; border-radius: 2px; overflow: hidden;">
+<div style="width: 50%; height: 100%; background: #eab308;"> </div>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #cbd5e1; margin-bottom: 5px;">Загрузка 95%<strong style="color: #ffffff;">1 с</strong></div>
+<div style="height: 9px; background: #1b292e; border-radius: 2px; overflow: hidden;">
+<div style="width: 100%; height: 100%; background: #ef7777;"> </div>
+</div>
+</div>
+</div>
+<div style="margin-top: 16px; padding-top: 13px; border-top: 1px solid #293940; color: #94a3b8; font-size: 12px; line-height: 1.6;">Модель иллюстрирует нелинейный рост времени ответа по мере приближения загрузки к 100%. Значения относятся к заданному времени обслуживания 50 мс.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Вернёмся к площадке приёма заявок. Пусть работает один экземпляр приложения с пулом из 20 соединений к СУБД, операция делает в среднем три запроса к базе, а цель — p95 не более 300 мс при ошибках ниже 1%. Расчётный пик — около 50 запросов в секунду. Результаты ступеней:</p>
+<div style="margin: 22px 0; display: flex; flex-direction: column; gap: 9px;">
+<div style="padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;"><strong style="font-size: 16px; color: #ffffff;">40 запросов в секунду</strong> <span style="font-family: monospace; font-size: 11px; color: #14b8a6;">В пределах цели</span></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">p95 — 120 мс, ошибок нет, успешно обрабатывается 40 запросов в секунду, CPU приложения — 28%, занято пять соединений из двадцати.</p>
+</div>
+<div style="padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;"><strong style="font-size: 16px; color: #ffffff;">60 запросов в секунду</strong> <span style="font-family: monospace; font-size: 11px; color: #14b8a6;">В пределах цели</span></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">p95 — 125 мс, ошибок нет, успешно обрабатывается 60 запросов в секунду, CPU — 38%, занято семь соединений.</p>
+</div>
+<div style="padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;"><strong style="font-size: 16px; color: #ffffff;">80 запросов в секунду</strong> <span style="font-family: monospace; font-size: 11px; color: #14b8a6;">Последняя ступень в пределах цели</span></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">p95 — 150 мс, доля ошибок — 0,1%, успешно обрабатывается 80 запросов в секунду, CPU — 49%, занято одиннадцать соединений.</p>
+</div>
+<div style="padding: 15px 17px; background: #101a1f; border: 1px solid #594d2d; border-left: 3px solid #eab308; border-radius: 3px;">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;"><strong style="font-size: 16px; color: #ffffff;">100 запросов в секунду</strong> <span style="font-family: monospace; font-size: 11px; color: #eab308;">Нарушение SLO</span></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">p95 — 410 мс, доля ошибок — 0,3%, успешно обрабатывается 100 запросов в секунду, CPU — 58%, занято восемнадцать соединений.</p>
+</div>
+<div style="padding: 15px 17px; background: #211719; border: 1px solid #693b3b; border-left: 3px solid #ef7777; border-radius: 3px;">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;"><strong style="font-size: 16px; color: #ffffff;">120 запросов в секунду</strong> <span style="font-family: monospace; font-size: 11px; color: #ef7777;">Насыщение</span></div>
+<p style="margin: 0; color: #e5caca; font-size: 14px; line-height: 1.65;">p95 — 2600 мс, доля ошибок — 14%, успешно обрабатывается 103 запроса в секунду, CPU — 61%, заняты все двадцать соединений.</p>
+</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Подтверждённый предел по целям на проверенных ступенях — 80 запросов в секунду: это последняя проверенная ступень, которая уложилась в заданные показатели. Излом лежит между 80 и 100: p95 вырос почти втрое. Точка насыщения — около 103 успешных запросов в секунду, при предложенных 120 больше обработать не удалось. Отказа в строгом смысле нет: 14% ошибок составляют таймауты ожидания соединения, процессы живы.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Загрузка процессора нигде не превышает 61%, и при наблюдении только за ней система выглядит здоровой. Узкое место показывает пул: заняты все 20 соединений. Его ёмкость оценивается по закону Литтла: 20 / (3 запроса × 0,065 с) ≈ 103 запроса в секунду, что совпадает с наблюдением. Среднее время запроса к СУБД, по её собственной статистике, выросло с 40 до 65 мс, то есть база уже не успевает за потоком.</p>
+<div style="margin: 24px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 17px;">BOTTLENECK / CONNECTION POOL</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;"><span style="font-size: 13px; color: #cbd5e1;">Использование пула СУБД</span> <strong style="font-size: 17px; color: #ef7777;">20 / 20</strong></div>
+<div style="display: flex; gap: 4px; height: 20px;">
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+<div style="flex: 1; background: #ef7777; border-radius: 2px;"> </div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: 12px; margin-top: 19px;">
+<div>
+<div style="font-size: 11px; color: #94a3b8;">CPU приложения</div>
+<div style="font-size: 23px; font-weight: 750; color: #ffffff;">61%</div>
+</div>
+<div>
+<div style="font-size: 11px; color: #94a3b8;">Время запроса к СУБД</div>
+<div style="font-size: 23px; font-weight: 750; color: #eab308;">65 мс</div>
+</div>
+<div>
+<div style="font-size: 11px; color: #94a3b8;">Успешный поток</div>
+<div style="font-size: 23px; font-weight: 750; color: #ffffff;">103/с</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; color: #d1d5db;">Следующие шаги определяются данными СУБД. Увеличение пула сдвинет потолок, только если у базы есть запас по процессору и дискам, иначе время запросов вырастет ещё больше. Сокращение числа запросов на операцию с трёх до двух поднимает потолок в полтора раза: 20 / (2 × 0,065) ≈ 154 запроса в секунду. Ускорение самого запроса (индекс, другой план) действует так же. Изменение вносится по одному параметру за раз, и после каждого делается повторный прогон, иначе неясно, что именно сработало.</p>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Где искать узкое место: слои и признаки</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Практичный порядок состоит в том, чтобы для каждого ресурса на каждом слое смотреть три вещи: загрузку, насыщение (очередь или ожидание) и ошибки. Насыщение показывает проблему раньше загрузки: в примере выше процессор занят на 61%, а очередь за соединением уже есть.</p>
+<div style="display: flex; flex-direction: column; gap: 9px; margin: 22px 0;">
+<div style="padding: 16px 18px; background: #101a1f; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6;">01</span> <strong style="font-size: 16px; color: #ffffff;">Приложение</strong></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.7;">Пулы потоков и соединений, паузы сборки мусора, блокировки на общих структурах, ожидание внешних вызовов. Признак: время растёт, а процессор не загружен.</p>
+</div>
+<div style="padding: 16px 18px; background: #101a1f; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6;">02</span> <strong style="font-size: 16px; color: #ffffff;">СУБД</strong></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.7;">Время запросов по её статистике, ожидание блокировок, доля чтений с диска, исчерпание лимита соединений. Отдельный случай — «горячая» строка: общий счётчик или последовательность номеров документов, через которую проходят все записи, превращает параллельную работу в очередь.</p>
+</div>
+<div style="padding: 16px 18px; background: #101a1f; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6;">03</span> <strong style="font-size: 16px; color: #ffffff;">Сеть и промежуточные узлы</strong></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.7;">Пропускная способность, повторные передачи пакетов, лимиты балансировщика, согласование шифрованной сессии (TLS) на каждом новом соединении, таблица отслеживания соединений на межсетевом экране: переполненная, она начинает отбрасывать новые соединения.</p>
+</div>
+<div style="padding: 16px 18px; background: #101a1f; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6;">04</span> <strong style="font-size: 16px; color: #ffffff;">Платформа</strong></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.7;">Ограничение процессорного времени у контейнеров (троттлинг: квота выдаётся порциями, и при её исчерпании процессы приостанавливаются, хотя средняя загрузка выглядит скромной), конкуренция виртуальных машин за ресурсы хоста, задержка дисков, своп.</p>
+</div>
+<div style="padding: 16px 18px; background: #101a1f; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6;">05</span> <strong style="font-size: 16px; color: #ffffff;">Генератор</strong></div>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.7;">Описан выше и проверяется первым при странных результатах.</p>
+</div>
+</div>
+<div style="margin: 24px 0; padding: 19px 21px; background: #111b20; border: 1px solid #34434a; border-left: 3px solid #14b8a6; border-radius: 3px;">
+<p style="margin: 0; color: #e5e7eb; font-size: 15px; line-height: 1.75;">Самая частая картина — не одно узкое место, а цепочка: устранение первого открывает второе. Это нормально. Тест повторяют, пока очередное ограничение не окажется выше расчётного пика с нужным запасом.</p>
+</div>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Длительность, всплеск и возврат к норме</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Ступенчатый тест отвечает на вопрос «где предел», но не на вопросы, связанные со временем.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Длительный прогон (soak) выявляет накопление: рост занятой памяти, числа дескрипторов файлов и соединений, объёма временных файлов, размеров таблиц и журналов. Утечка при нормальном потоке видна как тренд, а не как падение. Положим, занятая куча растёт на 120 МБ в час, а запас до лимита составляет 2 ГБ. Четырёхчасовой прогон покажет прирост 480 МБ и закончится без ошибок, хотя процесс упадёт через 2048 / 120 ≈ 17 часов. Поэтому в отчёт идёт не «прогон прошёл», а скорость роста и оценка срока до исчерпания.</p>
+<div style="margin: 24px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 17px;">SOAK TEST / MEMORY ACCUMULATION</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); gap: 10px;">
+<div style="padding: 15px; background: #111b20; border: 1px solid #34434a;">
+<div style="font-size: 11px; color: #94a3b8;">Рост занятой памяти</div>
+<div style="font-size: 25px; font-weight: 750; color: #ffffff; margin-top: 5px;">120 МБ</div>
+<div style="font-size: 11px; color: #94a3b8;">в час</div>
+</div>
+<div style="padding: 15px; background: #111b20; border: 1px solid #34434a;">
+<div style="font-size: 11px; color: #94a3b8;">Запас до лимита</div>
+<div style="font-size: 25px; font-weight: 750; color: #ffffff; margin-top: 5px;">2 ГБ</div>
+<div style="font-size: 11px; color: #94a3b8;">2048 МБ</div>
+</div>
+<div style="padding: 15px; background: #111b20; border: 1px solid #34434a;">
+<div style="font-size: 11px; color: #94a3b8;">Оценка до исчерпания</div>
+<div style="font-size: 25px; font-weight: 750; color: #eab308; margin-top: 5px;">≈ 17 ч</div>
+<div style="font-size: 11px; color: #94a3b8;">при неизменном темпе роста</div>
+</div>
+</div>
+<div style="margin-top: 19px; font-size: 12px; color: #94a3b8; margin-bottom: 8px;">Прирост занятой памяти за четыре часа</div>
+<div style="display: flex; align-items: center; gap: 10px;">
+<div style="height: 13px; flex: 1; background: #1b292e; border-radius: 2px; overflow: hidden;">
+<div style="height: 100%; width: 23.4%; background: #14b8a6;"> </div>
+</div>
+<strong style="font-size: 13px; color: #ffffff; white-space: nowrap;">480 МБ</strong></div>
+<div style="margin-top: 12px; font-size: 12px; line-height: 1.6; color: #94a3b8;">Четырёхчасовой прогон выявляет только часть накопления. Отсутствие ошибки во время теста не означает, что ресурс не будет исчерпан позднее.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Всплеск проверяет другое: как система переживает скачок потока за секунды. Холодные кэши, ещё не созданные соединения, запаздывающее автомасштабирование проявляются только на крутом фронте и не видны на плавном подъёме.</p>
+<div style="margin: 24px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 15px;">SPIKE TEST / SUDDEN LOAD INCREASE</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 860 290" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="График резкого всплеска нагрузки и последующего снижения"> <defs> <marker id="spikeArrow" markerwidth="8" markerheight="8" refx="7" refy="4" orient="auto"> <path d="M0 0 L8 4 L0 8" fill="none" stroke="#14b8a6" stroke-width="1.2"></path> </marker> </defs> <g stroke="#293940" stroke-width="1"> <line x1="65" y1="45" x2="820" y2="45"></line> <line x1="65" y1="95" x2="820" y2="95"></line> <line x1="65" y1="145" x2="820" y2="145"></line> <line x1="65" y1="195" x2="820" y2="195"></line> <line x1="65" y1="245" x2="820" y2="245"></line> </g> <g fill="#84939b" font-family="Arial,sans-serif" font-size="11"> <text x="12" y="49">Высокая</text> <text x="12" y="199">Низкая</text> <text x="65" y="272">Время</text> <text x="820" y="272" text-anchor="end">→</text> </g> <path d="M65 205 L240 205 L260 65 L570 65 L590 205 L820 205" fill="none" stroke="#14b8a6" stroke-width="3" stroke-linejoin="round"></path> <path d="M65 205 L240 205 L260 65 L570 65 L590 205 L820 205 L820 245 L65 245 Z" fill="#14b8a6" opacity=".08"></path> <g stroke="#eab308" stroke-width="1.2" stroke-dasharray="5 5"> <line x1="250" y1="35" x2="250" y2="245"></line> <line x1="580" y1="35" x2="580" y2="245"></line> </g> <g fill="#eab308" font-family="Arial,sans-serif" font-size="11"> <text x="263" y="29">Резкий рост</text> <text x="592" y="29">Снижение потока</text> </g> <g fill="#cbd5e1" font-family="Arial,sans-serif" font-size="11"> <text x="410" y="52" text-anchor="middle">Пиковая нагрузка</text> <text x="150" y="190" text-anchor="middle">Обычный поток</text> <text x="700" y="190" text-anchor="middle">Возврат к норме</text> </g> </svg>
+<div style="font-size: 12px; color: #94a3b8; line-height: 1.6; margin-top: 8px;">Условная форма профиля: важен не только уровень пика, но и скорость нарастания нагрузки и поведение системы после его снятия.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Возврат к норме — самая недооценённая часть. После перегрузки поток снижают до обычного и смотрят, вернутся ли задержки. Возвращаются они не всегда: клиенты повторяют запросы по таймауту, и повторы поддерживают перегрузку без роста внешнего потока. Если при 100 запросах в секунду половина получает таймаут и каждый такой запрос отправляется ещё раз, поток становится 150 в секунду именно тогда, когда система не справляется и со ста. Состояние, в котором перегрузка поддерживает сама себя и не уходит после снятия причины, называют метастабильным. Защитные механизмы (таймауты с продуманными значениями, повторы с растущей паузой и случайным разбросом, ограничение потока, сброс избыточной нагрузки) составляют отдельную тему. В нагрузочном тесте они проверяются: срабатывают ли и как быстро возвращается норма.</p>
+<div style="margin: 24px 0; padding: 20px; background: #0b1115; border: 1px solid #693b3b; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #ef7777; letter-spacing: 1.2px; margin-bottom: 17px;">RETRY AMPLIFICATION / SELF-SUSTAINED OVERLOAD</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 12px;">
+<div style="padding: 15px; background: #111b20; border: 1px solid #34434a;">
+<div style="font-size: 11px; color: #94a3b8;">Внешний поток</div>
+<div style="font-size: 27px; font-weight: 750; color: #ffffff; margin-top: 5px;">100/с</div>
+</div>
+<div style="padding: 15px; background: #211719; border: 1px solid #693b3b;">
+<div style="font-size: 11px; color: #ef7777;">Таймауты</div>
+<div style="font-size: 27px; font-weight: 750; color: #ffffff; margin-top: 5px;">50%</div>
+</div>
+<div style="padding: 15px; background: #211719; border: 1px solid #693b3b;">
+<div style="font-size: 11px; color: #ef7777;">Поток с повторами</div>
+<div style="font-size: 27px; font-weight: 750; color: #ef7777; margin-top: 5px;">150/с</div>
+</div>
+</div>
+<div style="margin-top: 18px; padding: 14px 15px; background: #211719; border-left: 3px solid #ef7777;">
+<div style="font-size: 12px; color: #fca5a5; font-family: monospace; letter-spacing: 1px; margin-bottom: 6px;">FEEDBACK LOOP</div>
+<p style="margin: 0; color: #e5caca; font-size: 13px; line-height: 1.65;">Перегрузка вызывает таймауты → таймауты запускают повторы → повторы увеличивают входящий поток → перегрузка усиливается.</p>
+</div>
+</div>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Закрытый контур, персональные данные и миграции</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Работа в закрытом контуре исключает облачные генераторы нагрузки и сервисы, которые выгружают отчёты наружу. Инструменты разворачиваются локально, генераторы размещаются в той же сети, что и стенд, но на отдельных узлах. Это позволяет контролировать трафик и не передавать внутренние данные сторонним сервисам.</p>
+<div style="margin: 23px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 16px;">ISOLATED TEST ENVIRONMENT</div>
+<div style="display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 145px; padding: 15px; background: #111b20; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 10px; color: #94a3b8; margin-bottom: 9px;">LOAD GENERATORS</div>
+<div style="font-size: 15px; color: #ffffff; font-weight: bold;">Генераторы</div>
+<div style="font-size: 12px; color: #94a3b8; margin-top: 6px; line-height: 1.5;">Локальные узлы в отдельном сегменте</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; color: #14b8a6; font-size: 20px; padding: 0 3px;">→</div>
+<div style="flex: 1; min-width: 145px; padding: 15px; background: #111b20; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 10px; color: #94a3b8; margin-bottom: 9px;">NETWORK</div>
+<div style="font-size: 15px; color: #ffffff; font-weight: bold;">Внутренняя сеть</div>
+<div style="font-size: 12px; color: #94a3b8; margin-top: 6px; line-height: 1.5;">Контролируемый трафик и маршруты</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; color: #14b8a6; font-size: 20px; padding: 0 3px;">→</div>
+<div style="flex: 1; min-width: 145px; padding: 15px; background: #111b20; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 10px; color: #94a3b8; margin-bottom: 9px;">TEST ENVIRONMENT</div>
+<div style="font-size: 15px; color: #ffffff; font-weight: bold;">Стенд</div>
+<div style="font-size: 12px; color: #94a3b8; margin-top: 6px; line-height: 1.5;">Приложение, СУБД и зависимости</div>
+</div>
+</div>
+<div style="margin-top: 15px; padding: 12px 14px; background: #111b20; border-left: 3px solid #14b8a6; color: #cbd5e1; font-size: 13px; line-height: 1.6;">Генераторы находятся в той же сети, что и стенд, но на отдельных узлах. Отчёты и внутренние данные остаются внутри контролируемого контура.</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Остаётся вопрос данных. Копия боевой базы может содержать персональные данные, поэтому тестовый контур становится местом их обработки. К нему применяются требования 152-ФЗ о защите персональных данных. При этом требование локализации из части 5 статьи 18 относится к деятельности операторов при сборе персональных данных граждан РФ. Оно не означает, что любая последующая обработка любой тестовой копии автоматически подпадает под тот же запрет независимо от обстоятельств её получения и использования.</p>
+<div style="margin: 22px 0; padding: 19px 20px; background: #11191e; border: 1px solid #594d2d; border-left: 3px solid #eab308; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 11px; color: #eab308; letter-spacing: 1.1px; margin-bottom: 9px;">REGULATORY REQUIREMENTS</div>
+<p style="margin: 0; color: #e5e7eb; font-size: 14px; line-height: 1.75;">С 1 июля 2025 года действует редакция части 5 статьи 18 152-ФЗ, внесённая Федеральным законом № 23-ФЗ от 28.02.2025. При сборе персональных данных граждан РФ, в том числе через интернет, не допускаются запись, систематизация, накопление, хранение, уточнение и извлечение таких данных с использованием баз данных за пределами России. Закон предусматривает исключения, перечисленные в пунктах 2, 3, 4 и 8 части 1 статьи 6. Поэтому при подготовке тестового контура необходимо оценивать не только место размещения копии, но и характер операций, основание обработки и применимость конкретных требований закона.</p>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Копию обезличивают, а если это невозможно или нецелесообразно, генерируют синтетические данные с сохранением распределений: перекоса значений, числа различных записей, длины полей и частоты обращений. Простая генерация равномерных значений не воспроизводит реальное поведение базы. Обезличивание также не следует считать автоматическим снятием всех правовых требований: его достаточность и результат должны оцениваться с учётом применимых норм и внутренних политик организации.</p>
+<div style="margin: 22px 0; padding: 19px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 15px;">TEST DATA / PREPARATION</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 10px;">
+<div style="padding: 15px; background: #111b20; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 7px;">Обезличенная копия</div>
+<div style="font-size: 12px; color: #94a3b8; line-height: 1.6;">Исходная структура и распределения сохраняются, идентифицирующие данные обрабатываются отдельно.</div>
+</div>
+<div style="padding: 15px; background: #111b20; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 7px;">Синтетические данные</div>
+<div style="font-size: 12px; color: #94a3b8; line-height: 1.6;">Воспроизводятся перекос значений, число различных записей, длина полей и частота обращений.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Миграция с зарубежных платформ на отечественные превращает нагрузочный тест в приёмочный инструмент. Один и тот же профиль прогоняется на старой и новой платформах (СУБД, операционная система, виртуализация, прокси), результаты сравниваются по перцентилям и по ресурсам. Даже при совместимости по SQL и протоколам различаются планы выполнения запросов, поведение блокировок, настройки по умолчанию, накладные расходы шифрования и контроля доступа. Функциональный тест эти различия не видит, а на потоке они проявляются. Базовый замер на исходной платформе делается до начала миграции: позже сравнивать будет не с чем. Важно также воспроизводить одинаковые условия прогрева, объём данных и фоновые процессы, иначе различия между результатами нельзя будет однозначно связать с платформой.</p>
+<div style="margin: 24px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 16px;">PLATFORM MIGRATION / COMPARABLE TEST</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 12px;">
+<div style="padding: 16px; background: #111b20; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 10px; color: #94a3b8; margin-bottom: 9px;">SOURCE PLATFORM</div>
+<div style="font-size: 17px; color: #ffffff; font-weight: bold;">Исходная</div>
+<div style="margin-top: 12px; font-size: 12px; color: #94a3b8; line-height: 1.7;">Одинаковый профиль нагрузки<br>Объём данных<br>Условия прогрева<br>Фоновые процессы</div>
+</div>
+<div style="padding: 16px; background: #111b20; border: 1px solid #14b8a6; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 9px;">TARGET PLATFORM</div>
+<div style="font-size: 17px; color: #ffffff; font-weight: bold;">Новая</div>
+<div style="margin-top: 12px; font-size: 12px; color: #94a3b8; line-height: 1.7;">Тот же профиль нагрузки<br>Тот же объём данных<br>Те же условия прогрева<br>Те же фоновые процессы</div>
+</div>
+</div>
+<div style="margin-top: 13px; padding: 13px 15px; background: #111b20; border-top: 1px solid #34434a; color: #cbd5e1; font-size: 13px; line-height: 1.6;">Сравнение: перцентили, ошибки и потребление ресурсов. Различия условий теста не должны подменять различия платформ.</div>
+</div>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Порядок внедрения и что считается готовностью</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Здесь порядок действий важен, поэтому этапы нумеруются.</p>
+<div style="display: flex; flex-direction: column; gap: 9px; margin: 22px 0;">
+<div style="display: flex; gap: 15px; padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 19px; font-weight: bold; color: #14b8a6; min-width: 25px;">01</div>
+<div><strong style="display: block; color: #ffffff; font-size: 15px; margin-bottom: 5px;">Цели.</strong>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">Определяются критические операции, p95 и p99, допустимая доля ошибок, горизонт роста потока. Показатели согласуются с владельцем процесса.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 19px; font-weight: bold; color: #14b8a6; min-width: 25px;">02</div>
+<div><strong style="display: block; color: #ffffff; font-size: 15px; margin-bottom: 5px;">Профиль.</strong>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">По журналам и календарю бизнеса восстанавливаются состав операций, форма нагрузки во времени, данные и фоновые процессы.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 19px; font-weight: bold; color: #14b8a6; min-width: 25px;">03</div>
+<div><strong style="display: block; color: #ffffff; font-size: 15px; margin-bottom: 5px;">Стенд и данные.</strong>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">Подготавливаются конфигурация, объём данных, заглушки внешних систем и сетевое окружение. Подобие проверяется на малой нагрузке: одинаковые операции на стенде и в бою должны давать сопоставимые результаты с учётом различий в оборудовании.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 19px; font-weight: bold; color: #14b8a6; min-width: 25px;">04</div>
+<div><strong style="display: block; color: #ffffff; font-size: 15px; margin-bottom: 5px;">Сценарии.</strong>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">Отлаживается выполнение одной операции, проверяются параметризация, корректность данных и содержимое ответов. Затем воспроизводится полная пользовательская цепочка.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 19px; font-weight: bold; color: #14b8a6; min-width: 25px;">05</div>
+<div><strong style="display: block; color: #ffffff; font-size: 15px; margin-bottom: 5px;">Базовый прогон.</strong>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">Измерения повторяются несколько раз. По разбросу результатов определяют естественную вариативность стенда и порог, после которого изменение можно считать значимым.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 19px; font-weight: bold; color: #14b8a6; min-width: 25px;">06</div>
+<div><strong style="display: block; color: #ffffff; font-size: 15px; margin-bottom: 5px;">Поиск предела.</strong>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">Выполняются ступени с ростом нагрузки, фиксируются задержки, ошибки, пропускная способность и состояние ресурсов. Найденное ограничение анализируется, вносится изменение и проводится повторный прогон.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 19px; font-weight: bold; color: #14b8a6; min-width: 25px;">07</div>
+<div><strong style="display: block; color: #ffffff; font-size: 15px; margin-bottom: 5px;">Фиксация результата.</strong>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">Записываются предел по целям, точка насыщения, лимитирующий ресурс, профиль нагрузки, версия приложения и конфигурация стенда.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; padding: 15px 17px; background: #101a1f; border: 1px solid #34434a; border-radius: 3px;">
+<div style="font-family: monospace; font-size: 19px; font-weight: bold; color: #14b8a6; min-width: 25px;">08</div>
+<div><strong style="display: block; color: #ffffff; font-size: 15px; margin-bottom: 5px;">Регрессия.</strong>
+<p style="margin: 0; color: #cbd5e1; font-size: 14px; line-height: 1.65;">В цикл выпуска версий включается сокращённый тест критических операций с допуском отклонений, выбранным по результатам базовых прогонов.</p>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Готовность проверяется по нескольким признакам: повторные прогоны одной ступени дают сопоставимые перцентили, генератор выдерживает расписание, пропущенные итерации отсутствуют или объяснены, метрики всех слоёв собираются в едином временном масштабе. Сопоставимость измерений важна не меньше их абсолютных значений: если результаты двух одинаковых прогонов сильно отличаются, сравнивать версии системы по ним нельзя.</p>
+<div style="margin: 23px 0; padding: 19px 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 15px;">READINESS / VALIDATION CRITERIA</div>
+<div style="display: flex; flex-direction: column; gap: 11px;">
+<div style="display: flex; gap: 10px; align-items: flex-start;"><span style="color: #14b8a6; font-size: 16px; line-height: 1;">■</span> <span style="font-size: 13px; line-height: 1.6; color: #d1d5db;">Повторные прогоны одной ступени дают сопоставимые перцентили.</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start;"><span style="color: #14b8a6; font-size: 16px; line-height: 1;">■</span> <span style="font-size: 13px; line-height: 1.6; color: #d1d5db;">Генератор выдерживает расписание.</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start;"><span style="color: #14b8a6; font-size: 16px; line-height: 1;">■</span> <span style="font-size: 13px; line-height: 1.6; color: #d1d5db;">Пропущенные итерации отсутствуют или объяснены.</span></div>
+<div style="display: flex; gap: 10px; align-items: flex-start;"><span style="color: #14b8a6; font-size: 16px; line-height: 1;">■</span> <span style="font-size: 13px; line-height: 1.6; color: #d1d5db;">Метрики всех слоёв собираются в едином временном масштабе.</span></div>
+</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Самый сильный признак достоверности — стенд воспроизводит событие, которое уже случалось в бою. Например, замедление в конце прошлого периода, рост очереди при регламентной выгрузке или исчерпание пула соединений. Это убедительнее любого теоретического обоснования подобия, потому что подтверждает воспроизведение реального механизма деградации.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Стоимость складывается из стенда, подготовки данных, времени инженеров и сопровождения сценариев. Стенд того же класса, что и боевая система, большую часть времени может простаивать, поэтому при подходящей архитектуре его поднимают по требованию. Сценарий, который не обновлялся вместе с приложением, через несколько релизов проверяет уже другую систему. У инструментов с открытым исходным кодом нет лицензионных платежей, но их эксплуатация, инфраструктура и доработка не бесплатны.</p>
+<p style="margin: 0; color: #d1d5db;">Условная оценка порядка величины: для первой системы средней сложности подготовка профиля, данных и стенда занимает недели работы одного-двух инженеров. Значительная часть усилий уходит на данные, воспроизведение окружения и диагностику, а не на написание скриптов. Сопровождение требует постоянного участия, пусть и не полной ставки. Денежный эффект заранее посчитать сложно: польза измеряется в том числе инцидентами, которых не случилось. Приписывать предотвращённому инциденту конкретную сумму без обоснованной модели потерь означает выдумывать точность.</p>
+</section>
+<section style="margin: 0 0 48px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 22px;">
+<div style="width: 4px; height: 28px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="font-size: 24px; line-height: 1.3; color: #ffffff; margin: 0; font-weight: bold;">Запас считается во времени, а не в процентах</h2>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Итог теста — не «система выдерживает N», а три факта: предел по целям, лимитирующий ресурс и запас относительно расчётного пика. В примере с площадкой предел по целям равен 80 запросам в секунду, расчётный пик — 50,4. Коэффициент запаса составляет:</p>
+<div style="margin: 22px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; text-align: center; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #94a3b8; letter-spacing: 1.2px; margin-bottom: 12px;">CAPACITY BUFFER</div>
+<div style="font-size: clamp(23px,5vw,34px); font-weight: 750; color: #ffffff; letter-spacing: .3px;">80 / 50,4 ≈ 1,587</div>
+<div style="height: 1px; background: #34434a; margin: 15px 0;"> </div>
+<div style="font-size: 12px; color: #94a3b8;">Предел по целям / расчётный пиковый поток</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">То есть система выдерживает примерно в 1,59 раза больше расчётного пика, если сохраняются проверенный профиль нагрузки и конфигурация.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Нужная величина запаса определяется не осторожностью, а временем, за которое систему можно расширить. Если мощность добавляется за часы (виртуализация с резервом, готовый пул узлов), необходимый запас может быть сравнительно небольшим. Коэффициент 1,3–1,5 иногда оказывается достаточным, но только если скорость роста нагрузки невысока, прогноз надёжен, расширение действительно доступно в заявленный срок и отказ одного узла не приводит к нарушению целей.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Если расширение упирается в закупку и поставку оборудования, а срок измеряется кварталами, запас должен покрывать рост потока за весь этот период. Для закрытых контуров и платформ отечественного производства это может быть существенным ограничением, хотя фактические сроки поставки необходимо брать из конкретного проекта.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Допустим, поток растёт на 5% в месяц, а расширение занимает девять месяцев. Тогда необходимый коэффициент покрытия роста составит:</p>
+<div style="margin: 22px 0; padding: 20px; background: #0b1115; border: 1px solid #34434a; border-radius: 4px; text-align: center; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #94a3b8; letter-spacing: 1.2px; margin-bottom: 12px;">GROWTH OVER NINE MONTHS</div>
+<div style="font-size: clamp(23px,5vw,34px); font-weight: 750; color: #ffffff;">1,05⁹ ≈ 1,551</div>
+<div style="margin-top: 10px; font-size: 12px; color: #94a3b8;">Рост нагрузки на 5% ежемесячно в течение девяти месяцев</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Исходный запас равен примерно 1,587, а прогнозируемая потребность через девять месяцев — 1,551 от текущего пика. Остаток относительно этой будущей потребности составляет:</p>
+<div style="margin: 22px 0; padding: 20px; background: #0b1115; border: 1px solid #594d2d; border-radius: 4px; text-align: center; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #eab308; letter-spacing: 1.2px; margin-bottom: 12px;">REMAINING CAPACITY BUFFER</div>
+<div style="font-size: clamp(23px,5vw,32px); font-weight: 750; color: #ffffff;">(1,587 / 1,551) − 1 ≈ 2,3%</div>
+<div style="height: 1px; background: #3e3a2b; margin: 15px 0;"> </div>
+<div style="font-size: 12px; color: #d1d5db;">Остаток относительно будущей потребности</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Иными словами, после покрытия прогнозируемого роста остаётся около 2,3% дополнительной мощности относительно будущей потребности. Если сравнивать разницу коэффициентов с исходной расчётной потребностью, остаток составляет около 3,6%. Это разные базы сравнения, поэтому смешивать эти проценты нельзя. Запас почти полностью расходуется, причём ошибка самого профиля нагрузки ещё не учтена.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">При сроке расширения в один месяц тот же рост требует коэффициента около 1,05.</p>
+<p style="margin: 0 0 20px; color: #d1d5db;">Отсюда получается минимальное правило: если рост нагрузки и срок расширения считаются предсказуемыми, система обеспечена по производительности, когда отношение предела по целям к расчётному пику не меньше:</p>
+<div style="margin: 22px 0; padding: 22px 18px; background: #0b1115; border: 1px solid #14b8a6; border-radius: 4px; box-sizing: border-box; text-align: center;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.2px; margin-bottom: 17px;">CAPACITY REQUIREMENT</div>
+<div style="font-size: clamp(18px,4vw,27px); font-weight: bold; color: #ffffff; line-height: 1.8;"><span style="display: inline-block; vertical-align: middle; margin: 0 5px;"> <span style="display: block; padding: 0 10px 5px; border-bottom: 1px solid #94a3b8;">C<sub>SLO</sub></span> <span style="display: block; padding: 5px 10px 0;">λ<sub>peak</sub></span> </span> <span style="vertical-align: middle; margin: 0 8px; color: #14b8a6;">≥</span> <span style="vertical-align: middle;">(1 + g)<sup>T</sup></span></div>
+<div style="margin-top: 18px; padding-top: 15px; border-top: 1px solid #293940; text-align: left; display: flex; flex-direction: column; gap: 9px;">
+<div style="font-size: 13px; color: #cbd5e1;"><span style="font-family: monospace; color: #14b8a6;">C<sub>SLO</sub></span> — предел по целям сервиса;</div>
+<div style="font-size: 13px; color: #cbd5e1;"><span style="font-family: monospace; color: #14b8a6;">λ<sub>peak</sub></span> — расчётный пиковый поток;</div>
+<div style="font-size: 13px; color: #cbd5e1;"><span style="font-family: monospace; color: #14b8a6;">g</span> — месячный темп роста нагрузки в долях единицы;</div>
+<div style="font-size: 13px; color: #cbd5e1;"><span style="font-family: monospace; color: #14b8a6;">T</span> — срок расширения в месяцах.</div>
+</div>
+</div>
+<p style="margin: 0 0 20px; color: #d1d5db;">Это нижняя граница при условии, что прогноз роста точен и система сохраняет работоспособность до завершения расширения. В реальном проекте к ней добавляют резерв на ошибку прогноза, кратковременные всплески, отказ узла и время обнаружения необходимости масштабирования. Если расширение выполняется не мгновенно, учитывается и нагрузка, которую система должна выдерживать в течение всего процесса.</p>
+<p style="margin: 0; color: #d1d5db;">Нагрузочный тест поставляет только числитель этой дроби — предел, при котором система ещё выполняет цели. Остальные величины нужно измерять отдельно: скорость роста потока, реальное время добавления мощности и неопределённость прогноза. Поэтому запас производительности — не постоянный процент от текущей нагрузки, а результат сопоставления измеренной пропускной способности с тем, как быстро меняется спрос и как быстро организация способна на него ответить.</p>
+</section>
+</div>
+<p> </p>
+<!-- СЕКЦИЯ: ПЕРЕЛИНКОВКА / СВЯЗАННЫЕ МАТЕРИАЛЫ ЭКСПЕРТИЗЫ -->
+<div style="max-width: 1100px; margin: 60px auto 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">НАВИГАЦИЯ // SUGGESTED_READING</div>
+<!-- Сетка ссылок (Честная ширина 1100px без сужения) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box;"><!-- КАРТОЧКА 1: Про протоколы оборудования -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ПРОИЗВОДСТВО ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Как данные со станка попадают в систему</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/kak-dannye-so-stanka-popadayut-v-sistemu/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 2: Граница между MES и ERP -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ПРОМЫШЛЕННОСТЬ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">OPC UA и MQTT: как оборудование общается с системами</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/opc-ua-i-mqtt-kak-oborudovanie-obshchaetsya-s-sistemami/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 3: Полная связка производства с IT -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ДАННЫЕ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Как собирать данные из разных источников</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/kak-sobirat-dannye-iz-raznyh-istochnikov/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+</div>
+</div>
+<!-- СЕКЦИЯ: УНИВЕРСАЛЬНАЯ НАВИГАЦИЯ ХАБА (ФИНАЛ СТРАНИЦЫ) -->
+<div style="max-width: 1100px; margin: 20px auto 80px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; width: 100%; box-sizing: border-box;"><!-- Левая колонка: Переход в каталог знаний -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ EXPERTISE JOURNAL ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Все инженерные материалы и экспертные статьи</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/ekspertiza/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">перейти к каталогу ──►</a></div>
+</div>
+<!-- Правая колонка: Переход в полный глоссарий -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ CORE GLOSSARY ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Полный алфавитный справочник ИТ-терминов</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/glossariy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">открыть справочник ──►</a></div>
+</div>
+</div>
+</div>            
+         </div>
+
+      </article>
+
+
+
+
+</main>
+<footer class="footer ">
+    <div class="wrapper">
+        
+            <div class="footer__copyright">
+                <p> </p>
+<p> </p>
+            </div>
+
+        
+            <button id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top">
+                <svg width="20" height="20">
+                    <use xlink:href="https://log-ai.ru/assets/svg/svg-map.svg#toparrow"/>
+                </svg>
+            </button>
+    </div>
+</footer>
+
+<script defer src="https://log-ai.ru/assets/js/scripts.min.js?v&#x3D;d0fc1030089a37f93a2d51bf6d07565c"></script>
+
+<script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script>
+
+    <script>        
+        var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }
+    </script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') !== 'monument') return;
+
+  const IMAGE_URL = 'https://log-ai.ru/media/files/Interstellar.jpeg';
+  const AUDIO_URL = 'https://log-ai.ru/media/files/interstellar.mp3';
+
+  // Защита от повторного запуска
+  if (document.getElementById('log-ai-monument')) return;
+
+  const monument = document.createElement('div');
+  monument.id = 'log-ai-monument';
+
+  const root = document.documentElement;
+  const body = document.body;
+
+  const previousRootOverflow = root.style.overflow;
+  const previousBodyOverflow = body.style.overflow;
+  const previousBodyPosition = body.style.position;
+  const previousBodyTop = body.style.top;
+  const previousBodyWidth = body.style.width;
+  const previousScrollX = window.scrollX;
+  const previousScrollY = window.scrollY;
+
+  root.style.overflow = 'hidden';
+  body.style.overflow = 'hidden';
+  body.style.position = 'fixed';
+  body.style.top = `-${previousScrollY}px`;
+  body.style.width = '100%';
+
+  monument.innerHTML = `
+    <div class="monument-universe"></div>
+    <canvas class="monument-stars"></canvas>
+    <div class="monument-shade"></div>
+
+    <div class="monument-frame">
+      <p class="monument-overline">ARCHIVUM · LOG-AI · MMXXVI</p>
+
+      <div class="monument-rule"></div>
+
+      <h1>PER ASPERA<br><span>AD ASTRA</span></h1>
+
+      <p class="monument-translation">
+        THROUGH HARDSHIP, TO THE STARS
+      </p>
+
+      <div class="monument-message">
+        <p>TO THOSE WHO BUILD BEYOND THE LIMITS OF THEIR TIME.</p>
+        <p>TO THOSE WHO CONTINUE WHEN THE OUTCOME IS UNKNOWN.</p>
+        <p>TO THOSE WHO WILL DISCOVER THIS LONG AFTER ITS CREATION.</p>
+      </div>
+
+      <p class="monument-declaration">
+        YOU WERE NOT THE FIRST TO LOOK AT THE STARS.<br>
+        BUT YOU MAY BE AMONG THOSE WHO REACH THEM.
+      </p>
+
+      <div class="monument-rule"></div>
+          
+      <p class="monument-translation">
+        A MARK LEFT IN THE MACHINE.
+      </p>   
+
+      <p class="monument-signature">
+        LOG·AI·ARCHITECTI·MMXXVI
+      </p>
+
+      <p class="monument-exit" id="monument-hint">
+        [ CLICK ANYWHERE TO RETURN ]
+      </p>
+    </div>
+  `;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #log-ai-monument {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: #03040a;
+      color: #e5dfd3;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      box-sizing: border-box;
+      cursor: pointer;
+      isolation: isolate;
+      opacity: 0;
+      animation: logai-monument-appear 1.8s ease forwards;
+    }
+
+    #log-ai-monument .monument-universe {
+      position: fixed;
+      inset: -3%;
+      z-index: -3;
+      background-image: url("https://log-ai.ru/media/files/Interstellar.jpeg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      animation: logai-cosmic-drift 35s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center,
+          rgba(0,0,0,.24) 0%,
+          rgba(0,0,0,.52) 65%,
+          rgba(0,0,0,.78) 100%),
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,.42),
+          rgba(0,0,0,.18) 45%,
+          rgba(0,0,0,.62)
+        );
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-frame {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 30px 0;
+      text-shadow: 0 2px 18px rgba(0,0,0,.9);
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-translation,
+    #log-ai-monument .monument-signature,
+    #log-ai-monument .monument-exit {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-signature {
+      color: #c0a16a;
+    }
+
+    #log-ai-monument .monument-rule {
+      height: 1px;
+      width: 160px;
+      max-width: 60%;
+      margin: 30px auto;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #a68a55,
+        transparent
+      );
+      box-shadow: 0 0 12px rgba(190,155,90,.2);
+    }
+
+    #log-ai-monument h1 {
+      margin: 35px 0 18px;
+      font-size: clamp(30px, 7vw, 58px);
+      line-height: 1.5;
+      letter-spacing: .16em;
+      font-weight: 400;
+      color: #f4f0e8;
+    }
+
+    #log-ai-monument h1 span {
+      color: #d2b77e;
+    }
+
+    #log-ai-monument .monument-translation {
+      color: #c0b8aa;
+    }
+
+    #log-ai-monument .monument-message {
+      margin: 55px auto 38px;
+      max-width: 490px;
+      color: #e0d9cd;
+      font-size: 13px;
+      line-height: 2.2;
+      letter-spacing: .035em;
+    }
+
+    #log-ai-monument .monument-message p {
+      margin: 0 0 12px;
+    }
+
+    #log-ai-monument .monument-declaration {
+      color: #e0c48a;
+      font-size: 12px;
+      line-height: 2.3;
+      letter-spacing: .08em;
+    }
+
+    #log-ai-monument .monument-exit {
+      margin-top: 36px;
+      color: #c0b8aa;
+      font-size: 9px;
+      letter-spacing: .18em;
+    }
+
+    @keyframes logai-monument-appear {
+      to { opacity: 1; }
+    }
+
+    @keyframes logai-cosmic-drift {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.13); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #log-ai-monument,
+      #log-ai-monument .monument-universe {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+  document.body.appendChild(monument);
+
+  // Тонкие, редкие звёзды
+  const canvas = monument.querySelector('.monument-stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let frameId = null;
+  let closed = false;
+
+  function resizeStars() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      length: 8 + Math.random() * 25,
+      speed: 0.25 + Math.random() * 0.75,
+      alpha: 0.15 + Math.random() * 0.5,
+      delay: Math.random() * 500
+    }));
+  }
+
+  function drawStars() {
+    if (closed) return;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (const star of stars) {
+      star.delay -= 1;
+
+      if (star.delay <= 0) {
+        star.y += star.speed;
+        star.x -= star.speed * 0.35;
+
+        ctx.beginPath();
+        ctx.moveTo(star.x, star.y);
+        ctx.lineTo(star.x - star.length * 0.35,
+                   star.y - star.length);
+
+        ctx.strokeStyle = `rgba(210,220,255,${star.alpha})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        if (star.y > h + 30 || star.x < -30) {
+          star.x = Math.random() * w + 30;
+          star.y = -Math.random() * h * 0.4;
+          star.delay = 30 + Math.random() * 180;
+        }
+      }
+    }
+
+    frameId = requestAnimationFrame(drawStars);
+  }
+
+  resizeStars();
+  drawStars();
+
+  window.addEventListener('resize', resizeStars);
+
+  // Музыка
+  const audio = document.createElement('audio');
+  audio.id = 'monument-audio';
+  audio.src = AUDIO_URL;
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = 0.35;
+  document.body.appendChild(audio);
+
+  let playing = false;
+  let starting = false;
+
+  const hint = document.getElementById('monument-hint');
+
+  function startMusic() {
+    if (closed || starting || playing) return;
+
+    starting = true;
+
+    audio.play().then(() => {
+      starting = false;
+
+      if (closed) {
+        audio.pause();
+        return;
+      }
+
+      playing = true;
+      hint.textContent = '[ CLICK ANYWHERE TO RETURN ]';
+    }).catch((error) => {
+      starting = false;
+
+      if (closed) return;
+
+      if (error.name === 'NotAllowedError') {
+        hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+        return;
+      }
+
+      console.warn('LOG-AI audio:', error.name, error.message);
+      hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+    });
+  }
+
+  function closeMonument() {
+    if (closed) return;
+    closed = true;
+
+    cancelAnimationFrame(frameId);
+    window.removeEventListener('resize', resizeStars);
+    window.removeEventListener('keydown', onKeyDown);
+
+    audio.pause();
+    audio.remove();
+    monument.remove();
+    style.remove();
+
+    root.style.overflow = previousRootOverflow;
+    body.style.overflow = previousBodyOverflow;
+    body.style.position = previousBodyPosition;
+    body.style.top = previousBodyTop;
+    body.style.width = previousBodyWidth;
+
+    window.scrollTo(previousScrollX, previousScrollY);
+
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('mode');
+
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+    );
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape') closeMonument();
+  }
+
+  monument.addEventListener('click', () => {
+    if (closed) return;
+
+    if (playing) {
+      closeMonument();
+    } else {
+      startMusic();
+    }
+  });
+
+  window.addEventListener('keydown', onKeyDown);
+
+  // Первая попытка автоматического запуска
+  startMusic();
+})();
+</script>
+
+
+
+<script>
+(function () {
+    // ВНИМАНИЕ!!!!!!!!!!!!!!!!!!!!Плавный инерционный скролл только для мыши/тачпада
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let animationFrame = null;
+
+    // ===== НАСТРОЙКИ =====
+    const SPEED = 0.70;       // 0.4 = медленнее, 0.65 = средне, 1.0 = быстрее
+    const SMOOTHNESS = 0.13;  // 0.08 = мягче, 0.12 = средне, 0.18 = быстрее
+    const MAX_STEP = 500;     // максимальный шаг одного движения колеса
+    // =====================
+
+    function animateScroll() {
+        currentY += (targetY - currentY) * SMOOTHNESS;
+
+        if (Math.abs(targetY - currentY) < 0.5) {
+            currentY = targetY;
+            window.scrollTo(0, currentY);
+            animationFrame = null;
+            return;
+        }
+
+        window.scrollTo(0, currentY);
+        animationFrame = requestAnimationFrame(animateScroll);
+    }
+
+    window.addEventListener('wheel', function (event) {
+
+    // Если глобус активирован кликом —
+    // колесо полностью отдаём Globe.gl для zoom.
+    const globe = event.target.closest('#globeViz');
+
+    if (globe && globe.dataset.interacting === 'true') {
+        return;
+    }
+
+    // Внутренний скролл AI-чата не трогаем
+    if (event.target.closest('#logai-window, #logai-msgs')) {
+        return;
+    }
+
+    event.preventDefault();
+
+        let delta = event.deltaY * SPEED;
+
+        // Ограничиваем слишком резкие движения
+        delta = Math.max(-MAX_STEP, Math.min(MAX_STEP, delta));
+
+        targetY += delta;
+
+        // Не даём уйти выше/ниже страницы
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = Math.max(0, Math.min(targetY, maxY));
+
+        if (!animationFrame) {
+            animationFrame = requestAnimationFrame(animateScroll);
+        }
+    }, { passive: false });
+
+    // Синхронизация, если страницу прокрутили другим способом
+    window.addEventListener('scroll', function () {
+        if (!animationFrame) {
+            targetY = window.scrollY;
+            currentY = window.scrollY;
+        }
+    }, { passive: true });
+
+})();
+</script>
+
+
+
+<!-- 🌐 НАШ ЛИЧНЫЙ КОНТРАСТНЫЙ ПОДВАЛ (ЗАЖАТ В 1100PX БЕЗ ТЕГА FOOTER) -->
+<div id="logai-footer-mobile" style="max-width: 1100px; width: 100%; margin: 0 auto; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box;">
+
+<!-- СЛОЙ 1: ПОЧТА И ОПИСАНИЕ -->
+<div style="margin: 0 auto 20px auto; padding-top: 40px; text-align: center; margin-bottom: 40px;">
+
+<a href="mailto:info@log-ai.ru" style="font-size: 24px; font-family: 'SF Mono', Monaco, monospace; color: #e5e7eb; text-decoration: none; font-weight: 500; transition: color 0.3s; letter-spacing: 0.3px;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#e5e7eb'">info@log-ai.ru</a>
+
+<p style="color: #aaaaaa; font-size: 15px; line-height: 1.6; max-width: 750px; margin: 15px auto 0 auto;">Пришлите описание задачи, техническое задание или ссылку на существующую систему. Мы оценим задачу и определим возможные варианты реализации.</p>
+
+</div>
+
+<!-- СЛОЙ 2: БЕЗОПАСНОСТЬ (PRIVATE CLOUD CONTOUR) -->
+<div style="max-width: 850px; margin: 0 auto 40px auto; text-align: center; background: #000000; padding: 0; box-sizing: border-box;">
+
+<p style="color: #aaaaaa; font-size: 14px; line-height: 1.6; margin: 0;"><span style="color: #4ade80; margin-right: 6px;">🔒</span> Данные и доступ к системам заказчика обрабатываются в соответствии с согласованными требованиями к безопасности и конфиденциальности. Условия доступа, хранения и обработки данных определяются архитектурой проекта и договором.</p>
+
+</div>
+
+<!-- СЛОЙ 3: ЮРИДИЧЕСКИЙ ДИСКЛЕЙМЕР -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; box-sizing: border-box; width: 100%; margin-bottom: 30px;">
+
+<p style="color: #666666; font-size: 12px; line-height: 1.6; margin: 0; width: 100%; text-align: justify;">Сайт носит исключительно информационный характер и не является публичной офертой в соответствии со статьёй 437 Гражданского кодекса РФ. Цены, состав и условия предоставления услуг уточняются при проектировании решения и фиксируются в договоре. Условия технического сопровождения и уровень сервиса могут дополнительно определяться отдельным соглашением (SLA).</p>
+</div>
+<!-- СЛОЙ 4: КОПИРАЙТ, РЕКВИЗИТЫ И ЗАКОННЫЕ ССЫЛКИ -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; width: 100%; box-sizing: border-box;">
+
+<div style="color: #666666; font-size: 12px; line-height: 1.5; text-align: left;">© 2026  Log-AI<br>Автоматизация бизнеса и ИИ-решения под ключ. Работаем по всей России и СНГ.<br>ИП Скопец Антон Викторович<br>ИНН 741709<span></span>260870 · ОГРНИП 326745600<span></span>204228<br>Все права защищены.</div>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-family: sans-serif;"><a href="/privacy-policy/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Политика конфиденциальности</a> <a href="/terms/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Пользовательское соглашение</a></div>
+</div>
+</div>
+   
+<style>
+@media screen and (max-width: 600px) {
+  #logai-footer-mobile {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>  
+    
+
+<style>
+    /* Анимации и точки */
+    @keyframes logai-bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } }
+    .logai-dots { display: flex !important; flex-direction: row !important; gap: 4px !important; align-items: center !important; height: 12px !important; }
+    .logai-dots span { display: inline-block; width: 5px; height: 5px; background: #aaa !important; border-radius: 50%; animation: logai-bounce 1.4s infinite ease-in-out; }
+    .logai-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .logai-dots span:nth-child(3) { animation-delay: 0.4s; }
+    
+    #logai-msgs::-webkit-scrollbar { width: 5px; }
+    #logai-msgs::-webkit-scrollbar-thumb { background: #666; border-radius: 10px; }
+    
+    /* Сообщения и текст */
+    #logai-msgs div { white-space: pre-wrap !important; word-wrap: break-word !important; padding: 12px 16px !important; margin-bottom: 5px !important; display: flex; flex-direction: column; justify-content: center; }
+    #logai-msgs div p { margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; }
+    #logai-msgs { gap: 12px !important; padding: 20px !important; }
+
+    /* Поле ввода и кнопка отправить */
+    #logai-input { flex: 1 !important; padding: 12px 18px !important; border-radius: 20px !important; background: #4a4e56 !important; border: 1px solid rgba(255,255,255,0.1) !important; outline: none !important; color: #fff !important; font-size: 15px !important; resize: none !important; max-height: 120px !important; line-height: 1.4 !important; }
+    #logai-send-btn { background-color: #007bff !important; border: none !important; width: 45px !important; height: 45px !important; border-radius: 50% !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; color: white !important; font-size: 24px !important; padding: 0 !important; flex-shrink: 0 !important; }
+
+    /* ГЛАВНЫЕ СТИЛИ (чтобы кнопка и окно не исчезали) */
+    #logai-btn {
+        position: fixed !important; bottom: 40px !important; right: 110px !important;
+        width: 65px !important; height: 65px !important; border-radius: 50% !important;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        cursor: pointer !important; z-index: 10000 !important; box-shadow: 0 10px 25px rgba(0,123,255,0.4);
+    }
+
+    #logai-window {
+        display: none; position: fixed !important; bottom: 115px !important; right: 110px !important;
+        width: 380px !important; height: 600px !important; background: #3b3e45 !important;
+        border-radius: 24px !important; flex-direction: column; overflow: hidden;
+        z-index: 10000 !important; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        border: 1px solid rgba(255,255,255,0.15) !important;
+    }
+
+        /* АДАПТИВ ДЛЯ МОБИЛОК: ЧАТ НА ВЕСЬ ЭКРАН */
+    @media screen and (max-width: 480px) {
+        #logai-window { 
+            right: 0 !important; 
+            left: 0 !important; 
+            bottom: 0 !important; 
+            width: 100% !important; 
+            height: 100% !important; /* Растягиваем окно на 100% экрана смартфона */
+            border-radius: 0 !important; /* Убираем скругления углов, чтобы чат сел монолитом */
+            z-index: 999999 !important; /* Перекрываем все кнопки в ноль */
+        }
+        
+        #logai-btn { 
+            bottom: 80px !important; /* Твоя родная высота кнопки, когда чат закрыт */
+            right: 22px !important;  /* Твой родной сдвиг кнопки */
+            z-index: 999998 !important; /* Когда чат открыт, кнопка останется под ним и не будет торчать */
+        }
+    }
+</style>
+
+<!-- УНУТРЕННИЙ ФИКС: ЗАСТАВЛЯЕМ PUBLII УВИДЕТЬ НАСТРОЙКИ НА ТЕЛЕФОНЕ -->
+<div id="logai-widget" style="position: fixed; bottom: var(--widget-bottom, 20px); right: var(--widget-right, 20px); z-index: 9999;">
+  
+    <div id="logai-btn" onclick="toggleLogAI()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <div id="logai-window">
+        <!-- ШАПКА ОКНА С РОБОТОМ -->
+        <div style="background: #2d3035; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <!-- ИКОНКА РОБОТА -->
+                <div style="width:35px; height:35px; background:#007bff; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(0,123,255,0.5);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8V4H8"></path>
+                        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                        <path d="M2 14h2"></path>
+                        <path d="M20 14h2"></path>
+                        <path d="M15 13v2"></path>
+                        <path d="M9 13v2"></path>
+                    </svg>
+                </div>
+                <span style="font-weight:600; color:#fff; font-size:16px; letter-spacing: 0.5px;">AI Ассистент</span>
+            </div>
+            <span onclick="toggleLogAI()" style="cursor:pointer; color:#fff; font-size:35px; line-height: 0.7; opacity: 0.7;">&times;</span>
+        </div>
+
+        <div id="logai-msgs" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; background:#3b3e45;"></div>
+
+        <!-- НИЖНЯЯ ПАНЕЛЬ С СЕТКОЙ И ДИСКЛЕЙМЕРОМ -->
+        <div style="padding:15px 15px 8px 15px; background:#2d3035; display:flex; flex-direction:column; border-top: 1px solid rgba(255,255,255,0.1);">
+            <!-- Строка ввода и кнопка -->
+            <div style="display:flex; gap:10px; align-items:flex-end; width:100%;">
+                <textarea id="logai-input" rows="1" placeholder="Напишите..." oninput="this.style.height='';this.style.height=this.scrollHeight+'px'"></textarea>
+                <button id="logai-send-btn" onclick="sendLogAI()">➤</button>
+            </div>
+            
+            <!-- Юридическая строка: бледная, мелкая, строго по центру -->
+            <div style="text-align:center; font-size:10px; color:#ffffff; opacity:0.3; margin-top:6px; font-family:sans-serif; pointer-events:none; user-select:none;">
+                ИИ может ошибаться
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    const API_URL = 'https://api2.log-ai.ru';
+    const MY_CLIENT_ID = 'client_arhitektor_2'; // МЕНЯТЬ ТУТ
+    const MY_BOT_PATH = 'arhitektor_2';  // МЕНЯТЬ ТУТ 
+    
+       let logSid;
+    try {
+        logSid = localStorage.getItem('logai_sid');
+        if (!logSid) {
+            logSid = 's_' + Math.random().toString(36).substr(2, 12);
+            localStorage.setItem('logai_sid', logSid);
+        }
+    } catch (e) {
+        // Если доступ к памяти закрыт (инкогнито), создаем временный ID
+        logSid = 'temp_' + Math.random().toString(36).substr(2, 12);
+    }
+
+    // Переименовали, чтобы избежать конфликтов
+    let chatIsWaiting = false;
+    let historyLoaded = false;
+    let activeMessageId = null;
+    let pollController = null;
+    let pollTimeoutId = null;
+
+
+       function toggleLogAI() {
+        const w = document.getElementById('logai-window');
+        const isOpen = (window.getComputedStyle(w).display === 'none');
+        
+        if (isOpen) {
+            w.style.display = 'flex';
+            if (!historyLoaded) {
+                loadChatHistory();
+            } 
+            // Если чат в режиме ожидания (точки), пинаем сервер сразу при открытии
+            else if (chatIsWaiting && activeMessageId) {
+                const dotsContainer = document.querySelector('.logai-dots')?.parentElement;
+                if (dotsContainer) {
+                    startPolling(activeMessageId, dotsContainer);
+                }
+            }
+        } else {
+            w.style.display = 'none';
+            // УБРАЛИ stopPolling(), чтобы ИИ докачивал ответ, даже когда окно закрыто
+        }
+    }
+
+
+    function updateInputState() {
+        const input = document.getElementById('logai-input');
+        const btn = document.getElementById('logai-send-btn');
+        if (input) {
+            input.disabled = chatIsWaiting;
+            input.style.opacity = chatIsWaiting ? '0.5' : '1';
+        }
+        if (btn) btn.style.opacity = chatIsWaiting ? '0.5' : '1';
+    }
+
+    function stopPolling() {
+        if (activeMessageId) localStorage.removeItem('poll_start_' + activeMessageId);
+        if (pollController) pollController.abort();
+        if (pollTimeoutId) clearTimeout(pollTimeoutId);
+    
+        pollController = null;
+        pollTimeoutId = null;
+        activeMessageId = null;
+        chatIsWaiting = false;
+        updateInputState();
+    }
+
+    function addLogMsg(txt, isAi) {
+        const d = document.createElement('div');
+        d.style = `padding:12px 16px; border-radius:18px; max-width:82%; font-size:14px; line-height:1.5; margin-bottom:10px; 
+                   ${isAi ? 'align-self:flex-start; background:#4a4e56; color:#dbdee1; border-bottom-left-radius:4px;' 
+                         : 'align-self:flex-end; background:#007bff; color:white; border-bottom-right-radius:4px; box-shadow:0 4px 12px rgba(0,123,255,0.25);'}`;
+
+        if (txt === 'dots') {
+   // ИСПРАВЛЕНО: Добавлен явный текст ожидания рядом с анимацией точек для лучшего UX
+   d.innerHTML = '<div style="display:flex; align-items:center; gap:8px;">' +
+                 '<span style="font-style:italic; opacity:0.8;">ИИ подбирает ответ...</span>' +
+                 '<div class="logai-dots"><span></span><span></span><span></span></div>' +
+                 '</div>';
+ } else {
+   d.innerHTML = typeof marked !== 'undefined' ? marked.parse(txt) : txt;
+ }
+
+        const box = document.getElementById('logai-msgs');
+        box.appendChild(d);
+        box.scrollTop = box.scrollHeight;
+        return d;
+    }
+
+async function loadChatHistory() {
+    const box = document.getElementById('logai-msgs');
+    try {
+        box.innerHTML = '';
+
+        const res = await fetch(`${API_URL}/history/${logSid}?platform=site&clientId=${MY_CLIENT_ID}`);
+        const data = await res.json();
+
+        if (Array.isArray(data.items) && data.items.length > 0) {
+            data.items.forEach((m, index) => {
+                // 1. Показываем сообщение пользователя
+                if (m.message) {
+                    addLogMsg(m.message, false);
+                }
+
+                // 2. Если есть готовый ответ — показываем
+                if (m.answer) {
+                    addLogMsg(m.answer, true);
+                } 
+                // 3. ИСПРАВЛЕНО: Четкое чтение m.message_id из базы данных без путаницы с регистрами
+                else if (m.message_id && index === data.items.length - 1) {
+                    chatIsWaiting = true;
+                    activeMessageId = m.message_id; // Используем m.message_id
+                    
+                    const aiMsg = addLogMsg('dots', true);
+                    startPolling(m.message_id, aiMsg); 
+                }
+            });
+        } else {
+            addLogMsg("Здравствуйте! Я ваш ИИ-ассистент. Чем могу помочь?", true);
+        }
+
+        historyLoaded = true;
+        updateInputState();
+
+    } catch (e) {
+        console.error('History error:', e);
+        addLogMsg("Не удалось загрузить историю чата", true);
+    }
+}
+
+
+async function sendLogAI() {
+    if (chatIsWaiting) return;
+
+    const input = document.getElementById('logai-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    // ЖЕЛЕЗНЫЙ ДЕБАУНС: блокируем повторный клик в первую же микросекунду
+    chatIsWaiting = true;
+    updateInputState();
+
+    addLogMsg(msg, false);
+    
+    input.value = ''; 
+    input.style.height = 'auto'; 
+
+    const aiMsg = addLogMsg('dots', true);
+
+    try {
+        const res = await fetch(`${API_URL}/send`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                sessionId: logSid,
+                message: msg,
+                clientId: MY_CLIENT_ID,
+                platform: 'site',
+                botPath: MY_BOT_PATH
+            })
+        });
+
+        // ИСПРАВЛЕНО: Обработка HTTP-ошибок. Передаем false третьим параметром, чтобы не было звука при ошибке
+        if (!res.ok) {
+            let errorMsg = "⚠️ Сервер временно недоступен";
+            if (res.status === 429) errorMsg = "🚫 Слишком много запросов. Подождите немного.";
+            else if (res.status === 403) {
+                try {
+                    const errData = await res.json();
+                    errorMsg = errData.reason || "🚫 Доступ ограничен.";
+                } catch (_) {
+                    errorMsg = "🚫 Доступ ограничен.";
+                }
+            }
+            finish(errorMsg, aiMsg, false); // false — звук НЕ играет
+            return;
+        }
+
+        const data = await res.json();
+
+        if (data.blocked) {
+            finish(data.reason || data.message || "🚫 Сообщение заблокировано", aiMsg, false); // false — без звука
+            return;
+        }
+
+        if (data.messageId) {
+            activeMessageId = data.messageId;
+            startPolling(data.messageId, aiMsg);
+        } else {
+            finish("⚠️ Ошибка регистрации сообщения (нет messageId)", aiMsg, false);
+        }
+    } catch (e) {
+        console.error(e);
+        finish("⚠️ Ошибка связи с сервером. Проверьте интернет.", aiMsg, false);
+    }
+} // Скобка закрывает саму функцию send
+    function startPolling(messageId, aiMsg) {
+        activeMessageId = messageId;
+        pollController = new AbortController();
+        let savedTime = localStorage.getItem('poll_start_' + messageId);
+        if (!savedTime) {
+            savedTime = Date.now().toString();
+            localStorage.setItem('poll_start_' + messageId, savedTime);
+        }
+        let startTime = parseInt(savedTime, 10);
+        let statusChanged = false; // Чтобы не менять текст постоянно
+
+        const poll = async () => {
+            if (activeMessageId !== messageId) return;
+
+            const elapsed = (Date.now() - startTime) / 1000; // секунд прошло
+
+            // 1. На 40-й секунде меняем текст на "Сложный вопрос"
+            if (elapsed > 40 && !statusChanged) {
+                const dots = aiMsg.querySelector('.logai-dots');
+                aiMsg.innerHTML = '🤖 Вопрос сложный, анализирую данные...';
+                if (dots) aiMsg.appendChild(dots); 
+                statusChanged = true;
+            }
+
+            // 2. Лимит ожидания - 10 минут (600 секунд)
+            if (elapsed > 600) {
+                finish("🤖 Извините, ИИ перегружен или запрос слишком сложный. Пожалуйста, попробуйте позже.", aiMsg);
+                return;
+            }
+
+            // 3. Умный интервал: до 50 сек — каждые 3 сек, потом — каждые 10 сек
+            let nextInterval = (elapsed > 50) ? 10000 : 3000;
+
+            try {
+                // Добавили ?t=... чтобы телефон каждый раз реально спрашивал сервер, а не брал из кэша
+                const r = await fetch(`${API_URL}/get-answer/${messageId}?sessionId=${logSid}&clientId=${MY_CLIENT_ID}&t=${Date.now()}`, {
+                    signal: pollController.signal 
+                });
+                const d = await r.json();
+                const finalAnswer = d.answer || (d.status !== 'pending' ? d.answer : null);
+
+                if (finalAnswer) {
+                    finish(finalAnswer, aiMsg);
+                } else {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            }
+        };
+        poll();
+    }
+
+function finish(text, msgElement, isSuccess = true) {
+    if (msgElement) {
+        msgElement.innerHTML = typeof marked !== 'undefined' ? marked.parse(text) : text;
+        
+        // Звук играет строго при успешном ответе ИИ, при ошибках или банах — тишина
+        if (isSuccess) {
+            try {
+                // ТВОЙ ОРИГИНАЛЬНЫЙ РАБОЧИЙ ПУТЬ: Кэш сбрасывается, файл проигрывается без ошибок 404
+                const audio = new Audio('https://api.log-ai.ru/notify.mp3?v=' + Date.now());
+                audio.volume = 0.4;
+                audio.play().catch(e => console.log("Нужен клик"));
+            } catch (e) {}
+        }
+    }
+    stopPolling();
+}
+
+
+    // Enter для отправки
+    document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('logai-input');
+    if (input) {
+      input.addEventListener('keypress', (e) => {
+        // ИСПРАВЛЕНО: Добавлена проверка !chatIsWaiting, чтобы клавиатура намертво блокировалась во время ожидания ИИ
+        if (e.key === 'Enter' && !e.shiftKey && !chatIsWaiting) {
+          e.preventDefault();
+          sendLogAI();
+        }
+      });
+
+      // ИСПРАВЛЕНО: Текстовое поле плавно растёт вниз до 150px, если текст длинный
+      input.addEventListener('input', function() {
+        this.style.height = 'auto'; 
+        this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+      });
+    }
+    });
+</script>
+
+<!-- ================================================================= -->
+<!-- ДИЗАЙН И ЛОГИКА АДАПТИВНОГО КУКИ-БАННЕРА (ПОД ПК И СМАРТФОНЫ) -->
+<!-- ================================================================= -->
+<div id="cookie-notice-wrapper" style="position: fixed; bottom: 0; left: 0; width: 100%; background: #111111; border-top: 1px solid #222222; padding: 10px 15px; box-sizing: border-box; z-index: 99999; display: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 15px; font-family: sans-serif;">
+    <span style="color: #888888; font-size: 12px; line-height: 1.4; text-align: left;">
+        Наш сайт использует файлы cookie для корректной работы. Подробнее — в <a href="/privacy-policy/" style="color: #bfa15f; text-decoration: underline;">Политике конфиденциальности</a>.
+    </span>
+    <button onclick="dismissCookieNotice()" style="background: #bfa15f; color: #000000; border: none; padding: 5px 14px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: opacity 0.2s; white-space: nowrap;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Принять</button>
+</div>
+
+<!-- Мобильные стили (перестраивают баннер в столбик на экранах меньше 600px) -->
+<style>
+    @media (max-width: 600px) {
+        #cookie-notice-wrapper {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 10px !important;
+            padding: 12px 15px !important;
+        }
+        #cookie-notice-wrapper span {
+            text-align: center !important;
+            font-size: 11px !important;
+        }
+        #cookie-notice-wrapper button {
+            width: 100% !important;
+            padding: 8px !important;
+            font-size: 12px !important;
+        }
+    }
+</style>
+
+<script>
+    (function() {
+        var storageKey = 'logai_cookies_accepted';
+        if (!localStorage.getItem(storageKey)) {
+            document.getElementById('cookie-notice-wrapper').style.display = 'flex';
+        }
+    })();
+
+    function dismissCookieNotice() {
+        localStorage.setItem('logai_cookies_accepted', 'true');
+        document.getElementById('cookie-notice-wrapper').style.display = 'none';
+    }
+</script>
+
+
+</body>
+</html>

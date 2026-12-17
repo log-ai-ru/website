@@ -1,7 +1,7 @@
 > ## Content Index
 > See [/llms.txt](/llms.txt) for an index of available Markdown resources.
 
-# • Нагрузочное тестирование: как найти предел системы | LOG-AI
+# Нагрузочное тестирование: как найти предел системы | LOG-AI
 
 - URL: https://log-ai.ru/nagruzochnoe-testirovanie-kak-nayti-predel-proizvoditelnosti-sistemy/
 

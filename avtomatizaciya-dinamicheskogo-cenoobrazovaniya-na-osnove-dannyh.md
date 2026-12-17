@@ -1,7 +1,7 @@
 > ## Content Index
 > See [/llms.txt](/llms.txt) for an index of available Markdown resources.
 
-# • Динамическое ценообразование: архитектура, формулы и риски | LOG-AI
+# Динамическое ценообразование: архитектура, формулы и риски | LOG-AI
 
 - URL: https://log-ai.ru/avtomatizaciya-dinamicheskogo-cenoobrazovaniya-na-osnove-dannyh/
 

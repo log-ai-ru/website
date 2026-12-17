@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Infrastructure as Code: внедрение, дрейф и безопасность | LOG-AI</title>
+
+    <meta name="description" content="Практическое руководство по Infrastructure as Code: Terraform, OpenTofu и Ansible, ловушка count vs for_each, защита state и секретов, дрейф и расчёт ROI.
+">
+    
+    <meta name="generator" content="Publii Open-Source CMS for Static Site">
+
+    <link rel="canonical" href="https://log-ai.ru/infrastructure-as-code-iac-upravlenie-infrastrukturoy-cherez-kod/">
+    
+    <meta property="og:title" content="Infrastructure as Code: внедрение, дрейф и безопасность | LOG-AI"><meta property="og:image" content="https://log-ai.ru/media/website/Log-ai-Logo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="LOG-AI"><meta property="og:description" content="Практическое руководство по Infrastructure as Code: Terraform, OpenTofu и Ansible, ловушка count vs for_each, защита state и секретов, дрейф и расчёт ROI.
+"><meta property="og:url" content="https://log-ai.ru/infrastructure-as-code-iac-upravlenie-infrastrukturoy-cherez-kod/"><meta property="og:type" content="article">
+
+
+
+    
+
+    <link rel="stylesheet" href="https://log-ai.ru/assets/css/style.css?v&#x3D;b1f5980528b3cc19f4018c94aea81f52">
+
+
+
+
+
+
+
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "@id": "https://log-ai.ru/infrastructure-as-code-iac-upravlenie-infrastrukturoy-cherez-kod/#article",
+                    "mainEntityOfPage": {
+                        "@type": "WebPage",
+                        "@id": "https://log-ai.ru/infrastructure-as-code-iac-upravlenie-infrastrukturoy-cherez-kod/"
+                    },
+                    "headline": "Infrastructure as Code: внедрение, дрейф и безопасность | LOG-AI",
+                    "datePublished": "2026-12-17T13:08+05:00",
+                    "dateModified": "2026-12-17T14:32+05:00",
+                    "author": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "publisher": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "inLanguage": "ru-RU"
+                                    }
+                </script>
+
+
+
+
+
+    <noscript>
+        <style>
+            img[loading] {
+                opacity: 1;
+            }
+        </style>
+    </noscript>
+
+    <style>body, html, main, #page, .wrapper, .main { background: #000000 !important; background-color: #000000 !important; }</style>
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="/media/files/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/files/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/files/favicon-180.png">
+<meta name="yandex-verification" content="9d14e10b64f3b76c" />
+<meta name="google-site-verification" content="-rKktnoSCGCLZToW-jcZeKu5WvWFGuLKdLwwyCux0-M" />
+<link rel="alternate" type="text/markdown" href="https://log-ai.ru/infrastructure-as-code-iac-upravlenie-infrastrukturoy-cherez-kod.md"><link rel="describedby" href="https://log-ai.ru/llms.txt"></head>
+
+<body class=" page-template">
+    <header class="top js-header">
+   <a class="logo" href="https://log-ai.ru/">
+         LOG-AI
+   </a>
+         <nav class="navbar js-navbar">
+            <button
+               class="navbar__toggle js-toggle"
+               aria-label="Menu"
+               aria-haspopup="true"
+               aria-expanded="false">
+               <span class="navbar__toggle-box">
+                  <span class="navbar__toggle-inner">Menu</span>
+               </span>
+            </button>
+          <ul class="navbar__menu">
+                   <li>
+                     <a
+                        href="https://log-ai.ru/"
+                           target="_self"
+      >
+                        Главная
+                    </a>
+      
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Услуги
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-obrabotki-zayavok-i-lidov/"
+                                          target="_self"
+                     >
+                                       Автоматизация обработки заявок и лидов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-biznes-processov-integracii-dannye-i-skvoznye-scenarii/"
+                                          target="_self"
+                     >
+                                       Автоматизация бизнес-процессов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/sbor-i-obrabotka-dannyh/"
+                                          target="_self"
+                     >
+                                       Сбор и обработка данных
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ii-dlya-biznesa-i-nejrosetej/"
+                                          target="_self"
+                     >
+                                       ИИ для бизнеса и нейросети
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/specializirovannye-cifrovye-sistemy/"
+                                          target="_self"
+                     >
+                                       Специализированные цифровые системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/individualnye-korporativnye-sistemy/"
+                                          target="_self"
+                     >
+                                       Корпоративные системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/tehnicheskoe-soprovozhdenie/"
+                                          target="_self"
+                     >
+                                       Техническое сопровождение
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/it-audit-i-predproektnoe-obsledovanie/"
+                                          title="/it-audit-i-predproektnoe-obsledovanie/"
+                                          target="_self"
+                     >
+                                       ИТ-аудит и предпроектное обследование
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          title="/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          target="_self"
+                     >
+                                       Облачный и инфраструктурный консалтинг
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Решения
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakie-sistemy-my-integriruem/"
+                                          target="_self"
+                     >
+                                       Какие системы мы интегрируем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-rabotaet-ii-v-biznese/"
+                                          target="_self"
+                     >
+                                       Как работает ИИ в бизнесе
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/resheniya-po-zadacham/"
+                                          target="_self"
+                     >
+                                       Решения по задачам
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-proizvodstva/"
+                                          target="_self"
+                     >
+                                       Для производства
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-logistiki-i-skladov/"
+                                          target="_self"
+                     >
+                                       Для логистики и складов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-optovoy-torgovli/"
+                                          target="_self"
+                     >
+                                       Для оптовой торговли
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-e-commerce/"
+                                          target="_self"
+                     >
+                                       Для e-commerce 
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Реализация
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-my-rabotaem/"
+                                          target="_self"
+                     >
+                                       Как мы работаем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/dokumentaciya-sistemy/"
+                                          target="_self"
+                     >
+                                       Документация системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/infrastruktura-i-razmeshchenie/"
+                                          target="_self"
+                     >
+                                       Инфраструктура и размещение
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Выбор
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakuyu-avtomatizaciyu-vybrat/"
+                                          target="_self"
+                     >
+                                       Какую автоматизацию выбрать
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/chto-avtomatizirovat-v-biznese-v-pervuyu-ochered/"
+                                          target="_self"
+                     >
+                                       Что автоматизировать в бизнесе в первую очередь
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-podgotovit-biznes-k-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как подготовить бизнес к автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-vnedrit-avtomatizaciyu/"
+                                          target="_self"
+                     >
+                                       Как внедрить автоматизацию
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-ocenit-rezultat-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как оценить результат автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/stoimost-razrabotki/"
+                                          target="_self"
+                     >
+                                       Стоимость разработки
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="# "
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        О нас
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/inzhenernyy-sostav/"
+                                          target="_self"
+                     >
+                                       Инженерный состав
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/keysy/"
+                                          target="_self"
+                     >
+                                       Кейсы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/glossariy/"
+                                          target="_self"
+                     >
+                                       Глоссарий
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ekspertiza/"
+                                          target="_self"
+                     >
+                                       Экспертиза
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/bezopasnost-sistem-dannyh-i-infrastruktury/"
+                                          target="_self"
+                     >
+                                       Безопасность
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+          </ul>
+         </nav>
+</header>
+<main class="page">
+      <article class="content">
+         <div class="hero hero--noimage">
+            <header class="hero__content hero__content--centered">
+               <div class="wrapper">
+                  <h1>Infrastructure as Code (IaC): управление инфраструктурой через код</h1>
+                </div>
+            </header>
+
+         </div>
+
+         <div class="entry-wrapper content__entry">           
+            <p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #d4dcdf; font-family: Arial,Helvetica,sans-serif; font-size: 15px; line-height: 1.75;">
+<div style="margin: 0 0 34px; padding: 25px 27px; background: #101719; border: 1px solid #35454a; border-left: 4px solid #14b8a6; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 19px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">LOG-AI / INFRASTRUCTURE ENGINEERING</span> <span style="font-family: monospace; font-size: 11px; color: #75868c;">INFRASTRUCTURE AS CODE</span></div>
+<p style="margin: 0 0 17px; color: #f0f4f4; font-size: 17px; line-height: 1.8;">Окружение собирается вручную по инструкции из сорока шагов. Пусть каждый шаг выполняется без ошибки в 98 случаях из 100: для живого человека и живой консоли управления это щедрая оценка. Если считать ошибки независимыми, вся цепочка проходит чисто с вероятностью 0,98 в сороковой степени, то есть около 0,45. Меньше половины сборок дают окружение, в котором всё сделано как задумано. Остальные отличаются от эталона мелочью: забытым портом, версией пакета, правами на каталог, выставленными «как на соседнем сервере». При сборке такие отличия могут быть незаметны. Они проявляются через неделю под нагрузкой или при переносе окружения из тестового контура в промышленный.</p>
+<p style="margin: 0; color: #c0cccf;">Infrastructure as Code (IaC, «инфраструктура как код») отвечает именно на эту проблему, а не на задачу «писать скрипты вместо кликов мышью». Это практика, при которой желаемое состояние инфраструктуры записано в текстовых файлах, хранится в системе контроля версий, а создаёт и меняет инфраструктуру программа, читающая эти файлы. В это состояние входят виртуальные машины, сети, балансировщики нагрузки, хранилища, базы данных, права доступа, записи DNS (сопоставление имён и адресов) и настройки операционных систем. У практики три составные части: описание, исполнитель и дисциплина. Исполнитель — программу, которая читает описание и управляет инфраструктурой, — можно скачать и установить или настроить. Само описание инфраструктуры создают самостоятельно, в формате выбранного инструмента и с учётом требований проекта. Дисциплина обеспечивается процессами контроля изменений и эксплуатации. Дисциплина состоит в том, что изменения в обход описания не вносятся, а если внесены в аварии, то возвращаются в описание. Без неё остаётся код, который лежит рядом с инфраструктурой и описывает её примерно так, как инструкция к прошлогодней модели прибора описывает нынешнюю.</p>
+</div>
+<div style="margin: 30px 0 38px; padding: 22px 18px; background: #0d1417; border: 1px solid #29383d; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 19px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #14b8a6;">RELIABILITY MODEL / 40 OPERATIONS</span> <span style="font-family: monospace; font-size: 11px; color: #718187;">MANUAL DEPLOYMENT</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Схема накопления вероятности ошибки при выполнении сорока последовательных операций ручной сборки инфраструктуры"> <defs> <stop offset="0%" stop-color="#14b8a6" stop-opacity=".85"></stop> <stop offset="100%" stop-color="#14b8a6" stop-opacity=".12"></stop> <pattern id="iacGrid" width="24" height="24" patternunits="userSpaceOnUse"> <path d="M24 0H0V24" fill="none" stroke="#26353a" stroke-width=".7"></path> </pattern> </defs> <rect x="0" y="0" width="900" height="430" fill="url(#iacGrid)" opacity=".55"></rect> <text x="30" y="35" fill="#91a2a7" font-size="12" font-family="monospace">CUMULATIVE RELIABILITY</text> <text x="870" y="35" text-anchor="end" fill="#91a2a7" font-size="12" font-family="monospace">P = 0.98⁴⁰</text> <rect x="30" y="65" width="840" height="108" rx="3" fill="#142126" stroke="#34464c"></rect> <text x="53" y="95" fill="#dce5e7" font-size="13" font-family="Arial">Одна операция</text> <text x="53" y="143" fill="#14b8a6" font-size="34" font-weight="bold" font-family="Arial">98%</text> <g fill="#14b8a6"> <rect x="255" y="100" width="13" height="36" rx="1"></rect> <rect x="275" y="100" width="13" height="36" rx="1"></rect> <rect x="295" y="100" width="13" height="36" rx="1"></rect> <rect x="315" y="100" width="13" height="36" rx="1"></rect> <rect x="335" y="100" width="13" height="36" rx="1"></rect> <rect x="355" y="100" width="13" height="36" rx="1"></rect> <rect x="375" y="100" width="13" height="36" rx="1"></rect> <rect x="395" y="100" width="13" height="36" rx="1"></rect> <rect x="415" y="100" width="13" height="36" rx="1"></rect> <rect x="435" y="100" width="13" height="36" rx="1"></rect> <rect x="455" y="100" width="13" height="36" rx="1"></rect> <rect x="475" y="100" width="13" height="36" rx="1"></rect> <rect x="495" y="100" width="13" height="36" rx="1"></rect> <rect x="515" y="100" width="13" height="36" rx="1"></rect> <rect x="535" y="100" width="13" height="36" rx="1"></rect> <rect x="555" y="100" width="13" height="36" rx="1"></rect> <rect x="575" y="100" width="13" height="36" rx="1"></rect> <rect x="595" y="100" width="13" height="36" rx="1"></rect> <rect x="615" y="100" width="13" height="36" rx="1"></rect> <rect x="635" y="100" width="13" height="36" rx="1"></rect> </g> <text x="680" y="112" fill="#a5b3b7" font-size="12" font-family="monospace">20 / 40</text> <text x="680" y="135" fill="#a5b3b7" font-size="12" font-family="monospace">OPERATIONS</text> <path d="M450 174V208" stroke="#52666c" stroke-width="1.5" stroke-dasharray="4 4"></path> <path d="M443 201L450 209L457 201" fill="none" stroke="#14b8a6" stroke-width="1.5"></path> <rect x="30" y="215" width="840" height="125" rx="3" fill="#121d21" stroke="#34464c"></rect> <text x="53" y="245" fill="#91a2a7" font-size="12" font-family="monospace">FORTY INDEPENDENT OPERATIONS</text> <text x="53" y="293" fill="#14b8a6" font-size="42" font-weight="bold" font-family="Arial">≈ 45%</text> <text x="235" y="278" fill="#dce5e7" font-size="14" font-family="Arial">Вероятность полностью корректной сборки</text> <rect x="235" y="296" width="570" height="13" rx="2" fill="#26363b"></rect> <rect x="235" y="296" width="256.5" height="13" rx="2" fill="url(#iacFlow)"></rect> <line x1="491.5" y1="287" x2="491.5" y2="318" stroke="#14b8a6" stroke-width="1.5"></line> <text x="235" y="329" fill="#14b8a6" font-size="11" font-family="monospace">45% / CORRECT</text> <text x="805" y="329" text-anchor="end" fill="#87969a" font-size="11" font-family="monospace">55% / DEVIATION</text> <rect x="30" y="366" width="840" height="42" rx="2" fill="#142126" stroke="#34464c"></rect> <text x="48" y="392" fill="#aebdc1" font-size="12" font-family="monospace">ENGINEERING CONCLUSION</text> <text x="850" y="392" text-anchor="end" fill="#14b8a6" font-size="13" font-weight="bold" font-family="Arial">REPRODUCIBILITY &gt; MANUAL ACCURACY</text> </svg>
+<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #29383d; color: #849499; font-size: 12px; line-height: 1.6;">Модель предполагает независимость ошибок. Даже высокая надёжность отдельной операции не гарантирует надёжность длинной последовательности ручных действий.</div>
+</div>
+<h3 style="margin: 42px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #35464b; color: #f1f5f5; font-size: 23px; line-height: 1.35; font-weight: 600;">Во сколько обходится ручная сборка</h3>
+<p style="margin: 0 0 17px;">Часы составляют наименьшую часть цены, но с них удобно начать, потому что они считаются. Оценка условная и нужна только для порядка величин. Пусть тестовые стенды собираются шесть раз в месяц, чистая сборка занимает пять часов работы инженера, а исправление проблемной сборки требует в среднем ещё трёх часов независимо от числа обнаруженных в ней ошибок. Из вступления известна доля сборок хотя бы с одной ошибкой: 1 − 0,45 = 0,55. На одну сборку в среднем уходит 5 + 0,55 × 3 = 6,65 часа, на шесть сборок — около 40 часов в месяц. Если то же окружение поднимает конвейер (CI/CD — автоматизированная цепочка, которая по изменению в репозитории собирает, проверяет и применяет результат), человеку остаются запуск и проверка результата, порядка получаса на сборку: 6 × 0,5 = 3 часа. Разница — около 37 часов в месяц, то есть примерно четверть ставки одного инженера (37 / 160 ≈ 0,23).</p>
+<div style="margin: 25px 0 27px; padding: 22px; background: #10191c; border: 1px solid #34454a; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6; margin-bottom: 18px;">MONTHLY ENGINEERING COST / ESTIMATION</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 17px;">
+<div style="flex: 1 1 190px; min-width: 0; padding: 16px; background: #192327; border: 1px solid #39494e; box-sizing: border-box;">
+<div style="font-size: 12px; color: #98a8ad; margin-bottom: 8px;">Ручная сборка</div>
+<div style="font-size: 32px; line-height: 1.2; color: #e8eeee; font-weight: bold;">40 ч</div>
+<div style="font-size: 11px; color: #819196; margin-top: 7px;">В месяц, приблизительно</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 16px; background: #142522; border: 1px solid #28665d; box-sizing: border-box;">
+<div style="font-size: 12px; color: #8dc9bf; margin-bottom: 8px;">С автоматизацией</div>
+<div style="font-size: 32px; line-height: 1.2; color: #14b8a6; font-weight: bold;">3 ч</div>
+<div style="font-size: 11px; color: #8ca9a5; margin-top: 7px;">В месяц, приблизительно</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 16px; background: #192327; border: 1px solid #39494e; box-sizing: border-box;">
+<div style="font-size: 12px; color: #98a8ad; margin-bottom: 8px;">Высвобождается</div>
+<div style="font-size: 32px; line-height: 1.2; color: #f0f4f4; font-weight: bold;">37 ч</div>
+<div style="font-size: 11px; color: #819196; margin-top: 7px;">Около 0,23 ставки инженера</div>
+</div>
+</div>
+<div style="font-family: monospace; font-size: 11px; color: #819196; margin-bottom: 9px;">COMPARATIVE WORKLOAD</div>
+<div style="margin-bottom: 13px;">
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #bdc9cc; margin-bottom: 6px;">Ручная сборка40 ч</div>
+<div style="height: 13px; background: #27363b; border-radius: 1px; overflow: hidden;">
+<div style="width: 100%; height: 100%; background: #73868b;"> </div>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #bdc9cc; margin-bottom: 6px;">Автоматизированная сборка<span style="color: #14b8a6;">3 ч</span></div>
+<div style="height: 13px; background: #27363b; border-radius: 1px; overflow: hidden;">
+<div style="width: 7.5%; height: 100%; background: #14b8a6;"> </div>
+</div>
+</div>
+<div style="margin-top: 17px; padding-top: 13px; border-top: 1px solid #34454a; color: #a6b4b8; font-size: 12px;">Расчёт иллюстрирует экономию рабочего времени на заданном сценарии, а не универсальный норматив для всех инфраструктурных проектов.</div>
+</div>
+<p style="margin: 0 0 17px;">В эту арифметику не помещается то, что весит больше. Ручная сборка идёт через заявку и очередь, и разработчики два рабочих дня ждут стенд вместо того, чтобы работать. Из шести ежемесячных стендов примерно три отличаются от эталона, а дефект, воспроизводимый только на одном из них, стоит дороже любого количества сэкономленных часов. Наконец, есть цена аварии: когда площадка потеряна, время восстановления определяется тем, сколько из прожитого ею за годы записано где-то, кроме памяти администраторов. Об этом речь пойдёт ниже.</p>
+<h3 style="margin: 42px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #35464b; color: #f1f5f5; font-size: 23px; line-height: 1.35; font-weight: 600;">Скрипт и описание: где проходит граница</h3>
+<p style="margin: 0 0 17px;">Скрипт — последовательность действий: создать диск, создать машину, подключить диск к машине. Описание — перечень того, что должно существовать: диск на 100 ГБ, машина из такого-то образа, диск подключён к машине. Разница кажется терминологической, пока скрипт не запускают второй раз. Он может создать второй диск или остановиться с ошибкой «объект уже существует». Инструмент, работающий с описанием, сначала сравнивает его с реальностью, вычисляет разницу и выполняет только необходимые действия. Если разницы нет, он ничего не меняет.</p>
+<div style="margin: 27px 0; padding: 23px 20px; background: #0e1619; border: 1px solid #34464b; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 20px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">EXECUTION MODEL / COMPARISON</span> <span style="font-family: monospace; font-size: 11px; color: #829398;">TWO APPROACHES</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch;">
+<div style="flex: 1 1 290px; min-width: 0; padding: 17px; background: #192125; border: 1px solid #465358; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #b1bec2; letter-spacing: 1px; margin-bottom: 13px;">01 / IMPERATIVE</div>
+<div style="font-size: 19px; color: #e6eded; font-weight: 600; margin-bottom: 16px;">Скрипт</div>
+<div style="display: flex; flex-direction: column; gap: 7px;">
+<div style="padding: 10px; background: #222e33; border-left: 3px solid #819196; color: #d5dfe1; font-size: 13px;">Создать диск</div>
+<div style="padding: 10px; background: #222e33; border-left: 3px solid #819196; color: #d5dfe1; font-size: 13px;">Создать машину</div>
+<div style="padding: 10px; background: #222e33; border-left: 3px solid #819196; color: #d5dfe1; font-size: 13px;">Подключить диск</div>
+<div style="text-align: center; color: #8b9b9f; font-size: 18px; line-height: 1;">↓</div>
+<div style="padding: 11px; background: #302324; border: 1px solid #674043; color: #e6b6b5; font-size: 12px;">Повторный запуск: возможен дубль или ошибка</div>
+</div>
+</div>
+<div style="flex: 1 1 290px; min-width: 0; padding: 17px; background: #14211f; border: 1px solid #28665d; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; margin-bottom: 13px;">02 / DECLARATIVE</div>
+<div style="font-size: 19px; color: #e6eded; font-weight: 600; margin-bottom: 16px;">Описание</div>
+<div style="padding: 14px; background: #1a2b29; border: 1px solid #345b54; margin-bottom: 12px;">
+<div style="font-family: monospace; font-size: 12px; color: #14b8a6; margin-bottom: 8px;">DESIRED STATE</div>
+<div style="font-size: 13px; color: #d7e4e1; line-height: 1.8;">Диск: 100 ГБ<br>Машина: заданный образ<br>Связь: диск подключён</div>
+</div>
+<div style="text-align: center; color: #14b8a6; font-size: 18px; line-height: 1.2;">↓</div>
+<div style="padding: 11px; background: #1b302c; border: 1px solid #28665d; color: #bde6dc; font-size: 12px;">Сравнение с реальностью → вычисление разницы → необходимые действия</div>
+<div style="margin-top: 10px; padding: 10px; background: #19302b; color: #14b8a6; font-size: 12px; border-left: 3px solid #14b8a6;">Повторный запуск без изменений: 0 действий</div>
+</div>
+</div>
+<div style="margin-top: 16px; padding-top: 13px; border-top: 1px solid #34464b; font-size: 12px; color: #a3b1b5;">Ключевое различие: скрипт описывает последовательность действий, декларативная модель — целевое состояние системы.</div>
+</div>
+<p style="margin: 0 0 17px;">Это свойство называется идемпотентностью (idempotence): повторное применение того же описания к системе, уже приведённой в нужное состояние, не должно менять результат. Отсюда практическое следствие: прогон можно делать часто и использовать как проверку, а не только как действие. Оно же превращает частичный сбой в управляемую ситуацию. Если применение оборвалось на середине, повторный запуск может достроить недостающее, если исполнитель способен корректно определить фактическое состояние ресурсов, а операции не оставляют неконтролируемых побочных эффектов.</p>
+<p style="margin: 0 0 17px;">На изменении различие видно лучше всего. Диск нужно увеличить со 100 до 200 ГБ. В скрипт придётся добавлять ветку «если диск существует, изменить размер», потом ветку «если подключён не к той машине», потом «если размер уже достаточен». В описании меняется одно число. Скрипт растёт ветвлениями, описание растёт значениями, а недостающую логику даёт инструмент.</p>
+<p style="margin: 0 0 17px;">На практике границы менее чёткие, чем в учебниках. Про Ansible говорят и «декларативный», и «просто скрипты», и оба утверждения упрощают. Отдельная задача в Ansible обычно декларативна: модуль получает условие «пакет должен быть установлен» (<code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">state: present</code>) и сам решает, нужны ли действия. Но playbook (сценарий, файл с упорядоченным списком задач) остаётся последовательностью, где важны порядок, условия и пропуски. Модули <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">command</code> и <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">shell</code>, запускающие произвольные команды, сами по себе не обеспечивают идемпотентность. Автор должен добавить проверяемые условия вроде <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">creates</code> или <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">removes</code> либо явно управлять результатом через <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">changed_when</code>. Задача, которая командой <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">echo</code> дописывает параметр ядра в <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">/etc/sysctl.conf</code>, при каждом прогоне может добавлять ещё одну копию строки. Специальный модуль для параметров ядра поддерживает нужное состояние без такого дублирования.</p>
+<p style="margin: 0 0 17px;">Второе различие проходит между изменяемой и неизменяемой инфраструктурой. При изменяемой (mutable) существующий сервер правят на месте: обновляют пакеты, меняют конфигурацию, перезапускают службы. При неизменяемой (immutable infrastructure) сервер после запуска не изменяют вручную. Для любого изменения собирают новый образ, поднимают из него новые машины, переключают трафик и удаляют старые. Первое — естественная среда Ansible, второе — связка сборщика образов (класс Packer) и инструмента класса Terraform. Обычно их сочетают. Всё, что хранит состояние, меняют на месте, потому что замена сервера с данными означает миграцию данных. Прикладные серверы без состояния заменяют. Выбор определяется не модой, а тем, где живут данные.</p>
+<div style="margin: 27px 0 38px; padding: 18px 20px; background: #111a1d; border: 1px solid #35464b; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6; margin-bottom: 13px;">INFRASTRUCTURE LIFECYCLE / MUTABLE VS IMMUTABLE</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 280px; min-width: 0; padding: 15px; background: #1b2529; border: 1px solid #465358; box-sizing: border-box;">
+<div style="font-size: 15px; color: #e5ecee; font-weight: 600; margin-bottom: 12px;">Mutable infrastructure</div>
+<div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+<div style="flex: 1 1 75px; padding: 12px 7px; background: #29363a; text-align: center; font-size: 12px; color: #d4dfe1;">Сервер</div>
+<div style="color: #829398; font-size: 18px;">→</div>
+<div style="flex: 1 1 75px; padding: 12px 7px; background: #29363a; text-align: center; font-size: 12px; color: #d4dfe1;">Правки</div>
+<div style="color: #829398; font-size: 18px;">→</div>
+<div style="flex: 1 1 75px; padding: 12px 7px; background: #29363a; text-align: center; font-size: 12px; color: #d4dfe1;">Новый конфиг</div>
+</div>
+<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #3b494e; font-size: 12px; color: #a5b2b6;">Изменения происходят внутри существующего экземпляра.</div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; padding: 15px; background: #142321; border: 1px solid #28665d; box-sizing: border-box;">
+<div style="font-size: 15px; color: #e5ecee; font-weight: 600; margin-bottom: 12px;">Immutable infrastructure</div>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+<div style="flex: 1 1 65px; padding: 12px 5px; background: #203b35; text-align: center; font-size: 12px; color: #c8e8df;">Новый образ</div>
+<div style="color: #14b8a6; font-size: 18px;">→</div>
+<div style="flex: 1 1 65px; padding: 12px 5px; background: #203b35; text-align: center; font-size: 12px; color: #c8e8df;">Новые машины</div>
+<div style="color: #14b8a6; font-size: 18px;">→</div>
+<div style="flex: 1 1 65px; padding: 12px 5px; background: #203b35; text-align: center; font-size: 12px; color: #c8e8df;">Переключение</div>
+</div>
+<div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #345b54; font-size: 12px; color: #a5b9b4;">Изменения вводятся заменой экземпляров, а не ручной правкой работающих машин.</div>
+</div>
+</div>
+</div>
+<h3 style="margin: 42px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #35464b; color: #f1f5f5; font-size: 23px; line-height: 1.35; font-weight: 600;">Два слоя: создать ресурс и настроить то, что внутри</h3>
+<p style="margin: 0 0 17px;">Инфраструктура делится на два слоя, и инструменты выбирают по слою. Первый слой составляют объекты, которыми управляет API платформы (программный интерфейс, через который платформа принимает команды): сеть, подсеть, виртуальная машина, диск, балансировщик, правило сетевого фильтра, объектное хранилище. Операции над ними называются провижинингом (provisioning, создание и изменение ресурсов). Второй слой — содержимое машины: пакеты, файлы, службы, пользователи, параметры системы. Им занимается управление конфигурацией (configuration management). Линия раздела проходит по границе платформы и операционной системы.</p>
+<div style="margin: 28px 0 30px; padding: 21px 19px; background: #0d1518; border: 1px solid #34464b; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 20px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #14b8a6;">INFRASTRUCTURE ARCHITECTURE</span> <span style="font-family: monospace; font-size: 11px; color: #829398;">TWO CONTROL PLANES</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Архитектура Infrastructure as Code: Terraform и OpenTofu управляют облачными ресурсами через API, Ansible управляет операционными системами через SSH"> <defs> <pattern id="layerGrid" width="22" height="22" patternunits="userSpaceOnUse"> <path d="M22 0H0V22" fill="none" stroke="#27363b" stroke-width=".7"></path> </pattern> <marker id="layerArrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0L6 3L0 6" fill="none" stroke="#14b8a6" stroke-width="1.1"></path> </marker> <marker id="layerArrowGray" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0L6 3L0 6" fill="none" stroke="#85969b" stroke-width="1.1"></path> </marker> </defs> <rect width="900" height="430" fill="url(#layerGrid)" opacity=".55"></rect> <rect x="20" y="16" width="860" height="90" rx="3" fill="#152125" stroke="#3b5055"></rect> <text x="43" y="41" fill="#14b8a6" font-size="11" font-family="monospace" letter-spacing="1.5">CONTROL / SOURCE OF TRUTH</text> <rect x="43" y="55" width="245" height="36" rx="2" fill="#20332f" stroke="#28665d"></rect> <text x="165" y="78" text-anchor="middle" fill="#d9e8e4" font-size="14" font-family="Arial">Git repository / IaC code</text> <rect x="326" y="55" width="245" height="36" rx="2" fill="#202c31" stroke="#46585e"></rect> <text x="448" y="78" text-anchor="middle" fill="#d9e2e4" font-size="14" font-family="Arial">CI/CD pipeline</text> <rect x="609" y="55" width="245" height="36" rx="2" fill="#202c31" stroke="#46585e"></rect> <text x="731" y="78" text-anchor="middle" fill="#d9e2e4" font-size="14" font-family="Arial">Review / approval</text> <path d="M288 73H323" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#layerArrow)"></path> <path d="M571 73H606" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#layerArrow)"></path> <path d="M448 106V130H235V151" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#layerArrow)"></path> <path d="M448 130H665V151" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#layerArrow)"></path> <rect x="20" y="157" width="415" height="245" rx="3" fill="#142321" stroke="#28665d"></rect> <text x="43" y="184" fill="#14b8a6" font-size="11" font-family="monospace" letter-spacing="1.4">LAYER 01 / PROVISIONING</text> <text x="43" y="211" fill="#eef4f3" font-size="20" font-weight="bold" font-family="Arial">Terraform / OpenTofu</text> <text x="43" y="233" fill="#91aaa4" font-size="12" font-family="Arial">Infrastructure control plane</text> <rect x="43" y="252" width="369" height="42" rx="2" fill="#1c3430" stroke="#28665d"></rect> <text x="227" y="278" text-anchor="middle" fill="#d5e7e1" font-size="13" font-family="Arial">Provider → Platform API</text> <path d="M227 294V315" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#layerArrow)"></path> <g> <rect x="43" y="322" width="83" height="54" rx="2" fill="#20312e" stroke="#355e55"></rect> <rect x="135" y="322" width="83" height="54" rx="2" fill="#20312e" stroke="#355e55"></rect> <rect x="227" y="322" width="83" height="54" rx="2" fill="#20312e" stroke="#355e55"></rect> <rect x="319" y="322" width="93" height="54" rx="2" fill="#20312e" stroke="#355e55"></rect> <text x="84" y="345" text-anchor="middle" fill="#dce8e4" font-size="12" font-family="Arial">Network</text> <text x="84" y="361" text-anchor="middle" fill="#91aaa4" font-size="10" font-family="monospace">NET</text> <text x="176" y="345" text-anchor="middle" fill="#dce8e4" font-size="12" font-family="Arial">Compute</text> <text x="176" y="361" text-anchor="middle" fill="#91aaa4" font-size="10" font-family="monospace">VM</text> <text x="268" y="345" text-anchor="middle" fill="#dce8e4" font-size="12" font-family="Arial">Storage</text> <text x="268" y="361" text-anchor="middle" fill="#91aaa4" font-size="10" font-family="monospace">DISK</text> <text x="365" y="345" text-anchor="middle" fill="#dce8e4" font-size="12" font-family="Arial">Security</text> <text x="365" y="361" text-anchor="middle" fill="#91aaa4" font-size="10" font-family="monospace">ACL</text> </g> <rect x="465" y="157" width="415" height="245" rx="3" fill="#172025" stroke="#46585e"></rect> <text x="488" y="184" fill="#aebdc1" font-size="11" font-family="monospace" letter-spacing="1.4">LAYER 02 / CONFIGURATION</text> <text x="488" y="211" fill="#eef4f3" font-size="20" font-weight="bold" font-family="Arial">Ansible</text> <text x="488" y="233" fill="#9baab0" font-size="12" font-family="Arial">Operating system control plane</text> <rect x="488" y="252" width="369" height="42" rx="2" fill="#242f34" stroke="#46585e"></rect> <text x="672" y="278" text-anchor="middle" fill="#dce5e7" font-size="13" font-family="Arial">SSH → Target hosts</text> <path d="M672 294V315" fill="none" stroke="#aab9bd" stroke-width="1.5" marker-end="url(#layerArrowGray)"></path> <g> <rect x="488" y="322" width="83" height="54" rx="2" fill="#253035" stroke="#485a60"></rect> <rect x="580" y="322" width="83" height="54" rx="2" fill="#253035" stroke="#485a60"></rect> <rect x="672" y="322" width="83" height="54" rx="2" fill="#253035" stroke="#485a60"></rect> <rect x="764" y="322" width="93" height="54" rx="2" fill="#253035" stroke="#485a60"></rect> <text x="529" y="345" text-anchor="middle" fill="#e0e7e9" font-size="12" font-family="Arial">Packages</text> <text x="529" y="361" text-anchor="middle" fill="#9baab0" font-size="10" font-family="monospace">PKG</text> <text x="621" y="345" text-anchor="middle" fill="#e0e7e9" font-size="12" font-family="Arial">Services</text> <text x="621" y="361" text-anchor="middle" fill="#9baab0" font-size="10" font-family="monospace">SVC</text> <text x="713" y="345" text-anchor="middle" fill="#e0e7e9" font-size="12" font-family="Arial">Users</text> <text x="713" y="361" text-anchor="middle" fill="#9baab0" font-size="10" font-family="monospace">IAM</text> <text x="810" y="345" text-anchor="middle" fill="#e0e7e9" font-size="12" font-family="Arial">Files</text> <text x="810" y="361" text-anchor="middle" fill="#9baab0" font-size="10" font-family="monospace">CFG</text> </g> <text x="450" y="423" text-anchor="middle" fill="#829398" font-size="11" font-family="monospace">PLATFORM API ≠ OPERATING SYSTEM</text> </svg>
+<div style="margin-top: 13px; padding-top: 13px; border-top: 1px solid #34464b; color: #9eadaf; font-size: 12px; line-height: 1.65;">Разделение ответственности: Terraform / OpenTofu управляют жизненным циклом ресурсов платформы, Ansible — конфигурацией операционных систем и служб. Это разные уровни управления, связанные через адреса и inventory.</div>
+</div>
+<p style="margin: 0 0 17px;">У Terraform и OpenTofu основная задача — описывать ресурсы платформы, создаваемые через API. Модель декларативная: задаётся целевое состояние, а порядок действий вычисляется по зависимостям. Связь между адресами ресурсов в коде и реальными объектами хранится в файле состояния (state). Типичный отказ связан с расхождением state и реальности, потерей состояния или конфликтом блокировок.</p>
+<p style="margin: 0 0 17px;">Ansible, Puppet, Chef и SaltStack в первую очередь управляют состоянием операционных систем и служб внутри машин. В Ansible используется упорядоченный список задач с декларативными модулями внутри. У него нет централизованного состояния ресурсов, аналогичного Terraform state: сведения о хостах поступают из inventory и при выполнении задач, а дополнительные данные могут сохраняться в fact cache или внешних системах. Типичные проблемы — неидемпотентные задачи, частично завершившийся прогон и неочевидный приоритет переменных.</p>
+<p style="margin: 0 0 17px;">Изменения Terraform и OpenTofu доставляются вызовами API платформы. Ansible обычно подключается к хостам по SSH (защищённое удалённое подключение) без постоянно работающего агента. Puppet и Chef обычно используют агенты, SaltStack поддерживает несколько способов взаимодействия, в том числе агентный и безагентный.</p>
+<p style="margin: 0 0 17px;">Есть и важное различие в удалении. Если убрать ресурс из конфигурации Terraform, следующий план обычно предложит уничтожить соответствующий объект. Если убрать из Ansible задачу «установить пакет», уже установленный пакет останется на хосте: задача просто перестанет выполняться. Чтобы удалить пакет, нужно явно описать состояние <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">absent</code>.</p>
+<p style="margin: 0 0 17px;">Последняя разница объясняет самую частую путаницу. Убрать из Ansible задачу «установить пакет» не значит удалить пакет, а удалить из Terraform ресурс «виртуальная машина» значит предложить её уничтожение. Один и тот же жест в двух инструментах означает противоположное, и команды не должны переносить привычку из одного в другой.</p>
+<p style="margin: 0 0 17px;">Вторая путаница — попытка сделать всё одним инструментом. Terraform умеет запускать команды на созданной машине с помощью provisioner, но такой запуск не является полноценным управлением конфигурацией: он не отражается в плане как набор управляемых изменений и обычно выполняется в связи с созданием или уничтожением ресурса. Поэтому документация рекомендует использовать provisioner только в крайних случаях. Ansible умеет создавать облачные ресурсы, но без состояния уровня Terraform ему сложнее надёжно отслеживать жизненный цикл таких объектов. Удаление строки из сценария Ansible само по себе ничего не удалит. Шов между инструментами делают узким. Terraform создаёт машины и отдаёт наружу их адреса и метки, а Ansible по этому списку (inventory — перечень хостов и групп, к которым применяются сценарии) настраивает содержимое. Чем больше настроек перенесено в базовый образ и в cloud-init (механизм первичной инициализации машины при первом запуске: имя, ключи, сеть), тем уже шов.</p>
+<p style="margin: 0 0 12px;">Сценарий Ansible выглядит так:</p>
+<pre style="margin: 0 0 20px; padding: 19px; background: #0b1114; border: 1px solid #34464b; border-left: 3px solid #14b8a6; border-radius: 2px; box-sizing: border-box; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #d4e0e2; font-family: Consolas,Monaco,monospace; font-size: 13px; line-height: 1.7;"><code>- hosts: app
+  become: true          # выполнять с повышенными привилегиями
+  serial: 2             # применять к двум хостам за раз
+  max_fail_percentage: 20
+  tasks:
+    - name: Конфигурация приложения
+      ansible.builtin.template:
+        src: app.conf.j2
+        dest: /etc/app/app.conf
+        mode: "0640"
+      notify: Перезапустить приложение
+  handlers:
+    - name: Перезапустить приложение
+      ansible.builtin.service:
+        name: app
+        state: restarted</code></pre>
+<p style="margin: 0 0 17px;">Обработчик (handler) срабатывает только тогда, когда файл действительно изменился: так идемпотентность проявляется на практике. Ключи <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">serial</code> и <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">max_fail_percentage</code> ограничивают последствия ошибки в шаблоне. Если раскатить конфигурацию сразу на 40 серверов, ошибка может затронуть их все. При партиях по два хоста сценарий остановится после первой партии, если в ней откажет один хост: доля ошибок составит 50%, что превышает заданный порог 20%. Остальные 38 серверов не будут затронуты этим прогоном.</p>
+<p style="margin: 0 0 17px;">Смежная область одной фразой: кластеры Kubernetes (платформы оркестрации контейнеров) создаются инструментом первого класса, а их содержимое описывается манифестами и применяется GitOps-контроллером (Argo CD, Flux) — агентом внутри кластера, который постоянно сверяет его с репозиторием и возвращает описанное состояние, если обнаруживает расхождение.</p>
+<h3 style="margin: 42px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #35464b; color: #f1f5f5; font-size: 23px; line-height: 1.35; font-weight: 600;">Что хранится в state и почему его нельзя потерять</h3>
+<p style="margin: 0 0 17px;">Инструмент класса Terraform (сюда относится и форк OpenTofu) читает описание на языке HCL (HashiCorp Configuration Language, декларативный язык блоков и ссылок между ними) и работает через провайдеры. Провайдер (provider) — плагин, знающий API конкретной платформы: как создать объект, прочитать его атрибуты, изменить и удалить. Платформа без провайдера этим классом не управляется, пока провайдер не написан. Фрагмент для OpenStack-совместимой платформы (имена ресурсов и атрибутов зависят от версии провайдера; переменные <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">base_image</code>, <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">key_pair</code> и <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app_network_id</code> объявлены отдельно):</p>
+<pre style="margin: 0 0 20px; padding: 19px; background: #0b1114; border: 1px solid #34464b; border-left: 3px solid #14b8a6; border-radius: 2px; box-sizing: border-box; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #d4e0e2; font-family: Consolas,Monaco,monospace; font-size: 13px; line-height: 1.7;"><code>variable "app_servers" {
+  type = map(object({ flavor = string }))
+  default = {
+    "app-a" = { flavor = "m1.medium" }
+    "app-b" = { flavor = "m1.medium" }
+    "app-c" = { flavor = "m1.large" }
+  }
+}
+
+resource "openstack_compute_instance_v2" "app" {
+  for_each    = var.app_servers
+  name        = each.key
+  flavor_name = each.value.flavor
+  image_name  = var.base_image
+  key_pair    = var.key_pair
+
+  network {
+    uuid = var.app_network_id
+  }
+}</code></pre>
+<p style="margin: 0 0 17px;">Ключ <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">for_each</code> создаёт по одному серверу на каждый элемент словаря. Адрес ресурса в коде, <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">openstack_compute_instance_v2.app["app-a"]</code>, и есть имя, по которому инструмент связывает описание с соответствующим объектом.</p>
+<div style="margin: 26px 0 28px; padding: 21px 19px; background: #0d1518; border: 1px solid #34464b; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 18px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #14b8a6;">STATE ARCHITECTURE</span> <span style="font-family: monospace; font-size: 11px; color: #829398;">RESOURCE IDENTITY MAPPING</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Terraform state связывает адреса ресурсов в конфигурации с идентификаторами реальных объектов облачной платформы"> <defs> <pattern id="stateGrid" width="22" height="22" patternunits="userSpaceOnUse"> <path d="M22 0H0V22" fill="none" stroke="#27363b" stroke-width=".7"></path> </pattern> </defs> <rect width="900" height="390" fill="url(#stateGrid)" opacity=".55"></rect> <text x="32" y="32" fill="#8fa0a5" font-size="11" font-family="monospace" letter-spacing="1.3">DECLARATIVE CONFIGURATION</text> <text x="868" y="32" text-anchor="end" fill="#8fa0a5" font-size="11" font-family="monospace">REAL INFRASTRUCTURE</text> <rect x="30" y="51" width="280" height="260" rx="3" fill="#142321" stroke="#28665d"></rect> <text x="51" y="80" fill="#14b8a6" font-size="13" font-family="monospace">CODE / HCL</text> <rect x="50" y="101" width="240" height="48" rx="2" fill="#1d302d" stroke="#355c53"></rect> <text x="65" y="121" fill="#a5c9bf" font-size="10" font-family="monospace">RESOURCE ADDRESS</text> <text x="65" y="138" fill="#e2ece9" font-size="13" font-family="monospace">app["app-a"]</text> <rect x="50" y="159" width="240" height="48" rx="2" fill="#1d302d" stroke="#355c53"></rect> <text x="65" y="179" fill="#a5c9bf" font-size="10" font-family="monospace">RESOURCE ADDRESS</text> <text x="65" y="196" fill="#e2ece9" font-size="13" font-family="monospace">app["app-b"]</text> <rect x="50" y="217" width="240" height="48" rx="2" fill="#1d302d" stroke="#355c53"></rect> <text x="65" y="237" fill="#a5c9bf" font-size="10" font-family="monospace">RESOURCE ADDRESS</text> <text x="65" y="254" fill="#e2ece9" font-size="13" font-family="monospace">app["app-c"]</text> <rect x="345" y="51" width="210" height="260" rx="3" fill="#192328" stroke="#53666c" stroke-width="1.4"></rect> <text x="450" y="80" text-anchor="middle" fill="#dce6e8" font-size="15" font-weight="bold" font-family="Arial">TERRAFORM STATE</text> <text x="450" y="98" text-anchor="middle" fill="#8fa0a5" font-size="10" font-family="monospace">MAPPING LAYER</text> <rect x="365" y="113" width="170" height="43" rx="2" fill="#243238" stroke="#50656b"></rect> <text x="450" y="130" text-anchor="middle" fill="#aebdc1" font-size="10" font-family="monospace">ADDRESS → ID</text> <text x="450" y="146" text-anchor="middle" fill="#e1e9ea" font-size="12" font-family="monospace">vm-7f31</text> <rect x="365" y="171" width="170" height="43" rx="2" fill="#243238" stroke="#50656b"></rect> <text x="450" y="188" text-anchor="middle" fill="#aebdc1" font-size="10" font-family="monospace">ADDRESS → ID</text> <text x="450" y="204" text-anchor="middle" fill="#e1e9ea" font-size="12" font-family="monospace">vm-8a42</text> <rect x="365" y="229" width="170" height="43" rx="2" fill="#243238" stroke="#50656b"></rect> <text x="450" y="246" text-anchor="middle" fill="#aebdc1" font-size="10" font-family="monospace">ADDRESS → ID</text> <text x="450" y="262" text-anchor="middle" fill="#e1e9ea" font-size="12" font-family="monospace">vm-9c53</text> <rect x="590" y="51" width="280" height="260" rx="3" fill="#152025" stroke="#46585e"></rect> <text x="611" y="80" fill="#b9c7ca" font-size="13" font-family="monospace">CLOUD / API</text> <g> <rect x="612" y="101" width="236" height="48" rx="2" fill="#243136" stroke="#53656a"></rect> <rect x="626" y="113" width="29" height="24" rx="2" fill="#30474c" stroke="#60787e"></rect> <path d="M632 119H649M632 125H649M632 131H649" stroke="#a4b9be" stroke-width="1"></path> <text x="666" y="121" fill="#e0e8ea" font-size="12" font-family="Arial">Virtual machine</text> <text x="666" y="137" fill="#8ea0a5" font-size="10" font-family="monospace">vm-7f31</text> <rect x="612" y="159" width="236" height="48" rx="2" fill="#243136" stroke="#53656a"></rect> <rect x="626" y="171" width="29" height="24" rx="2" fill="#30474c" stroke="#60787e"></rect> <path d="M632 177H649M632 183H649M632 189H649" stroke="#a4b9be" stroke-width="1"></path> <text x="666" y="179" fill="#e0e8ea" font-size="12" font-family="Arial">Virtual machine</text> <text x="666" y="195" fill="#8ea0a5" font-size="10" font-family="monospace">vm-8a42</text> <rect x="612" y="217" width="236" height="48" rx="2" fill="#243136" stroke="#53656a"></rect> <rect x="626" y="229" width="29" height="24" rx="2" fill="#30474c" stroke="#60787e"></rect> <path d="M632 235H649M632 241H649M632 247H649" stroke="#a4b9be" stroke-width="1"></path> <text x="666" y="237" fill="#e0e8ea" font-size="12" font-family="Arial">Virtual machine</text> <text x="666" y="253" fill="#8ea0a5" font-size="10" font-family="monospace">vm-9c53</text> </g> <!-- CODE → TERRAFORM STATE: три отдельные линии и три наконечника --> <g fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M310 125H332"></path> <path d="M332 121L340 125L332 129Z" fill="#14b8a6" stroke="none"></path> <path d="M310 183H332"></path> <path d="M332 179L340 183L332 187Z" fill="#14b8a6" stroke="none"></path> <path d="M310 241H332"></path> <path d="M332 237L340 241L332 245Z" fill="#14b8a6" stroke="none"></path> </g> <!-- TERRAFORM STATE → CLOUD: три отдельные линии и три наконечника --> <g fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M555 125H577"></path> <path d="M577 121L585 125L577 129Z" fill="#14b8a6" stroke="none"></path> <path d="M555 183H577"></path> <path d="M577 179L585 183L577 187Z" fill="#14b8a6" stroke="none"></path> <path d="M555 241H577"></path> <path d="M577 237L585 241L577 245Z" fill="#14b8a6" stroke="none"></path> </g> <rect x="30" y="332" width="840" height="38" rx="2" fill="#302324" stroke="#674043"></rect> <text x="49" y="356" fill="#e4b7b7" font-size="12" font-family="Arial">STATE LOST</text> <text x="180" y="356" fill="#d5c1c1" font-size="12" font-family="Arial">Ресурсы остаются в облаке, но соответствие между кодом и объектами теряется.</text> </svg>
+<div style="margin-top: 13px; padding-top: 13px; border-top: 1px solid #34464b; color: #9eadaf; font-size: 12px; line-height: 1.65;">State — не просто кэш. Это карта идентичности ресурсов, позволяющая инструменту понимать, какой реальный объект соответствует каждому адресу в конфигурации.</div>
+</div>
+<p style="margin: 0 0 17px;">Соответствие хранится в файле состояния (state). Для каждого адреса в нём записан идентификатор реального объекта и его последние известные атрибуты. Это не обычный кэш, который можно выбросить и пересоздать без последствий, а основная связь между именем ресурса в коде и объектом в облаке. Без неё инструмент теряет сведения о том, какой реальный объект соответствует адресу <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app-a</code>. Объекты при этом остаются в инфраструктуре: их можно обнаружить и привязать обратно с помощью импорта, но для сотни ресурсов это может превратиться в день аккуратной ручной работы.</p>
+<p style="margin: 0 0 13px;">Отсюда практические требования:</p>
+<div style="margin: 19px 0 22px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; gap: 13px; padding: 15px 16px; background: #121c20; border: 1px solid #34464b; box-sizing: border-box;">
+<div style="flex: 0 0 31px; height: 31px; display: flex; align-items: center; justify-content: center; background: #1b3430; border: 1px solid #28665d; color: #14b8a6; font-family: monospace; font-size: 12px;">01</div>
+<div style="flex: 1; min-width: 0;">
+<div style="color: #e4ebed; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Общее хранилище и блокировки</div>
+<div style="color: #b3c0c3; font-size: 14px; line-height: 1.7;">State хранят в общем хранилище (backend): объектном хранилище с S3-совместимым протоколом (S3 — интерфейс облачных объектных хранилищ, ставший отраслевым стандартом), базе данных или специализированном сервисе. Backend должен поддерживать блокировку (lock), иначе два одновременных применения могут конфликтовать и повредить согласованность состояния. Наличие блокировок зависит от конкретного backend и его реализации.</div>
+</div>
+</div>
+<div style="display: flex; gap: 13px; padding: 15px 16px; background: #121c20; border: 1px solid #34464b; box-sizing: border-box;">
+<div style="flex: 0 0 31px; height: 31px; display: flex; align-items: center; justify-content: center; background: #1b3430; border: 1px solid #28665d; color: #14b8a6; font-family: monospace; font-size: 12px;">02</div>
+<div style="flex: 1; min-width: 0;">
+<div style="color: #e4ebed; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Версионирование объектов</div>
+<div style="color: #b3c0c3; font-size: 14px; line-height: 1.7;">На хранилище включают версионирование объектов: испорченный state можно восстановить из предыдущей версии. Само версионирование не заменяет проверку процедуры восстановления.</div>
+</div>
+</div>
+<div style="display: flex; gap: 13px; padding: 15px 16px; background: #121c20; border: 1px solid #34464b; box-sizing: border-box;">
+<div style="flex: 0 0 31px; height: 31px; display: flex; align-items: center; justify-content: center; background: #302a1d; border: 1px solid #76603a; color: #e5b75f; font-family: monospace; font-size: 12px;">03</div>
+<div style="flex: 1; min-width: 0;">
+<div style="color: #e4ebed; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Чувствительные данные</div>
+<div style="color: #b3c0c3; font-size: 14px; line-height: 1.7;">State может содержать значения атрибутов, включая сгенерированные пароли и ключи. Пометка <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">sensitive</code> скрывает значение в обычном выводе, но сама по себе не исключает его из state и сохранённого плана.</div>
+</div>
+</div>
+<div style="display: flex; gap: 13px; padding: 15px 16px; background: #121c20; border: 1px solid #34464b; box-sizing: border-box;">
+<div style="flex: 0 0 31px; height: 31px; display: flex; align-items: center; justify-content: center; background: #302324; border: 1px solid #674043; color: #e18b88; font-family: monospace; font-size: 12px;">04</div>
+<div style="flex: 1; min-width: 0;">
+<div style="color: #e4ebed; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Восстановление связей</div>
+<div style="color: #b3c0c3; font-size: 14px; line-height: 1.7;">Потеря state не означает потери инфраструктуры. Объекты остаются, и их можно привязать к адресам обратно блоками или командами импорта. Но чем больше ресурсов, тем выше риск ошибки при восстановлении соответствий.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Рабочий цикл состоит из двух команд. Команда plan читает код и строит граф зависимостей: ресурс, ссылающийся на атрибут другого, ждёт его, независимые ресурсы могут обрабатываться параллельно. Затем инструмент запрашивает у провайдера актуальные атрибуты реальных объектов, сопоставленных с ресурсами в state (refresh), и использует полученные сведения для вычисления разницы. Это обновление учитывается при построении плана, но обычный plan сам по себе не сохраняет обновлённое состояние в backend. Результат — список действий: создать, изменить на месте, заменить (уничтожить и создать заново), уничтожить. Команда apply выполняет их по графу и обновляет и сохраняет state по мере выполнения, а не только в конце. Поэтому оборвавшееся применение обычно оставляет состояние, отражающее уже завершённые операции, и повторный запуск может достроить остаток.</p>
+<div style="margin: 26px 0 28px; padding: 20px 18px; background: #0e1619; border: 1px solid #34464b; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #14b8a6; margin-bottom: 19px;">TERRAFORM EXECUTION FLOW</div>
+<div style="display: flex; flex-wrap: wrap; gap: 9px; align-items: stretch;">
+<div style="flex: 1 1 140px; min-width: 0; padding: 14px; background: #172328; border: 1px solid #43575d; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; margin-bottom: 9px;">INPUT</div>
+<div style="color: #edf2f3; font-size: 15px; font-weight: 600;">Configuration</div>
+<div style="color: #91a1a6; font-size: 12px; margin-top: 6px;">HCL / resources / variables</div>
+</div>
+<div style="display: flex; align-items: center; color: #14b8a6; font-size: 20px;">→</div>
+<div style="flex: 1 1 140px; min-width: 0; padding: 14px; background: #172328; border: 1px solid #43575d; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; margin-bottom: 9px;">STEP 01</div>
+<div style="color: #edf2f3; font-size: 15px; font-weight: 600;">Plan</div>
+<div style="color: #91a1a6; font-size: 12px; margin-top: 6px;">Dependencies / refresh / diff</div>
+</div>
+<div style="display: flex; align-items: center; color: #14b8a6; font-size: 20px;">→</div>
+<div style="flex: 1 1 140px; min-width: 0; padding: 14px; background: #172328; border: 1px solid #43575d; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; margin-bottom: 9px;">STEP 02</div>
+<div style="color: #edf2f3; font-size: 15px; font-weight: 600;">Review</div>
+<div style="color: #91a1a6; font-size: 12px; margin-top: 6px;">Create / update / replace / destroy</div>
+</div>
+<div style="display: flex; align-items: center; color: #14b8a6; font-size: 20px;">→</div>
+<div style="flex: 1 1 140px; min-width: 0; padding: 14px; background: #19302b; border: 1px solid #28665d; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; margin-bottom: 9px;">STEP 03</div>
+<div style="color: #edf2f3; font-size: 15px; font-weight: 600;">Apply</div>
+<div style="color: #9bc5ba; font-size: 12px; margin-top: 6px;">API operations / state updates</div>
+</div>
+</div>
+<div style="margin-top: 17px; padding: 13px; background: #142321; border-left: 3px solid #14b8a6; color: #c5d9d3; font-size: 13px; line-height: 1.65;">State сопровождает применение изменений: по мере выполнения операций инструмент фиксирует актуальные соответствия между ресурсами и объектами платформы.</div>
+</div>
+<p style="margin: 0 0 17px;">У этой схемы есть тонкое место. Если платформа создала объект, но ответ потерялся из-за разрыва связи, в state он может не попасть, и следующий запуск попытается создать его второй раз. Поэтому при ошибке создания нельзя автоматически считать, что объект не появился. Сначала проверяют платформу и состояние, а затем решают, требуется ли повторная попытка или импорт уже созданного объекта.</p>
+<h3 style="margin: 42px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #35464b; color: #f1f5f5; font-size: 23px; line-height: 1.35; font-weight: 600;">Дрейф: когда реальность уходит от кода</h3>
+<p style="margin: 0 0 17px;">Дрейф конфигурации (configuration drift) — расхождение между описанным и существующим состоянием. Причины встречаются четыре. Первая — ручное исправление в консоли. Вторая — чужая автоматизация, меняющая тот же объект. Третья — изменения на стороне платформы, например значения по умолчанию или добавленные метки. Четвёртая — ресурсы, созданные до появления кода. Дрейф необходимо отличать от ожидаемого изменения: число машин в группе автомасштабирования меняет сама платформа, и считать это нарушением значит завалить команду ложными тревогами.</p>
+<div style="margin: 27px 0 29px; padding: 22px 18px; background: #0d1518; border: 1px solid #35464b; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 20px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">CONFIGURATION DRIFT / SYSTEM INTEGRITY</span> <span style="font-family: monospace; font-size: 11px; color: #819196;">THREE STATES</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Схема дрейфа конфигурации"> <defs> <pattern id="driftGrid" width="22" height="22" patternunits="userSpaceOnUse"> <path d="M22 0H0V22" fill="none" stroke="#29373c" stroke-width=".7"></path> </pattern> </defs> <rect width="900" height="430" fill="url(#driftGrid)" opacity=".55"></rect> <text x="30" y="34" fill="#91a2a7" font-size="11" font-family="monospace" letter-spacing="1.2">EXPECTED STATE / DECLARATIVE MODEL</text> <rect x="30" y="54" width="245" height="112" rx="3" fill="#142522" stroke="#28665d"></rect> <text x="51" y="82" fill="#14b8a6" font-size="11" font-family="monospace">01 / CODE</text> <text x="51" y="111" fill="#e1ece8" font-size="18" font-weight="bold" font-family="Arial">Desired state</text> <text x="51" y="137" fill="#9db9b0" font-size="12" font-family="Arial">Разрешённый порт: 443</text> <text x="51" y="153" fill="#9db9b0" font-size="12" font-family="Arial">Правило SSH: ограничено</text> <path d="M275 110H326" fill="none" stroke="#14b8a6" stroke-width="1.7"></path> <path d="M326 106L333 110L326 114Z" fill="#14b8a6"></path> <rect x="333" y="54" width="235" height="112" rx="3" fill="#192328" stroke="#53666c"></rect> <text x="354" y="82" fill="#b5c3c6" font-size="11" font-family="monospace">02 / STATE</text> <text x="354" y="111" fill="#e1e9ea" font-size="18" font-weight="bold" font-family="Arial">Known state</text> <text x="354" y="137" fill="#a5b4b8" font-size="12" font-family="Arial">Последнее сохранённое</text> <text x="354" y="153" fill="#a5b4b8" font-size="12" font-family="Arial">соответствие ресурсов</text> <path d="M568 110H619" fill="none" stroke="#14b8a6" stroke-width="1.7"></path> <path d="M619 106L626 110L619 114Z" fill="#14b8a6"></path> <rect x="626" y="54" width="244" height="112" rx="3" fill="#192328" stroke="#53666c"></rect> <text x="647" y="82" fill="#b5c3c6" font-size="11" font-family="monospace">03 / REALITY</text> <text x="647" y="111" fill="#e1e9ea" font-size="18" font-weight="bold" font-family="Arial">Live resources</text> <text x="647" y="137" fill="#a5b4b8" font-size="12" font-family="Arial">Фактическое состояние</text> <text x="647" y="153" fill="#a5b4b8" font-size="12" font-family="Arial">объектов платформы</text> <!-- REALITY -> MANUAL --> <path d="M748 166V211" fill="none" stroke="#d56d68" stroke-width="1.7" stroke-dasharray="4 4"></path> <path d="M743 211L753 211L748 217Z" fill="#d56d68"></path> <rect x="626" y="217" width="244" height="85" rx="3" fill="#302324" stroke="#754341"></rect> <text x="647" y="243" fill="#e18b88" font-size="11" font-family="monospace">MANUAL CHANGE</text> <text x="647" y="266" fill="#f0d7d6" font-size="15" font-weight="bold" font-family="Arial">Открыт новый порт</text> <text x="647" y="285" fill="#cba8a6" font-size="11" font-family="Arial">В обход описания</text> <!-- DETECTED DRIFT --> <rect x="285" y="312" width="330" height="73" rx="3" fill="#302324" stroke="#754341"></rect> <text x="450" y="338" text-anchor="middle" fill="#e18b88" font-size="11" font-family="monospace">DETECTED DRIFT</text> <text x="450" y="363" text-anchor="middle" fill="#f0d7d6" font-size="15" font-weight="bold" font-family="Arial">CODE ≠ REAL INFRASTRUCTURE</text> <!-- MANUAL CHANGE -> CENTER OF DETECTED DRIFT --> <path d="M626 260H590V296H450V302" fill="none" stroke="#d56d68" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"></path> <path d="M444 302L456 302L450 312Z" fill="#d56d68"></path> <!-- DETECTED -> CONTROL LOOP --> <path d="M285 348H147V309" fill="none" stroke="#14b8a6" stroke-width="1.4" stroke-dasharray="4 4"></path> <path d="M141 309L153 309L147 302Z" fill="#14b8a6"></path> <rect x="30" y="217" width="245" height="85" rx="3" fill="#142522" stroke="#28665d"></rect> <text x="51" y="243" fill="#14b8a6" font-size="11" font-family="monospace">CONTROL LOOP</text> <text x="51" y="267" fill="#d9e8e3" font-size="15" font-weight="bold" font-family="Arial">Detect → Review</text> <text x="51" y="285" fill="#9db9b0" font-size="11" font-family="Arial">Код или реальность корректируются</text> <text x="450" y="414" text-anchor="middle" fill="#819196" font-size="11" font-family="monospace">CONTINUOUS RECONCILIATION / CONTROLLED CHANGES</text> </svg>
+<div style="margin-top: 13px; padding-top: 13px; border-top: 1px solid #34464b; color: #9eadaf; font-size: 12px; line-height: 1.65;">Важно: state может не знать о ручном изменении до следующего чтения ресурсов провайдером. Сам факт сохранённого состояния не означает, что оно соответствует реальности.</div>
+</div>
+<p style="margin: 0 0 17px;">Типовая сцена выглядит так. Ночью при аварии перестаёт проходить интеграция с партнёром. Инженер на дежурстве находит причину: адрес партнёра сменился, а в группе безопасности (наборе правил сетевого фильтра, привязанном к машинам) новый адрес не разрешён. Правило добавляется руками через консоль, интеграция оживает, инцидент закрывается. В код правило не попадает: ночь, усталость, «внесу завтра». Через три недели плановое изменение другой подсистемы приносит в плане строку об удалении этого правила. Исходов два. Ревьюер, который читает план на предмет «что я просил», строку не замечает, применение проходит, и интеграция падает снова, теперь без понятной причины, потому что ночную правку помнит только журнал дежурства. Либо ревьюер строку замечает, и выясняется, что за три недели на открытом порту выросли ещё две зависимости. В обоих случаях виновата не ночная правка, она была разумной, а отсутствие заведённого пути обратно в код.</p>
+<p style="margin: 0 0 17px;">Обнаружение дрейфа строится на регулярной проверке состояния без применения изменений. Здесь важно не путать два результата. Опция <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">-detailed-exitcode</code> у команды <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">plan</code> возвращает код 2, если план содержит любые изменения, и 0, если план пустой. Но непустой план не обязательно означает дрейф: причиной может быть изменение кода, которое разработчик сам запросил. Поэтому один только код завершения нельзя использовать как доказательство ручного изменения инфраструктуры.</p>
+<p style="margin: 0 0 17px;">Для отдельного контроля расхождений с реальностью применяют план в режиме <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">-refresh-only</code>: он показывает изменения удалённых объектов относительно state и предлагает обновить сохранённое состояние, не приводя инфраструктуру к конфигурации. Само состояние в backend обновляется только после применения такого плана. Обнаружение дрейфа при этом ограничено возможностями провайдера: Terraform не увидит изменения атрибутов, которые провайдер не считывает или не отражает в схеме ресурса. Такой прогон можно выполнять по расписанию и передавать результат в систему мониторинга или создавать по нему задачу. В обычном режиме plan тоже обнаруживает внешние изменения при чтении ресурсов, но смешивает их с изменениями, заданными конфигурацией. Аналог в Ansible — прогон по расписанию с флагами <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">--check --diff</code> (режим проверки без внесения изменений и с показом различий), с учётом ограничений check mode.</p>
+<p style="margin: 0 0 17px;">Дальше нужна политика, и удобно разделить расхождения на три класса. Первый класс исправляется автоматически: это низкорисковые настройки, не затрагивающие данные. Второй порождает задачу, и человек решает, вносить правку в код или откатывать её в реальности. К нему относится большинство случаев. Третий исключают из контроля (<code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">ignore_changes</code>), потому что атрибутом управляет другая система. Автоматическое исправление всего подряд привлекательно, но в описанной сцене оно как раз и ломает интеграцию в момент, когда никто не смотрит. Для аварий действует правило обязательства: ручное изменение допускается при условии, что в оговорённый срок (например, до конца рабочего дня) оно будет внесено в код или откачено. Обнаружение дрейфа превращает это обязательство из пожелания в проверяемое.</p>
+<h3 style="margin: 42px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #35464b; color: #f1f5f5; font-size: 23px; line-height: 1.35; font-weight: 600;">Что проверять до применения и чего проверка не видит</h3>
+<p style="margin: 0 0 17px;">Откатить изменение инфраструктуры так же просто, как правку документа, нельзя: уничтоженный диск из истории репозитория не вернётся. Поэтому проверка многослойная, и каждый слой ловит свой класс ошибок. Команды <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">fmt</code> и <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">validate</code> за секунды находят синтаксические ошибки, опечатки и неверные ссылки. Статический анализ и политики (policy as code — правила безопасности и стандартов, записанные как проверяемый код) отвечают на вопросы, которые раньше задавал внимательный человек. Не открыт ли SSH всему интернету, указан ли у каждого ресурса владелец, не публичен ли бакет, входит ли размер машины в утверждённый список. Для этого есть линтеры (tflint, Checkov, Trivy) и движки на базе OPA (Open Policy Agent — универсальный механизм правил на языке Rego, часто через Conftest), читающие конфигурацию или JSON-представление плана.</p>
+<h4 style="margin: 30px 0 15px; color: #e8eeee; font-size: 18px; line-height: 1.4; font-weight: 600;">План читают на уничтожения</h4>
+<p style="margin: 0 0 17px;">Сохранённый план (<code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">plan -out</code>) отдают на ревью, и применяют именно этот файл. Это связывает проверку с конкретным набором действий: при применении не строится новый план на основе изменившегося кода. Если за время ревью изменился state, инструмент откажется применять устаревший план. Но это не гарантирует, что реальная инфраструктура не изменилась напрямую через API или консоль после формирования плана. Изменение в платформе, не отражённое в state, само по себе не обязано сделать сохранённый план устаревшим. Поэтому перед применением важны короткий срок действия плана, контроль обходных изменений и повторная проверка при подозрении на внешний дрейф.</p>
+<p style="margin: 0 0 17px;">Отдельный разбор — ошибка в одной строке. Пусть серверы описаны списком, а ресурс создаётся через <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">count</code>:</p>
+<pre style="margin: 0 0 20px; padding: 19px; background: #0b1114; border: 1px solid #34464b; border-left: 3px solid #14b8a6; border-radius: 2px; box-sizing: border-box; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #d4e0e2; font-family: Consolas,Monaco,monospace; font-size: 13px; line-height: 1.7;"><code>variable "app_servers" {
+  default = [
+    { name = "app-a", flavor = "m1.medium" },
+    { name = "app-b", flavor = "m1.medium" },
+    { name = "app-c", flavor = "m1.large" },
+  ]
+}
+
+resource "openstack_compute_instance_v2" "app" {
+  count       = length(var.app_servers)
+  name        = var.app_servers[count.index].name
+  flavor_name = var.app_servers[count.index].flavor
+  # остальные атрибуты опущены
+}</code></pre>
+<p style="margin: 0 0 17px;">Сервер <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app-b</code> выводят из эксплуатации и удаляют из списка. Это одна удалённая строка. Адреса ресурсов привязаны к позиции: <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app[0]</code>, <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app[1]</code>, <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app[2]</code>. После удаления элемент <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app-c</code> сдвигается на позицию 1, а позиции 2 больше нет. План, схематично и при условии, что провайдер допускает изменение указанных атрибутов на месте, может показать:</p>
+<pre style="margin: 0 0 20px; padding: 19px; background: #0b1114; border: 1px solid #674043; border-left: 3px solid #d56d68; border-radius: 2px; box-sizing: border-box; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #e2d5d5; font-family: Consolas,Monaco,monospace; font-size: 13px; line-height: 1.7;"><code># openstack_compute_instance_v2.app[1] will be updated in-place
+~ resource "openstack_compute_instance_v2" "app" {
+    ~ flavor_name = "m1.medium" -&gt; "m1.large"
+    ~ name        = "app-b" -&gt; "app-c"
+  }
+
+# openstack_compute_instance_v2.app[2] will be destroyed
+- resource "openstack_compute_instance_v2" "app" {
+    - name = "app-c" -&gt; null
+  }
+
+Plan: 0 to add, 1 to change, 1 to destroy.</code></pre>
+<p style="margin: 0 0 17px;">Ожидали уничтожения одного сервера. Фактически объект, на котором работал <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app-b</code>, со своими данными получает имя <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app-c</code> и больший размер, а настоящий <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app-c</code> с его данными уничтожается. Итоговый список имён верен, содержимое нет. На платформах или при таких атрибутах, где смена размера или имени требует замены, строка превратится в <code style="padding: 2px 5px; background: #302324; color: #e18b88; font-family: monospace; font-size: 13px;">-/+</code> (уничтожить и создать заново) и пострадает живой сервер. Конкретный вид плана зависит от схемы провайдера и возможностей API, но ошибка позиционной идентификации от этого не исчезает. В выводе в несколько десятков строк итог «1 to change, 1 to destroy» легко принять за ожидаемое «один сервер уничтожен».</p>
+<div style="margin: 25px 0 29px; padding: 20px; background: #171719; border: 1px solid #674043; border-left: 4px solid #d56d68; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #e18b88; margin-bottom: 12px;">CRITICAL / RESOURCE IDENTITY</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;">
+<div style="flex: 1 1 190px; padding: 13px; background: #242527; border: 1px solid #504044; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #c78d8a; margin-bottom: 7px;">EXPECTED</div>
+<div style="font-size: 14px; color: #e9e5e5;">Удалить app-b</div>
+<div style="font-size: 12px; color: #a89c9c; margin-top: 5px;">Одна операция</div>
+</div>
+<div style="flex: 1 1 190px; padding: 13px; background: #302324; border: 1px solid #754341; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; color: #e18b88; margin-bottom: 7px;">ACTUAL</div>
+<div style="font-size: 14px; color: #f0d7d6;">Изменить app-b</div>
+<div style="font-size: 12px; color: #cba8a6; margin-top: 5px;">Удалить app-c</div>
+</div>
+</div>
+<div style="margin-top: 13px; padding-top: 12px; border-top: 1px solid #563b3d; color: #d7bdbc; font-size: 13px; line-height: 1.65;">Опасность count: идентичность ресурса зависит от позиции в списке. Удаление одного элемента способно изменить адреса оставшихся объектов.</div>
+</div>
+<p style="margin: 0 0 17px;">Исправление тоже занимает одну строку: <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">for_each</code> по словарю, где ключ — имя сервера, как в первом примере. Адрес становится <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">app["app-b"]</code>, удаление элемента затрагивает только его, и план показывает <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">0 to add, 0 to change, 1 to destroy</code>. Урок шире примера: адрес ресурса в state должен быть привязан к смыслу, а не к позиции. А план нужно читать на уничтожения и замены: каждая строка <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">destroy</code> и <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">-/+</code> требует ответа «это именно то, что планировалось». Итоговое число действий сверяют с ожидаемым от изменения. Если удалён один элемент, а действий два, это повод остановиться.</p>
+<h4 style="margin: 30px 0 15px; color: #e8eeee; font-size: 19px; line-height: 1.4; font-weight: 600;">Тесты, режим проверки, песочница</h4>
+<p style="margin: 0 0 17px; color: #c5cecf; font-size: 15px; line-height: 1.8;">Встроенный механизм <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">terraform test</code> (в OpenTofu — <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">tofu test</code>) выполняет сценарии из файлов тестов: проверяет утверждения и может работать как с планированием без применения, так и с созданием временных ресурсов с последующим удалением. Роли Ansible проверяют через Molecule: поднимается контейнер или виртуальная машина, роль применяется дважды, и второй прогон должен ничего не менять. Это и есть проверка идемпотентности.</p>
+<p style="margin: 0 0 17px; color: #c5cecf; font-size: 15px; line-height: 1.8;">У режима <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">--check</code> в Ansible есть граница. Он не выполняет произвольные команды так, как они выполнялись бы в обычном режиме, потому что не может заранее определить их побочные эффекты. Модули <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">command</code> и <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">shell</code> поддерживают check mode частично: параметры <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">creates</code> и <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">removes</code> позволяют проверить наличие или отсутствие файла и спрогнозировать изменение, но произвольная команда без таких условий обычно пропускается. Кроме того, задача, которая в реальном прогоне опирается на результат предыдущей, в режиме проверки может видеть прежнее состояние и показывать картину, которой не будет после фактического выполнения.</p>
+<h4 style="margin: 30px 0 15px; color: #e8eeee; font-size: 19px; line-height: 1.4; font-weight: 600;">Чего проверка не видит</h4>
+<p style="margin: 0 0 17px; color: #c5cecf; font-size: 15px; line-height: 1.8;">План ничего не знает о квотах, правах учётной записи конвейера, уникальности имён в общем пространстве и лимитах частоты запросов к API, пока соответствующие ограничения не проявятся через ответы провайдера или отдельные проверки. Эти ошибки могут выявиться при применении, посреди работы. Для идемпотентного описания частичный прогон часто исправляется повторным запуском, но исключения существуют: DNS-записи с долгим временем жизни в кэшах, сертификаты с ограничением на число выпусков, операции с необратимыми побочными эффектами. Поэтому часть проверок остаётся за песочницей, где применение выполняется на реальных квотах и правах.</p>
+<p style="margin: 0 0 17px; color: #c5cecf; font-size: 15px; line-height: 1.8;">Раз в квартал или полугодие устраивают «учебное уничтожение»: окружение пересоздаётся с нуля в пустом проекте и сравнивается с эталоном. Это наиболее полная проверка воспроизводимости инфраструктуры из описания. Она показывает, какие зависимости забыли записать, какие ресурсы создаются только вручную и какие внешние условия нужны для запуска. Но даже успешная пересборка инфраструктуры не доказывает, что восстановятся данные, секреты и внешние интеграции: для них нужны отдельные процедуры и проверки.</p>
+<p style="margin: 0 0 17px; color: #c5cecf; font-size: 15px; line-height: 1.8;">Подтверждение уничтожения ресурсов с данными не автоматизируют: баз, дисков, бакетов, ключей шифрования. Для них в коде включают <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">prevent_destroy</code>, на уровне платформы — защиту от удаления, а в процесс — отдельное подтверждение и резервную копию, снятую до применения. У <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">prevent_destroy</code> есть ограничение: правило действует, пока блок ресурса с этим правилом остаётся в конфигурации. Если удалить сам блок, Terraform может предложить уничтожение объекта, несмотря на то что раньше в нём было указано <code style="padding: 2px 5px; background: #202d31; color: #14b8a6; font-family: monospace; font-size: 13px;">prevent_destroy = true</code>. Поэтому защита на стороне платформы и процедура согласования удаления нужны независимо от этого механизма. Автоматическое применение удобно там, где ошибка исправляется следующим прогоном. Для остальных слоёв человек остаётся в цепочке сознательно.</p>
+<h2 style="margin: 42px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 23px; line-height: 1.35; font-weight: 600;">Секреты протекают не там, где их ищут</h2>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Принято считать, что секрет в IaC — это пароль, забытый в коде. На деле у значения, которое должно оставаться тайной, шесть точек утечки: репозиторий вместе с историей, файл state, вывод плана в журнале конвейера, сохранённый файл плана, переменные окружения исполнителя и кэши. Пароль, который инструмент сгенерировал сам (администратора базы данных, ключ доступа), в репозитории не появится, но может оказаться в state открытым текстом.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Здесь важно различать три механизма. <code style="padding: 2px 5px; background: #20292d; border: 1px solid #354147; border-radius: 3px; color: #8bd8ce; font-size: 14px;">sensitive</code> скрывает значение в обычном выводе, но не гарантирует его исключение из state и plan. Начиная с Terraform 1.10 доступны ephemeral-значения, которые не сохраняются в state и plan и могут использоваться только в поддерживаемых контекстах. Начиная с Terraform 1.11 появились write-only arguments: поддерживаемый ресурс может принять секрет для операции, не записывая его в state и сохранённый план. Но это работает только там, где конкретный ресурс и провайдер реализуют соответствующий аргумент. Поэтому наличие этих механизмов не отменяет защиты state и планов.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Из этого вытекает несколько правил, зависящих от условий.</p>
+<ul style="margin: 0 0 24px; padding: 0 0 0 22px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">
+<li style="margin: 0 0 14px; padding-left: 5px;">В репозитории хранится ссылка, а не значение. Секрет читается в момент применения из хранилища секретов (классы решений: Vault и его открытые форки, секретохранилища облачных платформ) либо лежит в репозитории зашифрованным. Для шифрования используют SOPS (утилиту шифрования значений в файлах) или Ansible Vault (встроенное шифрование переменных). Шифрование файла лишь переносит вопрос: ключ шифрования сам становится секретом, и место его хранения определяют заранее.</li>
+<li style="margin: 0 0 14px; padding-left: 5px;">State по сути является хранилищем чувствительных данных и охраняется как оно: шифрование на стороне хранилища, круг читателей уже круга авторов кода, журнал обращений. OpenTofu поддерживает шифрование state и plan на стороне клиента. Для Terraform защита обычно строится на шифровании backend, ограничении доступа и контроле артефактов. Конкретные возможности зависят от версии, backend и провайдера. Шифрование тоже требует процедуры резервирования и восстановления ключей: потеря ключа может сделать зашифрованное состояние недоступным.</li>
+<li style="margin: 0 0 14px; padding-left: 5px;">Права делят по операциям: чтение для проверки изменений в запросах на слияние (merge request, pull request — предложение изменения, которое проверяют до принятия), запись только в защищённой ветке. Причина неочевидна: <code style="padding: 2px 5px; background: #20292d; border: 1px solid #354147; border-radius: 3px; color: #8bd8ce; font-size: 14px;">plan</code> не является безопасной операцией только потому, что он не меняет инфраструктуру. Он запускает провайдеры и читает внешние источники данных, среди которых могут быть механизмы, выполняющие внешние программы. Запрос на слияние с вредоносной или просто неудачной правкой способен запустить чужой код с правами того, кто выполняет план. Поэтому выполнение непроверенного кода из pull request требует изоляции, минимальных полномочий и отдельного подхода к учётным данным.</li>
+<li style="margin: 0 0 14px; padding-left: 5px;">Учётные данные исполнителя выдаются на время запуска, а не лежат вечным ключом в переменной окружения. Для этого используют короткоживущие токены, федерацию идентификации или другие механизмы временной выдачи доступа.</li>
+<li style="margin: 0 0 14px; padding-left: 5px;">В Ansible задачи, где значение секрета может попасть в параметры или вывод, помечают <code style="padding: 2px 5px; background: #20292d; border: 1px solid #354147; border-radius: 3px; color: #8bd8ce; font-size: 14px;">no_log: true</code>, иначе оно окажется в журнале. Это не универсальная защита от утечки: отладочный вывод и другие задачи тоже нужно проверять.</li>
+<li style="margin: 0; padding-left: 5px;">Если секрет попал в репозиторий, переписывания истории недостаточно: копии остаются в клонах и кэшах. Секрет считают скомпрометированным и заменяют.</li>
+</ul>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для систем, подпадающих под требования ФСТЭК (Федеральной службы по техническому и экспортному контролю), и для закрытых контуров IaC даёт не только риски, но и материал для контроля. История изменений в системе контроля версий и журнал конвейера показывают, кто, что и когда менял и кто утвердил. Управление конфигурацией и контроль изменений входят в наборы мер защиты информации, определённые нормативными документами ФСТЭК для разных классов систем. Конкретный состав мер необходимо сверять с действующими редакциями документов и требованиями, применимыми к конкретной системе. Ценность этой истории зависит от закрытия обходных путей: журнал, в который не попадают правки из консоли, документирует лишь часть изменений.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Если в коде, метках или данных инициализации оказываются персональные данные (редкий, но реальный случай, например имена сотрудников в метках), на их обработку распространяются требования 152-ФЗ. При этом необходимо различать общие требования к обработке и защите персональных данных и требование локализации баз данных. Часть 5 статьи 18 152-ФЗ в редакции, действующей с 1 июля 2025 года, ограничивает использование баз данных за пределами России при сборе персональных данных граждан РФ для перечисленных законом операций, с предусмотренными исключениями. Это не означает, что любой файл с персональными данными автоматически подпадает под универсальное требование хранить его исключительно в России. Применимость требований к репозиторию, state и другим хранилищам зависит от того, какие данные и в рамках какой деятельности там обрабатываются.</p>
+<h2 style="margin: 42px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 23px; line-height: 1.35; font-weight: 600;">Из кода восстанавливается форма, но не содержимое</h2>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Утверждение «у нас всё в коде, значит, восстановимся» верно для формы и неверно для содержимого. Код возвращает сети, машины, правила и настройки. Не возвращаются:</p>
+<ul style="margin: 0 0 22px; padding: 0 0 0 22px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">
+<li style="margin: 0 0 9px; padding-left: 5px;">данные: базы, файлы, диски, содержимое объектных хранилищ;</li>
+<li style="margin: 0 0 9px; padding-left: 5px;">значения секретов, сертификаты, ключи шифрования;</li>
+<li style="margin: 0 0 9px; padding-left: 5px;">внешние привязки: адреса, внесённые партнёрами в списки разрешённых, делегирование доменов, квоты, выданные платформой;</li>
+<li style="margin: 0; padding-left: 5px;">всё, что делалось руками и не попало в код, а также знание порядка запуска и причин решений.</li>
+</ul>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Время восстановления (RTO, recovery time objective — целевая длительность простоя, которую организация стремится не превышать) складывается из двух частей. Создание инфраструктуры из кода занимает от минут до часа и перестаёт зависеть от того, кто на дежурстве. Возврат данных определяется физикой. База в 2 ТБ при скорости чтения из резервной копии 200 МБ/с восстанавливается 2 000 000 / 200 = 10 000 секунд, то есть почти три часа, и это до проверки целостности, накатывания журналов транзакций и прогрева кэшей. Код сжал первую часть с рабочих дней до минут, вторая осталась прежней, и именно она может задавать срок восстановления.</p>
+<div style="margin: 24px 0; padding: 19px 21px; background: #171f23; border: 1px solid #354147; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="margin: 0 0 12px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase;">Расчёт времени восстановления</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; margin: 0 0 14px;">
+<div style="flex: 1 1 150px; min-width: 0; padding: 13px; background: #20292d; border: 1px solid #354147; box-sizing: border-box;">
+<div style="color: #8f9b9f; font-family: Arial,sans-serif; font-size: 12px; margin-bottom: 6px;">Объём данных</div>
+<div style="color: #f3f6f6; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">2 ТБ</div>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; padding: 13px; background: #20292d; border: 1px solid #354147; box-sizing: border-box;">
+<div style="color: #8f9b9f; font-family: Arial,sans-serif; font-size: 12px; margin-bottom: 6px;">Скорость чтения</div>
+<div style="color: #f3f6f6; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">200 МБ/с</div>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; padding: 13px; background: #20292d; border: 1px solid #354147; box-sizing: border-box;">
+<div style="color: #8f9b9f; font-family: Arial,sans-serif; font-size: 12px; margin-bottom: 6px;">Результат</div>
+<div style="color: #14b8a6; font-family: Arial,sans-serif; font-size: 22px; font-weight: bold;">≈ 2,8 часа</div>
+</div>
+</div>
+<div style="padding: 12px 14px; background: #111719; border: 1px solid #354147; color: #d4dcde; font-family: monospace; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere;">2 000 000 МБ / 200 МБ/с = 10 000 секунд</div>
+</div>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Расчёт предполагает десятичные единицы: 2 ТБ приняты за 2 000 000 МБ, а скорость чтения считается устойчивой на всём объёме. В реальности время зависит от формата резервной копии, пропускной способности сети и хранилища, параллелизма, компрессии, производительности целевой системы и необходимости восстановить журналы транзакций. Поэтому три часа — нижняя оценка для заданных условий, а не гарантированное время восстановления.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">IaC не заменяет резервное копирование, он убирает неопределённость из той части цепочки, где её было больше всего.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Есть и циклическая зависимость. Хранилище state, конвейер, хранилище секретов и внутреннее зеркало — то, без чего IaC не запускается, и пересоздавать их тем же IaC нельзя, потому что он ими пользуется. Для них выделяют минимальный начальный слой с отдельно описанной и проверенной на практике процедурой ручного развёртывания, а копии state и секретов хранят за пределами основной площадки. Без такой процедуры потеря площадки покажет её отсутствие в самый неудобный момент.</p>
+<h2 style="margin: 42px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 23px; line-height: 1.35; font-weight: 600;">Слои, окружения, модули: как не получить один гигантский state</h2>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Один state на всю инфраструктуру — типичный первый шаг и типичная первая проблема. Каждый plan опрашивает по API управляемые ресурсы, и на нескольких сотнях объектов это может занимать минуты. Блокировка одна, и команды встают в очередь. Радиус поражения (blast radius — объём инфраструктуры, который может пострадать от одного неудачного применения) равен всему.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Код делят по слоям, различающимся частотой изменений и ценой ошибки: сеть и базовые сервисы меняются редко, и ошибка там дорога. Затем идут платформенные компоненты, такие как кластеры и базы данных, а за ними прикладные ресурсы, которые меняются часто. Слои связаны через выходные значения: слой сети отдаёт идентификаторы подсетей, слой приложений их читает. Эти значения образуют контракт, и чем их меньше, тем свободнее слои.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для окружений (тестового, предпромышленного, промышленного) есть три подхода.</p>
+<div style="margin: 22px 0 24px; display: flex; flex-direction: column; gap: 10px;">
+<div style="padding: 17px 19px; background: #171f23; border: 1px solid #354147; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="margin: 0 0 9px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 12px; font-weight: bold; letter-spacing: .8px;">ПОДХОД 01</div>
+<p style="margin: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;">Первый — рабочие пространства (workspaces): один каталог кода и несколько наборов state. Сильная сторона — минимум дублирования. Слабая — различия сводятся к переменным, а ошибка в выборе пространства способна выкатить тестовую правку в промышленную среду. Окружения также нельзя обновлять независимо, если они используют одну версию кода.</p>
+</div>
+<div style="padding: 17px 19px; background: #171f23; border: 1px solid #354147; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="margin: 0 0 9px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 12px; font-weight: bold; letter-spacing: .8px;">ПОДХОД 02</div>
+<p style="margin: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;">Второй — отдельный каталог на каждое окружение с общими модулями, версии которых зафиксированы. Окружения видны явно и обновляются по очереди, но появляется повторяющийся «клей» в каждом каталоге и нужна дисциплина версий.</p>
+</div>
+<div style="padding: 17px 19px; background: #171f23; border: 1px solid #354147; border-left: 3px solid #69777c; box-sizing: border-box;">
+<div style="margin: 0 0 9px; color: #aab5b8; font-family: Arial,sans-serif; font-size: 12px; font-weight: bold; letter-spacing: .8px;">ПОДХОД 03</div>
+<p style="margin: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;">Третий — ветка на окружение. Это привычная для разработчиков модель, но код окружений постепенно расходится, слияния превращаются в ручную синхронизацию, а различия прячутся в истории.</p>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Для большинства случаев устойчивее второй вариант: он позволяет обновлять окружения независимо, сохраняя общую основу.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Модуль — повторно используемый блок описания, например «сеть с подсетями и правилами». Он оправдан, когда одна логика применяется минимум два-три раза. У абстракции есть цена. Модуль, обросший сорока переменными «на всякий случай», превращается в провайдер, написанный поверх провайдера, и скрывает именно те ресурсы, на которые смотрит ревьюер. Модули версионируют (тегом или релизом), а окружения переводят на новую версию по очереди, начиная с тестового, иначе правка модуля меняет все окружения сразу.</p>
+<h3 style="margin: 32px 0 16px; padding: 0 0 9px; border-bottom: 1px solid #354147; color: #e8eeee; font-family: Arial,sans-serif; font-size: 19px; line-height: 1.4; font-weight: 600;">Зависимости и закрытый контур</h3>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Версии инструмента и провайдеров фиксируют: файл <code style="padding: 2px 5px; background: #20292d; border: 1px solid #354147; border-radius: 3px; color: #8bd8ce; font-size: 14px;">.terraform.lock.hcl</code> хранит выбранные версии провайдеров и контрольные суммы их пакетов. Обновление провайдера выполняют отдельным изменением. Если после него план непустой, провайдер иначе трактует какой-то атрибут или изменилось поведение API, и это выясняют до применения. Сам файл блокировки не фиксирует версии модулей: их версии указывают отдельно в конфигурации источников модулей.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">При первой инициализации инструмент скачивает провайдеры из реестра, модули из репозиториев, а Ansible тянет коллекции и Python-пакеты. Конвейер загружает образы исполнителей. В закрытом контуре всё это берут с внутренней площадки: зеркало провайдеров (настройки командной строки, CLI, позволяют перенаправить установку провайдеров на файловый или сетевой источник), внутренний сервер коллекций, зеркало Python-пакетов, реестр образов. Но внешние реестры — риск и вне закрытого контура. Доступность публичных реестров и релизов из России менялась по решениям их владельцев, а провайдеры отдельных российских платформ в разное время то пропадали из реестров, то возвращались. Вывод инженерный: любая внешняя точка, без которой не выполнить <code style="padding: 2px 5px; background: #20292d; border: 1px solid #354147; border-radius: 3px; color: #8bd8ce; font-size: 14px;">init</code>, должна иметь внутреннюю копию используемых версий.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Лицензия тоже входит в число зависимостей. С 2023 года Terraform распространяется по лицензии BSL (Business Source License), которую нельзя отнести к открытым в определении OSI, а форк OpenTofu развивается под эгидой Linux Foundation на открытой лицензии. Ограничения BSL касаются прежде всего тех, кто строит конкурирующие коммерческие продукты. Для внутренней эксплуатации они обычно не мешают, но оценку условий конкретной версии и способа использования делают с учётом текста лицензии и юридической консультации. Конфигурации и state совместимы между инструментами лишь до момента расхождения функциональности, поэтому выбор принимают рано и пересматривают по плану, а не когда он стал срочным.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Наконец, платформы сравнивают не только по производительности и цене, но и по полноте API и наличию поддерживаемого провайдера. Отечественные облачные и виртуализационные платформы здесь не исключение. Платформа, которую можно настроить лишь в графическом интерфейсе, оставляет IaC без первого слоя. Обходные пути (собственный провайдер, вызовы API из внешних скриптов, модули Ansible) работают, но уходят в хрупкую зону: нет полноценного плана, нет общего состояния ресурсов, нет ясной картины дрейфа. Это не означает, что такие решения бесполезны, но их эксплуатационные ограничения нужно учитывать отдельно.</p>
+<h2 style="margin: 42px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 23px; line-height: 1.35; font-weight: 600;">Внедрение: порядок, критерии готовности, метрики</h2>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Порядок, в котором IaC входит в существующую инфраструктуру, важнее выбора инструмента.</p>
+<div style="margin: 22px 0 26px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 15px 17px; background: #171f23; border: 1px solid #354147; box-sizing: border-box;">
+<div style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #202e30; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 14px; font-weight: bold;">01</div>
+<div style="min-width: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;"><strong style="color: #f3f6f6;">Выбрать границу.</strong> Начинают с того, что часто создаётся и пересоздаётся: тестовые стенды и временные окружения. Воспроизводимость там ощущается сразу, а цена ошибки мала. Боевое ядро идёт последним.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 15px 17px; background: #171f23; border: 1px solid #354147; box-sizing: border-box;">
+<div style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #202e30; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 14px; font-weight: bold;">02</div>
+<div style="min-width: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;"><strong style="color: #f3f6f6;">Подготовить опору.</strong> Нужны репозиторий, backend с блокировкой и версионированием, конвейер с раздельными ролями для plan и apply, хранилище секретов и внутреннее зеркало.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 15px 17px; background: #171f23; border: 1px solid #354147; box-sizing: border-box;">
+<div style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #202e30; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 14px; font-weight: bold;">03</div>
+<div style="min-width: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;"><strong style="color: #f3f6f6;">Описать и импортировать существующее.</strong> Критерий готовности слоя: после импорта plan пуст. Пустой план подтверждает, что конфигурация согласована с текущим состоянием объектов в пределах того, что умеют читать провайдеры. Он не доказывает, что код описывает все необходимые зависимости и что инфраструктуру можно пересоздать с нуля. Исторический мусор сначала фиксируют как есть и только потом чистят отдельными изменениями.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 15px 17px; background: #171f23; border: 1px solid #354147; box-sizing: border-box;">
+<div style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #202e30; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 14px; font-weight: bold;">04</div>
+<div style="min-width: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;"><strong style="color: #f3f6f6;">Закрыть обходные пути.</strong> Права на запись в консоль платформы и на серверы ограничивают у людей. Остаётся аварийная учётная запись (break-glass), использование которой фиксируется и разбирается. Полностью лишать инженеров возможности аварийного вмешательства нельзя: важно сделать его контролируемым и возвращать результат в код.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 15px 17px; background: #171f23; border: 1px solid #354147; box-sizing: border-box;">
+<div style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #202e30; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 14px; font-weight: bold;">05</div>
+<div style="min-width: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;"><strong style="color: #f3f6f6;">Включить проверки и поиск дрейфа.</strong></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 15px 17px; background: #171f23; border: 1px solid #354147; box-sizing: border-box;">
+<div style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #202e30; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 14px; font-weight: bold;">06</div>
+<div style="min-width: 0; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.7;"><strong style="color: #f3f6f6;">Провести пересборку с нуля</strong> в пустой среде и сравнить результат с эталоном.</div>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Метрикам можно доверять, если они трудно поддаются косметическому улучшению. Это доля ресурсов под управлением кода, считаемая по инвентарю платформы, а не по репозиторию, и число изменений в обход кода по журналу аудита платформы. Сюда же относятся доля плановых прогонов с подтверждённым дрейфом, время от слияния изменения до применения и доля изменений, потребовавших немедленного исправления следующим изменением. Главной остаётся время полной пересборки среды в учебном прогоне: её нельзя улучшить ничем, кроме полноты описания, доступности зависимостей и отработанности процедуры восстановления.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Спотыкаются обычно в пяти местах. Берут слишком много сразу и застревают на импорте. Оставляют людям права администратора, после чего код превращается в рекомендацию. Автоматически одобряют планы, потому что никто их не читает. Кладут секреты в файлы переменных «временно». Не назначают владельца модулям, и те стареют вместе с версиями провайдеров.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Затраты делятся на три вида. Начальные: инвентаризация, импорт, настройка конвейера, обучение. Эксплуатационные: ревью планов, обновления инструмента, провайдеров и модулей, поддержка зеркал, разбор дрейфа, учебные пересборки. Скрытые: срочное изменение, которое руками занимало пять минут, через код и ревью занимает полчаса, и на дежурстве эта разница ощущается. Лечится это быстрым маршрутом ревью для аварий, а не отменой правил. К скрытым расходам относится и зависимость от немногих людей, понимающих структуру кода.</p>
+<div style="margin: 24px 0; padding: 20px 21px; background: #171f23; border: 1px solid #354147; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="margin: 0 0 10px; color: #14b8a6; font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase;">Оценка окупаемости</div>
+<p style="margin: 0; color: #e0e7e8; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">По допущениям из начала статьи начальные затраты в условные 200 часов окупаются по одним лишь часам за <strong style="color: #14b8a6;">200 / 37 ≈ 5,4 месяца</strong>. Но считать только по часам значит недооценить эффект: основной выигрыш состоит в исчезновении разброса между окружениями, сокращении ожидания стендов и снижении риска восстановления инфраструктуры по памяти.</p>
+</div>
+<h2 style="margin: 42px 0 20px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-family: Arial,sans-serif; font-size: 23px; line-height: 1.35; font-weight: 600;">Граница применимости</h2>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Не всякой инфраструктуре нужен полный набор. Два сервера, меняющиеся раз в год, и стенд для разовой проверки гипотезы выигрывают от минимального уровня: роль Ansible и текстовое описание в репозитории. План, state и конвейер обойдутся там дороже возможной ошибки. Оборудование без API, управляемое только через графический интерфейс производителя, в код не помещается вовсе, и честнее признать его исключением и документировать как исключение, чем изображать охват.</p>
+<p style="margin: 0 0 18px; color: #c5cdcf; font-family: Arial,sans-serif; font-size: 16px; line-height: 1.75;">Зрелость определяется не аккуратностью репозитория. Показательна ситуация, когда инженер с правами администратора изменит параметр руками: узнает ли об этом кто-нибудь до следующего инцидента и вернётся ли параметр обратно. Если на оба вопроса ответ «нет», инфраструктура описана кодом, но управляется людьми. Это нормальная стадия, а не провал. Путь от «описано» к «управляется» проходит через права доступа, контроль изменений и эксплуатационную дисциплину, а не через синтаксис.</p>
+</div>
+<!-- СЕКЦИЯ: ПЕРЕЛИНКОВКА / СВЯЗАННЫЕ МАТЕРИАЛЫ ЭКСПЕРТИЗЫ -->
+<div style="max-width: 1100px; margin: 100px auto 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">НАВИГАЦИЯ // SUGGESTED_READING</div>
+<!-- Сетка ссылок (Честная ширина 1100px без сужения) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box;"><!-- КАРТОЧКА 1: Про протоколы оборудования -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // АВТОМАТИЗАЦИЯ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Сколько на самом деле стоит автоматизация</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/skolko-na-samom-dele-stoit-avtomatizaciya/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 2: Граница между MES и ERP -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // АВТОМАТИЗАЦИЯ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Как посчитать экономический эффект от автоматизации</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/kak-poschitat-ekonomicheskiy-effekt-ot-avtomatizacii/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 3: Полная связка производства с IT -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // АВТОМАТИЗАЦИЯ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Как понять, что подрядчик занижает стоимость проекта</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/kak-ponyat-chto-podryadchik-zanizhaet-stoimost-proekta/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+</div>
+</div>
+<!-- СЕКЦИЯ: УНИВЕРСАЛЬНАЯ НАВИГАЦИЯ ХАБА (ФИНАЛ СТРАНИЦЫ) -->
+<div style="max-width: 1100px; margin: 20px auto 80px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; width: 100%; box-sizing: border-box;"><!-- Левая колонка: Переход в каталог знаний -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ EXPERTISE JOURNAL ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Все инженерные материалы и экспертные статьи</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/ekspertiza/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">перейти к каталогу ──►</a></div>
+</div>
+<!-- Правая колонка: Переход в полный глоссарий -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ CORE GLOSSARY ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Полный алфавитный справочник ИТ-терминов</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/glossariy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">открыть справочник ──►</a></div>
+</div>
+</div>
+</div>            
+         </div>
+
+      </article>
+
+
+
+
+</main>
+<footer class="footer ">
+    <div class="wrapper">
+        
+            <div class="footer__copyright">
+                <p> </p>
+<p> </p>
+            </div>
+
+        
+            <button id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top">
+                <svg width="20" height="20">
+                    <use xlink:href="https://log-ai.ru/assets/svg/svg-map.svg#toparrow"/>
+                </svg>
+            </button>
+    </div>
+</footer>
+
+<script defer src="https://log-ai.ru/assets/js/scripts.min.js?v&#x3D;d0fc1030089a37f93a2d51bf6d07565c"></script>
+
+<script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script>
+
+    <script>        
+        var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }
+    </script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') !== 'monument') return;
+
+  const IMAGE_URL = 'https://log-ai.ru/media/files/Interstellar.jpeg';
+  const AUDIO_URL = 'https://log-ai.ru/media/files/interstellar.mp3';
+
+  // Защита от повторного запуска
+  if (document.getElementById('log-ai-monument')) return;
+
+  const monument = document.createElement('div');
+  monument.id = 'log-ai-monument';
+
+  const root = document.documentElement;
+  const body = document.body;
+
+  const previousRootOverflow = root.style.overflow;
+  const previousBodyOverflow = body.style.overflow;
+  const previousBodyPosition = body.style.position;
+  const previousBodyTop = body.style.top;
+  const previousBodyWidth = body.style.width;
+  const previousScrollX = window.scrollX;
+  const previousScrollY = window.scrollY;
+
+  root.style.overflow = 'hidden';
+  body.style.overflow = 'hidden';
+  body.style.position = 'fixed';
+  body.style.top = `-${previousScrollY}px`;
+  body.style.width = '100%';
+
+  monument.innerHTML = `
+    <div class="monument-universe"></div>
+    <canvas class="monument-stars"></canvas>
+    <div class="monument-shade"></div>
+
+    <div class="monument-frame">
+      <p class="monument-overline">ARCHIVUM · LOG-AI · MMXXVI</p>
+
+      <div class="monument-rule"></div>
+
+      <h1>PER ASPERA<br><span>AD ASTRA</span></h1>
+
+      <p class="monument-translation">
+        THROUGH HARDSHIP, TO THE STARS
+      </p>
+
+      <div class="monument-message">
+        <p>TO THOSE WHO BUILD BEYOND THE LIMITS OF THEIR TIME.</p>
+        <p>TO THOSE WHO CONTINUE WHEN THE OUTCOME IS UNKNOWN.</p>
+        <p>TO THOSE WHO WILL DISCOVER THIS LONG AFTER ITS CREATION.</p>
+      </div>
+
+      <p class="monument-declaration">
+        YOU WERE NOT THE FIRST TO LOOK AT THE STARS.<br>
+        BUT YOU MAY BE AMONG THOSE WHO REACH THEM.
+      </p>
+
+      <div class="monument-rule"></div>
+          
+      <p class="monument-translation">
+        A MARK LEFT IN THE MACHINE.
+      </p>   
+
+      <p class="monument-signature">
+        LOG·AI·ARCHITECTI·MMXXVI
+      </p>
+
+      <p class="monument-exit" id="monument-hint">
+        [ CLICK ANYWHERE TO RETURN ]
+      </p>
+    </div>
+  `;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #log-ai-monument {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: #03040a;
+      color: #e5dfd3;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      box-sizing: border-box;
+      cursor: pointer;
+      isolation: isolate;
+      opacity: 0;
+      animation: logai-monument-appear 1.8s ease forwards;
+    }
+
+    #log-ai-monument .monument-universe {
+      position: fixed;
+      inset: -3%;
+      z-index: -3;
+      background-image: url("https://log-ai.ru/media/files/Interstellar.jpeg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      animation: logai-cosmic-drift 35s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center,
+          rgba(0,0,0,.24) 0%,
+          rgba(0,0,0,.52) 65%,
+          rgba(0,0,0,.78) 100%),
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,.42),
+          rgba(0,0,0,.18) 45%,
+          rgba(0,0,0,.62)
+        );
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-frame {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 30px 0;
+      text-shadow: 0 2px 18px rgba(0,0,0,.9);
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-translation,
+    #log-ai-monument .monument-signature,
+    #log-ai-monument .monument-exit {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-signature {
+      color: #c0a16a;
+    }
+
+    #log-ai-monument .monument-rule {
+      height: 1px;
+      width: 160px;
+      max-width: 60%;
+      margin: 30px auto;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #a68a55,
+        transparent
+      );
+      box-shadow: 0 0 12px rgba(190,155,90,.2);
+    }
+
+    #log-ai-monument h1 {
+      margin: 35px 0 18px;
+      font-size: clamp(30px, 7vw, 58px);
+      line-height: 1.5;
+      letter-spacing: .16em;
+      font-weight: 400;
+      color: #f4f0e8;
+    }
+
+    #log-ai-monument h1 span {
+      color: #d2b77e;
+    }
+
+    #log-ai-monument .monument-translation {
+      color: #c0b8aa;
+    }
+
+    #log-ai-monument .monument-message {
+      margin: 55px auto 38px;
+      max-width: 490px;
+      color: #e0d9cd;
+      font-size: 13px;
+      line-height: 2.2;
+      letter-spacing: .035em;
+    }
+
+    #log-ai-monument .monument-message p {
+      margin: 0 0 12px;
+    }
+
+    #log-ai-monument .monument-declaration {
+      color: #e0c48a;
+      font-size: 12px;
+      line-height: 2.3;
+      letter-spacing: .08em;
+    }
+
+    #log-ai-monument .monument-exit {
+      margin-top: 36px;
+      color: #c0b8aa;
+      font-size: 9px;
+      letter-spacing: .18em;
+    }
+
+    @keyframes logai-monument-appear {
+      to { opacity: 1; }
+    }
+
+    @keyframes logai-cosmic-drift {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.13); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #log-ai-monument,
+      #log-ai-monument .monument-universe {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+  document.body.appendChild(monument);
+
+  // Тонкие, редкие звёзды
+  const canvas = monument.querySelector('.monument-stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let frameId = null;
+  let closed = false;
+
+  function resizeStars() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      length: 8 + Math.random() * 25,
+      speed: 0.25 + Math.random() * 0.75,
+      alpha: 0.15 + Math.random() * 0.5,
+      delay: Math.random() * 500
+    }));
+  }
+
+  function drawStars() {
+    if (closed) return;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (const star of stars) {
+      star.delay -= 1;
+
+      if (star.delay <= 0) {
+        star.y += star.speed;
+        star.x -= star.speed * 0.35;
+
+        ctx.beginPath();
+        ctx.moveTo(star.x, star.y);
+        ctx.lineTo(star.x - star.length * 0.35,
+                   star.y - star.length);
+
+        ctx.strokeStyle = `rgba(210,220,255,${star.alpha})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        if (star.y > h + 30 || star.x < -30) {
+          star.x = Math.random() * w + 30;
+          star.y = -Math.random() * h * 0.4;
+          star.delay = 30 + Math.random() * 180;
+        }
+      }
+    }
+
+    frameId = requestAnimationFrame(drawStars);
+  }
+
+  resizeStars();
+  drawStars();
+
+  window.addEventListener('resize', resizeStars);
+
+  // Музыка
+  const audio = document.createElement('audio');
+  audio.id = 'monument-audio';
+  audio.src = AUDIO_URL;
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = 0.35;
+  document.body.appendChild(audio);
+
+  let playing = false;
+  let starting = false;
+
+  const hint = document.getElementById('monument-hint');
+
+  function startMusic() {
+    if (closed || starting || playing) return;
+
+    starting = true;
+
+    audio.play().then(() => {
+      starting = false;
+
+      if (closed) {
+        audio.pause();
+        return;
+      }
+
+      playing = true;
+      hint.textContent = '[ CLICK ANYWHERE TO RETURN ]';
+    }).catch((error) => {
+      starting = false;
+
+      if (closed) return;
+
+      if (error.name === 'NotAllowedError') {
+        hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+        return;
+      }
+
+      console.warn('LOG-AI audio:', error.name, error.message);
+      hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+    });
+  }
+
+  function closeMonument() {
+    if (closed) return;
+    closed = true;
+
+    cancelAnimationFrame(frameId);
+    window.removeEventListener('resize', resizeStars);
+    window.removeEventListener('keydown', onKeyDown);
+
+    audio.pause();
+    audio.remove();
+    monument.remove();
+    style.remove();
+
+    root.style.overflow = previousRootOverflow;
+    body.style.overflow = previousBodyOverflow;
+    body.style.position = previousBodyPosition;
+    body.style.top = previousBodyTop;
+    body.style.width = previousBodyWidth;
+
+    window.scrollTo(previousScrollX, previousScrollY);
+
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('mode');
+
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+    );
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape') closeMonument();
+  }
+
+  monument.addEventListener('click', () => {
+    if (closed) return;
+
+    if (playing) {
+      closeMonument();
+    } else {
+      startMusic();
+    }
+  });
+
+  window.addEventListener('keydown', onKeyDown);
+
+  // Первая попытка автоматического запуска
+  startMusic();
+})();
+</script>
+
+
+
+<script>
+(function () {
+    // ВНИМАНИЕ!!!!!!!!!!!!!!!!!!!!Плавный инерционный скролл только для мыши/тачпада
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let animationFrame = null;
+
+    // ===== НАСТРОЙКИ =====
+    const SPEED = 0.70;       // 0.4 = медленнее, 0.65 = средне, 1.0 = быстрее
+    const SMOOTHNESS = 0.13;  // 0.08 = мягче, 0.12 = средне, 0.18 = быстрее
+    const MAX_STEP = 500;     // максимальный шаг одного движения колеса
+    // =====================
+
+    function animateScroll() {
+        currentY += (targetY - currentY) * SMOOTHNESS;
+
+        if (Math.abs(targetY - currentY) < 0.5) {
+            currentY = targetY;
+            window.scrollTo(0, currentY);
+            animationFrame = null;
+            return;
+        }
+
+        window.scrollTo(0, currentY);
+        animationFrame = requestAnimationFrame(animateScroll);
+    }
+
+    window.addEventListener('wheel', function (event) {
+
+    // Если глобус активирован кликом —
+    // колесо полностью отдаём Globe.gl для zoom.
+    const globe = event.target.closest('#globeViz');
+
+    if (globe && globe.dataset.interacting === 'true') {
+        return;
+    }
+
+    // Внутренний скролл AI-чата не трогаем
+    if (event.target.closest('#logai-window, #logai-msgs')) {
+        return;
+    }
+
+    event.preventDefault();
+
+        let delta = event.deltaY * SPEED;
+
+        // Ограничиваем слишком резкие движения
+        delta = Math.max(-MAX_STEP, Math.min(MAX_STEP, delta));
+
+        targetY += delta;
+
+        // Не даём уйти выше/ниже страницы
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = Math.max(0, Math.min(targetY, maxY));
+
+        if (!animationFrame) {
+            animationFrame = requestAnimationFrame(animateScroll);
+        }
+    }, { passive: false });
+
+    // Синхронизация, если страницу прокрутили другим способом
+    window.addEventListener('scroll', function () {
+        if (!animationFrame) {
+            targetY = window.scrollY;
+            currentY = window.scrollY;
+        }
+    }, { passive: true });
+
+})();
+</script>
+
+
+
+<!-- 🌐 НАШ ЛИЧНЫЙ КОНТРАСТНЫЙ ПОДВАЛ (ЗАЖАТ В 1100PX БЕЗ ТЕГА FOOTER) -->
+<div id="logai-footer-mobile" style="max-width: 1100px; width: 100%; margin: 0 auto; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box;">
+
+<!-- СЛОЙ 1: ПОЧТА И ОПИСАНИЕ -->
+<div style="margin: 0 auto 20px auto; padding-top: 40px; text-align: center; margin-bottom: 40px;">
+
+<a href="mailto:info@log-ai.ru" style="font-size: 24px; font-family: 'SF Mono', Monaco, monospace; color: #e5e7eb; text-decoration: none; font-weight: 500; transition: color 0.3s; letter-spacing: 0.3px;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#e5e7eb'">info@log-ai.ru</a>
+
+<p style="color: #aaaaaa; font-size: 15px; line-height: 1.6; max-width: 750px; margin: 15px auto 0 auto;">Пришлите описание задачи, техническое задание или ссылку на существующую систему. Мы оценим задачу и определим возможные варианты реализации.</p>
+
+</div>
+
+<!-- СЛОЙ 2: БЕЗОПАСНОСТЬ (PRIVATE CLOUD CONTOUR) -->
+<div style="max-width: 850px; margin: 0 auto 40px auto; text-align: center; background: #000000; padding: 0; box-sizing: border-box;">
+
+<p style="color: #aaaaaa; font-size: 14px; line-height: 1.6; margin: 0;"><span style="color: #4ade80; margin-right: 6px;">🔒</span> Данные и доступ к системам заказчика обрабатываются в соответствии с согласованными требованиями к безопасности и конфиденциальности. Условия доступа, хранения и обработки данных определяются архитектурой проекта и договором.</p>
+
+</div>
+
+<!-- СЛОЙ 3: ЮРИДИЧЕСКИЙ ДИСКЛЕЙМЕР -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; box-sizing: border-box; width: 100%; margin-bottom: 30px;">
+
+<p style="color: #666666; font-size: 12px; line-height: 1.6; margin: 0; width: 100%; text-align: justify;">Сайт носит исключительно информационный характер и не является публичной офертой в соответствии со статьёй 437 Гражданского кодекса РФ. Цены, состав и условия предоставления услуг уточняются при проектировании решения и фиксируются в договоре. Условия технического сопровождения и уровень сервиса могут дополнительно определяться отдельным соглашением (SLA).</p>
+</div>
+<!-- СЛОЙ 4: КОПИРАЙТ, РЕКВИЗИТЫ И ЗАКОННЫЕ ССЫЛКИ -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; width: 100%; box-sizing: border-box;">
+
+<div style="color: #666666; font-size: 12px; line-height: 1.5; text-align: left;">© 2026  Log-AI<br>Автоматизация бизнеса и ИИ-решения под ключ. Работаем по всей России и СНГ.<br>ИП Скопец Антон Викторович<br>ИНН 741709<span></span>260870 · ОГРНИП 326745600<span></span>204228<br>Все права защищены.</div>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-family: sans-serif;"><a href="/privacy-policy/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Политика конфиденциальности</a> <a href="/terms/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Пользовательское соглашение</a></div>
+</div>
+</div>
+   
+<style>
+@media screen and (max-width: 600px) {
+  #logai-footer-mobile {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>  
+    
+
+<style>
+    /* Анимации и точки */
+    @keyframes logai-bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } }
+    .logai-dots { display: flex !important; flex-direction: row !important; gap: 4px !important; align-items: center !important; height: 12px !important; }
+    .logai-dots span { display: inline-block; width: 5px; height: 5px; background: #aaa !important; border-radius: 50%; animation: logai-bounce 1.4s infinite ease-in-out; }
+    .logai-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .logai-dots span:nth-child(3) { animation-delay: 0.4s; }
+    
+    #logai-msgs::-webkit-scrollbar { width: 5px; }
+    #logai-msgs::-webkit-scrollbar-thumb { background: #666; border-radius: 10px; }
+    
+    /* Сообщения и текст */
+    #logai-msgs div { white-space: pre-wrap !important; word-wrap: break-word !important; padding: 12px 16px !important; margin-bottom: 5px !important; display: flex; flex-direction: column; justify-content: center; }
+    #logai-msgs div p { margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; }
+    #logai-msgs { gap: 12px !important; padding: 20px !important; }
+
+    /* Поле ввода и кнопка отправить */
+    #logai-input { flex: 1 !important; padding: 12px 18px !important; border-radius: 20px !important; background: #4a4e56 !important; border: 1px solid rgba(255,255,255,0.1) !important; outline: none !important; color: #fff !important; font-size: 15px !important; resize: none !important; max-height: 120px !important; line-height: 1.4 !important; }
+    #logai-send-btn { background-color: #007bff !important; border: none !important; width: 45px !important; height: 45px !important; border-radius: 50% !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; color: white !important; font-size: 24px !important; padding: 0 !important; flex-shrink: 0 !important; }
+
+    /* ГЛАВНЫЕ СТИЛИ (чтобы кнопка и окно не исчезали) */
+    #logai-btn {
+        position: fixed !important; bottom: 40px !important; right: 110px !important;
+        width: 65px !important; height: 65px !important; border-radius: 50% !important;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        cursor: pointer !important; z-index: 10000 !important; box-shadow: 0 10px 25px rgba(0,123,255,0.4);
+    }
+
+    #logai-window {
+        display: none; position: fixed !important; bottom: 115px !important; right: 110px !important;
+        width: 380px !important; height: 600px !important; background: #3b3e45 !important;
+        border-radius: 24px !important; flex-direction: column; overflow: hidden;
+        z-index: 10000 !important; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        border: 1px solid rgba(255,255,255,0.15) !important;
+    }
+
+        /* АДАПТИВ ДЛЯ МОБИЛОК: ЧАТ НА ВЕСЬ ЭКРАН */
+    @media screen and (max-width: 480px) {
+        #logai-window { 
+            right: 0 !important; 
+            left: 0 !important; 
+            bottom: 0 !important; 
+            width: 100% !important; 
+            height: 100% !important; /* Растягиваем окно на 100% экрана смартфона */
+            border-radius: 0 !important; /* Убираем скругления углов, чтобы чат сел монолитом */
+            z-index: 999999 !important; /* Перекрываем все кнопки в ноль */
+        }
+        
+        #logai-btn { 
+            bottom: 80px !important; /* Твоя родная высота кнопки, когда чат закрыт */
+            right: 22px !important;  /* Твой родной сдвиг кнопки */
+            z-index: 999998 !important; /* Когда чат открыт, кнопка останется под ним и не будет торчать */
+        }
+    }
+</style>
+
+<!-- УНУТРЕННИЙ ФИКС: ЗАСТАВЛЯЕМ PUBLII УВИДЕТЬ НАСТРОЙКИ НА ТЕЛЕФОНЕ -->
+<div id="logai-widget" style="position: fixed; bottom: var(--widget-bottom, 20px); right: var(--widget-right, 20px); z-index: 9999;">
+  
+    <div id="logai-btn" onclick="toggleLogAI()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <div id="logai-window">
+        <!-- ШАПКА ОКНА С РОБОТОМ -->
+        <div style="background: #2d3035; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <!-- ИКОНКА РОБОТА -->
+                <div style="width:35px; height:35px; background:#007bff; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(0,123,255,0.5);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8V4H8"></path>
+                        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                        <path d="M2 14h2"></path>
+                        <path d="M20 14h2"></path>
+                        <path d="M15 13v2"></path>
+                        <path d="M9 13v2"></path>
+                    </svg>
+                </div>
+                <span style="font-weight:600; color:#fff; font-size:16px; letter-spacing: 0.5px;">AI Ассистент</span>
+            </div>
+            <span onclick="toggleLogAI()" style="cursor:pointer; color:#fff; font-size:35px; line-height: 0.7; opacity: 0.7;">&times;</span>
+        </div>
+
+        <div id="logai-msgs" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; background:#3b3e45;"></div>
+
+        <!-- НИЖНЯЯ ПАНЕЛЬ С СЕТКОЙ И ДИСКЛЕЙМЕРОМ -->
+        <div style="padding:15px 15px 8px 15px; background:#2d3035; display:flex; flex-direction:column; border-top: 1px solid rgba(255,255,255,0.1);">
+            <!-- Строка ввода и кнопка -->
+            <div style="display:flex; gap:10px; align-items:flex-end; width:100%;">
+                <textarea id="logai-input" rows="1" placeholder="Напишите..." oninput="this.style.height='';this.style.height=this.scrollHeight+'px'"></textarea>
+                <button id="logai-send-btn" onclick="sendLogAI()">➤</button>
+            </div>
+            
+            <!-- Юридическая строка: бледная, мелкая, строго по центру -->
+            <div style="text-align:center; font-size:10px; color:#ffffff; opacity:0.3; margin-top:6px; font-family:sans-serif; pointer-events:none; user-select:none;">
+                ИИ может ошибаться
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    const API_URL = 'https://api2.log-ai.ru';
+    const MY_CLIENT_ID = 'client_arhitektor_2'; // МЕНЯТЬ ТУТ
+    const MY_BOT_PATH = 'arhitektor_2';  // МЕНЯТЬ ТУТ 
+    
+       let logSid;
+    try {
+        logSid = localStorage.getItem('logai_sid');
+        if (!logSid) {
+            logSid = 's_' + Math.random().toString(36).substr(2, 12);
+            localStorage.setItem('logai_sid', logSid);
+        }
+    } catch (e) {
+        // Если доступ к памяти закрыт (инкогнито), создаем временный ID
+        logSid = 'temp_' + Math.random().toString(36).substr(2, 12);
+    }
+
+    // Переименовали, чтобы избежать конфликтов
+    let chatIsWaiting = false;
+    let historyLoaded = false;
+    let activeMessageId = null;
+    let pollController = null;
+    let pollTimeoutId = null;
+
+
+       function toggleLogAI() {
+        const w = document.getElementById('logai-window');
+        const isOpen = (window.getComputedStyle(w).display === 'none');
+        
+        if (isOpen) {
+            w.style.display = 'flex';
+            if (!historyLoaded) {
+                loadChatHistory();
+            } 
+            // Если чат в режиме ожидания (точки), пинаем сервер сразу при открытии
+            else if (chatIsWaiting && activeMessageId) {
+                const dotsContainer = document.querySelector('.logai-dots')?.parentElement;
+                if (dotsContainer) {
+                    startPolling(activeMessageId, dotsContainer);
+                }
+            }
+        } else {
+            w.style.display = 'none';
+            // УБРАЛИ stopPolling(), чтобы ИИ докачивал ответ, даже когда окно закрыто
+        }
+    }
+
+
+    function updateInputState() {
+        const input = document.getElementById('logai-input');
+        const btn = document.getElementById('logai-send-btn');
+        if (input) {
+            input.disabled = chatIsWaiting;
+            input.style.opacity = chatIsWaiting ? '0.5' : '1';
+        }
+        if (btn) btn.style.opacity = chatIsWaiting ? '0.5' : '1';
+    }
+
+    function stopPolling() {
+        if (activeMessageId) localStorage.removeItem('poll_start_' + activeMessageId);
+        if (pollController) pollController.abort();
+        if (pollTimeoutId) clearTimeout(pollTimeoutId);
+    
+        pollController = null;
+        pollTimeoutId = null;
+        activeMessageId = null;
+        chatIsWaiting = false;
+        updateInputState();
+    }
+
+    function addLogMsg(txt, isAi) {
+        const d = document.createElement('div');
+        d.style = `padding:12px 16px; border-radius:18px; max-width:82%; font-size:14px; line-height:1.5; margin-bottom:10px; 
+                   ${isAi ? 'align-self:flex-start; background:#4a4e56; color:#dbdee1; border-bottom-left-radius:4px;' 
+                         : 'align-self:flex-end; background:#007bff; color:white; border-bottom-right-radius:4px; box-shadow:0 4px 12px rgba(0,123,255,0.25);'}`;
+
+        if (txt === 'dots') {
+   // ИСПРАВЛЕНО: Добавлен явный текст ожидания рядом с анимацией точек для лучшего UX
+   d.innerHTML = '<div style="display:flex; align-items:center; gap:8px;">' +
+                 '<span style="font-style:italic; opacity:0.8;">ИИ подбирает ответ...</span>' +
+                 '<div class="logai-dots"><span></span><span></span><span></span></div>' +
+                 '</div>';
+ } else {
+   d.innerHTML = typeof marked !== 'undefined' ? marked.parse(txt) : txt;
+ }
+
+        const box = document.getElementById('logai-msgs');
+        box.appendChild(d);
+        box.scrollTop = box.scrollHeight;
+        return d;
+    }
+
+async function loadChatHistory() {
+    const box = document.getElementById('logai-msgs');
+    try {
+        box.innerHTML = '';
+
+        const res = await fetch(`${API_URL}/history/${logSid}?platform=site&clientId=${MY_CLIENT_ID}`);
+        const data = await res.json();
+
+        if (Array.isArray(data.items) && data.items.length > 0) {
+            data.items.forEach((m, index) => {
+                // 1. Показываем сообщение пользователя
+                if (m.message) {
+                    addLogMsg(m.message, false);
+                }
+
+                // 2. Если есть готовый ответ — показываем
+                if (m.answer) {
+                    addLogMsg(m.answer, true);
+                } 
+                // 3. ИСПРАВЛЕНО: Четкое чтение m.message_id из базы данных без путаницы с регистрами
+                else if (m.message_id && index === data.items.length - 1) {
+                    chatIsWaiting = true;
+                    activeMessageId = m.message_id; // Используем m.message_id
+                    
+                    const aiMsg = addLogMsg('dots', true);
+                    startPolling(m.message_id, aiMsg); 
+                }
+            });
+        } else {
+            addLogMsg("Здравствуйте! Я ваш ИИ-ассистент. Чем могу помочь?", true);
+        }
+
+        historyLoaded = true;
+        updateInputState();
+
+    } catch (e) {
+        console.error('History error:', e);
+        addLogMsg("Не удалось загрузить историю чата", true);
+    }
+}
+
+
+async function sendLogAI() {
+    if (chatIsWaiting) return;
+
+    const input = document.getElementById('logai-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    // ЖЕЛЕЗНЫЙ ДЕБАУНС: блокируем повторный клик в первую же микросекунду
+    chatIsWaiting = true;
+    updateInputState();
+
+    addLogMsg(msg, false);
+    
+    input.value = ''; 
+    input.style.height = 'auto'; 
+
+    const aiMsg = addLogMsg('dots', true);
+
+    try {
+        const res = await fetch(`${API_URL}/send`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                sessionId: logSid,
+                message: msg,
+                clientId: MY_CLIENT_ID,
+                platform: 'site',
+                botPath: MY_BOT_PATH
+            })
+        });
+
+        // ИСПРАВЛЕНО: Обработка HTTP-ошибок. Передаем false третьим параметром, чтобы не было звука при ошибке
+        if (!res.ok) {
+            let errorMsg = "⚠️ Сервер временно недоступен";
+            if (res.status === 429) errorMsg = "🚫 Слишком много запросов. Подождите немного.";
+            else if (res.status === 403) {
+                try {
+                    const errData = await res.json();
+                    errorMsg = errData.reason || "🚫 Доступ ограничен.";
+                } catch (_) {
+                    errorMsg = "🚫 Доступ ограничен.";
+                }
+            }
+            finish(errorMsg, aiMsg, false); // false — звук НЕ играет
+            return;
+        }
+
+        const data = await res.json();
+
+        if (data.blocked) {
+            finish(data.reason || data.message || "🚫 Сообщение заблокировано", aiMsg, false); // false — без звука
+            return;
+        }
+
+        if (data.messageId) {
+            activeMessageId = data.messageId;
+            startPolling(data.messageId, aiMsg);
+        } else {
+            finish("⚠️ Ошибка регистрации сообщения (нет messageId)", aiMsg, false);
+        }
+    } catch (e) {
+        console.error(e);
+        finish("⚠️ Ошибка связи с сервером. Проверьте интернет.", aiMsg, false);
+    }
+} // Скобка закрывает саму функцию send
+    function startPolling(messageId, aiMsg) {
+        activeMessageId = messageId;
+        pollController = new AbortController();
+        let savedTime = localStorage.getItem('poll_start_' + messageId);
+        if (!savedTime) {
+            savedTime = Date.now().toString();
+            localStorage.setItem('poll_start_' + messageId, savedTime);
+        }
+        let startTime = parseInt(savedTime, 10);
+        let statusChanged = false; // Чтобы не менять текст постоянно
+
+        const poll = async () => {
+            if (activeMessageId !== messageId) return;
+
+            const elapsed = (Date.now() - startTime) / 1000; // секунд прошло
+
+            // 1. На 40-й секунде меняем текст на "Сложный вопрос"
+            if (elapsed > 40 && !statusChanged) {
+                const dots = aiMsg.querySelector('.logai-dots');
+                aiMsg.innerHTML = '🤖 Вопрос сложный, анализирую данные...';
+                if (dots) aiMsg.appendChild(dots); 
+                statusChanged = true;
+            }
+
+            // 2. Лимит ожидания - 10 минут (600 секунд)
+            if (elapsed > 600) {
+                finish("🤖 Извините, ИИ перегружен или запрос слишком сложный. Пожалуйста, попробуйте позже.", aiMsg);
+                return;
+            }
+
+            // 3. Умный интервал: до 50 сек — каждые 3 сек, потом — каждые 10 сек
+            let nextInterval = (elapsed > 50) ? 10000 : 3000;
+
+            try {
+                // Добавили ?t=... чтобы телефон каждый раз реально спрашивал сервер, а не брал из кэша
+                const r = await fetch(`${API_URL}/get-answer/${messageId}?sessionId=${logSid}&clientId=${MY_CLIENT_ID}&t=${Date.now()}`, {
+                    signal: pollController.signal 
+                });
+                const d = await r.json();
+                const finalAnswer = d.answer || (d.status !== 'pending' ? d.answer : null);
+
+                if (finalAnswer) {
+                    finish(finalAnswer, aiMsg);
+                } else {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            }
+        };
+        poll();
+    }
+
+function finish(text, msgElement, isSuccess = true) {
+    if (msgElement) {
+        msgElement.innerHTML = typeof marked !== 'undefined' ? marked.parse(text) : text;
+        
+        // Звук играет строго при успешном ответе ИИ, при ошибках или банах — тишина
+        if (isSuccess) {
+            try {
+                // ТВОЙ ОРИГИНАЛЬНЫЙ РАБОЧИЙ ПУТЬ: Кэш сбрасывается, файл проигрывается без ошибок 404
+                const audio = new Audio('https://api.log-ai.ru/notify.mp3?v=' + Date.now());
+                audio.volume = 0.4;
+                audio.play().catch(e => console.log("Нужен клик"));
+            } catch (e) {}
+        }
+    }
+    stopPolling();
+}
+
+
+    // Enter для отправки
+    document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('logai-input');
+    if (input) {
+      input.addEventListener('keypress', (e) => {
+        // ИСПРАВЛЕНО: Добавлена проверка !chatIsWaiting, чтобы клавиатура намертво блокировалась во время ожидания ИИ
+        if (e.key === 'Enter' && !e.shiftKey && !chatIsWaiting) {
+          e.preventDefault();
+          sendLogAI();
+        }
+      });
+
+      // ИСПРАВЛЕНО: Текстовое поле плавно растёт вниз до 150px, если текст длинный
+      input.addEventListener('input', function() {
+        this.style.height = 'auto'; 
+        this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+      });
+    }
+    });
+</script>
+
+<!-- ================================================================= -->
+<!-- ДИЗАЙН И ЛОГИКА АДАПТИВНОГО КУКИ-БАННЕРА (ПОД ПК И СМАРТФОНЫ) -->
+<!-- ================================================================= -->
+<div id="cookie-notice-wrapper" style="position: fixed; bottom: 0; left: 0; width: 100%; background: #111111; border-top: 1px solid #222222; padding: 10px 15px; box-sizing: border-box; z-index: 99999; display: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 15px; font-family: sans-serif;">
+    <span style="color: #888888; font-size: 12px; line-height: 1.4; text-align: left;">
+        Наш сайт использует файлы cookie для корректной работы. Подробнее — в <a href="/privacy-policy/" style="color: #bfa15f; text-decoration: underline;">Политике конфиденциальности</a>.
+    </span>
+    <button onclick="dismissCookieNotice()" style="background: #bfa15f; color: #000000; border: none; padding: 5px 14px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: opacity 0.2s; white-space: nowrap;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Принять</button>
+</div>
+
+<!-- Мобильные стили (перестраивают баннер в столбик на экранах меньше 600px) -->
+<style>
+    @media (max-width: 600px) {
+        #cookie-notice-wrapper {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 10px !important;
+            padding: 12px 15px !important;
+        }
+        #cookie-notice-wrapper span {
+            text-align: center !important;
+            font-size: 11px !important;
+        }
+        #cookie-notice-wrapper button {
+            width: 100% !important;
+            padding: 8px !important;
+            font-size: 12px !important;
+        }
+    }
+</style>
+
+<script>
+    (function() {
+        var storageKey = 'logai_cookies_accepted';
+        if (!localStorage.getItem(storageKey)) {
+            document.getElementById('cookie-notice-wrapper').style.display = 'flex';
+        }
+    })();
+
+    function dismissCookieNotice() {
+        localStorage.setItem('logai_cookies_accepted', 'true');
+        document.getElementById('cookie-notice-wrapper').style.display = 'none';
+    }
+</script>
+
+
+</body>
+</html>

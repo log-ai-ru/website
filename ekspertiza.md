@@ -3126,7 +3126,7 @@ ARTICLE / 169
 Почему показатели в ERP, CRM и BI-системах расходятся даже при настроенной интеграции. Как выявлять различия в определениях метрик, периодах расчёта, фильтрах, справочниках и правилах агрегации, обнаруживать пропущенные и повторно учтённые операции и устанавливать единые правила формирования управленческой отчётности.
 
  
-ЧИТАТЬ →](/rashozhdeniya-v-analitike-pochemu-otchety-pokazyvayut-raznye-cifry/)  [IAC_CONFIG TERRAFORM_TF ANSIBLE_PLAY  GIT_TRACKED ✔        IAC_ENGINE SECRET_VAULT   PLAN_PHASE PREVIEW_STATE ✔        TARGET_ENV K8S_CLUSTERS PROD_NODES_VM  STATE_APPLIED ✔
+ЧИТАТЬ →](/rashozhdeniya-v-analitike-pochemu-otchyoty-v-raznyh-sistemah-pokazyvayut-raznye-cifry/)  [IAC_CONFIG TERRAFORM_TF ANSIBLE_PLAY  GIT_TRACKED ✔        IAC_ENGINE SECRET_VAULT   PLAN_PHASE PREVIEW_STATE ✔        TARGET_ENV K8S_CLUSTERS PROD_NODES_VM  STATE_APPLIED ✔
 INFRA_AUTOMATION // 170
 INFRA_CODE · REPO_CONFIGURATION · STATE_TRACKING
 
@@ -3138,7 +3138,7 @@ ARTICLE / 170
 Как описывать конфигурацию инфраструктуры в виде кода и автоматизировать создание, изменение и восстановление серверов, сетевых ресурсов и сред эксплуатации. Как применять Terraform и Ansible, контролировать изменения конфигурации, управлять секретами и проверять инфраструктурные изменения перед применением.
 
  
-ЧИТАТЬ →](/infrastructure-as-code-upravlenie-infrastrukturoj-cherez-kod/)
+ЧИТАТЬ →](/infrastructure-as-code-iac-upravlenie-infrastrukturoy-cherez-kod/)
 ORACLE_SRC PL/SQL_PROC LEGACY_TRIGGERS      ETL_PIPELINE SQL_DIALECT_MAP  LOGIC_VERIFY ✔      POSTGRES_TGT PL/pgSQL_CONV TXN_INTEGRITY
 DB_MIGRATION // 171
 ORACLE_TO_PG · DIALECT_MAP · LOGIC_VERIFY

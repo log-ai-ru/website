@@ -1,7 +1,7 @@
 > ## Content Index
 > See [/llms.txt](/llms.txt) for an index of available Markdown resources.
 
-# • Приёмка чужой ИТ-системы на сопровождение: аудит и риски | LOG-AI
+# Приёмка чужой ИТ-системы на сопровождение: аудит и риски | LOG-AI
 
 - URL: https://log-ai.ru/kak-prinyat-na-soprovozhdenie-chuzhuyu-informacionnuyu-sistemu/
 

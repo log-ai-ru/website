@@ -3150,8 +3150,7 @@ ARTICLE / 171
 Миграция с Oracle на PostgreSQL требует не только переноса данных, но и адаптации бизнес-логики, реализованной на уровне СУБД. Особое внимание уделяется совместимости SQL-диалектов, хранимых процедур, триггеров, механизмов транзакций и проверке корректности работы зависимых приложений.
 
  
-ЧИТАТЬ →](/perehod-s-oracle-na-postgresql-kak-perenesti-korporativnuyu-bazu-dannyh-bez-poteri-biznes-logiki/)
-MSSQL_SRC T_SQL_PROC CLR_FUNCTIONS      TSQL_ADAPTER DIALECT_REWRITE  APP_COMPAT ✔      POSTGRES_TGT PL/pgSQL_CONV TXN_INTEGRITY
+ЧИТАТЬ →](/perehod-s-oracle-na-postgresql-kak-perenesti-korporativnuyu-bazu-dannyh-bez-poteri-biznes-logiki/) [MSSQL_SRC T_SQL_PROC CLR_FUNCTIONS      TSQL_ADAPTER DIALECT_REWRITE  APP_COMPAT ✔      POSTGRES_TGT PL/pgSQL_CONV TXN_INTEGRITY
 DB_MIGRATION // 172
 MSSQL_TO_PG · TSQL_ADAPTER · SCHEMA_MIGRATE
 
@@ -3163,8 +3162,7 @@ ARTICLE / 172
 Переход с Microsoft SQL Server на PostgreSQL затрагивает структуру базы данных, программные объекты и приложения, использующие специфические возможности исходной платформы. В публикации рассматриваются перенос схем и данных, адаптация T-SQL, процедур и функций, замена специфичных механизмов СУБД и проверка совместимости прикладного программного обеспечения.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/migraciya-s-microsoft-sql-server-na-postgresql-perenos-dannyh-procedur-i-zavisimyh-prilozheniy/)
 VMWARE_CLUSTER    VM    VM    VM         V2V_CONVERTER VMDK → QCOW2  VNET_REMAP            PROXMOX_CLUSTER    CT    CT    CT
 HYPERVISOR_MIGRATION // 173
 VMDK_CONVERT · VNET_MAP · HA_CLUSTER

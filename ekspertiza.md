@@ -3186,8 +3186,7 @@ ARTICLE / 174
 Миграция корпоративной инфраструктуры в российское облако затрагивает архитектуру приложений, базы данных, сетевые соединения и зависимости от сервисов исходной платформы. Публикация охватывает подготовку инфраструктуры к переносу, адаптацию облачных компонентов, передачу данных, настройку сетевой связности и проверку производительности после переключения.
 
  
-ЧИТАТЬ →](/kak-perenesti-korporativnye-sistemy-v-rossiyskoe-oblako-bez-poteri-rabotosposobnosti/)
-PUBLIC_CLOUD_ENV MANAGED_DB · LB · CDN       EXPORT &amp; TRANSFER     ON_PREMISE_RACK    PHYSICAL_HOST_01    STORAGE_ARRAY_SSD     RESOURCE_AUDIT CPU/RAM/NET OK ✔
+ЧИТАТЬ →](/kak-perenesti-korporativnye-sistemy-v-rossiyskoe-oblako-bez-poteri-rabotosposobnosti/) [PUBLIC_CLOUD_ENV MANAGED_DB · LB · CDN       EXPORT &amp; TRANSFER     ON_PREMISE_RACK    PHYSICAL_HOST_01    STORAGE_ARRAY_SSD     RESOURCE_AUDIT CPU/RAM/NET OK ✔
 CLOUD_REPATRIATION // 175
 ON_PREMISE_DC · BARE_METAL · CAPACITY_PLAN
 
@@ -3199,8 +3198,7 @@ ARTICLE / 175
 Возврат корпоративных систем из публичного облака в собственный дата-центр требует восстановления инфраструктурных зависимостей, ранее обеспечивавшихся облачной платформой. Основные технические аспекты — перенос виртуальных машин, баз данных и хранилищ, замена управляемых сервисов, расчёт серверных ресурсов и организация эксплуатации приложений в собственной инфраструктуре.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-perenesti-korporativnuyu-infrastrukturu-iz-oblaka-na-sobstvennye-servery/)
 SAP_LEGACY FI/CO_MODULE MM_PP_DATA       MIGRATION HUB     TARGET_ERP FINANCE_CORE PROD_WMS          NSI &amp; BOM_MAPPING      BALANCE_RECON ✔
 ERP_MIGRATION // 176
 SAP_REPLACEMENT · NSI_MIGRATE · PERIOD_CLOSE

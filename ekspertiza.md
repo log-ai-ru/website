@@ -3174,8 +3174,7 @@ ARTICLE / 173
 Миграция с VMware на альтернативную платформу виртуализации требует переноса не только виртуальных машин, но и связанных сетевых, дисковых и инфраструктурных конфигураций. В центре внимания — совместимость форматов виртуальных дисков, преобразование машин, настройка виртуальных сетей, перенос механизмов резервирования и обеспечение доступности сервисов после переключения, включая сценарии перехода на Proxmox VE.
 
  
-ЧИТАТЬ →](/kak-perenesti-korporativnuyu-sistemu-iz-vmware-na-druguyu-platformu-virtualizacii/)
-ON_PREMISE    APP_SERVER    DB_PRIMARY    FILE_STORAGE    NET_GATEWAY          DATA_SYNC_STREAM      RU_CLOUD_ZONE   VM_POOL   MANAGED_DB   VPC_NET   POST_MIGRATION AUDIT ✔ · SLA_OK
+ЧИТАТЬ →](/kak-perenesti-korporativnuyu-sistemu-iz-vmware-na-druguyu-platformu-virtualizacii/) [ON_PREMISE    APP_SERVER    DB_PRIMARY    FILE_STORAGE    NET_GATEWAY          DATA_SYNC_STREAM      RU_CLOUD_ZONE   VM_POOL   MANAGED_DB   VPC_NET   POST_MIGRATION AUDIT ✔ · SLA_OK
 CLOUD_RELOCATION // 174
 RU_CLOUD · HYBRID_BRIDGE · PERF_AUDIT
 
@@ -3187,8 +3186,7 @@ ARTICLE / 174
 Миграция корпоративной инфраструктуры в российское облако затрагивает архитектуру приложений, базы данных, сетевые соединения и зависимости от сервисов исходной платформы. Публикация охватывает подготовку инфраструктуры к переносу, адаптацию облачных компонентов, передачу данных, настройку сетевой связности и проверку производительности после переключения.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-perenesti-korporativnye-sistemy-v-rossiyskoe-oblako-bez-poteri-rabotosposobnosti/)
 PUBLIC_CLOUD_ENV MANAGED_DB · LB · CDN       EXPORT &amp; TRANSFER     ON_PREMISE_RACK    PHYSICAL_HOST_01    STORAGE_ARRAY_SSD     RESOURCE_AUDIT CPU/RAM/NET OK ✔
 CLOUD_REPATRIATION // 175
 ON_PREMISE_DC · BARE_METAL · CAPACITY_PLAN

@@ -3162,8 +3162,7 @@ ARTICLE / 172
 Переход с Microsoft SQL Server на PostgreSQL затрагивает структуру базы данных, программные объекты и приложения, использующие специфические возможности исходной платформы. В публикации рассматриваются перенос схем и данных, адаптация T-SQL, процедур и функций, замена специфичных механизмов СУБД и проверка совместимости прикладного программного обеспечения.
 
  
-ЧИТАТЬ →](/migraciya-s-microsoft-sql-server-na-postgresql-perenos-dannyh-procedur-i-zavisimyh-prilozheniy/)
-VMWARE_CLUSTER    VM    VM    VM         V2V_CONVERTER VMDK → QCOW2  VNET_REMAP            PROXMOX_CLUSTER    CT    CT    CT
+ЧИТАТЬ →](/migraciya-s-microsoft-sql-server-na-postgresql-perenos-dannyh-procedur-i-zavisimyh-prilozheniy/) [VMWARE_CLUSTER    VM    VM    VM         V2V_CONVERTER VMDK → QCOW2  VNET_REMAP            PROXMOX_CLUSTER    CT    CT    CT
 HYPERVISOR_MIGRATION // 173
 VMDK_CONVERT · VNET_MAP · HA_CLUSTER
 
@@ -3175,8 +3174,7 @@ ARTICLE / 173
 Миграция с VMware на альтернативную платформу виртуализации требует переноса не только виртуальных машин, но и связанных сетевых, дисковых и инфраструктурных конфигураций. В центре внимания — совместимость форматов виртуальных дисков, преобразование машин, настройка виртуальных сетей, перенос механизмов резервирования и обеспечение доступности сервисов после переключения, включая сценарии перехода на Proxmox VE.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-perenesti-korporativnuyu-sistemu-iz-vmware-na-druguyu-platformu-virtualizacii/)
 ON_PREMISE    APP_SERVER    DB_PRIMARY    FILE_STORAGE    NET_GATEWAY          DATA_SYNC_STREAM      RU_CLOUD_ZONE   VM_POOL   MANAGED_DB   VPC_NET   POST_MIGRATION AUDIT ✔ · SLA_OK
 CLOUD_RELOCATION // 174
 RU_CLOUD · HYBRID_BRIDGE · PERF_AUDIT

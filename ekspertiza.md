@@ -3138,8 +3138,7 @@ ARTICLE / 170
 Как описывать конфигурацию инфраструктуры в виде кода и автоматизировать создание, изменение и восстановление серверов, сетевых ресурсов и сред эксплуатации. Как применять Terraform и Ansible, контролировать изменения конфигурации, управлять секретами и проверять инфраструктурные изменения перед применением.
 
  
-ЧИТАТЬ →](/infrastructure-as-code-iac-upravlenie-infrastrukturoy-cherez-kod/)
-ORACLE_SRC PL/SQL_PROC LEGACY_TRIGGERS      ETL_PIPELINE SQL_DIALECT_MAP  LOGIC_VERIFY ✔      POSTGRES_TGT PL/pgSQL_CONV TXN_INTEGRITY
+ЧИТАТЬ →](/infrastructure-as-code-iac-upravlenie-infrastrukturoy-cherez-kod/) [ORACLE_SRC PL/SQL_PROC LEGACY_TRIGGERS      ETL_PIPELINE SQL_DIALECT_MAP  LOGIC_VERIFY ✔      POSTGRES_TGT PL/pgSQL_CONV TXN_INTEGRITY
 DB_MIGRATION // 171
 ORACLE_TO_PG · DIALECT_MAP · LOGIC_VERIFY
 
@@ -3151,8 +3150,7 @@ ARTICLE / 171
 Миграция с Oracle на PostgreSQL требует не только переноса данных, но и адаптации бизнес-логики, реализованной на уровне СУБД. Особое внимание уделяется совместимости SQL-диалектов, хранимых процедур, триггеров, механизмов транзакций и проверке корректности работы зависимых приложений.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/perehod-s-oracle-na-postgresql-kak-perenesti-korporativnuyu-bazu-dannyh-bez-poteri-biznes-logiki/)
 MSSQL_SRC T_SQL_PROC CLR_FUNCTIONS      TSQL_ADAPTER DIALECT_REWRITE  APP_COMPAT ✔      POSTGRES_TGT PL/pgSQL_CONV TXN_INTEGRITY
 DB_MIGRATION // 172
 MSSQL_TO_PG · TSQL_ADAPTER · SCHEMA_MIGRATE

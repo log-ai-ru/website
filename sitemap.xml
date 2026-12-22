@@ -150,7 +150,7 @@
 </url>
 <url>
 <loc>https://log-ai.ru/deadlock-v-1s-i-postgresql-kak-nayti-i-ustranit-vzaimoblokirovki-v-bolshoy-baze/</loc>
-<lastmod>2026-10-22T09:54:55+05:00</lastmod>
+<lastmod>2026-12-22T17:41:42+05:00</lastmod>
 </url>
 <url>
 <loc>https://log-ai.ru/dokumentaciya-sistemy/</loc>
@@ -162,7 +162,7 @@
 </url>
 <url>
 <loc>https://log-ai.ru/ekspertiza/</loc>
-<lastmod>2026-12-17T13:08:56+05:00</lastmod>
+<lastmod>2026-12-22T17:40:59+05:00</lastmod>
 </url>
 <url>
 <loc>https://log-ai.ru/energomonitoring-integraciya-schyotchikov-i-korporativnyh-sistem/</loc>
@@ -643,6 +643,10 @@
 <url>
 <loc>https://log-ai.ru/peredacha-zdaniya-v-ekspluataciyu-avtomatizaciya-tehnicheskoy-dokumentacii/</loc>
 <lastmod>2026-11-11T13:08:23+05:00</lastmod>
+</url>
+<url>
+<loc>https://log-ai.ru/perehod-s-oracle-na-postgresql-kak-perenesti-korporativnuyu-bazu-dannyh-bez-poteri-biznes-logiki/</loc>
+<lastmod>2026-12-22T17:56:11+05:00</lastmod>
 </url>
 <url>
 <loc>https://log-ai.ru/plk-promyshlennyy-kompyuter-ili-iot-shlyuz/</loc>

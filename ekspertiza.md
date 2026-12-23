@@ -3210,8 +3210,7 @@ ARTICLE / 176
 Замена SAP предполагает перенос не только нормативно-справочной информации и документов, но и сложной логики производственного, финансового и управленческого учёта. Отдельное внимание уделяется переносу себестоимости, производственных спецификаций, остатков, взаимосвязей между модулями и обеспечению корректного закрытия учётных периодов в целевой системе.
 
  
-ЧИТАТЬ →](/kak-zamenit-sap-na-druguyu-erp-sistemu-s-sohraneniem-proizvodstvennogo-i-finansovogo-uchyota/)
-LEGACY_SED     v1.0 · CREATED   APPROVAL_ROUTE   v1.1 · REVISION   SIGN · EDS_OK     MIGRATION ENGINE   VERSIONS ✓ ROUTES ✓ SIGNATURES ✓             TARGET_SED   DOC_ARCHIVE_RESTORED   LINKS_MAP · METADATA_OK INTEGRITY ✔ · HASH_OK
+ЧИТАТЬ →](/kak-zamenit-sap-na-druguyu-erp-sistemu-s-sohraneniem-proizvodstvennogo-i-finansovogo-uchyota/) [LEGACY_SED     v1.0 · CREATED   APPROVAL_ROUTE   v1.1 · REVISION   SIGN · EDS_OK     MIGRATION ENGINE   VERSIONS ✓ ROUTES ✓ SIGNATURES ✓             TARGET_SED   DOC_ARCHIVE_RESTORED   LINKS_MAP · METADATA_OK INTEGRITY ✔ · HASH_OK
 SED_MIGRATION // 177
 SED_MIGRATION · VERSION_HISTORY · APPROVAL_CHAIN
 
@@ -3223,9 +3222,7 @@ ARTICLE / 177
 Переход на новую систему электронного документооборота не заканчивается переносом файлов. Вместе с документами необходимо перенести историю их версий, маршруты согласования, подписи, сведения об участниках и изменения на каждом этапе работы. Отдельное внимание уделяется восстановлению связей и метаданных, сохранению юридически значимой информации и проверке целостности архива после миграции.
 
  
-ЧИТАТЬ →
-
-LIVE_SYSTEM    APP_SRV   DB_MAIN   FILES_SRV       FREEZE &amp; EXPORT   FULL_SNAPSHOT  RELATIONS_PRESERVE            COLD_ARCHIVE   AUDIT_TRAIL · COMPLIANCE  HISTORICAL_REPORTS  DOC_ARCHIVE · DOCS_REF   READ_ONLY_ACCESS ✔     SYSTEM_SHUTDOWN
+ЧИТАТЬ →](/kak-zamenit-ustarevshuyu-sed-s-sohraneniem-istorii-dokumentov-i-soglasovaniy/) [LIVE_SYSTEM    APP_SRV   DB_MAIN   FILES_SRV       FREEZE &amp; EXPORT   FULL_SNAPSHOT  RELATIONS_PRESERVE            COLD_ARCHIVE   AUDIT_TRAIL · COMPLIANCE  HISTORICAL_REPORTS  DOC_ARCHIVE · DOCS_REF   READ_ONLY_ACCESS ✔     SYSTEM_SHUTDOWN
 SYS_DECOMMISSION // 178
 DATA_RETENTION · DECOMMISSION · COLD_ARCHIVE
 
@@ -3237,8 +3234,7 @@ ARTICLE / 178
 Отключение корпоративной системы не означает, что накопленная в ней информация теряет ценность. Архив может понадобиться для аудита, поиска документов, подготовки отчётности и подтверждения ранее выполненных операций. Важно заранее определить состав сохраняемых данных, перенести их вместе со структурой и взаимосвязями, организовать доступ к историческим записям и проверить зависимости перед окончательным отключением интеграций и сервисов.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-vyvesti-korporativnuyu-informacionnuyu-sistemu-iz-ekspluatacii-i-sohranit-arhiv-dannyh/)
 FOREIGN_ERP  NSI_DICTIONARIES  OPEN_BALANCES  TXN_HISTORY_LOG    MIGRATION PIPELINE   RULES_MAP   INTEGRITY ✔       TARGET_ERP  UNIFIED_NSI  FIN_CORE_OK  REPORTS_VALID    CUTOVER_COMPLETE · DATA_MATCH 100%
 ERP_MIGRATION // 179
 NSI_MIGRATE · BALANCE_TRANSFER · INTEGRITY_CHECK

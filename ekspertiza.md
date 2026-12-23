@@ -3198,8 +3198,7 @@ ARTICLE / 175
 Возврат корпоративных систем из публичного облака в собственный дата-центр требует восстановления инфраструктурных зависимостей, ранее обеспечивавшихся облачной платформой. Основные технические аспекты — перенос виртуальных машин, баз данных и хранилищ, замена управляемых сервисов, расчёт серверных ресурсов и организация эксплуатации приложений в собственной инфраструктуре.
 
  
-ЧИТАТЬ →](/kak-perenesti-korporativnuyu-infrastrukturu-iz-oblaka-na-sobstvennye-servery/)
-SAP_LEGACY FI/CO_MODULE MM_PP_DATA       MIGRATION HUB     TARGET_ERP FINANCE_CORE PROD_WMS          NSI &amp; BOM_MAPPING      BALANCE_RECON ✔
+ЧИТАТЬ →](/kak-perenesti-korporativnuyu-infrastrukturu-iz-oblaka-na-sobstvennye-servery/) [SAP_LEGACY FI/CO_MODULE MM_PP_DATA       MIGRATION HUB     TARGET_ERP FINANCE_CORE PROD_WMS          NSI &amp; BOM_MAPPING      BALANCE_RECON ✔
 ERP_MIGRATION // 176
 SAP_REPLACEMENT · NSI_MIGRATE · PERIOD_CLOSE
 
@@ -3211,8 +3210,7 @@ ARTICLE / 176
 Замена SAP предполагает перенос не только нормативно-справочной информации и документов, но и сложной логики производственного, финансового и управленческого учёта. Отдельное внимание уделяется переносу себестоимости, производственных спецификаций, остатков, взаимосвязей между модулями и обеспечению корректного закрытия учётных периодов в целевой системе.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-zamenit-sap-na-druguyu-erp-sistemu-s-sohraneniem-proizvodstvennogo-i-finansovogo-uchyota/)
 LEGACY_SED     v1.0 · CREATED   APPROVAL_ROUTE   v1.1 · REVISION   SIGN · EDS_OK     MIGRATION ENGINE   VERSIONS ✓ ROUTES ✓ SIGNATURES ✓             TARGET_SED   DOC_ARCHIVE_RESTORED   LINKS_MAP · METADATA_OK INTEGRITY ✔ · HASH_OK
 SED_MIGRATION // 177
 SED_MIGRATION · VERSION_HISTORY · APPROVAL_CHAIN

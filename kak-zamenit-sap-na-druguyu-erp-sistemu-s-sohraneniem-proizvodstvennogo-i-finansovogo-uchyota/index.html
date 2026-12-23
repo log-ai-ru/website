@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Миграция с SAP на 1С:ERP и другие системы: оценка и закрытие | LOG-AI</title>
+
+    <meta name="description" content="Как перенести учёт из SAP в другую ERP: настройка счетов OBYC, Material Ledger и Actual Costing, оценка запасов по ФСБУ 5/2019, перенос НЗП и закрытие месяца.">
+    
+    <meta name="generator" content="Publii Open-Source CMS for Static Site">
+
+    <link rel="canonical" href="https://log-ai.ru/kak-zamenit-sap-na-druguyu-erp-sistemu-s-sohraneniem-proizvodstvennogo-i-finansovogo-uchyota/">
+    
+    <meta property="og:title" content="Миграция с SAP на 1С:ERP и другие системы: оценка и закрытие | LOG-AI"><meta property="og:image" content="https://log-ai.ru/media/website/Log-ai-Logo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="LOG-AI"><meta property="og:description" content="Как перенести учёт из SAP в другую ERP: настройка счетов OBYC, Material Ledger и Actual Costing, оценка запасов по ФСБУ 5/2019, перенос НЗП и закрытие месяца."><meta property="og:url" content="https://log-ai.ru/kak-zamenit-sap-na-druguyu-erp-sistemu-s-sohraneniem-proizvodstvennogo-i-finansovogo-uchyota/"><meta property="og:type" content="article">
+
+
+
+    
+
+    <link rel="stylesheet" href="https://log-ai.ru/assets/css/style.css?v&#x3D;b1f5980528b3cc19f4018c94aea81f52">
+
+
+
+
+
+
+
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "@id": "https://log-ai.ru/kak-zamenit-sap-na-druguyu-erp-sistemu-s-sohraneniem-proizvodstvennogo-i-finansovogo-uchyota/#article",
+                    "mainEntityOfPage": {
+                        "@type": "WebPage",
+                        "@id": "https://log-ai.ru/kak-zamenit-sap-na-druguyu-erp-sistemu-s-sohraneniem-proizvodstvennogo-i-finansovogo-uchyota/"
+                    },
+                    "headline": "Миграция с SAP на 1С:ERP и другие системы: оценка и закрытие | LOG-AI",
+                    "datePublished": "2026-12-23T07:16+05:00",
+                    "dateModified": "2026-12-23T07:29+05:00",
+                    "author": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "publisher": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "inLanguage": "ru-RU"
+                                    }
+                </script>
+
+
+
+
+
+    <noscript>
+        <style>
+            img[loading] {
+                opacity: 1;
+            }
+        </style>
+    </noscript>
+
+    <style>body, html, main, #page, .wrapper, .main { background: #000000 !important; background-color: #000000 !important; }</style>
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="/media/files/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/files/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/files/favicon-180.png">
+<meta name="yandex-verification" content="9d14e10b64f3b76c" />
+<meta name="google-site-verification" content="-rKktnoSCGCLZToW-jcZeKu5WvWFGuLKdLwwyCux0-M" />
+<link rel="alternate" type="text/markdown" href="https://log-ai.ru/kak-zamenit-sap-na-druguyu-erp-sistemu-s-sohraneniem-proizvodstvennogo-i-finansovogo-uchyota.md"><link rel="describedby" href="https://log-ai.ru/llms.txt"></head>
+
+<body class=" page-template">
+    <header class="top js-header">
+   <a class="logo" href="https://log-ai.ru/">
+         LOG-AI
+   </a>
+         <nav class="navbar js-navbar">
+            <button
+               class="navbar__toggle js-toggle"
+               aria-label="Menu"
+               aria-haspopup="true"
+               aria-expanded="false">
+               <span class="navbar__toggle-box">
+                  <span class="navbar__toggle-inner">Menu</span>
+               </span>
+            </button>
+          <ul class="navbar__menu">
+                   <li>
+                     <a
+                        href="https://log-ai.ru/"
+                           target="_self"
+      >
+                        Главная
+                    </a>
+      
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Услуги
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-obrabotki-zayavok-i-lidov/"
+                                          target="_self"
+                     >
+                                       Автоматизация обработки заявок и лидов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-biznes-processov-integracii-dannye-i-skvoznye-scenarii/"
+                                          target="_self"
+                     >
+                                       Автоматизация бизнес-процессов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/sbor-i-obrabotka-dannyh/"
+                                          target="_self"
+                     >
+                                       Сбор и обработка данных
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ii-dlya-biznesa-i-nejrosetej/"
+                                          target="_self"
+                     >
+                                       ИИ для бизнеса и нейросети
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/specializirovannye-cifrovye-sistemy/"
+                                          target="_self"
+                     >
+                                       Специализированные цифровые системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/individualnye-korporativnye-sistemy/"
+                                          target="_self"
+                     >
+                                       Корпоративные системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/tehnicheskoe-soprovozhdenie/"
+                                          target="_self"
+                     >
+                                       Техническое сопровождение
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/it-audit-i-predproektnoe-obsledovanie/"
+                                          title="/it-audit-i-predproektnoe-obsledovanie/"
+                                          target="_self"
+                     >
+                                       ИТ-аудит и предпроектное обследование
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          title="/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          target="_self"
+                     >
+                                       Облачный и инфраструктурный консалтинг
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Решения
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakie-sistemy-my-integriruem/"
+                                          target="_self"
+                     >
+                                       Какие системы мы интегрируем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-rabotaet-ii-v-biznese/"
+                                          target="_self"
+                     >
+                                       Как работает ИИ в бизнесе
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/resheniya-po-zadacham/"
+                                          target="_self"
+                     >
+                                       Решения по задачам
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-proizvodstva/"
+                                          target="_self"
+                     >
+                                       Для производства
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-logistiki-i-skladov/"
+                                          target="_self"
+                     >
+                                       Для логистики и складов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-optovoy-torgovli/"
+                                          target="_self"
+                     >
+                                       Для оптовой торговли
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-e-commerce/"
+                                          target="_self"
+                     >
+                                       Для e-commerce 
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Реализация
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-my-rabotaem/"
+                                          target="_self"
+                     >
+                                       Как мы работаем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/dokumentaciya-sistemy/"
+                                          target="_self"
+                     >
+                                       Документация системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/infrastruktura-i-razmeshchenie/"
+                                          target="_self"
+                     >
+                                       Инфраструктура и размещение
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Выбор
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakuyu-avtomatizaciyu-vybrat/"
+                                          target="_self"
+                     >
+                                       Какую автоматизацию выбрать
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/chto-avtomatizirovat-v-biznese-v-pervuyu-ochered/"
+                                          target="_self"
+                     >
+                                       Что автоматизировать в бизнесе в первую очередь
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-podgotovit-biznes-k-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как подготовить бизнес к автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-vnedrit-avtomatizaciyu/"
+                                          target="_self"
+                     >
+                                       Как внедрить автоматизацию
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-ocenit-rezultat-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как оценить результат автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/stoimost-razrabotki/"
+                                          target="_self"
+                     >
+                                       Стоимость разработки
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="# "
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        О нас
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/inzhenernyy-sostav/"
+                                          target="_self"
+                     >
+                                       Инженерный состав
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/keysy/"
+                                          target="_self"
+                     >
+                                       Кейсы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/glossariy/"
+                                          target="_self"
+                     >
+                                       Глоссарий
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ekspertiza/"
+                                          target="_self"
+                     >
+                                       Экспертиза
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/bezopasnost-sistem-dannyh-i-infrastruktury/"
+                                          target="_self"
+                     >
+                                       Безопасность
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+          </ul>
+         </nav>
+</header>
+<main class="page">
+      <article class="content">
+         <div class="hero hero--noimage">
+            <header class="hero__content hero__content--centered">
+               <div class="wrapper">
+                  <h1>Как заменить SAP на другую ERP-систему с сохранением производственного и финансового учёта</h1>
+                </div>
+            </header>
+
+         </div>
+
+         <div class="entry-wrapper content__entry">           
+            <p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #d4dcdf; font-family: Arial,Helvetica,sans-serif; font-size: 15px; line-height: 1.75;">
+<p style="margin: 0 0 22px; color: #e0e7e9; font-size: 17px; line-height: 1.8;">Остатки при переносе из SAP сверяются за один день: количество и сумма либо совпадают, либо нет. Проект ломается позже, на первом закрытии месяца, когда одна и та же партия материала даёт в двух системах разную прибыль, и каждая система права по своим правилам. Данные в ERP (Enterprise Resource Planning, система планирования ресурсов предприятия) — лишь след хозяйственных операций. Причина расхождений лежит в правилах: на какой счёт отнести движение, по какой цене оценить списание, как распределить накладные расходы и в каком порядке пересчитать себестоимость. В SAP эти правила накапливались годами и распределены между настройками, мастер-данными, программными расширениями и процедурами закрытия. Обычной выгрузкой документов их не перенести.</p>
+<div style="margin: 30px 0 36px; padding: 22px 24px; background: #101719; border: 1px solid #29383c; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 20px;"><span style="font-family: Arial,sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 1.5px; color: #14b8a6; text-transform: uppercase;">Migration principle</span> <span style="font-size: 11px; color: #788b90;">DATA ≠ ACCOUNTING LOGIC</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 310" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение переноса данных и переноса учётной логики из SAP: одинаковые документы проходят через разные правила оценки и приводят к различным финансовым результатам."> <defs> <marker id="migArrA" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto" markerunits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#14b8a6"></path></marker> <marker id="migArrB" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto" markerunits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#829399"></path></marker> </defs> <rect x="8" y="12" width="884" height="286" rx="5" fill="#0b1113" stroke="#29383c"></rect> <text x="30" y="42" fill="#8da0a5" font-size="11" font-weight="700" letter-spacing="1.5">ОДИН ИСТОЧНИК</text> <rect x="30" y="66" width="170" height="166" rx="4" fill="#151f22" stroke="#52636a"></rect> <text x="115" y="102" fill="#f1f5f5" font-size="19" font-weight="700" text-anchor="middle">SAP</text> <path d="M55 120 H175" stroke="#35474c"></path> <text x="115" y="146" fill="#a8b7bb" font-size="12" text-anchor="middle">Документы</text> <text x="115" y="168" fill="#a8b7bb" font-size="12" text-anchor="middle">Материалы</text> <text x="115" y="190" fill="#a8b7bb" font-size="12" text-anchor="middle">Движения</text> <text x="115" y="212" fill="#a8b7bb" font-size="12" text-anchor="middle">Остатки</text> <path d="M200 148 H246 V95 H280" fill="none" stroke="#14b8a6" stroke-width="2" marker-end="url(#migArrA)"></path> <path d="M246 148 V223 H280" fill="none" stroke="#14b8a6" stroke-width="2" marker-end="url(#migArrA)"></path> <rect x="290" y="58" width="238" height="77" rx="4" fill="#132321" stroke="#14b8a6"></rect> <text x="409" y="83" fill="#14b8a6" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">СЛОЙ ДАННЫХ</text> <text x="409" y="106" fill="#e2e9e9" font-size="14" font-weight="700" text-anchor="middle">Количество и суммы</text> <text x="409" y="123" fill="#94a7a9" font-size="11" text-anchor="middle">Перенос документов</text> <rect x="290" y="186" width="238" height="77" rx="4" fill="#1a2022" stroke="#829399"></rect> <text x="409" y="211" fill="#aebdc1" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">СЛОЙ ПРАВИЛ</text> <text x="409" y="234" fill="#e2e9e9" font-size="14" font-weight="700" text-anchor="middle">Оценка и себестоимость</text> <text x="409" y="251" fill="#94a7a9" font-size="11" text-anchor="middle">Восстановление логики</text> <path d="M528 96 H590 V148 H627" fill="none" stroke="#14b8a6" stroke-width="2" marker-end="url(#migArrA)"></path> <path d="M528 224 H590 V148" fill="none" stroke="#829399" stroke-width="2" stroke-dasharray="5 4"></path> <rect x="638" y="81" width="226" height="135" rx="4" fill="#151f22" stroke="#52636a"></rect> <text x="751" y="110" fill="#f0f4f4" font-size="15" font-weight="700" text-anchor="middle">Целевая ERP</text> <path d="M660 126 H842" stroke="#35474c"></path> <text x="751" y="151" fill="#14b8a6" font-size="13" font-weight="700" text-anchor="middle">Данные загружены</text> <text x="751" y="173" fill="#e1a45c" font-size="13" font-weight="700" text-anchor="middle">Правила требуют проверки</text> <text x="751" y="197" fill="#8da0a5" font-size="11" text-anchor="middle">Результат закрытия месяца</text> <text x="30" y="278" fill="#829399" font-size="11">СОВПАДЕНИЕ ОСТАТКОВ НЕ ДОКАЗЫВАЕТ ЭКВИВАЛЕНТНОСТЬ УЧЁТНЫХ МОДЕЛЕЙ</text> </svg>
+<div style="margin-top: 15px; padding-top: 13px; border-top: 1px solid #29383c; display: flex; flex-wrap: wrap; gap: 10px 24px;"><span style="font-size: 12px; color: #14b8a6;">● Данные можно перенести</span> <span style="font-size: 12px; color: #aab8bc;">● Правила необходимо восстановить</span></div>
+</div>
+<h2 style="margin: 42px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #354147; color: #f3f6f6; font-size: 24px; line-height: 1.35; font-weight: bold;">Как одна партия материала меняет прибыль при разных методах оценки</h2>
+<p style="margin: 0 0 18px;">Возьмём один материал. За месяц закуплено 1 000 кг листового металла по 104 ₽/кг, а его стандартная цена (standard price) в SAP составляет 100 ₽/кг. В производство ушло 800 кг, 200 кг осталось на складе. Предположим, что из продукции, выпущенной с использованием этого металла, 60% продано в том же месяце. Для простоты считаем только стоимость металла, без труда, накладных расходов и других компонентов себестоимости. Также предположим, что начального остатка материала не было, а закупка по 104 ₽/кг была единственным поступлением за месяц.</p>
+<div style="margin: 24px 0; padding: 20px 22px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 17px;"><span style="color: #14b8a6; font-size: 11px; font-weight: bold; letter-spacing: 1.4px;">INPUT PARAMETERS</span> <span style="color: #829399; font-size: 11px;">Условие расчётного примера</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 10px;">
+<div style="padding: 14px; background: #172124; border: 1px solid #2c3a3e;">
+<div style="font-size: 11px; color: #829399; margin-bottom: 6px;">Закупка</div>
+<div style="font-size: 23px; font-weight: bold; color: #f0f4f4;">1 000 <span style="font-size: 13px; color: #aab8bc;">кг</span></div>
+</div>
+<div style="padding: 14px; background: #172124; border: 1px solid #2c3a3e;">
+<div style="font-size: 11px; color: #829399; margin-bottom: 6px;">Цена закупки</div>
+<div style="font-size: 23px; font-weight: bold; color: #f0f4f4;">104 <span style="font-size: 13px; color: #aab8bc;">₽/кг</span></div>
+</div>
+<div style="padding: 14px; background: #172124; border: 1px solid #2c3a3e;">
+<div style="font-size: 11px; color: #829399; margin-bottom: 6px;">Стандартная цена SAP</div>
+<div style="font-size: 23px; font-weight: bold; color: #14b8a6;">100 <span style="font-size: 13px; color: #aab8bc;">₽/кг</span></div>
+</div>
+<div style="padding: 14px; background: #172124; border: 1px solid #2c3a3e;">
+<div style="font-size: 11px; color: #829399; margin-bottom: 6px;">Расход в производство</div>
+<div style="font-size: 23px; font-weight: bold; color: #f0f4f4;">800 <span style="font-size: 13px; color: #aab8bc;">кг</span></div>
+</div>
+<div style="padding: 14px; background: #172124; border: 1px solid #2c3a3e;">
+<div style="font-size: 11px; color: #829399; margin-bottom: 6px;">Остаток сырья</div>
+<div style="font-size: 23px; font-weight: bold; color: #f0f4f4;">200 <span style="font-size: 13px; color: #aab8bc;">кг</span></div>
+</div>
+<div style="padding: 14px; background: #172124; border: 1px solid #2c3a3e;">
+<div style="font-size: 11px; color: #829399; margin-bottom: 6px;">Продано продукции</div>
+<div style="font-size: 23px; font-weight: bold; color: #f0f4f4;">60<span style="font-size: 13px; color: #aab8bc;">%</span></div>
+</div>
+</div>
+<div style="margin-top: 13px; color: #8e9da1; font-size: 12px; line-height: 1.6;">Начальный остаток отсутствует. Единственное поступление за месяц — 1 000 кг по цене 104 ₽/кг. Другие компоненты производственной себестоимости в примере не учитываются.</div>
+</div>
+<h3 style="margin: 28px 0 12px; color: #e8eeee; font-size: 19px; font-weight: bold;">Оценка по стандартной цене SAP</h3>
+<p style="margin: 0 0 16px;">При оценке по стандартной цене складской приход отражается по 100 ₽/кг. Запасы принимаются на 100 000 ₽, а разница между закупочной и стандартной ценой — 4 000 ₽ — учитывается отдельно. В выбранной упрощённой модели эти 4 000 ₽ сразу признаются расходом периода: предполагается, что ценовая разница не распределяется позднее через Actual Costing и не включается в стоимость остатков или потребления. Это именно допущение примера, а не обязательный результат любой проводки по ключу PRD. В SAP дальнейшее отражение разницы зависит от настройки счетов, состояния оценки материала и используемого механизма закрытия.</p>
+<div style="margin: 20px 0 26px; padding: 18px 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.3px; margin-bottom: 15px;">STANDARD PRICE / 100 ₽ PER KG</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;">
+<div style="flex: 1 1 170px; padding: 13px; background: #182225; border: 1px solid #354348;">
+<div style="font-size: 11px; color: #8c9da1;">Стоимость закупки</div>
+<div style="font-size: 21px; color: #f0f4f4; font-weight: bold; margin-top: 5px;">104 000 ₽</div>
+</div>
+<div style="flex: 1 1 170px; padding: 13px; background: #182225; border: 1px solid #354348;">
+<div style="font-size: 11px; color: #8c9da1;">Оценка запасов</div>
+<div style="font-size: 21px; color: #14b8a6; font-weight: bold; margin-top: 5px;">100 000 ₽</div>
+</div>
+<div style="flex: 1 1 170px; padding: 13px; background: #241d17; border: 1px solid #76502c;">
+<div style="font-size: 11px; color: #c69a68;">Ценовая разница</div>
+<div style="font-size: 21px; color: #e8b477; font-weight: bold; margin-top: 5px;">4 000 ₽</div>
+</div>
+</div>
+<div style="margin-top: 16px; padding-top: 13px; border-top: 1px solid #344348; color: #aab8bc; font-size: 13px;">1 000 × 100 = 100 000 ₽. Разница: 1 000 × (104 − 100) = 4 000 ₽.</div>
+</div>
+<p style="margin: 0 0 18px;">Списание 800 кг в производство оценивается в 80 000 ₽: 800 × 100. Из этой суммы 60%, или 48 000 ₽, попадает в себестоимость проданной продукции. Оставшиеся 32 000 ₽ продолжают учитываться в запасах в составе непроданной продукции. Вместе с 20 000 ₽ оставшегося сырья запасы на конец месяца составляют 52 000 ₽.</p>
+<div style="margin: 20px 0 30px; padding: 18px 20px; background: #11191b; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.3px; margin-bottom: 15px;">DISTRIBUTION OF MATERIAL COST</div>
+<div style="margin-bottom: 8px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;"><span style="color: #cbd5d7; font-size: 13px;">Списание в производство</span> <strong style="color: #f0f4f4; font-size: 14px;">80 000 ₽</strong></div>
+<div style="display: flex; height: 13px; width: 100%; overflow: hidden; background: #263236; border-radius: 2px;">
+<div style="width: 60%; background: #14b8a6;"> </div>
+<div style="width: 40%; background: #61747b;"> </div>
+</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+<div style="font-size: 12px; color: #14b8a6;">60% · Проданная продукция: 48 000 ₽</div>
+<div style="font-size: 12px; color: #9eafb4;">40% · Непроданная: 32 000 ₽</div>
+</div>
+<div style="margin-top: 17px; padding-top: 14px; border-top: 1px solid #344348; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;"><span style="font-size: 13px; color: #aab8bc;">Остаток сырья: 200 × 100</span> <strong style="font-size: 14px; color: #e7eeee;">20 000 ₽</strong></div>
+<div style="margin-top: 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;"><span style="font-size: 13px; color: #aab8bc;">Запасы на конец месяца</span> <strong style="font-size: 17px; color: #14b8a6;">52 000 ₽</strong></div>
+</div>
+<h3 style="margin: 28px 0 12px; color: #e8eeee; font-size: 19px; font-weight: bold;">Оценка по фактической средней стоимости</h3>
+<p style="margin: 0 0 18px;">Теперь применим фактическую среднюю стоимость 104 ₽/кг. Поскольку начального остатка не было и за месяц произошло только одно поступление, средняя стоимость равна закупочной цене. Списание 800 кг в производство составит 83 200 ₽, а остаток сырья — 20 800 ₽. На себестоимость продаж придётся 49 920 ₽, а в непроданной продукции останется 33 280 ₽. Отдельной ценовой разницы в этой упрощённой модели нет.</p>
+<div style="margin: 20px 0 30px; padding: 18px 20px; background: #11191b; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.3px; margin-bottom: 15px;">ACTUAL AVERAGE / 104 ₽ PER KG</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 10px;">
+<div style="padding: 13px; background: #182225; border: 1px solid #354348;">
+<div style="font-size: 11px; color: #8c9da1;">Списание в производство</div>
+<div style="font-size: 21px; color: #f0f4f4; font-weight: bold; margin-top: 5px;">83 200 ₽</div>
+</div>
+<div style="padding: 13px; background: #182225; border: 1px solid #354348;">
+<div style="font-size: 11px; color: #8c9da1;">Себестоимость продаж</div>
+<div style="font-size: 21px; color: #f0f4f4; font-weight: bold; margin-top: 5px;">49 920 ₽</div>
+</div>
+<div style="padding: 13px; background: #182225; border: 1px solid #354348;">
+<div style="font-size: 11px; color: #8c9da1;">Непроданная продукция</div>
+<div style="font-size: 21px; color: #f0f4f4; font-weight: bold; margin-top: 5px;">33 280 ₽</div>
+</div>
+<div style="padding: 13px; background: #182225; border: 1px solid #354348;">
+<div style="font-size: 11px; color: #8c9da1;">Остаток сырья</div>
+<div style="font-size: 21px; color: #14b8a6; font-weight: bold; margin-top: 5px;">20 800 ₽</div>
+</div>
+</div>
+<div style="margin-top: 16px; padding-top: 13px; border-top: 1px solid #344348; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;"><span style="color: #aab8bc; font-size: 13px;">Запасы на конец месяца</span> <strong style="color: #14b8a6; font-size: 18px;">54 080 ₽</strong></div>
+</div>
+<p style="margin: 0 0 18px;">Таким образом, при стандартной цене расходы периода составят 52 000 ₽: 48 000 ₽ себестоимости продаж плюс 4 000 ₽ ценовой разницы, признанной расходом по условиям примера. При фактической средней — 49 920 ₽. Запасы на конец месяца составят соответственно 52 000 и 54 080 ₽. Общая стоимость в обоих случаях равна 104 000 ₽. Разница в прибыли месяца составляет 2 080 ₽, и на ту же сумму различаются запасы.</p>
+<div style="margin: 24px 0 30px; padding: 22px; background: #101719; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 19px;"><span style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px;">FINANCIAL IMPACT</span> <span style="font-size: 11px; color: #819398;">Сравнение двух моделей оценки</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 12px;">
+<div style="padding: 17px; background: #172124; border: 1px solid #354449;">
+<div style="font-size: 11px; color: #91a1a5; margin-bottom: 9px;">СТАНДАРТНАЯ ЦЕНА</div>
+<div style="font-size: 27px; font-weight: bold; color: #e8eeee;">52 000 ₽</div>
+<div style="font-size: 12px; color: #91a1a5; margin-top: 5px;">Расходы периода</div>
+<div style="height: 1px; background: #344348; margin: 14px 0;"> </div>
+<div style="font-size: 23px; font-weight: bold; color: #e8eeee;">52 000 ₽</div>
+<div style="font-size: 12px; color: #91a1a5; margin-top: 5px;">Запасы на конец месяца</div>
+</div>
+<div style="padding: 17px; background: #142321; border: 1px solid #237c70;">
+<div style="font-size: 11px; color: #14b8a6; margin-bottom: 9px;">ФАКТИЧЕСКАЯ СРЕДНЯЯ</div>
+<div style="font-size: 27px; font-weight: bold; color: #14b8a6;">49 920 ₽</div>
+<div style="font-size: 12px; color: #91a1a5; margin-top: 5px;">Расходы периода</div>
+<div style="height: 1px; background: #31514b; margin: 14px 0;"> </div>
+<div style="font-size: 23px; font-weight: bold; color: #14b8a6;">54 080 ₽</div>
+<div style="font-size: 12px; color: #91a1a5; margin-top: 5px;">Запасы на конец месяца</div>
+</div>
+</div>
+<div style="margin-top: 15px; padding: 14px 16px; background: #211e18; border: 1px solid #66502f; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;"><span style="font-size: 12px; color: #c5a77d;">Разница в финансовом результате</span> <strong style="font-size: 21px; color: #e8b477;">2 080 ₽</strong></div>
+<div style="margin-top: 13px; font-size: 12px; color: #87979b; line-height: 1.65;">Сумма запасов и расходов периода в обоих вариантах составляет 104 000 ₽. Различается момент признания затрат, а не общая стоимость приобретённого материала.</div>
+</div>
+<p style="margin: 0 0 18px;">Для российского регламентированного учёта результат стандартной модели нельзя автоматически считать окончательной оценкой запасов. Ценовую разницу необходимо распределить между конечными запасами и себестоимостью продаж, чтобы сформировать фактическую себестоимость по ФСБУ 5/2019. В нашем примере после такой корректировки стоимость запасов составила бы 54 080 ₽, а себестоимость продаж — 49 920 ₽. Корректировка намеренно не выполняется в первой модели: это позволяет показать влияние момента признания ценового отклонения на финансовый результат.</p>
+<p style="margin: 0 0 22px;">Ни одна система не ошиблась: обе сохранили общую стоимость, но признали часть затрат в разные моменты. Это условная модель сравнения двух способов оценки, а не универсальное описание закрытия SAP. Если в SAP активирован Actual Costing и для материала используется многоуровневое определение фактической цены, ценовые разницы могут собираться в Material Ledger, а затем распределяться между остатками и потреблением, включая следующие уровни производства. В таком случае часть первоначально выделенной разницы может повлиять на стоимость запасов, незавершённого производства и себестоимость продаж. Итог зависит также от состава учитываемых отклонений и настроек переоценки. Именно поэтому при переносе нужно воспроизвести не только признак цены материала, но и весь механизм её формирования.</p>
+<div style="margin: 28px 0; padding: 19px 21px; background: #111a1c; border: 1px solid #344348; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 9px;">ACCOUNTING CONTROL</div>
+<p style="margin: 0; color: #e0e8e9; font-size: 15px; line-height: 1.75;">Совпадение общей стоимости приобретённых запасов — необходимое, но недостаточное условие миграции. Приёмка должна подтверждать также правильное распределение затрат между остатками, незавершённым производством и себестоимостью продаж.</p>
+</div>
+<p style="margin: 0 0 18px;">На предприятии с десятками тысяч материалов подобные расхождения становятся одним из главных препятствий приёмки. ФСБУ 5/2019 «Запасы» устанавливает, что на отчётную дату запасы оцениваются по наименьшей из фактической себестоимости и чистой стоимости продажи. При отпуске и списании стандарт предусматривает расчёт себестоимости по себестоимости каждой единицы, средней себестоимости или ФИФО. Это не означает, что организация обязана отказаться от плановых и учётных цен в оперативном учёте. Они могут использоваться как техническая основа текущего учёта, если предусмотренный организацией механизм обеспечивает правильное формирование фактической себестоимости и требуемую оценку запасов. Стандартная цена SAP сама по себе не является отдельным способом оценки при выбытии по ФСБУ 5/2019. При замене ERP необходимо определить, где выполняется корректировка, какие отклонения в неё входят и как подтверждается соответствие итоговой оценки требованиям учётной политики.</p>
+<h2 style="margin: 46px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #354147; color: #f3f6f6; font-size: 24px; line-height: 1.35; font-weight: bold;">Четыре слоя, которые обычно называют одним словом «перенос»</h2>
+<p style="margin: 0 0 22px;">Слово «миграция» в проектах замены SAP закрывает как минимум четыре разные работы. Ошибки начинаются, когда их пытаются выполнить как одну.</p>
+<div style="margin: 24px 0 28px; padding: 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 19px;"><span style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.5px;">MIGRATION ARCHITECTURE</span> <span style="font-size: 11px; color: #839398;">Четыре независимых направления работ</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Четыре слоя миграции SAP: данные, правила учёта, связи между модулями и окружение. Все четыре направления сходятся в целевую ERP, но требуют самостоятельного анализа и проверки."> <defs> <marker id="layerArrow" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto" markerunits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#14b8a6"></path></marker> </defs> <rect x="4" y="4" width="892" height="422" rx="4" fill="#0c1214" stroke="#29383c"></rect> <text x="27" y="35" fill="#83969a" font-size="11" font-weight="700" letter-spacing="1.5">SOURCE SYSTEM / SAP</text> <rect x="27" y="54" width="205" height="66" rx="3" fill="#172225" stroke="#45565b"></rect> <rect x="27" y="54" width="4" height="66" fill="#14b8a6"></rect> <text x="47" y="79" fill="#14b8a6" font-size="11" font-weight="700">01 / DATA</text> <text x="47" y="101" fill="#e1e9e9" font-size="15" font-weight="700">Данные</text> <rect x="27" y="137" width="205" height="66" rx="3" fill="#172225" stroke="#45565b"></rect> <rect x="27" y="137" width="4" height="66" fill="#14b8a6"></rect> <text x="47" y="162" fill="#14b8a6" font-size="11" font-weight="700">02 / ACCOUNTING</text> <text x="47" y="184" fill="#e1e9e9" font-size="15" font-weight="700">Правила учёта</text> <rect x="27" y="220" width="205" height="66" rx="3" fill="#172225" stroke="#45565b"></rect> <rect x="27" y="220" width="4" height="66" fill="#14b8a6"></rect> <text x="47" y="245" fill="#14b8a6" font-size="11" font-weight="700">03 / INTEGRATION</text> <text x="47" y="267" fill="#e1e9e9" font-size="15" font-weight="700">Связи модулей</text> <rect x="27" y="303" width="205" height="66" rx="3" fill="#172225" stroke="#45565b"></rect> <rect x="27" y="303" width="4" height="66" fill="#14b8a6"></rect> <text x="47" y="328" fill="#14b8a6" font-size="11" font-weight="700">04 / ENVIRONMENT</text> <text x="47" y="350" fill="#e1e9e9" font-size="15" font-weight="700">Окружение</text> <path d="M232 87 H330" stroke="#14b8a6" stroke-width="1.8" fill="none"></path> <path d="M232 170 H330" stroke="#14b8a6" stroke-width="1.8" fill="none"></path> <path d="M232 253 H330" stroke="#14b8a6" stroke-width="1.8" fill="none"></path> <path d="M232 336 H330" stroke="#14b8a6" stroke-width="1.8" fill="none"></path> <path d="M330 87 V336" stroke="#52666b" stroke-width="1.5" fill="none"></path> <path d="M330 211 H390" stroke="#14b8a6" stroke-width="2" fill="none" marker-end="url(#layerArrow)"></path> <rect x="401" y="145" width="211" height="132" rx="4" fill="#142321" stroke="#14b8a6" stroke-width="1.5"></rect> <text x="506" y="177" fill="#14b8a6" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">TRANSFORMATION</text> <text x="506" y="207" fill="#f0f5f4" font-size="17" font-weight="700" text-anchor="middle">Сопоставление</text> <text x="506" y="231" fill="#d2dddd" font-size="13" text-anchor="middle">Восстановление правил</text> <text x="506" y="253" fill="#d2dddd" font-size="13" text-anchor="middle">Проверка процессов</text> <path d="M612 211 H666" stroke="#14b8a6" stroke-width="2" fill="none" marker-end="url(#layerArrow)"></path> <rect x="677" y="145" width="195" height="132" rx="4" fill="#172225" stroke="#52666b"></rect> <text x="774" y="179" fill="#83969a" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">TARGET SYSTEM</text> <text x="774" y="210" fill="#f0f5f4" font-size="19" font-weight="700" text-anchor="middle">Новая ERP</text> <path d="M701 228 H847" stroke="#35474c"></path> <text x="774" y="250" fill="#14b8a6" font-size="12" font-weight="700" text-anchor="middle">Проверенная модель</text> <text x="27" y="400" fill="#829399" font-size="11">НЕЗАВИСИМЫЕ ПОТОКИ РАБОТ → ЕДИНАЯ ЦЕЛЕВАЯ АРХИТЕКТУРА</text> </svg>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 9px; margin-top: 16px;">
+<div style="padding: 12px; background: #172124; border: 1px solid #354449;">
+<div style="font-size: 10px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">01 / DATA</div>
+<div style="font-size: 13px; color: #dce5e6; margin-top: 5px;">Справочники, остатки, документы</div>
+</div>
+<div style="padding: 12px; background: #172124; border: 1px solid #354449;">
+<div style="font-size: 10px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">02 / RULES</div>
+<div style="font-size: 13px; color: #dce5e6; margin-top: 5px;">Оценка, счета, калькуляция</div>
+</div>
+<div style="padding: 12px; background: #172124; border: 1px solid #354449;">
+<div style="font-size: 10px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">03 / INTEGRATION</div>
+<div style="font-size: 13px; color: #dce5e6; margin-top: 5px;">Межмодульные операции</div>
+</div>
+<div style="padding: 12px; background: #172124; border: 1px solid #354449;">
+<div style="font-size: 10px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">04 / ENVIRONMENT</div>
+<div style="font-size: 13px; color: #dce5e6; margin-top: 5px;">Роли, интерфейсы, регламенты</div>
+</div>
+</div>
+</div>
+<h3 style="margin: 28px 0 11px; color: #e9eeee; font-size: 19px; font-weight: bold;">Первый слой — данные</h3>
+<p style="margin: 0 0 19px;">Первый слой — данные: справочники материалов и контрагентов, структура предприятия, рабочие центры, остатки и открытые документы. Их можно извлечь и загрузить инструментально, но даже этот процесс не является механическим. Необходимо сопоставить справочники, преобразовать ключи, проверить единицы измерения, очистить дубли и обеспечить ссылочную целостность.</p>
+<h3 style="margin: 28px 0 11px; color: #e9eeee; font-size: 19px; font-weight: bold;">Второй слой — правила учёта</h3>
+<p style="margin: 0 0 19px;">Второй слой — правила учёта: оценка запасов, определение счетов по операциям, калькуляция себестоимости, распределение затрат, параллельные книги и валюты оценки. Настройки SAP хранятся в таблицах конфигурации, но это не те же данные, что хозяйственные документы и остатки. Кроме того, часть правил реализована в пользовательском коде и расширениях.</p>
+<h3 style="margin: 28px 0 11px; color: #e9eeee; font-size: 19px; font-weight: bold;">Третий слой — связи между модулями</h3>
+<p style="margin: 0 0 19px;">Третий слой — связи между модулями. Один документ порождает другие документы и меняет состояние нескольких подсистем. Приёмка создаёт складское движение, финансовую проводку и обязательство перед поставщиком. Выпуск продукции списывает компоненты, отражает затраты заказа и формирует оценку выпущенного материала. Отгрузка уменьшает запасы и признаёт себестоимость продаж. При закрытии периода результаты этих операций пересчитываются в определённой последовательности.</p>
+<h3 style="margin: 28px 0 11px; color: #e9eeee; font-size: 19px; font-weight: bold;">Четвёртый слой — окружение</h3>
+<p style="margin: 0 0 22px;">Четвёртый слой — окружение: роли и разделение обязанностей, блокировки периодов, интерфейсы, формы отчётности, фоновые задания, регламенты и средства контроля.</p>
+<div style="margin: 24px 0 30px; padding: 19px 21px; background: #11191b; border: 1px solid #344348; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.3px; margin-bottom: 9px;">ARCHITECTURE DECISION</div>
+<p style="margin: 0; color: #dce5e6; font-size: 15px; line-height: 1.75;">Для этих слоёв нет единого универсального механизма переноса. Конфигурацию можно извлечь, пользовательские объекты — проанализировать, а интерфейсы — описать по журналам обмена. Но каждое правило всё равно приходится восстанавливать и сопоставлять с возможностями целевой ERP. После этого принимается решение: воспроизвести его, заменить штатным механизмом новой системы или отменить с согласия владельца процесса.</p>
+</div>
+<p style="margin: 0 0 18px;">Границы понятий лучше провести сразу. Конвертация данных — преобразование форматов, значений и ключей. Перенос в рабочем смысле — конвертация плюс настройка и проверка процессов, которые должны использовать загруженные данные. Начальные остатки (opening balances) — состояние учёта на дату переключения. История — документы и проводки прошлых периодов. В новую систему обычно загружают остатки и открытые позиции, а историю сохраняют в доступном архиве. Для сравнительной отчётности могут дополнительно загружаться обороты прошлых периодов, но их детализация должна соответствовать требуемым аналитическим разрезам.</p>
+<p style="margin: 0 0 22px;">Замена вендора и обновление в рамках одного вендора — разные задачи. Переход с SAP ECC на SAP S/4HANA сохраняет значительную часть бизнес-семантики и принципов SAP, но не означает неизменности технической модели. В S/4HANA финансовые и управленческие проводки в значительной степени интегрированы в Universal Journal, центральным объектом которого является таблица ACDOCA. Это единая модель строк проводок для соответствующих областей учёта, но не означает, что все исторические таблицы и объекты SAP исчезли. Например, BSEG продолжает существовать и используется для хранения позиций бухгалтерского документа. В ECC данные FI и CO были распределены между разными объектами и таблицами, а их интеграция обеспечивалась другими механизмами.</p>
+<p style="margin: 0 0 22px;">Отдельно важно не смешивать Material Ledger и Actual Costing. В SAP S/4HANA Material Ledger обязателен и обеспечивает оценку запасов, в том числе в нескольких валютах. Параллельные виды оценки — отдельное измерение учётной модели, которое не следует отождествлять с количеством валют. Actual Costing — отдельная функциональность, которая остаётся необязательной. Именно она позволяет собирать ценовые и другие учитываемые отклонения за период, рассчитывать периодическую фактическую цену материала и распределять отклонения по многоуровневой производственной цепочке. В ECC Material Ledger можно было не активировать. Поэтому при анализе исходной системы необходимо выяснить не только поколение SAP, но и фактически используемые функции оценки, валютные настройки и виды оценки.</p>
+<h2 style="margin: 46px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #354147; color: #f3f6f6; font-size: 24px; line-height: 1.35; font-weight: bold;">Где в SAP находится логика, которой нет в выгрузке</h2>
+<p style="margin: 0 0 18px;">Проводку по складскому движению в SAP в штатном режиме обычно не вводят вручную. Складской документ — приёмка, списание или перемещение — автоматически порождает финансовый документ, если операция подлежит стоимостному учёту. Счета определяются механизмом автоматического определения счетов (automatic account determination).</p>
+<p style="margin: 0 0 18px;">Для типовых операций управления запасами в этом механизме участвуют план счетов, область оценки и её группировка (valuation grouping code), ключ операции, модификатор счёта и класс оценки материала. Тип движения влияет на выбор соответствующего ключа операции и модификатора. В стандартной настройке ключ BSX используется для проводок по запасам, GBB — для ряда корреспондирующих проводок при списаниях и других операциях, PRD — для ценовых разниц. У GBB есть дополнительные модификаторы, поэтому считать его одним универсальным ключом списания неправильно.</p>
+<div style="margin: 23px 0 28px; padding: 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 16px;">SAP AUTOMATIC ACCOUNT DETERMINATION</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 310" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Механизм автоматического определения счетов SAP: параметры операции, области оценки, класса оценки и ключа операции сходятся в настройку OBYC, которая определяет финансовый счёт для проводки."> <defs> <marker id="obycArrow" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto" markerunits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#14b8a6"></path></marker> </defs> <rect x="4" y="4" width="892" height="302" rx="4" fill="#0c1214" stroke="#29383c"></rect> <text x="26" y="31" fill="#84969a" font-size="11" font-weight="700" letter-spacing="1.4">INPUT PARAMETERS</text> <rect x="25" y="49" width="205" height="44" rx="3" fill="#182225" stroke="#45575c"></rect> <text x="127" y="76" fill="#e2e9e9" font-size="13" text-anchor="middle">План счетов</text> <rect x="25" y="105" width="205" height="44" rx="3" fill="#182225" stroke="#45575c"></rect> <text x="127" y="132" fill="#e2e9e9" font-size="13" text-anchor="middle">Область оценки</text> <rect x="25" y="161" width="205" height="44" rx="3" fill="#182225" stroke="#45575c"></rect> <text x="127" y="188" fill="#e2e9e9" font-size="13" text-anchor="middle">Класс оценки материала</text> <rect x="25" y="217" width="205" height="44" rx="3" fill="#182225" stroke="#45575c"></rect> <text x="127" y="244" fill="#e2e9e9" font-size="13" text-anchor="middle">Ключ и модификатор</text> <path d="M230 71 H277 V155 H315" stroke="#14b8a6" stroke-width="1.5" fill="none"></path> <path d="M230 127 H277" stroke="#14b8a6" stroke-width="1.5" fill="none"></path> <path d="M230 183 H277" stroke="#14b8a6" stroke-width="1.5" fill="none"></path> <path d="M230 239 H277 V155" stroke="#14b8a6" stroke-width="1.5" fill="none"></path> <path d="M277 155 H315" stroke="#14b8a6" stroke-width="2" fill="none" marker-end="url(#obycArrow)"></path> <rect x="327" y="108" width="228" height="94" rx="4" fill="#142321" stroke="#14b8a6" stroke-width="1.5"></rect> <text x="441" y="135" fill="#14b8a6" font-size="11" font-weight="700" text-anchor="middle">CONFIGURATION</text> <text x="441" y="163" fill="#f0f5f4" font-size="22" font-weight="700" text-anchor="middle">OBYC</text> <text x="441" y="184" fill="#a5b8b8" font-size="12" text-anchor="middle">Автоматическое определение</text> <path d="M555 155 H642" stroke="#14b8a6" stroke-width="2" fill="none" marker-end="url(#obycArrow)"></path> <rect x="654" y="108" width="218" height="94" rx="4" fill="#182225" stroke="#52666b"></rect> <text x="763" y="135" fill="#8fa0a4" font-size="11" font-weight="700" text-anchor="middle">POSTING RESULT</text> <text x="763" y="164" fill="#f0f4f4" font-size="17" font-weight="700" text-anchor="middle">Счёт ГК</text> <text x="763" y="185" fill="#a5b5b8" font-size="12" text-anchor="middle">Финансовая проводка</text> <text x="25" y="286" fill="#829399" font-size="11">BSX / GBB / PRD — КЛЮЧИ ОПЕРАЦИЙ, А НЕ ГОТОВАЯ КАРТА ВСЕХ ПРОВОДОК</text> </svg>
+<div style="margin-top: 13px; padding-top: 12px; border-top: 1px solid #344348; display: flex; gap: 9px 18px; flex-wrap: wrap;"><span style="font-size: 12px; color: #14b8a6;">BSX — запасы</span> <span style="font-size: 12px; color: #aab8bc;">GBB — корреспондирующие проводки</span> <span style="font-size: 12px; color: #e0b176;">PRD — ценовые разницы</span></div>
+</div>
+<p style="margin: 0 0 18px;">Настройка автоматического определения счетов для таких операций выполняется через OBYC. Выгрузка финансовых документов показывает, какой счёт был выбран в конкретном случае, но не раскрывает всю цепочку выбора. Для реконструкции нужно извлечь соответствующие настройки и сопоставить их с фактическими проводками. При этом набор параметров зависит от конкретного сценария: закупка, инвентаризационная разница, списание на заказ, перемещение между областями оценки и другие операции могут использовать разные ключи и модификаторы. Важны также план счетов и область оценки, к которой относится движение.</p>
+<p style="margin: 0 0 18px;">Правило восстанавливают не только интервью. За рекомендуемый период обследования — например, 18–24 месяца, если этого достаточно для охвата сезонных и редких операций, — строят матрицу сопоставления: «план счетов — группировка областей оценки — область оценки — тип движения и контекст операции — ключ операции — модификатор — класс оценки — направление проводки — счёт — оборот». Не каждый элемент участвует в определении счёта в каждой комбинации, поэтому состав полей уточняют по конкретному сценарию. Матрица нужна не для того, чтобы вывести конфигурацию только из оборотов, а чтобы сопоставить фактический результат проводок с настройками OBYC и выявить расхождения.</p>
+<p style="margin: 0 0 22px;">Отдельно проверяют редкие комбинации с крупными суммами: инвентаризационные разницы, списание брака, возвраты поставщику, смену класса оценки, отрицательные остатки и операции с особыми видами запасов. Они могут возникать раз в квартал, не попадать в демонстрационные сценарии и при этом существенно влиять на закрытие.</p>
+<h2 style="margin: 46px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #354147; color: #f3f6f6; font-size: 24px; line-height: 1.35; font-weight: bold;">Остальная логика распределена по нескольким механизмам</h2>
+<p style="margin: 0 0 20px;">Помимо автоматического определения счетов, в SAP существует несколько самостоятельных механизмов, которые совместно формируют финансовый результат. При миграции важно исследовать их как единую систему, но не смешивать их назначение.</p>
+<div style="margin: 24px 0 28px; padding: 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.5px; margin-bottom: 17px;">ACCOUNTING LOGIC / COMPONENT MAP</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Архитектура учётной логики SAP: шесть механизмов формируют финансовые результаты целевой модели."> <defs> <marker id="logicArrow" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto" markerunits="strokeWidth"> <path d="M0 0 L8 4 L0 8 Z" fill="#53666b"></path> </marker> </defs> <rect x="4" y="4" width="892" height="422" rx="4" fill="#0c1214" stroke="#29383c"></rect> <text x="27" y="32" fill="#829399" font-size="11" font-weight="700" letter-spacing="1.5">SAP BUSINESS LOGIC</text> <rect x="27" y="54" width="245" height="75" rx="3" fill="#172225" stroke="#45575b"></rect> <text x="45" y="78" fill="#14b8a6" font-size="11" font-weight="700">01 / VALUATION</text> <text x="45" y="102" fill="#edf2f2" font-size="15" font-weight="700">Оценка запасов</text> <text x="45" y="119" fill="#8da0a4" font-size="11">Цена и класс оценки</text> <rect x="327" y="54" width="245" height="75" rx="3" fill="#172225" stroke="#45575b"></rect> <text x="345" y="78" fill="#14b8a6" font-size="11" font-weight="700">02 / MATERIAL LEDGER</text> <text x="345" y="102" fill="#edf2f2" font-size="15" font-weight="700">Фактическая оценка</text> <text x="345" y="119" fill="#8da0a4" font-size="11">Валюты и отклонения</text> <rect x="627" y="54" width="245" height="75" rx="3" fill="#172225" stroke="#45575b"></rect> <text x="645" y="78" fill="#14b8a6" font-size="11" font-weight="700">03 / COSTING</text> <text x="645" y="102" fill="#edf2f2" font-size="15" font-weight="700">Калькуляция</text> <text x="645" y="119" fill="#8da0a4" font-size="11">Ставки и накладные расходы</text> <rect x="27" y="160" width="245" height="75" rx="3" fill="#172225" stroke="#45575b"></rect> <text x="45" y="184" fill="#14b8a6" font-size="11" font-weight="700">04 / COST ALLOCATION</text> <text x="45" y="208" fill="#edf2f2" font-size="15" font-weight="700">Распределение затрат</text> <text x="45" y="225" fill="#8da0a4" font-size="11">Циклы и урегулирование</text> <rect x="327" y="160" width="245" height="75" rx="3" fill="#172225" stroke="#45575b"></rect> <text x="345" y="184" fill="#14b8a6" font-size="11" font-weight="700">05 / PARALLEL ACCOUNTING</text> <text x="345" y="208" fill="#edf2f2" font-size="15" font-weight="700">Параллельный учёт</text> <text x="345" y="225" fill="#8da0a4" font-size="11">Книги и виды оценки</text> <rect x="627" y="160" width="245" height="75" rx="3" fill="#172225" stroke="#45575b"></rect> <text x="645" y="184" fill="#14b8a6" font-size="11" font-weight="700">06 / CUSTOM LOGIC</text> <text x="645" y="208" fill="#edf2f2" font-size="15" font-weight="700">Расширения</text> <text x="645" y="225" fill="#8da0a4" font-size="11">ABAP и пользовательский код</text> <path d="M149 129 V160" stroke="#53666b" stroke-width="1.4" fill="none"></path> <path d="M449 129 V160" stroke="#53666b" stroke-width="1.4" fill="none"></path> <path d="M749 129 V160" stroke="#53666b" stroke-width="1.4" fill="none"></path> <path d="M149 235 V276 H450" stroke="#53666b" stroke-width="1.4" fill="none"></path> <path d="M449 235 V276" stroke="#53666b" stroke-width="1.4" fill="none"></path> <path d="M749 235 V276 H450" stroke="#53666b" stroke-width="1.4" fill="none"></path> <path d="M449 276 V309" stroke="#53666b" stroke-width="2" fill="none" marker-end="url(#logicArrow)"></path> <rect x="285" y="321" width="330" height="75" rx="4" fill="#142321" stroke="#14b8a6" stroke-width="1.5"></rect> <text x="450" y="346" fill="#14b8a6" font-size="11" font-weight="700" letter-spacing="1.3" text-anchor="middle">INTEGRATED RESULT</text> <text x="450" y="371" fill="#f1f5f5" font-size="17" font-weight="700" text-anchor="middle">Финансовый результат</text> <text x="450" y="388" fill="#9eb2b0" font-size="11" text-anchor="middle">Запасы · НЗП · Себестоимость · Отклонения</text> </svg>
+<div style="margin-top: 13px; padding-top: 12px; border-top: 1px solid #344348; color: #8e9da1; font-size: 12px; line-height: 1.65;">Схема показывает взаимосвязанные области обследования, а не универсальную последовательность выполнения операций в SAP.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 11px; margin: 22px 0;">
+<div style="padding: 16px; background: #121b1e; border: 1px solid #344348; border-top: 2px solid #14b8a6;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">VALUATION</div>
+<h3 style="margin: 9px 0; color: #e8eeee; font-size: 17px;">Оценка запасов</h3>
+<p style="margin: 0; color: #aab8bc; font-size: 13px; line-height: 1.65;">Важны признак управления ценой материала — S для стандартной цены и V для скользящей средней, — класс оценки, область оценки и настройки определения счетов. Сам по себе признак цены не описывает всю модель формирования себестоимости.</p>
+</div>
+<div style="padding: 16px; background: #121b1e; border: 1px solid #344348; border-top: 2px solid #14b8a6;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">MATERIAL LEDGER</div>
+<h3 style="margin: 9px 0; color: #e8eeee; font-size: 17px;">Фактическая оценка</h3>
+<p style="margin: 0; color: #aab8bc; font-size: 13px; line-height: 1.65;">Первый обеспечивает ведение оценки материалов и параллельных валютно-оценочных представлений. Второй, если активирован, собирает ценовые разницы и выполняет периодический расчёт фактических цен, в том числе многоуровневый.</p>
+</div>
+<div style="padding: 16px; background: #121b1e; border: 1px solid #344348; border-top: 2px solid #14b8a6;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">COSTING</div>
+<h3 style="margin: 9px 0; color: #e8eeee; font-size: 17px;">Калькуляция</h3>
+<p style="margin: 0; color: #aab8bc; font-size: 13px; line-height: 1.65;">Схемы начисления накладных расходов (costing sheets), виды деятельности (activity types), рабочие центры и ставки определяют, как формируются плановые и фактические производственные затраты.</p>
+</div>
+<div style="padding: 16px; background: #121b1e; border: 1px solid #344348; border-top: 2px solid #14b8a6;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">COST ALLOCATION</div>
+<h3 style="margin: 9px 0; color: #e8eeee; font-size: 17px;">Распределение затрат</h3>
+<p style="margin: 0; color: #aab8bc; font-size: 13px; line-height: 1.65;">Циклы распределения, правила урегулирования заказов (settlement rules) и настройки расчёта определяют, куда уходят затраты: на материал, другой объект затрат, себестоимость продаж или счёт отклонений.</p>
+</div>
+<div style="padding: 16px; background: #121b1e; border: 1px solid #344348; border-top: 2px solid #14b8a6;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">PARALLEL ACCOUNTING</div>
+<h3 style="margin: 9px 0; color: #e8eeee; font-size: 17px;">Параллельный учёт</h3>
+<p style="margin: 0; color: #aab8bc; font-size: 13px; line-height: 1.65;">Книги, валюты и виды оценки обеспечивают отражение операций по разным стандартам и принципам отчётности. Это разные измерения учётной модели, и их нельзя сводить к простому копированию набора счетов.</p>
+</div>
+<div style="padding: 16px; background: #121b1e; border: 1px solid #66502f; border-top: 2px solid #d5a15e;">
+<div style="font-size: 11px; color: #d5a15e; font-weight: bold; letter-spacing: 1px;">CUSTOM EXTENSIONS</div>
+<h3 style="margin: 9px 0; color: #e8eeee; font-size: 17px;">Пользовательские расширения</h3>
+<p style="margin: 0; color: #aab8bc; font-size: 13px; line-height: 1.65;">ABAP-программы, BAdI, user exits, enhancement implementations и модификации стандартных объектов могут менять проведение документов, проверки и расчёт цены.</p>
+</div>
+</div>
+<p style="margin: 25px 0 18px;">Последний пункт особенно рискованный. Поиск объектов в пользовательских пространствах имён Z и Y — только начальный этап инвентаризации. Он не обнаруживает всю логику, потому что расширение может быть реализовано через точку вызова стандартного кода, фоновое задание, модификацию или цепочку вызовов нескольких программ.</p>
+<div style="margin: 22px 0 28px; padding: 19px 21px; background: #211b16; border: 1px solid #765331; border-left: 3px solid #d5a15e; box-sizing: border-box;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;"><span style="font-size: 11px; font-weight: bold; letter-spacing: 1.4px; color: #e0ae70;">MIGRATION RISK</span> <span style="font-size: 11px; color: #9e8a73;">CUSTOM CODE DEPENDENCY</span></div>
+<p style="margin: 0; color: #e3d8ca; font-size: 14px; line-height: 1.75;">Переносить весь пользовательский код без анализа не менее опасно, чем потерять его: старая реализация может быть привязана к модели данных SAP и не иметь смысла в другой ERP.</p>
+</div>
+<p style="margin: 0 0 18px;">Для каждой критичной операции нужно проследить фактический путь выполнения: какие расширения вызываются при проведении документа, какие проверки выполняются, какие поля изменяются и что запускается при закрытии периода. Затем для каждого объекта принимается одно из трёх решений: воспроизвести его поведение в целевой системе, заменить стандартной возможностью или отменить с письменным подтверждением владельца процесса.</p>
+<div style="margin: 24px 0 32px; padding: 18px 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 16px;">CUSTOM CODE DISPOSITION</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<div style="flex: 1 1 190px; padding: 14px; background: #142321; border: 1px solid #286d61;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold;">PRESERVE</div>
+<div style="margin-top: 7px; color: #e7eeee; font-size: 15px; font-weight: bold;">Воспроизвести</div>
+<div style="margin-top: 5px; color: #9eafb1; font-size: 12px;">Критичная бизнес-логика сохраняется в целевой ERP.</div>
+</div>
+<div style="flex: 1 1 190px; padding: 14px; background: #182225; border: 1px solid #45565b;">
+<div style="font-size: 11px; color: #aab8bc; font-weight: bold;">REPLACE</div>
+<div style="margin-top: 7px; color: #e7eeee; font-size: 15px; font-weight: bold;">Заменить</div>
+<div style="margin-top: 5px; color: #9eafb1; font-size: 12px;">Использовать штатную функциональность новой системы.</div>
+</div>
+<div style="flex: 1 1 190px; padding: 14px; background: #211b16; border: 1px solid #765331;">
+<div style="font-size: 11px; color: #d5a15e; font-weight: bold;">RETIRE</div>
+<div style="margin-top: 7px; color: #e7eeee; font-size: 15px; font-weight: bold;">Отменить</div>
+<div style="margin-top: 5px; color: #9eafb1; font-size: 12px;">Исключить после письменного согласования владельца процесса.</div>
+</div>
+</div>
+</div>
+<h2 style="margin: 46px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #354147; color: #f3f6f6; font-size: 24px; line-height: 1.35; font-weight: bold;">Три способа оценить одно списание и почему выбор делают до выбора системы</h2>
+<p style="margin: 0 0 18px;">Стандартная цена фиксируется на период. Разница между фактической и стандартной стоимостью отражается отдельно: например, как ценовое отклонение при закупке, отклонение по расходу или отклонение, связанное с размером партии. Это позволяет видеть, насколько фактические затраты отличаются от плановых, но требует определить, как отклонения учитываются и распределяются при закрытии. В SAP проводка по PRD отражает результат определения счёта для ценовой разницы, но сама по себе не отвечает на вопрос, станет ли эта сумма расходом периода или будет распределена позднее.</p>
+<p style="margin: 0 0 18px;">Скользящая средняя пересчитывается при поступлениях. Стоимость списания зависит от текущей средней цены и хронологии документов. Если счёт поставщика поступает после того, как материал уже израсходован, система должна обработать разницу с учётом оставшегося запаса и применяемой модели оценки. В зависимости от настроек и возможностей ERP часть корректировки может попасть в ценовые разницы, а часть — повлиять на стоимость оставшихся запасов. Уже закрытые периоды и ранее сформированная себестоимость не во всех системах пересчитываются автоматически.</p>
+<p style="margin: 0 0 18px;">Фактическая оценка через Actual Costing в SAP работает иначе. В течение периода движения оцениваются по предварительной цене, а ценовые и другие учитываемые отклонения собираются отдельно. После закрытия система рассчитывает периодическую фактическую цену материала. При многоуровневом расчёте фактические отклонения компонентов передаются на следующие уровни производственной цепочки: фактическая стоимость полуфабриката включает учитываемые отклонения его компонентов, а стоимость готового изделия — отклонения полуфабриката. Результат может использоваться для переоценки остатков, незавершённого производства и потребления в пределах настроенной модели. Для этого нужны соответствующая активация Actual Costing, настройки определения цены и корректная производственная структура. Сам расчёт периодической цены и её отражение в оценке запасов — не одно и то же: возможность переоценки зависит от выбранных настроек.</p>
+<div style="margin: 25px 0 30px; padding: 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 17px;">THREE VALUATION MODELS</div>
+<div style="display: flex; flex-direction: column; gap: 11px;">
+<div style="padding: 15px; background: #172124; border: 1px solid #354449;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;"><strong style="font-size: 15px; color: #e9eeee;">Стандартная цена</strong> <span style="font-size: 10px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">FIXED PRICE</span></div>
+<p style="margin: 8px 0 0; color: #aab8bc; font-size: 13px;">Плановая оценка движения и отдельный учёт отклонений. Требуется механизм распределения разниц.</p>
+</div>
+<div style="padding: 15px; background: #172124; border: 1px solid #354449;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;"><strong style="font-size: 15px; color: #e9eeee;">Скользящая средняя</strong> <span style="font-size: 10px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">MOVING AVERAGE</span></div>
+<p style="margin: 8px 0 0; color: #aab8bc; font-size: 13px;">Цена меняется при поступлениях. Стоимость последующих списаний зависит от актуального состояния запасов и последовательности документов.</p>
+</div>
+<div style="padding: 15px; background: #142321; border: 1px solid #286d61;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;"><strong style="font-size: 15px; color: #e9eeee;">Actual Costing</strong> <span style="font-size: 10px; color: #14b8a6; font-weight: bold; letter-spacing: 1px;">PERIODIC ACTUAL PRICE</span></div>
+<p style="margin: 8px 0 0; color: #aab8bc; font-size: 13px;">Периодический расчёт фактической цены с возможностью многоуровневого распределения отклонений по производственной цепочке.</p>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 18px;">В отечественных ERP методы оценки запасов, аналитика партий и расчёт себестоимости также необходимо рассматривать раздельно. Например, в ветке 1С:ERP 2.5 документированы методы «Средняя за месяц», «Среднескользящая» и ФИФО. Их нельзя считать взаимозаменяемыми. При средней за месяц стоимость определяется с учётом остатков на начало и поступлений за месяц, поэтому для одной и той же аналитики цена расхода за месяц формируется по общему результату периода. Среднескользящая стоимость определяется на момент проведения расходного документа по актуальным остаткам. Поэтому результат зависит от последовательности движений и времени проведения документов. ФИФО опирается на подбор партий в соответствии с хронологией поступлений и выбытий.</p>
+<p style="margin: 0 0 18px;">В документации 1С:ERP 2.5 среднескользящая оценка описана как отдельный метод: стоимость определяется при проведении расходного документа, а для анализа доступны способ и дата определения себестоимости. Это важно и при исправлениях задним числом: изменение последовательности проведения может изменить расчётную стоимость последующих движений, а изменение самого метода оценки требует выполнения регламентных операций закрытия месяца. Конкретное поведение необходимо проверять на точном релизе 1С:ERP 2.5, поскольку набор возможностей и детали расчёта меняются между версиями и обновлениями.</p>
+<h3 style="margin: 30px 0 13px; color: #e9eeee; font-size: 19px; font-weight: bold;">Требования ФСБУ 5/2019 и роль счетов 15, 16 и 40</h3>
+<p style="margin: 0 0 18px;">ФСБУ 5/2019 предусматривает три способа расчёта себестоимости при выбытии запасов: по себестоимости каждой единицы, средней себестоимости или ФИФО. Это не перечень способов оперативного ценообразования в ERP и не запрет на использование учётных цен во внутренних регистрах. В бухгалтерском учёте организация может применять счета 15 «Заготовление и приобретение материальных ценностей» и 16 «Отклонение в стоимости материальных ценностей» для учёта приобретения запасов и отклонений их стоимости, если это предусмотрено принятой схемой учёта. Это отдельная модель отражения заготовления и приобретения.</p>
+<p style="margin: 0 0 18px;">Счёт 40 «Выпуск продукции (работ, услуг)» относится к другой задаче: он используется для отражения выпуска по нормативной или плановой себестоимости с последующим учётом отклонений от фактической себестоимости. Поэтому счета 15, 16 и 40 нельзя представлять как единую универсальную схему оценки запасов. Их применение зависит от учётной политики и организации бухгалтерского учёта. Главное требование — чтобы использование учётных цен и последующая корректировка обеспечивали правильную оценку запасов и расходов в соответствии с ФСБУ 5/2019.</p>
+<div style="margin: 26px 0 30px; padding: 21px 22px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 19px;"><span style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.5px;">ACCOUNTING MODEL / RUSSIA</span> <span style="font-size: 11px; color: #829399;">Три разных назначения</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px; background: #172124; border: 1px solid #354449;">
+<div style="flex: 0 0 57px; font-size: 22px; font-weight: bold; color: #14b8a6;">15</div>
+<div style="min-width: 0;">
+<div style="font-size: 15px; color: #edf2f2; font-weight: bold;">Заготовление и приобретение</div>
+<div style="font-size: 13px; color: #aab8bc; margin-top: 5px;">Отражение приобретения материальных ценностей и затрат, связанных с их заготовлением.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px; background: #172124; border: 1px solid #354449;">
+<div style="flex: 0 0 57px; font-size: 22px; font-weight: bold; color: #14b8a6;">16</div>
+<div style="min-width: 0;">
+<div style="font-size: 15px; color: #edf2f2; font-weight: bold;">Отклонения в стоимости</div>
+<div style="font-size: 13px; color: #aab8bc; margin-top: 5px;">Учёт разницы между учётной стоимостью и фактическими затратами в применяемой схеме учёта.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px; background: #172124; border: 1px solid #354449;">
+<div style="flex: 0 0 57px; font-size: 22px; font-weight: bold; color: #14b8a6;">40</div>
+<div style="min-width: 0;">
+<div style="font-size: 15px; color: #edf2f2; font-weight: bold;">Выпуск продукции</div>
+<div style="font-size: 13px; color: #aab8bc; margin-top: 5px;">Отражение выпуска по нормативной или плановой себестоимости и учёт отклонений от фактической.</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 15px; padding: 13px 15px; background: #211e18; border: 1px solid #66502f;">
+<div style="font-size: 11px; color: #e0b176; font-weight: bold; letter-spacing: 1px; margin-bottom: 5px;">ВАЖНО</div>
+<div style="font-size: 13px; color: #d4c7b5; line-height: 1.65;">Счета 15, 16 и 40 решают разные учётные задачи. Их применение определяется принятой организацией схемой бухгалтерского учёта, а не фактом использования конкретной ERP.</div>
+</div>
+</div>
+<h2 style="margin: 46px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #354147; color: #f3f6f6; font-size: 24px; line-height: 1.35; font-weight: bold;">Три архитектурных варианта замены модели SAP</h2>
+<p style="margin: 0 0 20px;">Выбор при замене SAP обычно сводится к трём вариантам.</p>
+<div style="margin: 24px 0 30px; padding: 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.5px; margin-bottom: 17px;">TARGET ERP / THREE ARCHITECTURAL STRATEGIES</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Три архитектурных варианта замены SAP: принятие модели целевой ERP, воспроизведение модели SAP и разделение регламентированного учёта с управленческой аналитикой."> <defs> <marker id="strategyArrow" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto" markerunits="strokeWidth"> <path d="M0 0 L8 4 L0 8 Z" fill="#14b8a6"></path> </marker> <marker id="strategyArrowGray" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto" markerunits="strokeWidth"> <path d="M0 0 L8 4 L0 8 Z" fill="#52666b"></path> </marker> </defs> <rect x="4" y="4" width="892" height="422" rx="4" fill="#0c1214" stroke="#29383c"></rect> <text x="25" y="32" fill="#829399" font-size="11" font-weight="700" letter-spacing="1.5">ARCHITECTURE DECISION</text> <rect x="24" y="57" width="260" height="280" rx="4" fill="#172124" stroke="#45565b"></rect> <rect x="24" y="57" width="260" height="4" fill="#14b8a6"></rect> <text x="43" y="91" fill="#14b8a6" font-size="11" font-weight="700">OPTION A</text> <text x="43" y="119" fill="#f0f4f4" font-size="17" font-weight="700">Модель целевой ERP</text> <rect x="43" y="144" width="222" height="54" rx="3" fill="#202c30" stroke="#53666b"></rect> <text x="154" y="166" fill="#dfe7e7" font-size="12" text-anchor="middle">Штатные механизмы</text> <text x="154" y="184" fill="#14b8a6" font-size="12" font-weight="700" text-anchor="middle">Целевая ERP</text> <path d="M154 198 V224" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#strategyArrow)"></path> <text x="43" y="248" fill="#dce4e5" font-size="12">• Меньше расширений</text> <text x="43" y="271" fill="#dce4e5" font-size="12">• Новая учётная модель</text> <text x="43" y="294" fill="#dce4e5" font-size="12">• Пересмотр аналитики</text> <text x="43" y="319" fill="#8da0a4" font-size="11">Адаптация процессов</text> <rect x="320" y="57" width="260" height="280" rx="4" fill="#172124" stroke="#45565b"></rect> <rect x="320" y="57" width="260" height="4" fill="#829399"></rect> <text x="339" y="91" fill="#aebdc1" font-size="11" font-weight="700">OPTION B</text> <text x="339" y="119" fill="#f0f4f4" font-size="17" font-weight="700">Модель SAP</text> <rect x="339" y="144" width="222" height="54" rx="3" fill="#202c30" stroke="#53666b"></rect> <text x="450" y="166" fill="#dfe7e7" font-size="12" text-anchor="middle">Расширения и расчёты</text> <text x="450" y="184" fill="#dfe7e7" font-size="12" font-weight="700" text-anchor="middle">Целевая ERP</text> <path d="M450 198 V224" stroke="#829399" stroke-width="1.5" marker-end="url(#strategyArrow)"></path> <text x="339" y="248" fill="#dce4e5" font-size="12">• Сохранение отклонений</text> <text x="339" y="271" fill="#dce4e5" font-size="12">• Собственная логика</text> <text x="339" y="294" fill="#dce4e5" font-size="12">• Повышенная сложность</text> <text x="339" y="319" fill="#8da0a4" font-size="11">Проверка пилотом</text> <rect x="616" y="57" width="260" height="280" rx="4" fill="#142321" stroke="#28776b"></rect> <rect x="616" y="57" width="260" height="4" fill="#14b8a6"></rect> <text x="635" y="91" fill="#14b8a6" font-size="11" font-weight="700">OPTION C</text> <text x="635" y="119" fill="#f0f4f4" font-size="17" font-weight="700">Разделение контуров</text> <rect x="635" y="140" width="222" height="42" rx="3" fill="#202c30" stroke="#53666b"></rect> <text x="746" y="166" fill="#e1e9e9" font-size="12" text-anchor="middle">ERP / Регламентированный учёт</text> <rect x="635" y="200" width="222" height="42" rx="3" fill="#202c30" stroke="#14b8a6"></rect> <text x="746" y="226" fill="#14b8a6" font-size="12" text-anchor="middle">DWH / Аналитика план-факт</text> <path d="M746 182 V199" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#strategyArrow)"></path> <text x="635" y="271" fill="#dce4e5" font-size="12">• Два согласованных контура</text> <text x="635" y="294" fill="#dce4e5" font-size="12">• Общие справочники</text> <text x="635" y="319" fill="#8da0a4" font-size="11">Единая семантика данных</text> <path d="M154 337 V365 H450" stroke="#52666b" fill="none"></path> <path d="M450 337 V365" stroke="#52666b" fill="none"></path> <path d="M746 337 V365 H450" stroke="#52666b" fill="none"></path> <path d="M450 365 V385" stroke="#52666b" stroke-width="2" marker-end="url(#strategyArrowGray)"></path> <text x="450" y="410" fill="#14b8a6" font-size="12" font-weight="700" text-anchor="middle">ВЫБОР ПОТРЕБНОСТЕЙ БИЗНЕСА И УЧЁТНОЙ ПОЛИТИКИ</text> </svg></div>
+<div style="margin: 22px 0; padding: 19px 20px; background: #121b1e; border: 1px solid #344348; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;"><span style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.2px;">OPTION A</span> <span style="font-size: 11px; color: #829399;">NATIVE TARGET MODEL</span></div>
+<h3 style="margin: 10px 0 11px; color: #edf2f2; font-size: 19px;">Принять модель целевой системы</h3>
+<p style="margin: 0 0 12px; color: #c5d0d2;">Например, вести запасы по фактической средней или ФИФО, а стандартные цены использовать только в плановых калькуляциях и анализе отклонений. Подход подходит, когда руководство использует отклонения для разбора эффективности, но не требует отражать их отдельными проводками.</p>
+<p style="margin: 0; color: #aab8bc; font-size: 13px;">Условие — выбранная аналитика запасов позволяет контролировать партии, сроки годности и прослеживаемость без чрезмерного роста числа объектов. Плата за упрощение — часть отклонений перестаёт быть непосредственно видна в бухгалтерских проводках.</p>
+</div>
+<div style="margin: 22px 0; padding: 19px 20px; background: #121b1e; border: 1px solid #344348; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;"><span style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.2px;">OPTION B</span> <span style="font-size: 11px; color: #829399;">SAP LOGIC REPLICATION</span></div>
+<h3 style="margin: 10px 0 11px; color: #edf2f2; font-size: 19px;">Воспроизвести модель SAP</h3>
+<p style="margin: 0 0 12px; color: #c5d0d2;">Для этого целевая система должна поддерживать нужный способ оценки, порядок выделения отклонений и правила их распределения. Если штатного механизма нет, потребуется расширение или отдельный расчётный контур.</p>
+<p style="margin: 0; color: #aab8bc; font-size: 13px;">Возможность нужно подтверждать пилотом на реальных данных, а не демонстрацией стандартного сценария. Такой вариант оправдан, когда анализ отклонений является основным инструментом управления производством и изменение модели повлияет на управленческие решения.</p>
+</div>
+<div style="margin: 22px 0 30px; padding: 19px 20px; background: #142321; border: 1px solid #28776b; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;"><span style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.2px;">OPTION C</span> <span style="font-size: 11px; color: #829399;">ERP + ANALYTICS</span></div>
+<h3 style="margin: 10px 0 11px; color: #edf2f2; font-size: 19px;">Разделить учёт и управленческую аналитику</h3>
+<p style="margin: 0 0 12px; color: #c5d0d2;">Регламентированный учёт ведётся по фактической себестоимости в целевой ERP, а анализ «план — факт» строится в аналитическом хранилище из плановых калькуляций, фактических выпусков и затрат.</p>
+<p style="margin: 0; color: #aab8bc; font-size: 13px;">Условие — единые справочники, устойчивые ключи и согласованные правила отнесения затрат. Иначе аналитика не будет сходиться с бухгалтерским учётом.</p>
+</div>
+<h2 style="margin: 46px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #354147; color: #f3f6f6; font-size: 24px; line-height: 1.35; font-weight: bold;">Где производственная модель создаёт основные расхождения</h2>
+<p style="margin: 0 0 20px;">Где именно возникнут расхождения, зависит от устройства производства.</p>
+<h3 style="margin: 27px 0 11px; color: #e9eeee; font-size: 19px; font-weight: bold;">Производственные циклы</h3>
+<p style="margin: 0 0 18px;">Циклическая зависимость возникает не из-за любого возврата на доработку или исправления производственного документа. Важна фактическая структура потребления и выпуска: например, когда материалы или полуфабрикаты взаимно потребляют друг друга на разных уровнях, и для определения их фактической цены возникает замкнутая зависимость. SAP Actual Costing располагает механизмами многоуровневого определения цен и обработки производственных потоков, но конкретный сценарий необходимо проверять на фактической структуре движений и настройках. В целевой ERP нужно отдельно выяснить, поддерживает ли её механизм расчёта такие зависимости. Если нет, проектным решением может стать разрыв цикла на согласованном технологическом этапе или изменение модели расчёта. Это не универсальное требование SAP, а возможное ограничение целевой системы. Для пилота выбирают именно такую сложную цепочку, а не простое изделие.</p>
+<div style="margin: 23px 0 29px; padding: 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 15px;">PRODUCTION COST / CIRCULAR DEPENDENCY</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 340" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Циклическая зависимость при расчёте фактической себестоимости: полуфабрикат A потребляет полуфабрикат B, а полуфабрикат B потребляет полуфабрикат A. Замкнутая цепочка требует специального механизма расчёта или изменения модели."> <defs> <marker id="cycleArrow" markerwidth="8" markerheight="8" refx="8" refy="4" orient="auto" markerunits="strokeWidth"> <path d="M0 0 L8 4 L0 8 Z" fill="#14b8a6"></path> </marker> </defs> <rect x="4" y="4" width="892" height="332" rx="4" fill="#0c1214" stroke="#29383c"></rect> <text x="28" y="33" fill="#829399" font-size="11" font-weight="700" letter-spacing="1.4">INTERDEPENDENT MATERIAL COSTS</text> <rect x="54" y="106" width="210" height="105" rx="4" fill="#172124" stroke="#14b8a6" stroke-width="1.4"></rect> <text x="159" y="139" fill="#14b8a6" font-size="11" font-weight="700" text-anchor="middle">PRODUCTION LEVEL A</text> <text x="159" y="171" fill="#f0f4f4" font-size="23" font-weight="700" text-anchor="middle">Полуфабрикат A</text> <text x="159" y="191" fill="#9eafb2" font-size="12" text-anchor="middle">Потребляет B</text> <rect x="636" y="106" width="210" height="105" rx="4" fill="#172124" stroke="#14b8a6" stroke-width="1.4"></rect> <text x="741" y="139" fill="#14b8a6" font-size="11" font-weight="700" text-anchor="middle">PRODUCTION LEVEL B</text> <text x="741" y="171" fill="#f0f4f4" font-size="23" font-weight="700" text-anchor="middle">Полуфабрикат B</text> <text x="741" y="191" fill="#9eafb2" font-size="12" text-anchor="middle">Потребляет A</text> <path d="M264 133 H636" stroke="#14b8a6" stroke-width="2" fill="none" marker-end="url(#cycleArrow)"></path> <text x="450" y="117" fill="#14b8a6" font-size="12" text-anchor="middle">Стоимость B входит в A</text> <path d="M636 185 H264" stroke="#829399" stroke-width="2" fill="none" marker-end="url(#cycleArrow)"></path> <text x="450" y="210" fill="#aab8bc" font-size="12" text-anchor="middle">Стоимость A входит в B</text> <path d="M159 211 V263 H741 V211" fill="none" stroke="#53666b" stroke-width="1.3" stroke-dasharray="5 5"></path> <path d="M450 263 V281" stroke="#e0a45f" stroke-width="1.5"></path> <rect x="300" y="281" width="300" height="36" rx="3" fill="#241d17" stroke="#76502f"></rect> <text x="450" y="304" fill="#e0b176" font-size="12" font-weight="700" text-anchor="middle">ЗАМКНУТАЯ ЗАВИСИМОСТЬ РАСЧЁТА</text> </svg>
+<div style="margin-top: 13px; color: #aab8bc; font-size: 12px; line-height: 1.65;">Схематический пример взаимного потребления. Это не типовая структура каждого производства, а сценарий для проверки алгоритма фактической оценки.</div>
+</div>
+<h3 style="margin: 29px 0 11px; color: #e9eeee; font-size: 19px; font-weight: bold;">Попутная продукция</h3>
+<p style="margin: 0 0 18px;">В SAP затраты могут распределяться между основным и попутными продуктами по структуре распределения (apportionment structure), долям или эквивалентным коэффициентам. В целевой системе нужно определить явное правило и согласовать его с бухгалтерией и производством. При неизменной общей сумме затрат изменение коэффициентов меняет себестоимость каждого продукта.</p>
+<h3 style="margin: 29px 0 11px; color: #e9eeee; font-size: 19px; font-weight: bold;">Накладные расходы</h3>
+<p style="margin: 0 0 18px;">В SAP затраты могут начисляться через ставки рабочих центров и виды деятельности: ставка за час умножается на фактическое или плановое время операции. В другой ERP распределение может идти по иной базе — например, по прямым затратам, машино-часам или объёму выпуска. Общая сумма накладных расходов при этом не меняется, но себестоимость отдельных изделий может существенно отличаться.</p>
+<h3 style="margin: 29px 0 11px; color: #e9eeee; font-size: 19px; font-weight: bold;">Незавершённое производство</h3>
+<p style="margin: 0 0 18px;">В SAP НЗП и отклонения рассчитываются по производственным заказам с учётом их статуса, начисленных затрат и оприходованного выпуска. В целевой системе НЗП может определяться по этапам, операциям или другим правилам. Метод оценки НЗП напрямую влияет на прибыль периода и должен быть согласован до переноса открытых заказов.</p>
+<div style="margin: 24px 0 30px; padding: 19px 21px; background: #11191b; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 15px;">PRODUCTION COST COMPONENTS</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 9px;">
+<div style="padding: 13px; background: #182225; border: 1px solid #354449;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold;">MATERIALS</div>
+<div style="font-size: 14px; color: #e5ecec; font-weight: bold; margin: 7px 0 4px;">Материалы</div>
+<div style="font-size: 12px; color: #9eafb2;">Компоненты и полуфабрикаты.</div>
+</div>
+<div style="padding: 13px; background: #182225; border: 1px solid #354449;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold;">ACTIVITY</div>
+<div style="font-size: 14px; color: #e5ecec; font-weight: bold; margin: 7px 0 4px;">Операции</div>
+<div style="font-size: 12px; color: #9eafb2;">Трудовые и машинные затраты.</div>
+</div>
+<div style="padding: 13px; background: #182225; border: 1px solid #354449;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold;">OVERHEAD</div>
+<div style="font-size: 14px; color: #e5ecec; font-weight: bold; margin: 7px 0 4px;">Накладные расходы</div>
+<div style="font-size: 12px; color: #9eafb2;">Распределение по выбранной базе.</div>
+</div>
+<div style="padding: 13px; background: #182225; border: 1px solid #354449;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold;">WIP</div>
+<div style="font-size: 14px; color: #e5ecec; font-weight: bold; margin: 7px 0 4px;">Незавершённое производство</div>
+<div style="font-size: 12px; color: #9eafb2;">Затраты по незавершённым заказам.</div>
+</div>
+</div>
+</div>
+<h2 style="margin: 46px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #354147; color: #f3f6f6; font-size: 24px; line-height: 1.35; font-weight: bold;">Перенос открытых производственных заказов</h2>
+<p style="margin: 0 0 18px;">Открытый производственный заказ на дату переключения нельзя переносить одной суммой и статусом «в работе». За одинаковым статусом могут скрываться разные состояния, от которых зависит дальнейший расчёт затрат.</p>
+<p style="margin: 0 0 18px;">У заказа могут быть списаны материалы, но ещё не подтверждены производственные операции. В другом случае часть операций уже подтверждена, а трудовые и машинные затраты начислены. Третий вариант — по заказу уже отражён частичный выпуск, поэтому часть накопленных затрат должна относиться на выпущенную продукцию, а часть оставаться в НЗП. Наконец, по заказу может быть рассчитано НЗП или уже выполнено его отражение в учёте. Эти состояния требуют разных действий при переносе.</p>
+<div style="margin: 23px 0 28px; padding: 20px; background: #101719; border: 1px solid #344348; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 17px;"><span style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px;">OPEN PRODUCTION ORDER</span> <span style="font-size: 11px; color: #829399;">Состояние на дату переключения</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Четыре возможных состояния открытого производственного заказа: списаны материалы, подтверждены операции, отражён частичный выпуск, рассчитано незавершённое производство. Каждое состояние требует сохранения соответствующих данных при миграции."> <defs> <marker id="orderArrow" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto" markerunits="strokeWidth"> <path d="M0 0 L8 4 L0 8 Z" fill="#14b8a6"></path> </marker> </defs> <rect x="4" y="4" width="892" height="382" rx="4" fill="#0c1214" stroke="#29383c"></rect> <text x="27" y="32" fill="#829399" font-size="11" font-weight="700" letter-spacing="1.5">PRODUCTION ORDER LIFECYCLE</text> <path d="M104 108 H796" stroke="#53666b" stroke-width="2" fill="none"></path> <path d="M796 108 V119" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#orderArrow)"></path> <circle cx="105" cy="108" r="7" fill="#14b8a6"></circle> <circle cx="335" cy="108" r="7" fill="#14b8a6"></circle> <circle cx="565" cy="108" r="7" fill="#14b8a6"></circle> <circle cx="795" cy="108" r="7" fill="#14b8a6"></circle> <rect x="27" y="131" width="186" height="137" rx="3" fill="#172124" stroke="#45565b"></rect> <text x="43" y="157" fill="#14b8a6" font-size="11" font-weight="700">STATE A</text> <text x="43" y="184" fill="#e9eeee" font-size="15" font-weight="700">Материалы</text> <text x="43" y="207" fill="#aab8bc" font-size="12">Компоненты списаны</text> <text x="43" y="229" fill="#aab8bc" font-size="12">Операции не подтверждены</text> <text x="43" y="251" fill="#829399" font-size="11">Расход материалов</text> <rect x="257" y="131" width="186" height="137" rx="3" fill="#172124" stroke="#45565b"></rect> <text x="273" y="157" fill="#14b8a6" font-size="11" font-weight="700">STATE B</text> <text x="273" y="184" fill="#e9eeee" font-size="15" font-weight="700">Операции</text> <text x="273" y="207" fill="#aab8bc" font-size="12">Подтверждена часть работ</text> <text x="273" y="229" fill="#aab8bc" font-size="12">Начислены затраты</text> <text x="273" y="251" fill="#829399" font-size="11">Труд и оборудование</text> <rect x="487" y="131" width="186" height="137" rx="3" fill="#172124" stroke="#45565b"></rect> <text x="503" y="157" fill="#14b8a6" font-size="11" font-weight="700">STATE C</text> <text x="503" y="184" fill="#e9eeee" font-size="15" font-weight="700">Частичный выпуск</text> <text x="503" y="207" fill="#aab8bc" font-size="12">Часть продукции выпущена</text> <text x="503" y="229" fill="#aab8bc" font-size="12">Остаток затрат в НЗП</text> <text x="503" y="251" fill="#829399" font-size="11">Разделение стоимости</text> <rect x="717" y="131" width="156" height="137" rx="3" fill="#172124" stroke="#45565b"></rect> <text x="733" y="157" fill="#14b8a6" font-size="11" font-weight="700">STATE D</text> <text x="733" y="184" fill="#e9eeee" font-size="15" font-weight="700">НЗП</text> <text x="733" y="207" fill="#aab8bc" font-size="12">Рассчитано</text> <text x="733" y="229" fill="#aab8bc" font-size="12">Отражено в учёте</text> <text x="733" y="251" fill="#829399" font-size="11">Статус расчёта</text> <path d="M120 268 V290 H780 V268" stroke="#53666b" stroke-width="1.2" stroke-dasharray="5 4" fill="none"></path> <rect x="225" y="306" width="450" height="53" rx="3" fill="#142321" stroke="#14b8a6"></rect> <text x="450" y="329" fill="#14b8a6" font-size="11" font-weight="700" text-anchor="middle">MIGRATION REQUIREMENT</text> <text x="450" y="348" fill="#e4eceb" font-size="13" text-anchor="middle">Сохранить количество, затраты и состояние заказа</text> </svg></div>
+<p style="margin: 0 0 18px;">Для каждого открытого заказа необходимо сохранить как минимум его идентификатор и производственную структуру, заказанное и выпущенное количество, списанные компоненты, подтверждённые операции, начисленные затраты, частичный выпуск, рассчитанное НЗП и состояние урегулирования. Если в целевой ERP невозможно продолжить заказ с тем же набором статусов и накопленных данных, нужно заранее определить точку перехода: например, перенести заказ как начальный объект с согласованным набором затрат и количеств либо закрыть старый заказ в SAP и открыть соответствующий заказ в новой системе.</p>
+<div style="margin: 24px 0 30px; padding: 20px 21px; background: #11191b; border: 1px solid #344348; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 15px;">OPEN ORDER / MIGRATION CHECKLIST</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: flex-start; gap: 12px;"><span style="flex: 0 0 20px; height: 20px; border: 1px solid #14b8a6; color: #14b8a6; text-align: center; line-height: 18px; font-size: 12px;">✓</span>
+<div style="font-size: 13px; color: #dce5e6;">Идентификатор заказа и производственная структура</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px;"><span style="flex: 0 0 20px; height: 20px; border: 1px solid #14b8a6; color: #14b8a6; text-align: center; line-height: 18px; font-size: 12px;">✓</span>
+<div style="font-size: 13px; color: #dce5e6;">Заказанное, выпущенное и оставшееся количество</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px;"><span style="flex: 0 0 20px; height: 20px; border: 1px solid #14b8a6; color: #14b8a6; text-align: center; line-height: 18px; font-size: 12px;">✓</span>
+<div style="font-size: 13px; color: #dce5e6;">Списанные компоненты и подтверждённые операции</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px;"><span style="flex: 0 0 20px; height: 20px; border: 1px solid #14b8a6; color: #14b8a6; text-align: center; line-height: 18px; font-size: 12px;">✓</span>
+<div style="font-size: 13px; color: #dce5e6;">Начисленные затраты и частичный выпуск</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px;"><span style="flex: 0 0 20px; height: 20px; border: 1px solid #14b8a6; color: #14b8a6; text-align: center; line-height: 18px; font-size: 12px;">✓</span>
+<div style="font-size: 13px; color: #dce5e6;">Рассчитанное НЗП и состояние урегулирования</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 18px;">Приёмка такого переноса не ограничивается совпадением суммы НЗП. Нужно проверить, что новая система позволяет продолжить производство, списать оставшиеся компоненты, подтвердить операции, отразить последующий выпуск, рассчитать отклонения и корректно закрыть заказ. Итоговая проверка должна подтвердить не только равенство начальных сумм, но и возможность получить ожидаемую себестоимость после завершения производства и закрытия периода.</p>
+<div style="margin: 30px 0 22px; padding: 20px 22px; background: #142321; border: 1px solid #28776b; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="font-size: 11px; color: #14b8a6; font-weight: bold; letter-spacing: 1.5px; margin-bottom: 10px;">FINAL ACCEPTANCE PRINCIPLE</div>
+<p style="margin: 0; color: #e5eeee; font-size: 16px; line-height: 1.8;">Правильная миграция производственного учёта — это не копирование начального состояния заказа, а доказательство того, что новая система способна продолжить его жизненный цикл и сформировать корректную себестоимость после завершения производства.</p>
+</div>
+</div>
+<p> </p>
+<!-- СЕКЦИЯ: ПЕРЕЛИНКОВКА / СВЯЗАННЫЕ МАТЕРИАЛЫ ЭКСПЕРТИЗЫ -->
+<div style="max-width: 1100px; margin: 60px auto 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">НАВИГАЦИЯ // SUGGESTED_READING</div>
+<!-- Сетка ссылок (Честная ширина 1100px без сужения) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box;"><!-- КАРТОЧКА 1: Про протоколы оборудования -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ДОКУМЕНТЫ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">OCR: как превратить сканы в данные</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/ocr-kak-prevratit-skany-v-dannye/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 2: Граница между MES и ERP -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ДОКУМЕНТЫ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Как автоматизировать обработку документов</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/kak-avtomatizirovat-obrabotku-dokumentov/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 3: Полная связка производства с IT -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ДАННЫЕ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Почему в системе появляются дубликаты и несовпадения</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/pochemu-v-sisteme-poyavlyayutsya-dublikaty-i-nesovpadeniya/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+</div>
+</div>
+<!-- СЕКЦИЯ: УНИВЕРСАЛЬНАЯ НАВИГАЦИЯ ХАБА (ФИНАЛ СТРАНИЦЫ) -->
+<div style="max-width: 1100px; margin: 20px auto 80px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; width: 100%; box-sizing: border-box;"><!-- Левая колонка: Переход в каталог знаний -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ EXPERTISE JOURNAL ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Все инженерные материалы и экспертные статьи</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/ekspertiza/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">перейти к каталогу ──►</a></div>
+</div>
+<!-- Правая колонка: Переход в полный глоссарий -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ CORE GLOSSARY ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Полный алфавитный справочник ИТ-терминов</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/glossariy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">открыть справочник ──►</a></div>
+</div>
+</div>
+</div>            
+         </div>
+
+      </article>
+
+
+
+
+</main>
+<footer class="footer ">
+    <div class="wrapper">
+        
+            <div class="footer__copyright">
+                <p> </p>
+<p> </p>
+            </div>
+
+        
+            <button id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top">
+                <svg width="20" height="20">
+                    <use xlink:href="https://log-ai.ru/assets/svg/svg-map.svg#toparrow"/>
+                </svg>
+            </button>
+    </div>
+</footer>
+
+<script defer src="https://log-ai.ru/assets/js/scripts.min.js?v&#x3D;d0fc1030089a37f93a2d51bf6d07565c"></script>
+
+<script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script>
+
+    <script>        
+        var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }
+    </script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') !== 'monument') return;
+
+  const IMAGE_URL = 'https://log-ai.ru/media/files/Interstellar.jpeg';
+  const AUDIO_URL = 'https://log-ai.ru/media/files/interstellar.mp3';
+
+  // Защита от повторного запуска
+  if (document.getElementById('log-ai-monument')) return;
+
+  const monument = document.createElement('div');
+  monument.id = 'log-ai-monument';
+
+  const root = document.documentElement;
+  const body = document.body;
+
+  const previousRootOverflow = root.style.overflow;
+  const previousBodyOverflow = body.style.overflow;
+  const previousBodyPosition = body.style.position;
+  const previousBodyTop = body.style.top;
+  const previousBodyWidth = body.style.width;
+  const previousScrollX = window.scrollX;
+  const previousScrollY = window.scrollY;
+
+  root.style.overflow = 'hidden';
+  body.style.overflow = 'hidden';
+  body.style.position = 'fixed';
+  body.style.top = `-${previousScrollY}px`;
+  body.style.width = '100%';
+
+  monument.innerHTML = `
+    <div class="monument-universe"></div>
+    <canvas class="monument-stars"></canvas>
+    <div class="monument-shade"></div>
+
+    <div class="monument-frame">
+      <p class="monument-overline">ARCHIVUM · LOG-AI · MMXXVI</p>
+
+      <div class="monument-rule"></div>
+
+      <h1>PER ASPERA<br><span>AD ASTRA</span></h1>
+
+      <p class="monument-translation">
+        THROUGH HARDSHIP, TO THE STARS
+      </p>
+
+      <div class="monument-message">
+        <p>TO THOSE WHO BUILD BEYOND THE LIMITS OF THEIR TIME.</p>
+        <p>TO THOSE WHO CONTINUE WHEN THE OUTCOME IS UNKNOWN.</p>
+        <p>TO THOSE WHO WILL DISCOVER THIS LONG AFTER ITS CREATION.</p>
+      </div>
+
+      <p class="monument-declaration">
+        YOU WERE NOT THE FIRST TO LOOK AT THE STARS.<br>
+        BUT YOU MAY BE AMONG THOSE WHO REACH THEM.
+      </p>
+
+      <div class="monument-rule"></div>
+          
+      <p class="monument-translation">
+        A MARK LEFT IN THE MACHINE.
+      </p>   
+
+      <p class="monument-signature">
+        LOG·AI·ARCHITECTI·MMXXVI
+      </p>
+
+      <p class="monument-exit" id="monument-hint">
+        [ CLICK ANYWHERE TO RETURN ]
+      </p>
+    </div>
+  `;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #log-ai-monument {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: #03040a;
+      color: #e5dfd3;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      box-sizing: border-box;
+      cursor: pointer;
+      isolation: isolate;
+      opacity: 0;
+      animation: logai-monument-appear 1.8s ease forwards;
+    }
+
+    #log-ai-monument .monument-universe {
+      position: fixed;
+      inset: -3%;
+      z-index: -3;
+      background-image: url("https://log-ai.ru/media/files/Interstellar.jpeg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      animation: logai-cosmic-drift 35s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center,
+          rgba(0,0,0,.24) 0%,
+          rgba(0,0,0,.52) 65%,
+          rgba(0,0,0,.78) 100%),
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,.42),
+          rgba(0,0,0,.18) 45%,
+          rgba(0,0,0,.62)
+        );
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-frame {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 30px 0;
+      text-shadow: 0 2px 18px rgba(0,0,0,.9);
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-translation,
+    #log-ai-monument .monument-signature,
+    #log-ai-monument .monument-exit {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-signature {
+      color: #c0a16a;
+    }
+
+    #log-ai-monument .monument-rule {
+      height: 1px;
+      width: 160px;
+      max-width: 60%;
+      margin: 30px auto;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #a68a55,
+        transparent
+      );
+      box-shadow: 0 0 12px rgba(190,155,90,.2);
+    }
+
+    #log-ai-monument h1 {
+      margin: 35px 0 18px;
+      font-size: clamp(30px, 7vw, 58px);
+      line-height: 1.5;
+      letter-spacing: .16em;
+      font-weight: 400;
+      color: #f4f0e8;
+    }
+
+    #log-ai-monument h1 span {
+      color: #d2b77e;
+    }
+
+    #log-ai-monument .monument-translation {
+      color: #c0b8aa;
+    }
+
+    #log-ai-monument .monument-message {
+      margin: 55px auto 38px;
+      max-width: 490px;
+      color: #e0d9cd;
+      font-size: 13px;
+      line-height: 2.2;
+      letter-spacing: .035em;
+    }
+
+    #log-ai-monument .monument-message p {
+      margin: 0 0 12px;
+    }
+
+    #log-ai-monument .monument-declaration {
+      color: #e0c48a;
+      font-size: 12px;
+      line-height: 2.3;
+      letter-spacing: .08em;
+    }
+
+    #log-ai-monument .monument-exit {
+      margin-top: 36px;
+      color: #c0b8aa;
+      font-size: 9px;
+      letter-spacing: .18em;
+    }
+
+    @keyframes logai-monument-appear {
+      to { opacity: 1; }
+    }
+
+    @keyframes logai-cosmic-drift {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.13); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #log-ai-monument,
+      #log-ai-monument .monument-universe {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+  document.body.appendChild(monument);
+
+  // Тонкие, редкие звёзды
+  const canvas = monument.querySelector('.monument-stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let frameId = null;
+  let closed = false;
+
+  function resizeStars() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      length: 8 + Math.random() * 25,
+      speed: 0.25 + Math.random() * 0.75,
+      alpha: 0.15 + Math.random() * 0.5,
+      delay: Math.random() * 500
+    }));
+  }
+
+  function drawStars() {
+    if (closed) return;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (const star of stars) {
+      star.delay -= 1;
+
+      if (star.delay <= 0) {
+        star.y += star.speed;
+        star.x -= star.speed * 0.35;
+
+        ctx.beginPath();
+        ctx.moveTo(star.x, star.y);
+        ctx.lineTo(star.x - star.length * 0.35,
+                   star.y - star.length);
+
+        ctx.strokeStyle = `rgba(210,220,255,${star.alpha})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        if (star.y > h + 30 || star.x < -30) {
+          star.x = Math.random() * w + 30;
+          star.y = -Math.random() * h * 0.4;
+          star.delay = 30 + Math.random() * 180;
+        }
+      }
+    }
+
+    frameId = requestAnimationFrame(drawStars);
+  }
+
+  resizeStars();
+  drawStars();
+
+  window.addEventListener('resize', resizeStars);
+
+  // Музыка
+  const audio = document.createElement('audio');
+  audio.id = 'monument-audio';
+  audio.src = AUDIO_URL;
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = 0.35;
+  document.body.appendChild(audio);
+
+  let playing = false;
+  let starting = false;
+
+  const hint = document.getElementById('monument-hint');
+
+  function startMusic() {
+    if (closed || starting || playing) return;
+
+    starting = true;
+
+    audio.play().then(() => {
+      starting = false;
+
+      if (closed) {
+        audio.pause();
+        return;
+      }
+
+      playing = true;
+      hint.textContent = '[ CLICK ANYWHERE TO RETURN ]';
+    }).catch((error) => {
+      starting = false;
+
+      if (closed) return;
+
+      if (error.name === 'NotAllowedError') {
+        hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+        return;
+      }
+
+      console.warn('LOG-AI audio:', error.name, error.message);
+      hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+    });
+  }
+
+  function closeMonument() {
+    if (closed) return;
+    closed = true;
+
+    cancelAnimationFrame(frameId);
+    window.removeEventListener('resize', resizeStars);
+    window.removeEventListener('keydown', onKeyDown);
+
+    audio.pause();
+    audio.remove();
+    monument.remove();
+    style.remove();
+
+    root.style.overflow = previousRootOverflow;
+    body.style.overflow = previousBodyOverflow;
+    body.style.position = previousBodyPosition;
+    body.style.top = previousBodyTop;
+    body.style.width = previousBodyWidth;
+
+    window.scrollTo(previousScrollX, previousScrollY);
+
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('mode');
+
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+    );
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape') closeMonument();
+  }
+
+  monument.addEventListener('click', () => {
+    if (closed) return;
+
+    if (playing) {
+      closeMonument();
+    } else {
+      startMusic();
+    }
+  });
+
+  window.addEventListener('keydown', onKeyDown);
+
+  // Первая попытка автоматического запуска
+  startMusic();
+})();
+</script>
+
+
+
+<script>
+(function () {
+    // ВНИМАНИЕ!!!!!!!!!!!!!!!!!!!!Плавный инерционный скролл только для мыши/тачпада
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let animationFrame = null;
+
+    // ===== НАСТРОЙКИ =====
+    const SPEED = 0.70;       // 0.4 = медленнее, 0.65 = средне, 1.0 = быстрее
+    const SMOOTHNESS = 0.13;  // 0.08 = мягче, 0.12 = средне, 0.18 = быстрее
+    const MAX_STEP = 500;     // максимальный шаг одного движения колеса
+    // =====================
+
+    function animateScroll() {
+        currentY += (targetY - currentY) * SMOOTHNESS;
+
+        if (Math.abs(targetY - currentY) < 0.5) {
+            currentY = targetY;
+            window.scrollTo(0, currentY);
+            animationFrame = null;
+            return;
+        }
+
+        window.scrollTo(0, currentY);
+        animationFrame = requestAnimationFrame(animateScroll);
+    }
+
+    window.addEventListener('wheel', function (event) {
+
+    // Если глобус активирован кликом —
+    // колесо полностью отдаём Globe.gl для zoom.
+    const globe = event.target.closest('#globeViz');
+
+    if (globe && globe.dataset.interacting === 'true') {
+        return;
+    }
+
+    // Внутренний скролл AI-чата не трогаем
+    if (event.target.closest('#logai-window, #logai-msgs')) {
+        return;
+    }
+
+    event.preventDefault();
+
+        let delta = event.deltaY * SPEED;
+
+        // Ограничиваем слишком резкие движения
+        delta = Math.max(-MAX_STEP, Math.min(MAX_STEP, delta));
+
+        targetY += delta;
+
+        // Не даём уйти выше/ниже страницы
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = Math.max(0, Math.min(targetY, maxY));
+
+        if (!animationFrame) {
+            animationFrame = requestAnimationFrame(animateScroll);
+        }
+    }, { passive: false });
+
+    // Синхронизация, если страницу прокрутили другим способом
+    window.addEventListener('scroll', function () {
+        if (!animationFrame) {
+            targetY = window.scrollY;
+            currentY = window.scrollY;
+        }
+    }, { passive: true });
+
+})();
+</script>
+
+
+
+<!-- 🌐 НАШ ЛИЧНЫЙ КОНТРАСТНЫЙ ПОДВАЛ (ЗАЖАТ В 1100PX БЕЗ ТЕГА FOOTER) -->
+<div id="logai-footer-mobile" style="max-width: 1100px; width: 100%; margin: 0 auto; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box;">
+
+<!-- СЛОЙ 1: ПОЧТА И ОПИСАНИЕ -->
+<div style="margin: 0 auto 20px auto; padding-top: 40px; text-align: center; margin-bottom: 40px;">
+
+<a href="mailto:info@log-ai.ru" style="font-size: 24px; font-family: 'SF Mono', Monaco, monospace; color: #e5e7eb; text-decoration: none; font-weight: 500; transition: color 0.3s; letter-spacing: 0.3px;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#e5e7eb'">info@log-ai.ru</a>
+
+<p style="color: #aaaaaa; font-size: 15px; line-height: 1.6; max-width: 750px; margin: 15px auto 0 auto;">Пришлите описание задачи, техническое задание или ссылку на существующую систему. Мы оценим задачу и определим возможные варианты реализации.</p>
+
+</div>
+
+<!-- СЛОЙ 2: БЕЗОПАСНОСТЬ (PRIVATE CLOUD CONTOUR) -->
+<div style="max-width: 850px; margin: 0 auto 40px auto; text-align: center; background: #000000; padding: 0; box-sizing: border-box;">
+
+<p style="color: #aaaaaa; font-size: 14px; line-height: 1.6; margin: 0;"><span style="color: #4ade80; margin-right: 6px;">🔒</span> Данные и доступ к системам заказчика обрабатываются в соответствии с согласованными требованиями к безопасности и конфиденциальности. Условия доступа, хранения и обработки данных определяются архитектурой проекта и договором.</p>
+
+</div>
+
+<!-- СЛОЙ 3: ЮРИДИЧЕСКИЙ ДИСКЛЕЙМЕР -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; box-sizing: border-box; width: 100%; margin-bottom: 30px;">
+
+<p style="color: #666666; font-size: 12px; line-height: 1.6; margin: 0; width: 100%; text-align: justify;">Сайт носит исключительно информационный характер и не является публичной офертой в соответствии со статьёй 437 Гражданского кодекса РФ. Цены, состав и условия предоставления услуг уточняются при проектировании решения и фиксируются в договоре. Условия технического сопровождения и уровень сервиса могут дополнительно определяться отдельным соглашением (SLA).</p>
+</div>
+<!-- СЛОЙ 4: КОПИРАЙТ, РЕКВИЗИТЫ И ЗАКОННЫЕ ССЫЛКИ -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; width: 100%; box-sizing: border-box;">
+
+<div style="color: #666666; font-size: 12px; line-height: 1.5; text-align: left;">© 2026  Log-AI<br>Автоматизация бизнеса и ИИ-решения под ключ. Работаем по всей России и СНГ.<br>ИП Скопец Антон Викторович<br>ИНН 741709<span></span>260870 · ОГРНИП 326745600<span></span>204228<br>Все права защищены.</div>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-family: sans-serif;"><a href="/privacy-policy/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Политика конфиденциальности</a> <a href="/terms/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Пользовательское соглашение</a></div>
+</div>
+</div>
+   
+<style>
+@media screen and (max-width: 600px) {
+  #logai-footer-mobile {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>  
+    
+
+<style>
+    /* Анимации и точки */
+    @keyframes logai-bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } }
+    .logai-dots { display: flex !important; flex-direction: row !important; gap: 4px !important; align-items: center !important; height: 12px !important; }
+    .logai-dots span { display: inline-block; width: 5px; height: 5px; background: #aaa !important; border-radius: 50%; animation: logai-bounce 1.4s infinite ease-in-out; }
+    .logai-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .logai-dots span:nth-child(3) { animation-delay: 0.4s; }
+    
+    #logai-msgs::-webkit-scrollbar { width: 5px; }
+    #logai-msgs::-webkit-scrollbar-thumb { background: #666; border-radius: 10px; }
+    
+    /* Сообщения и текст */
+    #logai-msgs div { white-space: pre-wrap !important; word-wrap: break-word !important; padding: 12px 16px !important; margin-bottom: 5px !important; display: flex; flex-direction: column; justify-content: center; }
+    #logai-msgs div p { margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; }
+    #logai-msgs { gap: 12px !important; padding: 20px !important; }
+
+    /* Поле ввода и кнопка отправить */
+    #logai-input { flex: 1 !important; padding: 12px 18px !important; border-radius: 20px !important; background: #4a4e56 !important; border: 1px solid rgba(255,255,255,0.1) !important; outline: none !important; color: #fff !important; font-size: 15px !important; resize: none !important; max-height: 120px !important; line-height: 1.4 !important; }
+    #logai-send-btn { background-color: #007bff !important; border: none !important; width: 45px !important; height: 45px !important; border-radius: 50% !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; color: white !important; font-size: 24px !important; padding: 0 !important; flex-shrink: 0 !important; }
+
+    /* ГЛАВНЫЕ СТИЛИ (чтобы кнопка и окно не исчезали) */
+    #logai-btn {
+        position: fixed !important; bottom: 40px !important; right: 110px !important;
+        width: 65px !important; height: 65px !important; border-radius: 50% !important;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        cursor: pointer !important; z-index: 10000 !important; box-shadow: 0 10px 25px rgba(0,123,255,0.4);
+    }
+
+    #logai-window {
+        display: none; position: fixed !important; bottom: 115px !important; right: 110px !important;
+        width: 380px !important; height: 600px !important; background: #3b3e45 !important;
+        border-radius: 24px !important; flex-direction: column; overflow: hidden;
+        z-index: 10000 !important; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        border: 1px solid rgba(255,255,255,0.15) !important;
+    }
+
+        /* АДАПТИВ ДЛЯ МОБИЛОК: ЧАТ НА ВЕСЬ ЭКРАН */
+    @media screen and (max-width: 480px) {
+        #logai-window { 
+            right: 0 !important; 
+            left: 0 !important; 
+            bottom: 0 !important; 
+            width: 100% !important; 
+            height: 100% !important; /* Растягиваем окно на 100% экрана смартфона */
+            border-radius: 0 !important; /* Убираем скругления углов, чтобы чат сел монолитом */
+            z-index: 999999 !important; /* Перекрываем все кнопки в ноль */
+        }
+        
+        #logai-btn { 
+            bottom: 80px !important; /* Твоя родная высота кнопки, когда чат закрыт */
+            right: 22px !important;  /* Твой родной сдвиг кнопки */
+            z-index: 999998 !important; /* Когда чат открыт, кнопка останется под ним и не будет торчать */
+        }
+    }
+</style>
+
+<!-- УНУТРЕННИЙ ФИКС: ЗАСТАВЛЯЕМ PUBLII УВИДЕТЬ НАСТРОЙКИ НА ТЕЛЕФОНЕ -->
+<div id="logai-widget" style="position: fixed; bottom: var(--widget-bottom, 20px); right: var(--widget-right, 20px); z-index: 9999;">
+  
+    <div id="logai-btn" onclick="toggleLogAI()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <div id="logai-window">
+        <!-- ШАПКА ОКНА С РОБОТОМ -->
+        <div style="background: #2d3035; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <!-- ИКОНКА РОБОТА -->
+                <div style="width:35px; height:35px; background:#007bff; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(0,123,255,0.5);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8V4H8"></path>
+                        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                        <path d="M2 14h2"></path>
+                        <path d="M20 14h2"></path>
+                        <path d="M15 13v2"></path>
+                        <path d="M9 13v2"></path>
+                    </svg>
+                </div>
+                <span style="font-weight:600; color:#fff; font-size:16px; letter-spacing: 0.5px;">AI Ассистент</span>
+            </div>
+            <span onclick="toggleLogAI()" style="cursor:pointer; color:#fff; font-size:35px; line-height: 0.7; opacity: 0.7;">&times;</span>
+        </div>
+
+        <div id="logai-msgs" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; background:#3b3e45;"></div>
+
+        <!-- НИЖНЯЯ ПАНЕЛЬ С СЕТКОЙ И ДИСКЛЕЙМЕРОМ -->
+        <div style="padding:15px 15px 8px 15px; background:#2d3035; display:flex; flex-direction:column; border-top: 1px solid rgba(255,255,255,0.1);">
+            <!-- Строка ввода и кнопка -->
+            <div style="display:flex; gap:10px; align-items:flex-end; width:100%;">
+                <textarea id="logai-input" rows="1" placeholder="Напишите..." oninput="this.style.height='';this.style.height=this.scrollHeight+'px'"></textarea>
+                <button id="logai-send-btn" onclick="sendLogAI()">➤</button>
+            </div>
+            
+            <!-- Юридическая строка: бледная, мелкая, строго по центру -->
+            <div style="text-align:center; font-size:10px; color:#ffffff; opacity:0.3; margin-top:6px; font-family:sans-serif; pointer-events:none; user-select:none;">
+                ИИ может ошибаться
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    const API_URL = 'https://api2.log-ai.ru';
+    const MY_CLIENT_ID = 'client_arhitektor_2'; // МЕНЯТЬ ТУТ
+    const MY_BOT_PATH = 'arhitektor_2';  // МЕНЯТЬ ТУТ 
+    
+       let logSid;
+    try {
+        logSid = localStorage.getItem('logai_sid');
+        if (!logSid) {
+            logSid = 's_' + Math.random().toString(36).substr(2, 12);
+            localStorage.setItem('logai_sid', logSid);
+        }
+    } catch (e) {
+        // Если доступ к памяти закрыт (инкогнито), создаем временный ID
+        logSid = 'temp_' + Math.random().toString(36).substr(2, 12);
+    }
+
+    // Переименовали, чтобы избежать конфликтов
+    let chatIsWaiting = false;
+    let historyLoaded = false;
+    let activeMessageId = null;
+    let pollController = null;
+    let pollTimeoutId = null;
+
+
+       function toggleLogAI() {
+        const w = document.getElementById('logai-window');
+        const isOpen = (window.getComputedStyle(w).display === 'none');
+        
+        if (isOpen) {
+            w.style.display = 'flex';
+            if (!historyLoaded) {
+                loadChatHistory();
+            } 
+            // Если чат в режиме ожидания (точки), пинаем сервер сразу при открытии
+            else if (chatIsWaiting && activeMessageId) {
+                const dotsContainer = document.querySelector('.logai-dots')?.parentElement;
+                if (dotsContainer) {
+                    startPolling(activeMessageId, dotsContainer);
+                }
+            }
+        } else {
+            w.style.display = 'none';
+            // УБРАЛИ stopPolling(), чтобы ИИ докачивал ответ, даже когда окно закрыто
+        }
+    }
+
+
+    function updateInputState() {
+        const input = document.getElementById('logai-input');
+        const btn = document.getElementById('logai-send-btn');
+        if (input) {
+            input.disabled = chatIsWaiting;
+            input.style.opacity = chatIsWaiting ? '0.5' : '1';
+        }
+        if (btn) btn.style.opacity = chatIsWaiting ? '0.5' : '1';
+    }
+
+    function stopPolling() {
+        if (activeMessageId) localStorage.removeItem('poll_start_' + activeMessageId);
+        if (pollController) pollController.abort();
+        if (pollTimeoutId) clearTimeout(pollTimeoutId);
+    
+        pollController = null;
+        pollTimeoutId = null;
+        activeMessageId = null;
+        chatIsWaiting = false;
+        updateInputState();
+    }
+
+    function addLogMsg(txt, isAi) {
+        const d = document.createElement('div');
+        d.style = `padding:12px 16px; border-radius:18px; max-width:82%; font-size:14px; line-height:1.5; margin-bottom:10px; 
+                   ${isAi ? 'align-self:flex-start; background:#4a4e56; color:#dbdee1; border-bottom-left-radius:4px;' 
+                         : 'align-self:flex-end; background:#007bff; color:white; border-bottom-right-radius:4px; box-shadow:0 4px 12px rgba(0,123,255,0.25);'}`;
+
+        if (txt === 'dots') {
+   // ИСПРАВЛЕНО: Добавлен явный текст ожидания рядом с анимацией точек для лучшего UX
+   d.innerHTML = '<div style="display:flex; align-items:center; gap:8px;">' +
+                 '<span style="font-style:italic; opacity:0.8;">ИИ подбирает ответ...</span>' +
+                 '<div class="logai-dots"><span></span><span></span><span></span></div>' +
+                 '</div>';
+ } else {
+   d.innerHTML = typeof marked !== 'undefined' ? marked.parse(txt) : txt;
+ }
+
+        const box = document.getElementById('logai-msgs');
+        box.appendChild(d);
+        box.scrollTop = box.scrollHeight;
+        return d;
+    }
+
+async function loadChatHistory() {
+    const box = document.getElementById('logai-msgs');
+    try {
+        box.innerHTML = '';
+
+        const res = await fetch(`${API_URL}/history/${logSid}?platform=site&clientId=${MY_CLIENT_ID}`);
+        const data = await res.json();
+
+        if (Array.isArray(data.items) && data.items.length > 0) {
+            data.items.forEach((m, index) => {
+                // 1. Показываем сообщение пользователя
+                if (m.message) {
+                    addLogMsg(m.message, false);
+                }
+
+                // 2. Если есть готовый ответ — показываем
+                if (m.answer) {
+                    addLogMsg(m.answer, true);
+                } 
+                // 3. ИСПРАВЛЕНО: Четкое чтение m.message_id из базы данных без путаницы с регистрами
+                else if (m.message_id && index === data.items.length - 1) {
+                    chatIsWaiting = true;
+                    activeMessageId = m.message_id; // Используем m.message_id
+                    
+                    const aiMsg = addLogMsg('dots', true);
+                    startPolling(m.message_id, aiMsg); 
+                }
+            });
+        } else {
+            addLogMsg("Здравствуйте! Я ваш ИИ-ассистент. Чем могу помочь?", true);
+        }
+
+        historyLoaded = true;
+        updateInputState();
+
+    } catch (e) {
+        console.error('History error:', e);
+        addLogMsg("Не удалось загрузить историю чата", true);
+    }
+}
+
+
+async function sendLogAI() {
+    if (chatIsWaiting) return;
+
+    const input = document.getElementById('logai-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    // ЖЕЛЕЗНЫЙ ДЕБАУНС: блокируем повторный клик в первую же микросекунду
+    chatIsWaiting = true;
+    updateInputState();
+
+    addLogMsg(msg, false);
+    
+    input.value = ''; 
+    input.style.height = 'auto'; 
+
+    const aiMsg = addLogMsg('dots', true);
+
+    try {
+        const res = await fetch(`${API_URL}/send`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                sessionId: logSid,
+                message: msg,
+                clientId: MY_CLIENT_ID,
+                platform: 'site',
+                botPath: MY_BOT_PATH
+            })
+        });
+
+        // ИСПРАВЛЕНО: Обработка HTTP-ошибок. Передаем false третьим параметром, чтобы не было звука при ошибке
+        if (!res.ok) {
+            let errorMsg = "⚠️ Сервер временно недоступен";
+            if (res.status === 429) errorMsg = "🚫 Слишком много запросов. Подождите немного.";
+            else if (res.status === 403) {
+                try {
+                    const errData = await res.json();
+                    errorMsg = errData.reason || "🚫 Доступ ограничен.";
+                } catch (_) {
+                    errorMsg = "🚫 Доступ ограничен.";
+                }
+            }
+            finish(errorMsg, aiMsg, false); // false — звук НЕ играет
+            return;
+        }
+
+        const data = await res.json();
+
+        if (data.blocked) {
+            finish(data.reason || data.message || "🚫 Сообщение заблокировано", aiMsg, false); // false — без звука
+            return;
+        }
+
+        if (data.messageId) {
+            activeMessageId = data.messageId;
+            startPolling(data.messageId, aiMsg);
+        } else {
+            finish("⚠️ Ошибка регистрации сообщения (нет messageId)", aiMsg, false);
+        }
+    } catch (e) {
+        console.error(e);
+        finish("⚠️ Ошибка связи с сервером. Проверьте интернет.", aiMsg, false);
+    }
+} // Скобка закрывает саму функцию send
+    function startPolling(messageId, aiMsg) {
+        activeMessageId = messageId;
+        pollController = new AbortController();
+        let savedTime = localStorage.getItem('poll_start_' + messageId);
+        if (!savedTime) {
+            savedTime = Date.now().toString();
+            localStorage.setItem('poll_start_' + messageId, savedTime);
+        }
+        let startTime = parseInt(savedTime, 10);
+        let statusChanged = false; // Чтобы не менять текст постоянно
+
+        const poll = async () => {
+            if (activeMessageId !== messageId) return;
+
+            const elapsed = (Date.now() - startTime) / 1000; // секунд прошло
+
+            // 1. На 40-й секунде меняем текст на "Сложный вопрос"
+            if (elapsed > 40 && !statusChanged) {
+                const dots = aiMsg.querySelector('.logai-dots');
+                aiMsg.innerHTML = '🤖 Вопрос сложный, анализирую данные...';
+                if (dots) aiMsg.appendChild(dots); 
+                statusChanged = true;
+            }
+
+            // 2. Лимит ожидания - 10 минут (600 секунд)
+            if (elapsed > 600) {
+                finish("🤖 Извините, ИИ перегружен или запрос слишком сложный. Пожалуйста, попробуйте позже.", aiMsg);
+                return;
+            }
+
+            // 3. Умный интервал: до 50 сек — каждые 3 сек, потом — каждые 10 сек
+            let nextInterval = (elapsed > 50) ? 10000 : 3000;
+
+            try {
+                // Добавили ?t=... чтобы телефон каждый раз реально спрашивал сервер, а не брал из кэша
+                const r = await fetch(`${API_URL}/get-answer/${messageId}?sessionId=${logSid}&clientId=${MY_CLIENT_ID}&t=${Date.now()}`, {
+                    signal: pollController.signal 
+                });
+                const d = await r.json();
+                const finalAnswer = d.answer || (d.status !== 'pending' ? d.answer : null);
+
+                if (finalAnswer) {
+                    finish(finalAnswer, aiMsg);
+                } else {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            }
+        };
+        poll();
+    }
+
+function finish(text, msgElement, isSuccess = true) {
+    if (msgElement) {
+        msgElement.innerHTML = typeof marked !== 'undefined' ? marked.parse(text) : text;
+        
+        // Звук играет строго при успешном ответе ИИ, при ошибках или банах — тишина
+        if (isSuccess) {
+            try {
+                // ТВОЙ ОРИГИНАЛЬНЫЙ РАБОЧИЙ ПУТЬ: Кэш сбрасывается, файл проигрывается без ошибок 404
+                const audio = new Audio('https://api.log-ai.ru/notify.mp3?v=' + Date.now());
+                audio.volume = 0.4;
+                audio.play().catch(e => console.log("Нужен клик"));
+            } catch (e) {}
+        }
+    }
+    stopPolling();
+}
+
+
+    // Enter для отправки
+    document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('logai-input');
+    if (input) {
+      input.addEventListener('keypress', (e) => {
+        // ИСПРАВЛЕНО: Добавлена проверка !chatIsWaiting, чтобы клавиатура намертво блокировалась во время ожидания ИИ
+        if (e.key === 'Enter' && !e.shiftKey && !chatIsWaiting) {
+          e.preventDefault();
+          sendLogAI();
+        }
+      });
+
+      // ИСПРАВЛЕНО: Текстовое поле плавно растёт вниз до 150px, если текст длинный
+      input.addEventListener('input', function() {
+        this.style.height = 'auto'; 
+        this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+      });
+    }
+    });
+</script>
+
+<!-- ================================================================= -->
+<!-- ДИЗАЙН И ЛОГИКА АДАПТИВНОГО КУКИ-БАННЕРА (ПОД ПК И СМАРТФОНЫ) -->
+<!-- ================================================================= -->
+<div id="cookie-notice-wrapper" style="position: fixed; bottom: 0; left: 0; width: 100%; background: #111111; border-top: 1px solid #222222; padding: 10px 15px; box-sizing: border-box; z-index: 99999; display: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 15px; font-family: sans-serif;">
+    <span style="color: #888888; font-size: 12px; line-height: 1.4; text-align: left;">
+        Наш сайт использует файлы cookie для корректной работы. Подробнее — в <a href="/privacy-policy/" style="color: #bfa15f; text-decoration: underline;">Политике конфиденциальности</a>.
+    </span>
+    <button onclick="dismissCookieNotice()" style="background: #bfa15f; color: #000000; border: none; padding: 5px 14px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: opacity 0.2s; white-space: nowrap;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Принять</button>
+</div>
+
+<!-- Мобильные стили (перестраивают баннер в столбик на экранах меньше 600px) -->
+<style>
+    @media (max-width: 600px) {
+        #cookie-notice-wrapper {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 10px !important;
+            padding: 12px 15px !important;
+        }
+        #cookie-notice-wrapper span {
+            text-align: center !important;
+            font-size: 11px !important;
+        }
+        #cookie-notice-wrapper button {
+            width: 100% !important;
+            padding: 8px !important;
+            font-size: 12px !important;
+        }
+    }
+</style>
+
+<script>
+    (function() {
+        var storageKey = 'logai_cookies_accepted';
+        if (!localStorage.getItem(storageKey)) {
+            document.getElementById('cookie-notice-wrapper').style.display = 'flex';
+        }
+    })();
+
+    function dismissCookieNotice() {
+        localStorage.setItem('logai_cookies_accepted', 'true');
+        document.getElementById('cookie-notice-wrapper').style.display = 'none';
+    }
+</script>
+
+
+</body>
+</html>

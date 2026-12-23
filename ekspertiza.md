@@ -3246,8 +3246,7 @@ ARTICLE / 179
 При переходе с зарубежной ERP особенно важно не потерять накопленную логику корпоративного учёта. В новую систему должны корректно перейти справочники, остатки, взаиморасчёты, себестоимость и связанные с ними документы. Отдельная задача — перенести бизнес-правила и историю операций так, чтобы после переключения платформы финансовые показатели и учётные данные оставались достоверными.
 
  
-ЧИТАТЬ →](/kak-zamenit-zarubezhnuyu-erp-sistemu-bez-poteri-nsi-istorii-operaciy-i-korrektnosti-uchyota/)
-LEGACY_SYS  WRITE_OPS_SRC  READ_OPS_SRC  STATE_SNAPSHOT    DUAL WRITE ROUTER    SYNC   ACK   SYNC   ACK   TARGET_SYS  WRITE_OPS_TGT  READ_OPS_TGT  STATE_SNAPSHOT    CONFLICT_RESOLVE · IDEMPOTENT_LOG
+ЧИТАТЬ →](/kak-zamenit-zarubezhnuyu-erp-sistemu-bez-poteri-nsi-istorii-operaciy-i-korrektnosti-uchyota/) [LEGACY_SYS  WRITE_OPS_SRC  READ_OPS_SRC  STATE_SNAPSHOT    DUAL WRITE ROUTER    SYNC   ACK   SYNC   ACK   TARGET_SYS  WRITE_OPS_TGT  READ_OPS_TGT  STATE_SNAPSHOT    CONFLICT_RESOLVE · IDEMPOTENT_LOG
 DUAL_WRITE_ARCH // 180
 DUAL_WRITE · CONFLICT_RESOLVE · IDEMPOTENT_LOG
 
@@ -3259,8 +3258,7 @@ ARTICLE / 180
 Когда старая и новая платформы некоторое время работают параллельно, каждая операция записи становится потенциальным источником расхождений. Архитектура Dual-Write позволяет организовать передачу изменений между системами, но требует продуманной обработки конфликтов и повторных запросов. В центре внимания — маршрутизация операций, идемпотентность, согласованность данных и контроль целостности на протяжении всего периода перехода.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/dvustoronnyaya-sinhronizaciya-dannyh-pri-poetapnoy-migracii-korporativnoy-sistemy-arhitektura-dual-write/)
 WIN_SERVER  NTFS_FILESYSTEM  SID_OWNERSHIP  INHERITANCE_RULES  NTFS_ACL_LIST    ACL_MAPPER  SID → UID/GID  ACE → POSIX_MODE  INHERIT_RESOLVE ✔        LINUX_SAMBA  EXT4_XFS_FS  POSIX_ACL_MAP  SAMBA_VFS_SHARE  ACCESS_VERIFY ✔
 FILE_SERVER_MIGRATION // 181
 NTFS_TO_POSIX · ACL_MAPPER · SAMBA_VFS

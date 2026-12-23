@@ -3234,8 +3234,7 @@ ARTICLE / 178
 Отключение корпоративной системы не означает, что накопленная в ней информация теряет ценность. Архив может понадобиться для аудита, поиска документов, подготовки отчётности и подтверждения ранее выполненных операций. Важно заранее определить состав сохраняемых данных, перенести их вместе со структурой и взаимосвязями, организовать доступ к историческим записям и проверить зависимости перед окончательным отключением интеграций и сервисов.
 
  
-ЧИТАТЬ →](/kak-vyvesti-korporativnuyu-informacionnuyu-sistemu-iz-ekspluatacii-i-sohranit-arhiv-dannyh/)
-FOREIGN_ERP  NSI_DICTIONARIES  OPEN_BALANCES  TXN_HISTORY_LOG    MIGRATION PIPELINE   RULES_MAP   INTEGRITY ✔       TARGET_ERP  UNIFIED_NSI  FIN_CORE_OK  REPORTS_VALID    CUTOVER_COMPLETE · DATA_MATCH 100%
+ЧИТАТЬ →](/kak-vyvesti-korporativnuyu-informacionnuyu-sistemu-iz-ekspluatacii-i-sohranit-arhiv-dannyh/) [FOREIGN_ERP  NSI_DICTIONARIES  OPEN_BALANCES  TXN_HISTORY_LOG    MIGRATION PIPELINE   RULES_MAP   INTEGRITY ✔       TARGET_ERP  UNIFIED_NSI  FIN_CORE_OK  REPORTS_VALID    CUTOVER_COMPLETE · DATA_MATCH 100%
 ERP_MIGRATION // 179
 NSI_MIGRATE · BALANCE_TRANSFER · INTEGRITY_CHECK
 
@@ -3247,8 +3246,7 @@ ARTICLE / 179
 При переходе с зарубежной ERP особенно важно не потерять накопленную логику корпоративного учёта. В новую систему должны корректно перейти справочники, остатки, взаиморасчёты, себестоимость и связанные с ними документы. Отдельная задача — перенести бизнес-правила и историю операций так, чтобы после переключения платформы финансовые показатели и учётные данные оставались достоверными.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-zamenit-zarubezhnuyu-erp-sistemu-bez-poteri-nsi-istorii-operaciy-i-korrektnosti-uchyota/)
 LEGACY_SYS  WRITE_OPS_SRC  READ_OPS_SRC  STATE_SNAPSHOT    DUAL WRITE ROUTER    SYNC   ACK   SYNC   ACK   TARGET_SYS  WRITE_OPS_TGT  READ_OPS_TGT  STATE_SNAPSHOT    CONFLICT_RESOLVE · IDEMPOTENT_LOG
 DUAL_WRITE_ARCH // 180
 DUAL_WRITE · CONFLICT_RESOLVE · IDEMPOTENT_LOG

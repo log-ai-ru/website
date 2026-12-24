@@ -3258,8 +3258,7 @@ ARTICLE / 180
 Когда старая и новая платформы некоторое время работают параллельно, каждая операция записи становится потенциальным источником расхождений. Архитектура Dual-Write позволяет организовать передачу изменений между системами, но требует продуманной обработки конфликтов и повторных запросов. В центре внимания — маршрутизация операций, идемпотентность, согласованность данных и контроль целостности на протяжении всего периода перехода.
 
  
-ЧИТАТЬ →](/dvustoronnyaya-sinhronizaciya-dannyh-pri-poetapnoy-migracii-korporativnoy-sistemy-arhitektura-dual-write/)
-WIN_SERVER  NTFS_FILESYSTEM  SID_OWNERSHIP  INHERITANCE_RULES  NTFS_ACL_LIST    ACL_MAPPER  SID → UID/GID  ACE → POSIX_MODE  INHERIT_RESOLVE ✔        LINUX_SAMBA  EXT4_XFS_FS  POSIX_ACL_MAP  SAMBA_VFS_SHARE  ACCESS_VERIFY ✔
+ЧИТАТЬ →](/dvustoronnyaya-sinhronizaciya-dannyh-pri-poetapnoy-migracii-korporativnoy-sistemy-arhitektura-dual-write/) [WIN_SERVER  NTFS_FILESYSTEM  SID_OWNERSHIP  INHERITANCE_RULES  NTFS_ACL_LIST    ACL_MAPPER  SID → UID/GID  ACE → POSIX_MODE  INHERIT_RESOLVE ✔        LINUX_SAMBA  EXT4_XFS_FS  POSIX_ACL_MAP  SAMBA_VFS_SHARE  ACCESS_VERIFY ✔
 FILE_SERVER_MIGRATION // 181
 NTFS_TO_POSIX · ACL_MAPPER · SAMBA_VFS
 
@@ -3271,8 +3270,7 @@ ARTICLE / 181
 При переносе файлового хранилища с Windows Server на Linux недостаточно скопировать каталоги и документы: необходимо разобраться, как новая платформа будет интерпретировать существующие разрешения. NTFS ACL, POSIX ACL и механизмы Samba по-разному работают с владельцами, группами и наследованием прав. Поэтому миграция включает сопоставление моделей доступа, перенос атрибутов файлов и каталогов, настройку Samba и проверку того, какие ресурсы действительно доступны каждому пользователю.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/migraciya-faylovyh-serverov-windows-na-linux-samba-s-sohraneniem-ntfs-acl-i-prav-dostupa/)
 POWER_BI_SRC  DAX_MEASURES  DATA_MODEL  RLS_SECURITY    BI_MIGRATOR  DAX → SQL/CALC  METADATA_MAP        TARGET_BI_SYS  CALC_FIELDS  ROLE_ACCESS  DATA_VERIFY ✔
 BI_MIGRATION // 182
 DAX_TRANSLATE · MODEL_MIGRATE · RLS_MAP

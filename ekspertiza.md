@@ -3294,8 +3294,7 @@ ARTICLE / 183
 Замена Microsoft Power Automate и других зарубежных платформ автоматизации требует переноса существующих сценариев, триггеров, условий выполнения и подключений к корпоративным системам. Важную роль играют архитектурные особенности альтернативных платформ, перенос логики процессов, интеграция через API, обработка ошибок и совместимость с действующей ИТ-инфраструктурой.
 
  
-ЧИТАТЬ →](/chem-zamenit-microsoft-power-automate-i-zarubezhnye-platformy-integracii-biznes-processov/)
-VIRTUAL_MACHINES  HYPERVISOR_LAYER  GUEST_OS_1  APP_A  GUEST_OS_2  APP_B    KUBERNETES  HOST_OS_SHARED  CONTAINER_ENGINE  POD_1  APP  POD_2  APP  POD_3  APP
+ЧИТАТЬ →](/chem-zamenit-microsoft-power-automate-i-zarubezhnye-platformy-integracii-biznes-processov/) [VIRTUAL_MACHINES  HYPERVISOR_LAYER  GUEST_OS_1  APP_A  GUEST_OS_2  APP_B    KUBERNETES  HOST_OS_SHARED  CONTAINER_ENGINE  POD_1  APP  POD_2  APP  POD_3  APP
 INFRA_ARCH_COMPARE // 184
 HYPERVISOR_OVERHEAD · SHARED_KERNEL · POD_ORCHESTRATION
 
@@ -3307,8 +3306,7 @@ ARTICLE / 184
 Контейнеризация и виртуализация решают разные инфраструктурные задачи и предъявляют различные требования к эксплуатации, изоляции и управлению ресурсами. Рассматриваются особенности Kubernetes и виртуальных машин, затраты на сопровождение, требования к отказоустойчивости и сценарии, в которых контейнерная инфраструктура действительно оправдана.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kubernetes-ili-virtualnye-mashiny-chto-vybrat-dlya-korporativnoy-infrastruktury/)
 LEGACY_MONOLITH  CODE_BASE  CONFIG_INI  LOCAL_STATE      ADAPTER_LAYER DOCKERFILE · ENV_VARS · VOLUME_MOUNT      DEPLOYMENT REPLICAS: 3 POD_TEMPLATE    SERVICE CLUSTER_IP PORT: 8080    CONFIGMAP ENV_INJECT NO_CODE_EDIT    PVC_STORAGE STATE_PERSIST RWO_MODE ✔
 LEGACY_TO_K8S // 185
 CONTAINERIZE · K8S_MANIFEST · STATEFUL_PVC

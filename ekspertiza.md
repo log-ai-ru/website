@@ -3330,8 +3330,7 @@ ARTICLE / 186
 Запуск приложений с постоянными данными в Kubernetes требует отдельной архитектуры хранения, поскольку жизненный цикл контейнеров не предполагает сохранения локального состояния. Рассматриваются StatefulSet, PersistentVolume, PersistentVolumeClaim и Container Storage Interface (CSI), подключение внешних систем хранения, организация отказоустойчивости и обеспечение сохранности данных при пересоздании и перемещении контейнеров.
 
  
-ЧИТАТЬ →](/kak-organizovat-hranenie-postoyannyh-dannyh-i-baz-dannyh-v-kubernetes/)
-CONTROL_PLANE_HA    ETCD_QUORUM: 3/3    WORKER_NODE_1 [FAIL]   APP_POD TERMINATING     RESCHEDULE   WORKER_NODE_2 [OK]   APP_POD RUNNING     AUTO_HEALING · FAILOVER · ETCD_QUORUM
+ЧИТАТЬ →](/kak-organizovat-hranenie-postoyannyh-dannyh-i-baz-dannyh-v-kubernetes/) [CONTROL_PLANE_HA    ETCD_QUORUM: 3/3    WORKER_NODE_1 [FAIL]   APP_POD TERMINATING     RESCHEDULE   WORKER_NODE_2 [OK]   APP_POD RUNNING     AUTO_HEALING · FAILOVER · ETCD_QUORUM
 K8S_HA_ARCH // 187
 NODE_FAILOVER · POD_RESCHEDULE · ETCD_QUORUM
 
@@ -3343,8 +3342,7 @@ ARTICLE / 187
 Отказ отдельных серверов Kubernetes-кластера может привести к недоступности приложений, потере вычислительных ресурсов и нарушению работы управляющих компонентов. Рассматриваются распределение control plane, механизмы планирования и пересоздания Pod, резервирование критичных компонентов, кворум etcd и поведение приложений при потере worker-узлов.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-obespechit-otkazoustoychivost-kubernetes-klastera-pri-vyhode-iz-stroya-uzlov/)
 SRC_CLUSTER  DEPLOYMENTS · PODS  SECRETS · CONFIGMAPS  PERSISTENT_VOLUMES    MIGRATION BRIDGE          TGT_CLUSTER  DEPLOYMENTS · PODS  SECRETS · CONFIGMAPS  PERSISTENT_VOLUMES
 K8S_CLUSTER_MIGRATION // 188
 MANIFEST_SYNC · PV_MIGRATE · TRAFFIC_CUTOVER

@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Отказоустойчивость Kubernetes-кластера при потере узлов | LOG-AI</title>
+
+    <meta name="description" content="Как обеспечить отказоустойчивость Kubernetes при выходе из строя узлов: кворум etcd, fencing, topologySpreadConstraints, PDB, репликация БД и расчёт RTO.">
+    
+    <meta name="generator" content="Publii Open-Source CMS for Static Site">
+
+    <link rel="canonical" href="https://log-ai.ru/kak-obespechit-otkazoustoychivost-kubernetes-klastera-pri-vyhode-iz-stroya-uzlov/">
+    
+    <meta property="og:title" content="Отказоустойчивость Kubernetes-кластера при потере узлов | LOG-AI"><meta property="og:image" content="https://log-ai.ru/media/website/Log-ai-Logo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="LOG-AI"><meta property="og:description" content="Как обеспечить отказоустойчивость Kubernetes при выходе из строя узлов: кворум etcd, fencing, topologySpreadConstraints, PDB, репликация БД и расчёт RTO."><meta property="og:url" content="https://log-ai.ru/kak-obespechit-otkazoustoychivost-kubernetes-klastera-pri-vyhode-iz-stroya-uzlov/"><meta property="og:type" content="article">
+
+
+
+    
+
+    <link rel="stylesheet" href="https://log-ai.ru/assets/css/style.css?v&#x3D;b1f5980528b3cc19f4018c94aea81f52">
+
+
+
+
+
+
+
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "@id": "https://log-ai.ru/kak-obespechit-otkazoustoychivost-kubernetes-klastera-pri-vyhode-iz-stroya-uzlov/#article",
+                    "mainEntityOfPage": {
+                        "@type": "WebPage",
+                        "@id": "https://log-ai.ru/kak-obespechit-otkazoustoychivost-kubernetes-klastera-pri-vyhode-iz-stroya-uzlov/"
+                    },
+                    "headline": "Отказоустойчивость Kubernetes-кластера при потере узлов | LOG-AI",
+                    "datePublished": "2026-12-25T19:42+05:00",
+                    "dateModified": "2026-12-25T19:54+05:00",
+                    "author": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "publisher": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "inLanguage": "ru-RU"
+                                    }
+                </script>
+
+
+
+
+
+    <noscript>
+        <style>
+            img[loading] {
+                opacity: 1;
+            }
+        </style>
+    </noscript>
+
+    <style>body, html, main, #page, .wrapper, .main { background: #000000 !important; background-color: #000000 !important; }</style>
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="/media/files/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/files/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/files/favicon-180.png">
+<meta name="yandex-verification" content="9d14e10b64f3b76c" />
+<meta name="google-site-verification" content="-rKktnoSCGCLZToW-jcZeKu5WvWFGuLKdLwwyCux0-M" />
+<link rel="alternate" type="text/markdown" href="https://log-ai.ru/kak-obespechit-otkazoustoychivost-kubernetes-klastera-pri-vyhode-iz-stroya-uzlov.md"><link rel="describedby" href="https://log-ai.ru/llms.txt"></head>
+
+<body class=" page-template">
+    <header class="top js-header">
+   <a class="logo" href="https://log-ai.ru/">
+         LOG-AI
+   </a>
+         <nav class="navbar js-navbar">
+            <button
+               class="navbar__toggle js-toggle"
+               aria-label="Menu"
+               aria-haspopup="true"
+               aria-expanded="false">
+               <span class="navbar__toggle-box">
+                  <span class="navbar__toggle-inner">Menu</span>
+               </span>
+            </button>
+          <ul class="navbar__menu">
+                   <li>
+                     <a
+                        href="https://log-ai.ru/"
+                           target="_self"
+      >
+                        Главная
+                    </a>
+      
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Услуги
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-obrabotki-zayavok-i-lidov/"
+                                          target="_self"
+                     >
+                                       Автоматизация обработки заявок и лидов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-biznes-processov-integracii-dannye-i-skvoznye-scenarii/"
+                                          target="_self"
+                     >
+                                       Автоматизация бизнес-процессов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/sbor-i-obrabotka-dannyh/"
+                                          target="_self"
+                     >
+                                       Сбор и обработка данных
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ii-dlya-biznesa-i-nejrosetej/"
+                                          target="_self"
+                     >
+                                       ИИ для бизнеса и нейросети
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/specializirovannye-cifrovye-sistemy/"
+                                          target="_self"
+                     >
+                                       Специализированные цифровые системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/individualnye-korporativnye-sistemy/"
+                                          target="_self"
+                     >
+                                       Корпоративные системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/tehnicheskoe-soprovozhdenie/"
+                                          target="_self"
+                     >
+                                       Техническое сопровождение
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/it-audit-i-predproektnoe-obsledovanie/"
+                                          title="/it-audit-i-predproektnoe-obsledovanie/"
+                                          target="_self"
+                     >
+                                       ИТ-аудит и предпроектное обследование
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          title="/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          target="_self"
+                     >
+                                       Облачный и инфраструктурный консалтинг
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Решения
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakie-sistemy-my-integriruem/"
+                                          target="_self"
+                     >
+                                       Какие системы мы интегрируем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-rabotaet-ii-v-biznese/"
+                                          target="_self"
+                     >
+                                       Как работает ИИ в бизнесе
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/resheniya-po-zadacham/"
+                                          target="_self"
+                     >
+                                       Решения по задачам
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-proizvodstva/"
+                                          target="_self"
+                     >
+                                       Для производства
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-logistiki-i-skladov/"
+                                          target="_self"
+                     >
+                                       Для логистики и складов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-optovoy-torgovli/"
+                                          target="_self"
+                     >
+                                       Для оптовой торговли
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-e-commerce/"
+                                          target="_self"
+                     >
+                                       Для e-commerce 
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Реализация
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-my-rabotaem/"
+                                          target="_self"
+                     >
+                                       Как мы работаем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/dokumentaciya-sistemy/"
+                                          target="_self"
+                     >
+                                       Документация системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/infrastruktura-i-razmeshchenie/"
+                                          target="_self"
+                     >
+                                       Инфраструктура и размещение
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Выбор
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakuyu-avtomatizaciyu-vybrat/"
+                                          target="_self"
+                     >
+                                       Какую автоматизацию выбрать
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/chto-avtomatizirovat-v-biznese-v-pervuyu-ochered/"
+                                          target="_self"
+                     >
+                                       Что автоматизировать в бизнесе в первую очередь
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-podgotovit-biznes-k-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как подготовить бизнес к автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-vnedrit-avtomatizaciyu/"
+                                          target="_self"
+                     >
+                                       Как внедрить автоматизацию
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-ocenit-rezultat-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как оценить результат автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/stoimost-razrabotki/"
+                                          target="_self"
+                     >
+                                       Стоимость разработки
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="# "
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        О нас
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/inzhenernyy-sostav/"
+                                          target="_self"
+                     >
+                                       Инженерный состав
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/keysy/"
+                                          target="_self"
+                     >
+                                       Кейсы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/glossariy/"
+                                          target="_self"
+                     >
+                                       Глоссарий
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ekspertiza/"
+                                          target="_self"
+                     >
+                                       Экспертиза
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/bezopasnost-sistem-dannyh-i-infrastruktury/"
+                                          target="_self"
+                     >
+                                       Безопасность
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+          </ul>
+         </nav>
+</header>
+<main class="page">
+      <article class="content">
+         <div class="hero hero--noimage">
+            <header class="hero__content hero__content--centered">
+               <div class="wrapper">
+                  <h1>Как обеспечить отказоустойчивость Kubernetes-кластера при выходе из строя узлов</h1>
+                </div>
+            </header>
+
+         </div>
+
+         <div class="entry-wrapper content__entry">           
+            <p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="padding: 25px 27px; margin: 0 0 30px; border: 1px solid #303b40; border-left: 3px solid #14b8a6; background: #101719; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 19px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 2px; color: #14b8a6;">INFRASTRUCTURE / HIGH AVAILABILITY</span> <span style="font-family: monospace; font-size: 11px; color: #737f84;">LOG-AI · ENGINEERING</span></div>
+<p style="margin: 0 0 17px; color: #e5e7eb; font-size: 17px; line-height: 1.8;">Сервер с частью приложения внезапно обесточен, а замена его копиям появляется лишь примерно через семь минут. Для кластера с настройками по умолчанию это вполне возможный сценарий. Возьмём Kubernetes (систему, которая запускает приложения в контейнерах на группе серверов и следит за их состоянием). Около 50 секунд уходит на то, чтобы признать узел, то есть сервер кластера, недоступным. Ещё 300 секунд система ждёт его возвращения и только потом начинает вытеснять с него Pod. К этому добавляются загрузка образа контейнера и запуск самого приложения.</p>
+<p style="margin: 0 0 17px; color: #c3cbce;">Для сервиса с тремя копиями на разных узлах отказ одного узла обычно не приводит к длительному простою, хотя до обнаружения отказа часть запросов может завершиться ошибкой. Для сервиса с одной копией это около семи минут простоя. Для базы данных с сетевым диском перенос способен не завершиться вовсе, пока не вмешается человек.</p>
+<div style="margin-top: 22px; padding: 17px 19px; background: #171f22; border: 1px solid #344247;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.8px; color: #14b8a6; margin-bottom: 8px;">ОСНОВНОЕ ОГРАНИЧЕНИЕ</div>
+<p style="margin: 0; color: #f0f3f4; font-size: 16px; line-height: 1.7;">Обещание «Kubernetes сам всё восстановит» верно в узких границах. Он приводит число работающих копий к заданному, если для них есть свободные ресурсы, если управляющие компоненты живы и если приложение можно безопасно запустить ещё раз. Каждое из этих условий обеспечивается отдельно.</p>
+</div>
+</div>
+<h2 style="margin: 42px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #354247; color: #f3f5f6; font-size: 24px; line-height: 1.35; font-weight: 650;">Три разных отказа под словами «упал узел»</h2>
+<p style="margin: 0 0 17px;">Узлы кластера выполняют две роли. Управляющие узлы образуют control plane (управляющий контур): принимают команды, хранят описание желаемого состояния и принимают решения. Рабочие узлы (worker) исполняют приложения. Основная единица запуска на них называется Pod: это один или несколько контейнеров с общим сетевым адресом, которые размещаются на одном узле.</p>
+<p style="margin: 0 0 20px;">Из этого разделения следуют три задачи, которые решаются разными средствами:</p>
+<div style="margin: 25px 0 29px; border: 1px solid #344247; background: #101719; box-sizing: border-box;">
+<div style="padding: 17px 20px; border-bottom: 1px solid #303c41;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 9px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">01 / SERVICE CONTINUITY</span> <span style="font-size: 17px; font-weight: 650; color: #f1f5f6;">Непрерывность обслуживания</span></div>
+<p style="margin: 0; color: #c0c9cc; font-size: 15px; line-height: 1.65;">Пользовательские запросы продолжают обрабатываться, пока один из узлов недоступен. Обеспечивается копиями приложения, работающими заранее.</p>
+</div>
+<div style="padding: 17px 20px; border-bottom: 1px solid #303c41;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 9px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">02 / CAPACITY RECOVERY</span> <span style="font-size: 17px; font-weight: 650; color: #f1f5f6;">Восстановление мощности</span></div>
+<p style="margin: 0; color: #c0c9cc; font-size: 15px; line-height: 1.65;">Потерянные копии создаются заново на уцелевших узлах. Обеспечивается контроллерами, планировщиком и запасом ресурсов.</p>
+</div>
+<div style="padding: 17px 20px;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 9px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">03 / CONTROL PLANE AVAILABILITY</span> <span style="font-size: 17px; font-weight: 650; color: #f1f5f6;">Сохранение управляемости</span></div>
+<p style="margin: 0; color: #c0c9cc; font-size: 15px; line-height: 1.65;">Кластер по-прежнему принимает изменения и реагирует на отказы. Обеспечивается несколькими управляющими узлами и устойчивым хранилищем состояния.</p>
+</div>
+</div>
+<div style="margin: 29px 0 30px; padding: 12px 0 0;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 12px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">FAILURE MODEL / KUBERNETES</span> <span style="font-family: monospace; font-size: 10px; color: #748187;">LOG-AI · SYSTEM ARCHITECTURE</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Архитектура трёх независимых задач отказоустойчивости Kubernetes: обслуживание, восстановление мощности и управляемость."> <rect x="1" y="1" width="898" height="428" fill="#0c1214" stroke="#344247"></rect> <text x="26" y="30" fill="#14b8a6" font-size="10" font-family="monospace" letter-spacing="2">THREE INDEPENDENT RESILIENCE LAYERS</text> <text x="874" y="30" text-anchor="end" fill="#68777c" font-size="10" font-family="monospace">K8S / 01</text> <path d="M25 43 H875" stroke="#344247"></path> <!-- 01 / CONTINUITY --> <rect x="25" y="63" width="850" height="91" fill="#121d20" stroke="#34504f"></rect> <rect x="25" y="63" width="4" height="91" fill="#14b8a6"></rect> <text x="45" y="88" fill="#14b8a6" font-size="10" font-family="monospace" letter-spacing="1.5">01 / CONTINUITY</text> <text x="45" y="116" fill="#edf3f3" font-size="19" font-weight="600" font-family="Arial,sans-serif">Обслуживание запросов</text> <text x="45" y="137" fill="#8d9b9f" font-size="11" font-family="Arial,sans-serif">Работающие экземпляры до отказа</text> <rect x="435" y="80" width="105" height="52" rx="2" fill="#172528" stroke="#14b8a6"></rect> <rect x="552" y="80" width="105" height="52" rx="2" fill="#172528" stroke="#14b8a6"></rect> <rect x="669" y="80" width="105" height="52" rx="2" fill="#172528" stroke="#14b8a6"></rect> <text x="487" y="102" text-anchor="middle" fill="#14b8a6" font-size="11" font-family="monospace">POD A</text> <text x="487" y="119" text-anchor="middle" fill="#b7c4c6" font-size="9" font-family="monospace">READY</text> <text x="604" y="102" text-anchor="middle" fill="#14b8a6" font-size="11" font-family="monospace">POD B</text> <text x="604" y="119" text-anchor="middle" fill="#b7c4c6" font-size="9" font-family="monospace">READY</text> <text x="721" y="102" text-anchor="middle" fill="#14b8a6" font-size="11" font-family="monospace">POD C</text> <text x="721" y="119" text-anchor="middle" fill="#b7c4c6" font-size="9" font-family="monospace">READY</text> <!-- Стрелки 01 --> <path d="M540 106 H547 M543 101 L548 106 L543 111" fill="none" stroke="#14b8a6" stroke-width="1.5"></path> <path d="M657 106 H664 M660 101 L665 106 L660 111" fill="none" stroke="#14b8a6" stroke-width="1.5"></path> <!-- 02 / CAPACITY RECOVERY --> <rect x="25" y="169" width="850" height="91" fill="#12191c" stroke="#344247"></rect> <rect x="25" y="169" width="4" height="91" fill="#14b8a6"></rect> <text x="45" y="194" fill="#14b8a6" font-size="10" font-family="monospace" letter-spacing="1.5">02 / CAPACITY RECOVERY</text> <text x="45" y="222" fill="#edf3f3" font-size="19" font-weight="600" font-family="Arial,sans-serif">Восстановление экземпляров</text> <text x="45" y="243" fill="#8d9b9f" font-size="11" font-family="Arial,sans-serif">Контроллеры + планировщик + ресурсы</text> <rect x="435" y="186" width="105" height="52" rx="2" fill="#172124" stroke="#65767b"></rect> <rect x="552" y="186" width="105" height="52" rx="2" fill="#172124" stroke="#65767b"></rect> <rect x="669" y="186" width="105" height="52" rx="2" fill="#172124" stroke="#65767b"></rect> <text x="487" y="207" text-anchor="middle" fill="#dce4e5" font-size="10" font-family="monospace">CONTROL</text> <text x="487" y="222" text-anchor="middle" fill="#8c9a9e" font-size="9" font-family="monospace">DESIRED</text> <text x="604" y="207" text-anchor="middle" fill="#dce4e5" font-size="10" font-family="monospace">SCHEDULER</text> <text x="604" y="222" text-anchor="middle" fill="#8c9a9e" font-size="9" font-family="monospace">PLACEMENT</text> <text x="721" y="207" text-anchor="middle" fill="#dce4e5" font-size="10" font-family="monospace">CAPACITY</text> <text x="721" y="222" text-anchor="middle" fill="#8c9a9e" font-size="9" font-family="monospace">RESOURCES</text> <!-- Стрелки 02 --> <path d="M540 212 H547 M543 207 L548 212 L543 217" fill="none" stroke="#14b8a6" stroke-width="1.5"></path> <path d="M657 212 H664 M660 207 L665 212 L660 217" fill="none" stroke="#14b8a6" stroke-width="1.5"></path> <!-- 03 / CONTROL PLANE --> <rect x="25" y="275" width="850" height="91" fill="#12191c" stroke="#344247"></rect> <rect x="25" y="275" width="4" height="91" fill="#14b8a6"></rect> <text x="45" y="300" fill="#14b8a6" font-size="10" font-family="monospace" letter-spacing="1.5">03 / CONTROL PLANE</text> <text x="45" y="328" fill="#edf3f3" font-size="19" font-weight="600" font-family="Arial,sans-serif">Сохранение управляемости</text> <text x="45" y="349" fill="#8d9b9f" font-size="11" font-family="Arial,sans-serif">Резервирование управления и состояния</text> <rect x="435" y="292" width="105" height="52" rx="2" fill="#172124" stroke="#65767b"></rect> <rect x="552" y="292" width="105" height="52" rx="2" fill="#172124" stroke="#65767b"></rect> <rect x="669" y="292" width="105" height="52" rx="2" fill="#172124" stroke="#65767b"></rect> <text x="487" y="313" text-anchor="middle" fill="#dce4e5" font-size="11" font-family="monospace">API</text> <text x="487" y="329" text-anchor="middle" fill="#8c9a9e" font-size="9" font-family="monospace">CONTROL</text> <text x="604" y="313" text-anchor="middle" fill="#dce4e5" font-size="11" font-family="monospace">ETCD</text> <text x="604" y="329" text-anchor="middle" fill="#8c9a9e" font-size="9" font-family="monospace">QUORUM</text> <text x="721" y="313" text-anchor="middle" fill="#dce4e5" font-size="11" font-family="monospace">LEADERS</text> <text x="721" y="329" text-anchor="middle" fill="#8c9a9e" font-size="9" font-family="monospace">ELECTION</text> <!-- Стрелки 03 --> <path d="M540 318 H547 M543 313 L548 318 L543 323" fill="none" stroke="#14b8a6" stroke-width="1.5"></path> <path d="M657 318 H664 M660 313 L665 318 L660 323" fill="none" stroke="#14b8a6" stroke-width="1.5"></path> <path d="M25 388 H875" stroke="#344247"></path> <text x="27" y="408" fill="#8c9a9e" font-size="10" font-family="monospace">INDEPENDENT MECHANISMS</text> <text x="873" y="408" text-anchor="end" fill="#14b8a6" font-size="10" font-family="monospace" letter-spacing="1.5">LOG-AI</text> </svg>
+<div style="padding: 11px 14px; border-left: 2px solid #14b8a6; background: #11191b; margin-top: 10px;">
+<p style="margin: 0; color: #aab6b9; font-size: 13px; line-height: 1.65;">Три уровня решают разные задачи. Наличие работающих копий не гарантирует, что кластер сможет создать новые, а сохранение управляющего контура само по себе не обеспечивает непрерывность обслуживания.</p>
+</div>
+</div>
+<p style="margin: 0 0 18px;">Pod при этом никуда не «переезжает». Память и локальные файлы погибшего экземпляра не переносятся: на другом узле создаётся новый объект с тем же шаблоном. Всё, что существовало только внутри старого экземпляра, потеряно.</p>
+<div style="margin: 25px 0; padding: 20px 22px; background: #111719; border: 1px solid #354247;">
+<div style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6; margin-bottom: 12px;">FAILURE DOMAIN / ФИЗИЧЕСКАЯ НЕЗАВИСИМОСТЬ</div>
+<p style="margin: 0 0 14px; color: #d9e0e2;">Отдельно стоит определить домен отказа (failure domain): набор оборудования, который выходит из строя одновременно по одной причине. Это может быть физический сервер, стойка с общим питанием, сетевой коммутатор, система хранения или целый зал ЦОД (центра обработки данных).</p>
+<p style="margin: 0; color: #d9e0e2;">Три виртуальных управляющих узла на одном физическом гипервизоре (сервере, на котором работают виртуальные машины) дают кворум на бумаге и единую точку отказа в действительности. Планировщик об этом не знает: для него это три независимых узла. Поэтому проектирование начинается с карты физического размещения и правил, запрещающих системе виртуализации собирать критичные машины на одном хосте.</p>
+</div>
+<h2 style="margin: 43px 0 19px; padding-bottom: 13px; border-bottom: 1px solid #354247; color: #f3f5f6; font-size: 24px; line-height: 1.35; font-weight: 650;">Что теряется при отказе и сколько это стоит</h2>
+<p style="margin: 0 0 17px;">Цену задают два показателя: RTO (recovery time objective), допустимое время восстановления, и RPO (recovery point objective), допустимый объём потерянных данных, выраженный во времени. Они определяются для каждого сервиса, а не для кластера целиком. Внутренний справочник переживёт десять минут перерыва, приём заказов может не пережить и одной.</p>
+<div style="margin: 23px 0 25px; display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 260px; min-width: 0; padding: 19px 21px; background: #111a1c; border: 1px solid #36504e; border-top: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 12px; letter-spacing: 1.5px; color: #14b8a6; margin-bottom: 12px;">RTO / RECOVERY TIME</div>
+<div style="font-size: 29px; font-weight: 650; color: #f3f5f6; line-height: 1.2; margin-bottom: 10px;">Время</div>
+<p style="margin: 0; color: #aebabc; font-size: 14px; line-height: 1.65;">Сколько сервис может оставаться недоступным до восстановления работы.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; padding: 19px 21px; background: #111a1c; border: 1px solid #36504e; border-top: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 12px; letter-spacing: 1.5px; color: #14b8a6; margin-bottom: 12px;">RPO / RECOVERY POINT</div>
+<div style="font-size: 29px; font-weight: 650; color: #f3f5f6; line-height: 1.2; margin-bottom: 10px;">Данные</div>
+<p style="margin: 0; color: #aebabc; font-size: 14px; line-height: 1.65;">Какой объём изменений допустимо потерять, выраженный через временной интервал.</p>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Порядок расчёта простой. Положим, сервис принимает 20 заказов в минуту, и при недоступности половина клиентов не повторяет попытку. Семиминутный простой одной копии означает 140 несостоявшихся с первого раза заказов, из них около 70 потерянных. Эти числа условны, но показывают, с чем сравнивать расходы: вторая и третья копии сервиса без состояния обычно стоят несколько ядер и гигабайтов памяти, а запасной сервер под отказ стойки уже является заметной закупкой.</p>
+<div style="margin: 24px 0 27px; padding: 21px 22px; background: #0e1517; border: 1px solid #344247; box-sizing: border-box;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 19px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">ILLUSTRATIVE INCIDENT MODEL</span> <span style="font-family: monospace; font-size: 10px; color: #77868b;">7 MINUTES / 20 ORDERS PER MINUTE</span></div>
+<div style="display: flex; align-items: flex-end; gap: 8px; margin-bottom: 9px;">
+<div style="font-size: 47px; font-weight: 650; line-height: 1; color: #f3f5f6;">140</div>
+<div style="padding-bottom: 5px; color: #98a6aa; font-size: 13px;">заказов не обработано с первой попытки</div>
+</div>
+<div style="height: 13px; display: flex; width: 100%; background: #293337; overflow: hidden;">
+<div style="width: 50%; height: 100%; background: #14b8a6;"> </div>
+<div style="width: 50%; height: 100%; background: #a45c4e;"> </div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 12px;">
+<div style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 12px; color: #b9c4c6;">70 повторных попыток</span></div>
+<div style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 12px; color: #b9c4c6;">70 потерянных заказов</span></div>
+</div>
+<div style="margin-top: 19px; padding-top: 13px; border-top: 1px solid #303d41; color: #829196; font-size: 12px; line-height: 1.6;">Условная модель: 20 заказов в минуту × 7 минут; половина клиентов не повторяет запрос.</div>
+</div>
+<p style="margin: 0 0 17px;">Потери при отказе не сводятся к простою приложения. Уменьшается вычислительная мощность, и оставшиеся узлы принимают нагрузку соседа. Незавершённые операции обрываются. Если пострадал управляющий контур, работающие приложения обычно продолжают обслуживать запросы, но кластер перестаёт чинить себя, и следующий отказ уже некому обработать.</p>
+<div style="margin: 24px 0 37px; padding: 18px 20px; border-left: 3px solid #14b8a6; background: #11191b;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6; margin-bottom: 8px;">КЛЮЧЕВОЕ РАЗЛИЧИЕ</div>
+<p style="margin: 0; color: #dce4e5; font-size: 15px; line-height: 1.7;">Отказоустойчивость — не один показатель доступности. Нужно одновременно учитывать время простоя, потерю данных, снижение мощности и способность системы пережить следующий отказ.</p>
+</div>
+<h2 style="margin: 43px 0 19px; padding-bottom: 13px; border-bottom: 1px solid #354247; color: #f3f5f6; font-size: 24px; line-height: 1.35; font-weight: 650;">Управляющий контур: что должно пережить потерю сервера</h2>
+<p style="margin: 0 0 17px;">В управляющем контуре четыре основных компонента. API-сервер (kube-apiserver) принимает все запросы к кластеру через программный интерфейс (API). Хранилище etcd, распределённая база «ключ-значение», содержит описания всех объектов. Планировщик (kube-scheduler) выбирает узел для каждого нового Pod. Менеджер контроллеров (kube-controller-manager) запускает циклы управления, которые сравнивают заданное состояние с фактическим и устраняют расхождения.</p>
+<div style="margin: 25px 0 25px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 12px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1.5px;">CONTROL PLANE / COMPONENT MAP</span> <span style="font-family: monospace; font-size: 10px; color: #75848a;">LOG-AI · INFRASTRUCTURE</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Архитектура управляющего контура Kubernetes: API-сервер взаимодействует с хранилищем etcd, планировщиком и менеджером контроллеров; последние два компонента используют лидерские выборы."> <defs> <marker id="logai-cp-arrow-v2" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path> </marker> <marker id="logai-cp-muted-v2" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#74858a" stroke-width="1.2"></path> </marker> </defs> <rect x="1" y="1" width="898" height="428" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">KUBERNETES / CONTROL PLANE</text> <text x="875" y="29" text-anchor="end" fill="#718086" font-family="monospace" font-size="10">LOG-AI / SYSTEM MAP</text> <path d="M25 42 H875" stroke="#344247"></path> <rect x="38" y="68" width="824" height="315" fill="#101719" stroke="#455256" stroke-dasharray="5 5"></rect> <text x="56" y="91" fill="#89979b" font-family="monospace" font-size="10" letter-spacing="1.5">CONTROL PLANE NODES</text> <rect x="69" y="125" width="215" height="91" fill="#142124" stroke="#14b8a6" stroke-width="1.4"></rect> <rect x="69" y="125" width="4" height="91" fill="#14b8a6"></rect> <text x="88" y="150" fill="#14b8a6" font-family="monospace" font-size="10">01 / API</text> <text x="88" y="177" fill="#edf3f3" font-family="Arial,sans-serif" font-size="18" font-weight="600">kube-apiserver</text> <text x="88" y="198" fill="#9ba9ad" font-family="Arial,sans-serif" font-size="11">Единая точка входа запросов</text> <rect x="352" y="125" width="215" height="91" fill="#142124" stroke="#65767b"></rect> <rect x="352" y="125" width="4" height="91" fill="#829196"></rect> <text x="371" y="150" fill="#aebdc0" font-family="monospace" font-size="10">02 / STATE</text> <text x="371" y="177" fill="#edf3f3" font-family="Arial,sans-serif" font-size="19" font-weight="600">etcd</text> <text x="371" y="198" fill="#9ba9ad" font-family="Arial,sans-serif" font-size="11">Постоянное состояние объектов</text> <!-- Однонаправленная линия API -> etcd --> <path d="M284 169 H348" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#logai-cp-arrow-v2)"></path> <text x="316" y="155" fill="#829196" text-anchor="middle" font-family="monospace" font-size="8">READ / WRITE</text> <rect x="69" y="268" width="215" height="87" fill="#171e21" stroke="#65767b"></rect> <rect x="69" y="268" width="4" height="87" fill="#829196"></rect> <text x="88" y="292" fill="#aebdc0" font-family="monospace" font-size="10">03 / SCHEDULING</text> <text x="88" y="318" fill="#edf3f3" font-family="Arial,sans-serif" font-size="17" font-weight="600">kube-scheduler</text> <text x="88" y="338" fill="#9ba9ad" font-family="Arial,sans-serif" font-size="11">Выбор узла для нового Pod</text> <rect x="352" y="268" width="215" height="87" fill="#171e21" stroke="#65767b"></rect> <rect x="352" y="268" width="4" height="87" fill="#829196"></rect> <text x="371" y="292" fill="#aebdc0" font-family="monospace" font-size="10">04 / RECONCILIATION</text> <text x="371" y="318" fill="#edf3f3" font-family="Arial,sans-serif" font-size="16" font-weight="600">kube-controller</text> <text x="371" y="338" fill="#9ba9ad" font-family="Arial,sans-serif" font-size="11">Сверка желаемого состояния</text> <path d="M177 216 V264" stroke="#14b8a6" stroke-width="1.3" marker-end="url(#logai-cp-arrow-v2)"></path> <path d="M459 216 V264" stroke="#74858a" stroke-width="1.2" marker-end="url(#logai-cp-muted-v2)"></path> <rect x="640" y="125" width="192" height="230" fill="#111a1c" stroke="#3b4a4e"></rect> <text x="658" y="151" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="1">LEADER ELECTION</text> <path d="M658 164 H814" stroke="#344247"></path> <text x="658" y="191" fill="#e1e8e9" font-family="Arial,sans-serif" font-size="13" font-weight="600">Scheduler</text> <rect x="658" y="204" width="154" height="31" fill="#172528" stroke="#14b8a6"></rect> <circle cx="674" cy="219" r="4" fill="#14b8a6"></circle> <text x="687" y="223" fill="#dce6e6" font-family="monospace" font-size="10">ACTIVE LEADER</text> <text x="658" y="258" fill="#e1e8e9" font-family="Arial,sans-serif" font-size="13" font-weight="600">Controller Manager</text> <rect x="658" y="271" width="154" height="31" fill="#172528" stroke="#14b8a6"></rect> <circle cx="674" cy="286" r="4" fill="#14b8a6"></circle> <text x="687" y="290" fill="#dce6e6" font-family="monospace" font-size="10">ACTIVE LEADER</text> <text x="658" y="330" fill="#89989c" font-family="Arial,sans-serif" font-size="10">Остальные экземпляры ждут</text> <path d="M567 310 H603 V219 H636" fill="none" stroke="#74858a" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#logai-cp-muted-v2)"></path> <path d="M567 310 H610 V286 H636" fill="none" stroke="#74858a" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#logai-cp-muted-v2)"></path> <path d="M25 400 H875" stroke="#344247"></path> <text x="27" y="417" fill="#859398" font-family="monospace" font-size="9">API = REQUEST GATEWAY · ETCD = STATE · SCHEDULER = PLACEMENT · CONTROLLERS = RECONCILIATION</text> </svg></div>
+<p style="margin: 0 0 17px;">Резервируются они по-разному. Несколько API-серверов работают одновременно, и запросы распределяются между ними балансировщиком. Планировщик и менеджер контроллеров запущены на каждом управляющем узле, но действует только один экземпляр каждого компонента, избранный лидером; остальные ждут, когда его аренда (запись с ограниченным сроком действия) перестанет продлеваться. Смена лидера обычно занимает секунды или десятки секунд. Если погибший узел держал лидерство, это время прибавляется к реакции на сам отказ.</p>
+<h3 style="margin: 34px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Единый адрес API</h3>
+<p style="margin: 0 0 17px;">Рабочие узлы, администраторы и конвейеры поставки обращаются не к конкретному управляющему серверу, а к общему адресу. За ним стоит внешний балансировщик или виртуальный IP-адрес, переходящий между серверами; типичные средства для закрытой инфраструктуры — HAProxy с Keepalived или kube-vip. Балансировщик тоже резервируется, иначе три управляющих узла выстраиваются за одним сервером.</p>
+<p style="margin: 0 0 13px;">Типовая ошибка совершается в момент установки. При развёртывании через kubeadm (штатный инструмент инициализации кластера) пропускается одна строка:</p>
+<div style="margin: 17px 0 21px; background: #0d1416; border: 1px solid #354449; overflow: hidden;">
+<div style="padding: 10px 15px; border-bottom: 1px solid #303c40; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">CLUSTER CONFIGURATION</span> <span style="font-family: monospace; font-size: 10px; color: #718087;">kubeadm.yaml</span></div>
+<pre style="margin: 0; padding: 19px 18px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #d4e0e0; font-family: monospace; font-size: 13px; line-height: 1.8; box-sizing: border-box;"><span style="color: #829196;">apiVersion:</span> <span style="color: #b9d8d2;">kubeadm.k8s.io/v1beta4</span>
+<span style="color: #829196;">kind:</span> <span style="color: #b9d8d2;">ClusterConfiguration</span>
+<span style="color: #14b8a6;">controlPlaneEndpoint:</span> <span style="color: #e5c78b;">"k8s-api.corp.local:6443"</span></pre>
+</div>
+<p style="margin: 0 0 17px;">Без <code style="color: #8edbd0; font-size: 13px;">controlPlaneEndpoint</code> адресом управляющего контура становится адрес первого управляющего узла. Он используется в конфигурациях клиентов и может попасть в сертификаты. Последующее введение общего адреса потребует согласованно изменить конфигурацию подключения и проверить сертификаты, включая необходимость перевыпуска отдельных из них. DNS-имя (запись в системе доменных имён), заданное заранее, стоит ничего, даже если пока за ним один сервер.</p>
+<div style="margin: 26px 0 32px; padding: 18px 19px; background: #11191b; border: 1px solid #354247;">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">API ENDPOINT / HIGH AVAILABILITY</span> <span style="font-family: monospace; font-size: 10px; color: #75848a;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Схема единого адреса Kubernetes API: клиенты обращаются к DNS-имени, затем через резервируемый балансировщик попадают на один из трёх API-серверов."> <defs> <marker id="api-flow-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.3"></path> </marker> </defs> <rect x="1" y="1" width="898" height="428" fill="#0c1214" stroke="#344247"></rect> <text x="26" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">CONTROL PLANE / ACCESS TO API</text> <text x="874" y="29" text-anchor="end" fill="#77868b" font-family="monospace" font-size="10">LOG-AI / HA</text> <path d="M25 43 H875" stroke="#344247"></path> <rect x="34" y="100" width="170" height="220" fill="#111a1c" stroke="#46565a"></rect> <text x="51" y="126" fill="#14b8a6" font-family="monospace" font-size="10">CLIENTS</text> <rect x="51" y="145" width="136" height="42" fill="#192326" stroke="#45565a"></rect> <text x="119" y="171" text-anchor="middle" fill="#e1e9e9" font-size="12" font-family="Arial">Worker nodes</text> <rect x="51" y="199" width="136" height="42" fill="#192326" stroke="#45565a"></rect> <text x="119" y="225" text-anchor="middle" fill="#e1e9e9" font-size="12" font-family="Arial">Administrators</text> <rect x="51" y="253" width="136" height="42" fill="#192326" stroke="#45565a"></rect> <text x="119" y="279" text-anchor="middle" fill="#e1e9e9" font-size="12" font-family="Arial">CI / CD pipelines</text> <path d="M204 210 H255" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#api-flow-arrow)"></path> <rect x="261" y="153" width="185" height="114" fill="#142124" stroke="#14b8a6" stroke-width="1.4"></rect> <text x="278" y="177" fill="#14b8a6" font-family="monospace" font-size="10">01 / DNS</text> <text x="353" y="209" text-anchor="middle" fill="#edf3f3" font-family="Arial" font-size="17" font-weight="600">k8s-api.corp.local</text> <text x="353" y="235" text-anchor="middle" fill="#9eacad" font-family="monospace" font-size="11">:6443</text> <text x="353" y="251" text-anchor="middle" fill="#77868b" font-family="Arial" font-size="10">Единая точка входа</text> <path d="M446 210 H494" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#api-flow-arrow)"></path> <rect x="500" y="153" width="156" height="114" fill="#172225" stroke="#829196"></rect> <text x="516" y="177" fill="#9eacad" font-family="monospace" font-size="10">02 / VIRTUAL IP</text> <text x="578" y="207" text-anchor="middle" fill="#edf3f3" font-family="Arial" font-size="16" font-weight="600">Load Balancer</text> <text x="578" y="232" text-anchor="middle" fill="#a5b3b6" font-family="monospace" font-size="10">HAProxy / kube-vip</text> <text x="578" y="250" text-anchor="middle" fill="#14b8a6" font-family="monospace" font-size="9">REDUNDANT</text> <path d="M656 210 H680 V102 H703" stroke="#14b8a6" stroke-width="1.3" fill="none" marker-end="url(#api-flow-arrow)"></path> <path d="M656 210 H703" stroke="#14b8a6" stroke-width="1.3" fill="none" marker-end="url(#api-flow-arrow)"></path> <path d="M656 210 H680 V318 H703" stroke="#14b8a6" stroke-width="1.3" fill="none" marker-end="url(#api-flow-arrow)"></path> <rect x="710" y="76" width="155" height="53" fill="#142124" stroke="#14b8a6"></rect> <text x="787" y="98" text-anchor="middle" fill="#14b8a6" font-family="monospace" font-size="10">03 / API NODE</text> <text x="787" y="117" text-anchor="middle" fill="#e4ecec" font-family="Arial" font-size="12">Control plane A</text> <rect x="710" y="183" width="155" height="53" fill="#142124" stroke="#14b8a6"></rect> <text x="787" y="205" text-anchor="middle" fill="#14b8a6" font-family="monospace" font-size="10">03 / API NODE</text> <text x="787" y="224" text-anchor="middle" fill="#e4ecec" font-family="Arial" font-size="12">Control plane B</text> <rect x="710" y="290" width="155" height="53" fill="#142124" stroke="#14b8a6"></rect> <text x="787" y="312" text-anchor="middle" fill="#14b8a6" font-family="monospace" font-size="10">03 / API NODE</text> <text x="787" y="331" text-anchor="middle" fill="#e4ecec" font-family="Arial" font-size="12">Control plane C</text> <path d="M25 370 H875" stroke="#344247"></path> <text x="28" y="394" fill="#87969a" font-family="monospace" font-size="10">ONE ENDPOINT</text> <text x="28" y="411" fill="#87969a" font-family="Arial" font-size="11">Клиенты не зависят от адреса конкретного управляющего узла.</text> <text x="872" y="411" text-anchor="end" fill="#14b8a6" font-family="monospace" font-size="10">LOG-AI</text> </svg></div>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Где размещать etcd</h3>
+<p style="margin: 0 0 17px;">В совмещённой схеме (stacked) каждый управляющий узел несёт и свой экземпляр etcd. Серверов меньше, эксплуатация проще, но отказ машины одновременно уносит API-сервер и участника хранилища. Во внешней схеме (external) etcd живёт на отдельных серверах: отказы разделяются, а число машин, которые нужно обслуживать, растёт с трёх до шести в минимальном варианте.</p>
+<div style="margin: 24px 0 23px;">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 13px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">DEPLOYMENT TOPOLOGY</span> <span style="font-family: monospace; font-size: 10px; color: #75848a;">STACKED vs EXTERNAL</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 470" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение двух вариантов Kubernetes HA: совмещённая архитектура, где etcd находится на каждом управляющем сервере, и внешняя архитектура, где три управляющих сервера отделены от трёх серверов etcd."> <defs> <marker id="topo-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path> </marker> </defs> <rect x="1" y="1" width="898" height="468" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">HIGH AVAILABILITY / ETCD PLACEMENT</text> <text x="875" y="29" text-anchor="end" fill="#77868b" font-family="monospace" font-size="10">LOG-AI</text> <path d="M25 43 H875" stroke="#344247"></path> <rect x="25" y="59" width="414" height="376" fill="#101719" stroke="#46565a"></rect> <rect x="461" y="59" width="414" height="376" fill="#101719" stroke="#46565a"></rect> <text x="44" y="88" fill="#14b8a6" font-family="monospace" font-size="11" letter-spacing="1">A / STACKED ETCD</text> <text x="44" y="109" fill="#a0adaf" font-family="Arial" font-size="11">Управление и хранилище на одних серверах</text> <g> <rect x="45" y="132" width="111" height="205" fill="#172225" stroke="#65767b"></rect> <rect x="164" y="132" width="111" height="205" fill="#172225" stroke="#65767b"></rect> <rect x="283" y="132" width="111" height="205" fill="#172225" stroke="#65767b"></rect> <g fill="#e4ebeb" font-family="monospace" font-size="10" text-anchor="middle"> <text x="100" y="157">NODE A</text> <text x="219" y="157">NODE B</text> <text x="338" y="157">NODE C</text> </g> <g fill="#9ba9ad" font-family="Arial" font-size="10" text-anchor="middle"> <text x="100" y="183">API server</text> <text x="219" y="183">API server</text> <text x="338" y="183">API server</text> </g> <g fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="middle"> <text x="100" y="247">etcd</text> <text x="219" y="247">etcd</text> <text x="338" y="247">etcd</text> </g> <g stroke="#526267"> <path d="M59 199 H142 M178 199 H261 M297 199 H380"></path> <path d="M59 216 H142 M178 216 H261 M297 216 H380"></path> </g> <g fill="#1a302f" stroke="#14b8a6"> <rect x="59" y="267" width="82" height="42"></rect> <rect x="178" y="267" width="82" height="42"></rect> <rect x="297" y="267" width="82" height="42"></rect> </g> <g fill="#bde6df" font-family="monospace" font-size="9" text-anchor="middle"> <text x="100" y="292">MEMBER 1</text> <text x="219" y="292">MEMBER 2</text> <text x="338" y="292">MEMBER 3</text> </g> </g> <text x="45" y="367" fill="#c5cecf" font-family="Arial" font-size="12">3 физических сервера</text> <text x="45" y="389" fill="#87969a" font-family="Arial" font-size="11">Отказ сервера затрагивает обе роли.</text> <text x="45" y="410" fill="#14b8a6" font-family="monospace" font-size="10">COMPACT DEPLOYMENT</text> <text x="480" y="88" fill="#14b8a6" font-family="monospace" font-size="11" letter-spacing="1">B / EXTERNAL ETCD</text> <text x="480" y="109" fill="#a0adaf" font-family="Arial" font-size="11">Управление и хранилище разделены</text> <rect x="481" y="132" width="374" height="110" fill="#142023" stroke="#65767b"></rect> <text x="499" y="154" fill="#b6c3c5" font-family="monospace" font-size="10">CONTROL PLANE / 3 NODES</text> <g fill="#1b292c" stroke="#65767b"> <rect x="500" y="170" width="100" height="54"></rect> <rect x="618" y="170" width="100" height="54"></rect> <rect x="736" y="170" width="100" height="54"></rect> </g> <g fill="#e2eaea" font-family="monospace" font-size="10" text-anchor="middle"> <text x="550" y="192">API A</text> <text x="668" y="192">API B</text> <text x="786" y="192">API C</text> </g> <g fill="#14b8a6" font-family="monospace" font-size="9" text-anchor="middle"> <text x="550" y="210">NODE 01</text> <text x="668" y="210">NODE 02</text> <text x="786" y="210">NODE 03</text> </g> <path d="M550 242 V278 M668 242 V278 M786 242 V278" stroke="#14b8a6" stroke-width="1.2" stroke-dasharray="4 4"></path> <path d="M550 270 H786" stroke="#14b8a6" stroke-width="1.2" marker-end="url(#topo-arrow)"></path> <rect x="481" y="284" width="374" height="100" fill="#142023" stroke="#14b8a6"></rect> <text x="499" y="306" fill="#14b8a6" font-family="monospace" font-size="10">EXTERNAL ETCD / 3 NODES</text> <g fill="#1a302f" stroke="#14b8a6"> <rect x="500" y="319" width="100" height="48"></rect> <rect x="618" y="319" width="100" height="48"></rect> <rect x="736" y="319" width="100" height="48"></rect> </g> <g fill="#d0e7e2" font-family="monospace" font-size="10" text-anchor="middle"> <text x="550" y="339">ETCD 1</text> <text x="550" y="354" font-size="8">MEMBER</text> <text x="668" y="339">ETCD 2</text> <text x="668" y="354" font-size="8">MEMBER</text> <text x="786" y="339">ETCD 3</text> <text x="786" y="354" font-size="8">MEMBER</text> </g> <text x="481" y="410" fill="#c5cecf" font-family="Arial" font-size="12">6 физических сервера</text> <text x="481" y="427" fill="#87969a" font-family="Arial" font-size="10">Разделение ролей и доменов отказа.</text> </svg></div>
+<p style="margin: 0 0 17px;">Для большинства корпоративных кластеров совмещённой схемы достаточно. Отдельный etcd оправдан при большом числе объектов, интенсивных изменениях или строгих требованиях к изоляции дисковой нагрузки.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Кворум etcd: почему три лучше двух и четырёх</h3>
+<p style="margin: 0 0 17px;">etcd согласует записи по алгоритму Raft: изменение считается принятым, когда его сохранило большинство участников. Это большинство называется кворумом. Для кластера из n участников он равен целой части от n/2 плюс один.</p>
+<div style="margin: 23px 0 25px; padding: 18px 19px; background: #101719; border: 1px solid #354247;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #14b8a6;">RAFT / QUORUM TOLERANCE</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение кластеров etcd из одного, двух, трёх, четырёх и пяти участников: размер кворума и число отказов, которые можно перенести."> <rect x="1" y="1" width="898" height="388" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">MEMBERS / REQUIRED MAJORITY / FAILURE TOLERANCE</text> <path d="M25 43 H875" stroke="#344247"></path> <g font-family="monospace" font-size="10" fill="#829196"> <text x="38" y="69">УЧАСТНИКИ</text> <text x="280" y="69">ГОЛОСА КВОРУМА</text> <text x="530" y="69">ДОПУСТИМЫЙ ОТКАЗ</text> <text x="792" y="69">СТАТУС</text> </g> <g stroke="#29373b"> <path d="M25 81 H875 M25 139 H875 M25 197 H875 M25 255 H875 M25 313 H875 M25 371 H875"></path> </g> <g font-family="monospace" font-size="13" fill="#e1e9e9"> <text x="43" y="116">01</text> <text x="43" y="174">02</text> <text x="43" y="232">03</text> <text x="43" y="290">04</text> <text x="43" y="348">05</text> </g> <g fill="#14b8a6"> <rect x="90" y="98" width="17" height="17"></rect> <rect x="90" y="156" width="17" height="17"></rect> <rect x="112" y="156" width="17" height="17"></rect> <rect x="90" y="214" width="17" height="17"></rect> <rect x="112" y="214" width="17" height="17"></rect> <rect x="134" y="214" width="17" height="17"></rect> <rect x="90" y="272" width="17" height="17"></rect> <rect x="112" y="272" width="17" height="17"></rect> <rect x="134" y="272" width="17" height="17"></rect> <rect x="156" y="272" width="17" height="17"></rect> <rect x="90" y="330" width="17" height="17"></rect> <rect x="112" y="330" width="17" height="17"></rect> <rect x="134" y="330" width="17" height="17"></rect> <rect x="156" y="330" width="17" height="17"></rect> <rect x="178" y="330" width="17" height="17"></rect> </g> <g font-family="monospace" font-size="13" fill="#e4ebeb"> <text x="280" y="116">1 / 1</text> <text x="280" y="174">2 / 2</text> <text x="280" y="232">2 / 3</text> <text x="280" y="290">3 / 4</text> <text x="280" y="348">3 / 5</text> </g> <g font-family="monospace" font-size="13"> <text x="530" y="116" fill="#d78a83">0</text> <text x="530" y="174" fill="#d78a83">0</text> <text x="530" y="232" fill="#14b8a6">1</text> <text x="530" y="290" fill="#14b8a6">1</text> <text x="530" y="348" fill="#14b8a6">2</text> </g> <g font-family="Arial" font-size="11"> <text x="792" y="116" fill="#d78a83">Без запаса</text> <text x="792" y="174" fill="#d78a83">Без запаса</text> <text x="792" y="232" fill="#14b8a6">Устойчив</text> <text x="792" y="290" fill="#d5b477">Без выигрыша</text> <text x="792" y="348" fill="#14b8a6">Устойчив</text> </g> <path d="M250 88 V361 M500 88 V361 M760 88 V361" stroke="#29373b" stroke-dasharray="3 5"></path> </svg>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: #9aa8ab;">Голос участникаНет допуска к отказу</div>
+</div>
+<p style="margin: 0 0 17px;">Один участник требует кворум из одного и не переносит отказов. Два требуют оба голоса, поэтому потеря любого из них останавливает запись. Три требуют два голоса и переносят отказ одного участника. Четыре также требуют три голоса и переносят только один отказ. Пять требуют три голоса и позволяют пережить потерю двух участников.</p>
+<p style="margin: 0 0 17px;">Четвёртый участник не добавляет устойчивости: кворум растёт вместе с размером, а машин, способных сломаться, становится больше. Поэтому рекомендуется нечётное число участников. Пять имеют смысл, когда нужно пережить отказ во время обслуживания: один узел выведен на обновление, и в этот момент ломается второй. При пяти участниках после первого отказа остаются четыре, после второго — три, то есть кворум сохраняется. Но речь идёт о временной недоступности участников, а не об изменении состава кластера: добавление или удаление участника само меняет требования к кворуму. <a href="https://etcd.io/docs/v3.7/faq/?utm_source=chatgpt.com" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">Документация etcd</a>.</p>
+<p style="margin: 0 0 17px;">Два центра обработки данных порождают задачу без решения внутри самого etcd. При раскладке «два участника в первом, один во втором» потеря первого ЦОД оставляет одного из трёх, и кворума нет. Раскладка «три и два» ведёт себя так же: потеря площадки с тремя участниками оставляет только двух. Чтобы пережить потерю любой площадки, нужны участники минимум в трёх независимых местах с устойчивой связью и малой задержкой. Если третьей площадки нет, честнее признать вторую резервной: отдельный кластер, отдельное развёртывание приложений, репликация данных и осознанная процедура переключения.</p>
+<p style="margin: 0 0 17px;">Второе слабое место — диск. Каждая подтверждённая запись должна быть сохранена на накопителе. Медленный или разделяемый с другими задачами диск приводит к тому, что лидер перестаёт вовремя отвечать, начинаются повторные выборы, а API-сервер отвечает с ошибками. Снаружи это похоже на сетевую проблему. Для etcd выделяют быстрые локальные SSD-накопители и наблюдают за задержкой синхронной записи и числом смен лидера. Важна не только средняя скорость диска, но и задержка отдельных операций записи: редкие, но продолжительные зависания способны нарушить работу Raft. <a href="https://etcd.io/docs/v3.7/tuning/?utm_source=chatgpt.com" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">Рекомендации etcd по настройке</a>.</p>
+<h4 style="margin: 31px 0 14px; color: #e9eeee; font-size: 17px; font-weight: 650; line-height: 1.4;">Что происходит без кворума</h4>
+<p style="margin: 0 0 17px;">При потере большинства запись в кластер прекращается. Уже запущенные контейнеры на живых узлах продолжают работать, сетевые правила на узлах сохраняются. Но не создаются новые Pod, не масштабируются приложения, не обновляются списки адресов для сервисов. Кластер превращается в фотографию самого себя, причём стареющую.</p>
+<p style="margin: 0 0 17px;">Если кворум потерян из-за временного сбоя сети или питания, нужно восстановить связь или перезапустить участников с их прежними каталогами данных, если они сохранились и не повреждены: etcd автоматически возобновит работу, когда снова станет доступно большинство. Если большинство участников потеряно окончательно и восстановить кворум невозможно, кластер восстанавливают из снимка. Снимок делается по расписанию и складывается за пределы кластера:</p>
+<div style="margin: 18px 0 22px; background: #0d1416; border: 1px solid #354449; overflow: hidden;">
+<div style="padding: 10px 15px; border-bottom: 1px solid #303c40; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">BACKUP / RESTORE</span> <span style="font-family: monospace; font-size: 10px; color: #718087;">ETCD SNAPSHOT</span></div>
+<pre style="margin: 0; padding: 17px 18px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #d4e0e0; font-family: monospace; font-size: 12px; line-height: 1.8; box-sizing: border-box;"><span style="color: #829196;"># Создание снимка</span>
+etcdctl --endpoints=https://127.0.0.1:2379 \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
+  snapshot save /backup/etcd-snapshot.db
+
+<span style="color: #829196;"># Подготовка каталога для восстановления</span>
+etcdutl snapshot restore /backup/etcd-snapshot.db \
+  --data-dir=/var/lib/etcd-restored</pre>
+</div>
+<p style="margin: 0 0 17px;">Вторая команда лишь создаёт каталог данных. Это не полная процедура восстановления многоузлового кластера. Необходимо остановить API-серверы, согласовать имена участников, адреса peer-соединений и первоначальный состав нового кластера, а затем переключить экземпляры etcd на восстановленные каталоги. Для каждого участника параметры должны соответствовать новой конфигурации. Процедуру отрабатывают заранее на стенде, а не впервые во время аварии.</p>
+<p style="margin: 0 0 17px;">Всё, что изменилось после снимка, в восстановленном состоянии исчезнет: при часовом расписании можно потерять выкладку, сделанную 50 минут назад, и другие изменения объектов Kubernetes. Снимок etcd содержит объекты Kubernetes, включая секреты, и не содержит данных приложений на томах. Секреты в нём защищают как пароли; если настроено шифрование данных в etcd, при восстановлении необходимо сохранить и соответствующие ключи. Сам снимок не заменяет резервное копирование баз данных и файлов приложений.</p>
+<p style="margin: 0 0 17px;">При замене одного вышедшего из строя участника сначала удаляют старую запись о нём и только потом добавляют новую. Обратный порядок увеличивает требуемый кворум в тот момент, когда живых участников и так мало. Это особенно опасно в трёхузловом кластере, где после отказа одного участника остаются ровно два голоса. <a href="https://etcd.io/docs/v3.7/op-guide/recovery/?utm_source=chatgpt.com" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">Руководство etcd по восстановлению</a> и <a href="https://etcd.io/docs/v3.7/faq/?utm_source=chatgpt.com" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">FAQ по изменению состава</a>.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Гибель рабочего узла по секундам</h3>
+<p style="margin: 0 0 17px;">Каждый узел сообщает о себе через агента kubelet, который запускает контейнеры и докладывает об их состоянии. Сигналом жизни служит объект Lease (лёгкая запись об аренде), и kubelet обычно обновляет его примерно каждые 10 секунд. Дальше события развиваются так. <a href="https://kubernetes.io/docs/reference/node/node-status/" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">Документация Kubernetes о состоянии узлов</a>.</p>
+<div style="margin: 24px 0; padding: 19px; background: #0d1416; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 19px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #14b8a6;">NODE FAILURE / RECOVERY TIMELINE</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Временная шкала отказа узла Kubernetes: обнаружение через 50 секунд, ожидание toleration 300 секунд, загрузка образа 40 секунд и запуск Pod 30 секунд."> <rect x="1" y="1" width="898" height="388" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="30" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">ILLUSTRATIVE RECOVERY WINDOW / 420 SEC</text> <path d="M25 46 H875" stroke="#344247"></path> <g font-family="monospace" font-size="11" fill="#879599"> <text x="25" y="76">ОТКАЗ УЗЛА</text> <text x="875" y="76" text-anchor="end">НОВАЯ КОПИЯ ГОТОВА</text> </g> <rect x="25" y="94" width="850" height="42" fill="#182326" stroke="#3b4a4e"></rect> <rect x="25" y="94" width="101" height="42" fill="#a85d58"></rect> <rect x="126" y="94" width="607" height="42" fill="#66563b"></rect> <rect x="733" y="94" width="81" height="42" fill="#286d68"></rect> <rect x="814" y="94" width="61" height="42" fill="#14b8a6"></rect> <g font-family="monospace" font-size="11" fill="#f1f5f4" text-anchor="middle"> <text x="75" y="120">50 с</text> <text x="429" y="120">300 с</text> <text x="773" y="120">40 с</text> <text x="844" y="120">30 с</text> </g> <g stroke="#536267" stroke-dasharray="3 5"> <path d="M126 145 V304"></path> <path d="M733 145 V304"></path> <path d="M814 145 V304"></path> <path d="M875 145 V304"></path> </g> <g font-family="Arial" font-size="12" fill="#dce5e5"> <text x="25" y="169">0 сек. — узел перестал обновлять Lease</text> <text x="25" y="195">50 сек. — состояние Unknown, отметка unreachable</text> <text x="25" y="221">350 сек. — истекает стандартное ожидание toleration</text> <text x="25" y="247">390 сек. — образ загружен</text> <text x="25" y="273">420 сек. — приложение запущено и прошло readiness</text> </g> <path d="M25 304 H875" stroke="#536267"></path> <g font-family="monospace" font-size="10" fill="#829196"> <text x="25" y="326">0</text> <text x="126" y="326" text-anchor="middle">50</text> <text x="733" y="326" text-anchor="middle">350</text> <text x="814" y="326" text-anchor="middle">390</text> <text x="875" y="326" text-anchor="end">420 SEC</text> </g> <rect x="25" y="347" width="850" height="25" fill="#142023"></rect> <text x="38" y="364" font-family="monospace" font-size="10" fill="#9eabad">50 + 300 + 40 + 30 = 420 секунд / 7 минут</text> </svg>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 13px; font-size: 11px; color: #9aa8ab;">Обнаружение отказаОжидание вытесненияЗагрузка образаЗапуск и готовность</div>
+</div>
+<p style="margin: 0 0 17px;">Если обновлений нет дольше порога <code>node-monitor-grace-period</code>, который в стандартной конфигурации равен 50 секундам, контроллер узлов переводит состояние готовности в <code>Unknown</code>. На узел ставится отметка <code>unreachable</code>. В Kubernetes такие отметки называются taints: они не позволяют размещать на узле Pod без соответствующего разрешения (toleration). Одновременно Pod недоступного узла перестают считаться готовыми и исключаются из адресов, на которые сервис направляет новый трафик. Уже установленные соединения при этом не обязательно обрываются мгновенно.</p>
+<p style="margin: 0 0 17px;">Обычному Pod при создании автоматически добавляется разрешение оставаться на недоступном узле 300 секунд. По истечении этого срока начинается вытеснение: объект получает отметку об удалении и переходит в состояние <code>Terminating</code>. Подтвердить остановку некому, поскольку kubelet молчит, и объект может висеть в этом состоянии до возвращения узла. Deployment (контроллер взаимозаменяемых копий) не обязан ждать такого подтверждения и создаёт замену. Планировщик выбирает для неё узел, тот загружает образ, приложение стартует и проходит проверку готовности.</p>
+<div style="margin: 21px 0; padding: 17px 19px; border-left: 3px solid #d5a35b; background: #171713;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #d5a35b; margin-bottom: 8px;">ВАЖНОЕ РАЗЛИЧИЕ</div>
+<p style="margin: 0; color: #d6d8d4; font-size: 14px; line-height: 1.65;">Удаление Pod из API и фактическая остановка процесса на старом сервере — не одно и то же. Если узел потерял связь с управляющим контуром, но продолжает работать, старый контейнер может выполнять операции и после того, как кластер начал создавать замену. Для приложений без состояния это обычно не приводит к потере данных, но для баз и других систем с общей записью становится серьёзной проблемой.</p>
+</div>
+<p style="margin: 0 0 17px;">Для одной копии сумма выглядит так: 50 секунд обнаружения, 300 секунд ожидания, допустим 40 секунд на загрузку образа и 30 секунд на запуск. Итого 420 секунд, или семь минут. Это пример расчёта, а не гарантия Kubernetes: реальное время зависит от частоты проверок, настроек контроллера, доступности реестра, размера образа, ресурсов узла и времени прохождения readiness probe.</p>
+<h4 style="margin: 31px 0 14px; color: #e9eeee; font-size: 17px; font-weight: 650; line-height: 1.4;">Окно, в котором запросы идут в никуда</h4>
+<p style="margin: 0 0 17px;">Три копии спасают от долгого простоя, но не от ошибок в первые секунды. Пусть сервис получает 300 запросов в секунду, равномерно распределённых по трём Pod. После обесточивания узла около 100 запросов в секунду продолжают уходить на мёртвый адрес, пока кластер не заметит отказ. За 50 секунд набирается порядка 5 000 неуспешных обращений, если клиент не повторяет их.</p>
+<div style="margin: 22px 0; padding: 18px 19px; background: #101719; border: 1px solid #354247; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">TRAFFIC IMPACT / 3 REPLICAS</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 280" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Трафик распределён между тремя Pod: после отказа одного узла запросы продолжают направляться на недоступную копию до обнаружения отказа."> <rect x="1" y="1" width="898" height="278" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">300 REQUESTS / SEC</text> <path d="M25 43 H875" stroke="#344247"></path> <rect x="28" y="74" width="144" height="64" fill="#172326" stroke="#526267"></rect> <text x="100" y="101" text-anchor="middle" fill="#e1e9e9" font-family="Arial" font-size="13">Балансировщик</text> <text x="100" y="120" text-anchor="middle" fill="#8d9b9f" font-family="monospace" font-size="10">300 req/s</text> <path d="M172 106 H245 M245 68 V144" fill="none" stroke="#718186" stroke-width="2"></path> <path d="M245 68 H360 M245 106 H360 M245 144 H360" fill="none" stroke="#718186" stroke-width="2"></path> <!-- Серые наконечники: направление к Pod --> <path d="M350 62 L360 68 L350 74" fill="none" stroke="#718186" stroke-width="2"></path> <path d="M350 100 L360 106 L350 112" fill="none" stroke="#718186" stroke-width="2"></path> <path d="M350 138 L360 144 L350 150" fill="none" stroke="#718186" stroke-width="2"></path> <rect x="360" y="48" width="166" height="40" fill="#15302e" stroke="#14b8a6"></rect> <rect x="360" y="86" width="166" height="40" fill="#15302e" stroke="#14b8a6"></rect> <rect x="360" y="124" width="166" height="40" fill="#2a1919" stroke="#a85d58"></rect> <g font-family="monospace" font-size="11" text-anchor="middle"> <text x="443" y="73" fill="#dce8e7">Pod A · 100 req/s</text> <text x="443" y="111" fill="#dce8e7">Pod B · 100 req/s</text> <text x="443" y="149" fill="#dba09a">Pod C · 100 req/s</text> </g> <path d="M526 144 H585" stroke="#a85d58" stroke-width="2" stroke-dasharray="5 5"></path> <path d="M576 135 L592 153 M592 135 L576 153" stroke="#a85d58" stroke-width="2.5"></path> <rect x="614" y="112" width="250" height="66" fill="#201718" stroke="#754642"></rect> <text x="739" y="137" text-anchor="middle" fill="#dba09a" font-family="monospace" font-size="11">УЗЕЛ НЕДОСТУПЕН</text> <text x="739" y="157" text-anchor="middle" fill="#a98a87" font-family="Arial" font-size="11">Запросы не получают ответ</text> <path d="M25 202 H875" stroke="#344247"></path> <text x="28" y="226" fill="#9aa8ab" font-family="monospace" font-size="11">ОКНО ДО ОБНАРУЖЕНИЯ</text> <text x="28" y="253" fill="#dba09a" font-family="monospace" font-size="19">≈ 5 000</text> <text x="143" y="252" fill="#aab5b7" font-family="Arial" font-size="12">неуспешных обращений за 50 секунд без повторов</text> <text x="850" y="267" text-anchor="end" fill="#526267" font-family="monospace" font-size="9" letter-spacing="1.5">LOG-AI</text> </svg></div>
+<p style="margin: 0 0 17px;">Сокращают это окно в основном не настройками кластера. Помогают короткий таймаут соединения, повтор запроса на другую копию, исключение неотвечающего адреса на стороне входного балансировщика или сервисной сетки (service mesh, слоя прокси между сервисами), проверки состояния внешним балансировщиком. Отдельная ловушка — долгоживущие соединения: пул соединений или клиент gRPC (протокола удалённого вызова процедур) может держаться за исчезнувший адрес, пока не сработает проверка живости соединения.</p>
+<p style="margin: 0 0 17px;">Повторы должны учитывать характер операции. Для чтения повтор обычно безопаснее, чем для запроса, который создаёт заказ или списывает деньги. Такие операции требуют идемпотентности, иначе повтор после таймаута может выполнить действие второй раз.</p>
+<h4 style="margin: 31px 0 14px; color: #e9eeee; font-size: 17px; font-weight: 650; line-height: 1.4;">Когда сокращать ожидание</h4>
+<p style="margin: 0 0 17px;">Пять минут ожидания выбраны затем, чтобы короткий сбой сети или перезагрузка не вызывали массового пересоздания Pod. Для конкретного приложения срок можно уменьшить:</p>
+<div style="margin: 18px 0 22px; background: #0d1416; border: 1px solid #354449; overflow: hidden;">
+<div style="padding: 10px 15px; border-bottom: 1px solid #303c40; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">KUBERNETES / POD SPEC</span> <span style="font-family: monospace; font-size: 10px; color: #718087;">YAML</span></div>
+<pre style="margin: 0; padding: 17px 18px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #d4e0e0; font-family: monospace; font-size: 12px; line-height: 1.8; box-sizing: border-box;">spec:
+  tolerations:
+    - key: node.kubernetes.io/unreachable
+      operator: Exists
+      effect: NoExecute
+      tolerationSeconds: 60
+    - key: node.kubernetes.io/not-ready
+      operator: Exists
+      effect: NoExecute
+      tolerationSeconds: 60</pre>
+</div>
+<p style="margin: 0 0 17px;">Это разумно для лёгких сервисов без состояния, которые быстро стартуют. Для приложения, прогревающего кэш десять минут, раннее вытеснение после 90-секундного сбоя коммутатора причинит больше вреда, чем ожидание. Уменьшение общего порога обнаружения в менеджере контроллеров делает кластер нервнее целиком: узел под высокой нагрузкой, не успевший отметиться, будет объявлен недоступным.</p>
+<p style="margin: 0 0 17px;">При сокращении ожидания нужно помнить и о другом: новый Pod может запуститься на другом узле, пока старый экземпляр ещё работает на изолированном от управляющего контура сервере. Поэтому короткий <code>tolerationSeconds</code> подходит не всем приложениям. Для систем, которые записывают данные, одного быстрого пересоздания недостаточно.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Когда отказывает много узлов сразу, перенос тормозится намеренно</h3>
+<p style="margin: 0 0 17px;">Контроллер узлов различает поломку сервера и потерю связи с большой частью кластера. Во втором случае причина может быть на стороне самого контроллера или сети управления, и массовое вытеснение только навредит.</p>
+<p style="margin: 0 0 17px;">В стандартной конфигурации обычный темп составляет 0,1 узла в секунду, то есть один узел за 10 секунд. Зона считается нездоровой, когда недоступно не менее 55% её узлов. Если кластер небольшой — не более 50 узлов, — вытеснение из такой зоны прекращается. В более крупном темп снижается до 0,01 узла в секунду. Это значения по умолчанию, которые могут меняться в зависимости от конфигурации и дистрибутива Kubernetes. <a href="https://kubernetes.io/docs/concepts/architecture/nodes/" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">Документация о поведении контроллера узлов</a>.</p>
+<div style="margin: 23px 0; padding: 19px; background: #0d1416; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">ZONE FAILURE / EVICTION CONTROL</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение поведения контроллера Kubernetes при отказе одной зоны и при одновременной потере нескольких зон: ограничение скорости вытеснения защищает от массового пересоздания Pod."> <rect x="1" y="1" width="898" height="388" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">FAILURE DOMAIN / NODE EVICTION</text> <path d="M25 43 H875" stroke="#344247"></path> <g> <rect x="25" y="62" width="410" height="238" fill="#111a1c" stroke="#3b494d"></rect> <rect x="465" y="62" width="410" height="238" fill="#111a1c" stroke="#3b494d"></rect> <text x="45" y="88" fill="#e1e9e9" font-family="Arial" font-size="14" font-weight="600">Сценарий A / одна зона отказала</text> <text x="485" y="88" fill="#e1e9e9" font-family="Arial" font-size="14" font-weight="600">Сценарий B / все зоны недоступны</text> </g> <g font-family="monospace" font-size="10" text-anchor="middle"> <text x="115" y="119" fill="#829196">ZONE A</text> <text x="260" y="119" fill="#829196">ZONE B</text> <text x="355" y="119" fill="#829196">ZONE C</text> <text x="555" y="119" fill="#829196">ZONE A</text> <text x="700" y="119" fill="#829196">ZONE B</text> <text x="795" y="119" fill="#829196">ZONE C</text> </g> <g> <rect x="57" y="132" width="116" height="76" fill="#291b1b" stroke="#a85d58"></rect> <rect x="202" y="132" width="116" height="76" fill="#15302e" stroke="#14b8a6"></rect> <rect x="337" y="132" width="76" height="76" fill="#15302e" stroke="#14b8a6"></rect> <rect x="497" y="132" width="116" height="76" fill="#291b1b" stroke="#a85d58"></rect> <rect x="642" y="132" width="116" height="76" fill="#291b1b" stroke="#a85d58"></rect> <rect x="777" y="132" width="76" height="76" fill="#291b1b" stroke="#a85d58"></rect> </g> <g font-family="monospace" font-size="11" text-anchor="middle"> <text x="115" y="163" fill="#dba09a">3 / 5</text> <text x="115" y="183" fill="#dba09a">недоступны</text> <text x="260" y="163" fill="#c6e7e2">2 / 5</text> <text x="260" y="183" fill="#9ebbb7">доступны</text> <text x="375" y="163" fill="#c6e7e2">живы</text> <text x="555" y="163" fill="#dba09a">потеря</text> <text x="555" y="183" fill="#dba09a">связи</text> <text x="700" y="163" fill="#dba09a">потеря</text> <text x="700" y="183" fill="#dba09a">связи</text> <text x="815" y="163" fill="#dba09a">потеря</text> <text x="815" y="183" fill="#dba09a">связи</text> </g> <g font-family="Arial" font-size="11"> <text x="45" y="236" fill="#d5b477">Локальная деградация зоны:</text> <text x="45" y="256" fill="#aebabc">вытеснение ограничивается порогом и темпом.</text> <text x="485" y="236" fill="#d5b477">Общая потеря связи:</text> <text x="485" y="256" fill="#aebabc">контроллер останавливает массовое вытеснение.</text> </g> <path d="M25 319 H875" stroke="#344247"></path> <text x="45" y="345" fill="#14b8a6" font-family="monospace" font-size="11">ЗАЩИТА ОТ ЛОЖНОЙ АВАРИИ</text> <text x="45" y="366" fill="#9aa8ab" font-family="Arial" font-size="11">Не превращать временную потерю управления в массовое пересоздание приложений.</text> </svg></div>
+<p style="margin: 0 0 17px;">Следствие неочевидно. Если пять узлов относятся к одной зоне и три из них стали недоступны, это 60%. Контроллер может остановить вытеснение Pod с этой зоны, даже если на двух оставшихся узлах достаточно места для критичных сервисов. Но такой вывод справедлив только при условии, что Kubernetes действительно распознаёт эти узлы как одну зону. В инфраструктуре без настроенных зон нельзя автоматически переносить на кластер поведение, описанное для облачных зон доступности.</p>
+<p style="margin: 0 0 17px;">Есть и обратный случай: полная потеря одной зоны при здоровых остальных обрабатывается обычным темпом. Если же все зоны одновременно недоступны, контроллер предполагает, что проблема может быть в связи между управляющим контуром и рабочими узлами, и прекращает вытеснение. Это защищает от массового пересоздания приложений при общей сетевой аварии.</p>
+<p style="margin: 0 0 17px;">Зоны задаются метками узлов <code>topology.kubernetes.io/zone</code>. В собственной инфраструктуре их никто не проставит автоматически: если стойки или залы не обозначены, для кластера вся площадка может остаться одной зоной. Само наличие нескольких стоек ещё не означает, что Kubernetes умеет учитывать их как независимые домены отказа.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Что пересоздаётся, а что зависает</h3>
+<p style="margin: 0 0 17px;">Поведение после отказа определяется тем, кто управляет Pod.</p>
+<div style="margin: 20px 0 23px; display: flex; flex-direction: column; gap: 9px;">
+<div style="padding: 15px 17px; background: #111a1c; border: 1px solid #354449; border-left: 3px solid #14b8a6;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; margin-bottom: 7px;">DEPLOYMENT / REPLICASET</div>
+<p style="margin: 0; color: #d4dddd; font-size: 14px; line-height: 1.65;">**Deployment и его ReplicaSet** (набор копий) поддерживают заданное количество экземпляров. После начала вытеснения потерянного Pod контроллер создаёт замену, не дожидаясь, пока kubelet подтвердит остановку старого процесса. Поэтому некоторое время старый и новый экземпляры могут существовать одновременно.</p>
+</div>
+<div style="padding: 15px 17px; background: #111a1c; border: 1px solid #354449; border-left: 3px solid #d5a35b;">
+<div style="font-family: monospace; font-size: 11px; color: #d5a35b; margin-bottom: 7px;">STATEFULSET</div>
+<p style="margin: 0; color: #d4dddd; font-size: 14px; line-height: 1.65;">**StatefulSet** (контроллер экземпляров с постоянными именами) придерживается более осторожного поведения. Замена Pod с той же идентичностью обычно ждёт окончательного удаления старого объекта. Это защищает от одновременного запуска двух экземпляров с одинаковой идентичностью, но может задержать восстановление.</p>
+</div>
+<div style="padding: 15px 17px; background: #111a1c; border: 1px solid #354449; border-left: 3px solid #718186;">
+<div style="font-family: monospace; font-size: 11px; color: #9aa8ab; margin-bottom: 7px;">DAEMONSET</div>
+<p style="margin: 0; color: #d4dddd; font-size: 14px; line-height: 1.65;">**DaemonSet** (контроллер, создающий копию на каждом подходящем узле) не переносит Pod с погибшего узла на другой вместо уже работающего экземпляра. На новом узле, присоединившемся к кластеру, он создаст собственный Pod. Экземпляр на недоступном узле может оставаться привязанным к нему до возвращения узла или отдельного вмешательства.</p>
+</div>
+<div style="padding: 15px 17px; background: #111a1c; border: 1px solid #354449; border-left: 3px solid #718186;">
+<div style="font-family: monospace; font-size: 11px; color: #9aa8ab; margin-bottom: 7px;">JOB</div>
+<p style="margin: 0; color: #d4dddd; font-size: 14px; line-height: 1.65;">**Job** (задача с завершением) может запустить работу повторно в соответствии со своей политикой. Если предыдущий процесс успел выполнить часть действий, но не успел сообщить о завершении, возможен повторный эффект.</p>
+</div>
+<div style="padding: 15px 17px; background: #111a1c; border: 1px solid #354449; border-left: 3px solid #718186;">
+<div style="font-family: monospace; font-size: 11px; color: #9aa8ab; margin-bottom: 7px;">STANDALONE POD</div>
+<p style="margin: 0; color: #d4dddd; font-size: 14px; line-height: 1.65;">**Отдельный Pod без контроллера** не восстанавливается. После его удаления из API новый экземпляр никто не создаст.</p>
+</div>
+</div>
+<h4 style="margin: 31px 0 14px; color: #e9eeee; font-size: 17px; font-weight: 650; line-height: 1.4;">Почему StatefulSet ждёт</h4>
+<p style="margin: 0 0 17px;">StatefulSet обеспечивает семантику at-most-one: в штатной работе контроллер поддерживает не более одного Pod с заданной идентичностью, например <code>db-0</code>. Пока старый <code>db-0</code> не подтвердил остановку, создать новый нельзя: кластер не знает, выключен сервер или только отрезан сетью. Во втором случае старая база продолжает писать на диск, и запуск второй приведёт к расхождению или порче данных. Такое раздвоение называют split-brain.</p>
+<div style="margin: 22px 0; padding: 18px 19px; background: #101719; border: 1px solid #354247; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">STATEFUL IDENTITY / SPLIT-BRAIN RISK</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 330" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Риск split-brain при потере связи со старым Pod: старый процесс продолжает работать, а принудительное удаление объекта позволяет создать новый экземпляр с той же идентичностью."> <rect x="1" y="1" width="898" height="328" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">ONE IDENTITY / TWO LIVE PROCESSES</text> <path d="M25 43 H875" stroke="#344247"></path> <rect x="36" y="76" width="320" height="175" fill="#171719" stroke="#8c514d"></rect> <rect x="544" y="76" width="320" height="175" fill="#171719" stroke="#8c514d"></rect> <g font-family="monospace" font-size="11" text-anchor="middle"> <text x="196" y="101" fill="#dba09a">СТАРЫЙ УЗЕЛ</text> <text x="704" y="101" fill="#dba09a">НОВЫЙ УЗЕЛ</text> </g> <rect x="90" y="121" width="212" height="73" fill="#2b1c1c" stroke="#a85d58"></rect> <rect x="598" y="121" width="212" height="73" fill="#2b1c1c" stroke="#a85d58"></rect> <g font-family="Arial" text-anchor="middle"> <text x="196" y="150" fill="#f0d8d5" font-size="15" font-weight="600">db-0</text> <text x="196" y="173" fill="#dba09a" font-size="11">процесс продолжает запись</text> <text x="704" y="150" fill="#f0d8d5" font-size="15" font-weight="600">db-0</text> <text x="704" y="173" fill="#dba09a" font-size="11">новый процесс запущен</text> </g> <path d="M356 158 H544" stroke="#a85d58" stroke-width="2" stroke-dasharray="6 6"></path> <path d="M435 145 L449 171 M449 145 L435 171" stroke="#a85d58" stroke-width="2.5"></path> <g font-family="monospace" font-size="10" fill="#dba09a" text-anchor="middle"> <text x="450" y="128">НЕТ СВЯЗИ</text> <text x="450" y="194">НЕТ ГАРАНТИИ</text> <text x="450" y="208">ОСТАНОВКИ</text> </g> <path d="M36 271 H864" stroke="#344247"></path> <text x="45" y="295" fill="#dba09a" font-family="monospace" font-size="11">РИСК: ДВА АКТИВНЫХ ЭКЗЕМПЛЯРА С ОДНОЙ ИДЕНТИЧНОСТЬЮ</text> <text x="45" y="313" fill="#9aa8ab" font-family="Arial" font-size="11">Сначала fencing старого узла — только затем запуск замены.</text> </svg></div>
+<p style="margin: 0 0 17px;">Но эта гарантия относится к штатному управлению StatefulSet. Принудительное удаление Pod из API способно её нарушить: запись исчезнет, новый экземпляр появится, а старый процесс на изолированном сервере продолжит работу. Сам StatefulSet не может проверить, действительно ли тот остановился.</p>
+<p style="margin: 0 0 17px;">Та же осторожность действует для тома с режимом доступа RWO (ReadWriteOnce, подключение на запись к одному узлу). Замена, созданная Deployment, может бесконечно стоять с ошибкой <code>Multi-Attach</code>, поскольку том числится за пропавшим сервером. RWO ограничивает подключение на уровне узла, но не является универсальной защитой от одновременной работы двух процессов с данными.</p>
+<p style="margin: 0 0 17px;">Выход состоит из двух действий в строгом порядке. Сначала старый узел гарантированно изолируется (fencing): выключается через интерфейс управления сервером или гипервизор либо лишается возможности обращаться к хранилищу. Главное — подтвердить, что прежний процесс больше не сможет выполнять операции записи. Затем кластеру сообщается, что узел выведен из работы:</p>
+<div style="margin: 18px 0 22px; background: #0d1416; border: 1px solid #354449; overflow: hidden;">
+<div style="padding: 10px 15px; border-bottom: 1px solid #303c40; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">FENCING / NODE OUT OF SERVICE</span> <span style="font-family: monospace; font-size: 10px; color: #718087;">BASH</span></div>
+<pre style="margin: 0; padding: 17px 18px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #d4e0e0; font-family: monospace; font-size: 12px; line-height: 1.8; box-sizing: border-box;">kubectl taint nodes worker-03 \
+  node.kubernetes.io/out-of-service=nodeshutdown:NoExecute</pre>
+</div>
+<p style="margin: 0 0 17px;">После этого Pod на узле без соответствующего разрешения принудительно удаляются, а отсоединение томов запускается без ожидания обычного завершения Pod. Это позволяет быстрее создать замену на другом узле. Метку снимают после восстановления сервера и проверки его состояния.</p>
+<div style="margin: 20px 0; padding: 17px 19px; border-left: 3px solid #b75d58; background: #1a1415;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #d58b84; margin-bottom: 8px;">КРИТИЧЕСКОЕ ПРЕДУПРЕЖДЕНИЕ</div>
+<p style="margin: 0; color: #e0d5d4; font-size: 14px; line-height: 1.65;">Ставить такую отметку на узел, в выключении которого нет уверенности, опасно. Старый процесс может продолжать работу с данными после того, как том уже подключён к новому экземпляру. То же относится к команде принудительного удаления:</p>
+</div>
+<div style="margin: 18px 0 22px; background: #0d1416; border: 1px solid #5b3937; overflow: hidden;">
+<div style="padding: 10px 15px; border-bottom: 1px solid #493330; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; color: #d58b84; letter-spacing: 1px;">FORCE DELETE / DANGEROUS WITHOUT FENCING</span> <span style="font-family: monospace; font-size: 10px; color: #9a7773;">BASH</span></div>
+<pre style="margin: 0; padding: 17px 18px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #e0d5d4; font-family: monospace; font-size: 12px; line-height: 1.8; box-sizing: border-box;">kubectl delete pod db-0 --force --grace-period=0</pre>
+</div>
+<p style="margin: 0 0 17px;">Она стирает запись в API, но не останавливает процесс на отрезанной машине и не обеспечивает fencing. Для StatefulSet такое удаление способно нарушить гарантию единственного экземпляра. <a href="https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">Документация Kubernetes о нештатном выключении узла</a> и <a href="https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">принудительном удалении Pod StatefulSet</a>.</p>
+<p style="margin: 0 0 17px;">Изоляцию можно автоматизировать, если есть надёжный канал управления питанием или хранилищем, независимый от основной сети. Без него решение «сервер точно выключен» остаётся за дежурным, и это нужно записать в инструкцию вместе с тем, кто имеет право его принять ночью.</p>
+<h4 style="margin: 31px 0 14px; color: #e9eeee; font-size: 17px; font-weight: 650; line-height: 1.4;">Базы данных требуют собственной репликации</h4>
+<p style="margin: 0 0 17px;">Быстрое восстановление базы не строится на переносе одного Pod. Нужны две или три работающие копии с репликацией средствами самой СУБД (системы управления базами данных) и механизм выбора нового основного сервера, например оператор (контроллер, знающий правила конкретного продукта) для PostgreSQL. Тогда потеря узла приводит к переключению на реплику, а не к ожиданию тома.</p>
+<p style="margin: 0 0 17px;">RPO при этом зависит от режима репликации и правил подтверждения транзакций. Синхронная репликация может обеспечить сохранение подтверждённых транзакций на требуемом числе узлов, но добавляет задержку записи и иногда делает её невозможной при потере реплики. Асинхронная быстрее и позволяет продолжать работу при недоступности ведомого сервера, но при аварии основного возможна потеря последних подтверждённых изменений. Само слово «синхронная» ещё не гарантирует нулевой RPO: важны конкретные настройки СУБД, момент подтверждения транзакции и порядок переключения на новую основную копию.</p>
+<div style="margin: 22px 0; padding: 19px; background: #0d1416; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">DATABASE REPLICATION / RPO</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 310" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение синхронной и асинхронной репликации базы данных: подтверждение после записи на реплику и подтверждение до доставки изменений."> <rect x="1" y="1" width="898" height="308" fill="#0c1214" stroke="#344247"></rect> <path d="M450 18 V292" stroke="#344247"></path> <text x="26" y="31" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="1.5">SYNCHRONOUS</text> <text x="474" y="31" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="1.5">ASYNCHRONOUS</text> <g> <rect x="28" y="59" width="150" height="62" fill="#172326" stroke="#536267"></rect> <rect x="272" y="59" width="150" height="62" fill="#15302e" stroke="#14b8a6"></rect> <rect x="476" y="59" width="150" height="62" fill="#172326" stroke="#536267"></rect> <rect x="720" y="59" width="150" height="62" fill="#15302e" stroke="#14b8a6"></rect> </g> <g font-family="Arial" font-size="12" text-anchor="middle"> <text x="103" y="84" fill="#e1e9e9">Основная БД</text> <text x="103" y="102" fill="#9aa8ab" font-size="10">COMMIT</text> <text x="347" y="84" fill="#d2e9e5">Реплика</text> <text x="347" y="102" fill="#9bc9c2" font-size="10">ЗАПИСЬ СОХРАНЕНА</text> <text x="551" y="84" fill="#e1e9e9">Основная БД</text> <text x="551" y="102" fill="#9aa8ab" font-size="10">COMMIT</text> <text x="795" y="84" fill="#d2e9e5">Реплика</text> <text x="795" y="102" fill="#9bc9c2" font-size="10">ПОЛУЧИТ ПОЗЖЕ</text> </g> <path d="M178 90 H272" stroke="#14b8a6" stroke-width="2"></path> <path d="M260 83 L272 90 L260 97" fill="none" stroke="#14b8a6" stroke-width="2"></path> <path d="M626 90 H720" stroke="#d5a35b" stroke-width="2" stroke-dasharray="5 5"></path> <path d="M708 83 L720 90 L708 97" fill="none" stroke="#d5a35b" stroke-width="2"></path> <g font-family="monospace" font-size="10"> <text x="225" y="72" text-anchor="middle" fill="#14b8a6">ОЖИДАНИЕ</text> <text x="673" y="72" text-anchor="middle" fill="#d5b477">ДОСТАВКА</text> </g> <path d="M28 148 H422 M476 148 H870" stroke="#344247"></path> <g font-family="Arial" font-size="12"> <text x="28" y="177" fill="#dce5e5">Подтверждение после требуемой записи</text> <text x="28" y="198" fill="#9aa8ab">Меньше риск потери подтверждённых изменений.</text> <text x="28" y="219" fill="#9aa8ab">Цена — задержка и зависимость от доступности реплики.</text> <text x="476" y="177" fill="#dce5e5">Подтверждение без ожидания реплики</text> <text x="476" y="198" fill="#9aa8ab">Запись быстрее и доступнее при сбое реплики.</text> <text x="476" y="219" fill="#9aa8ab">Цена — возможная потеря последних изменений.</text> </g> <rect x="28" y="250" width="394" height="37" fill="#142321" stroke="#285b55"></rect> <rect x="476" y="250" width="394" height="37" fill="#211e17" stroke="#66563b"></rect> <text x="225" y="273" text-anchor="middle" fill="#a9d8d1" font-family="monospace" font-size="10">RPO ЗАВИСИТ ОТ НАСТРОЕК</text> <text x="673" y="273" text-anchor="middle" fill="#d5b477" font-family="monospace" font-size="10">RPO МОЖЕТ БЫТЬ БОЛЬШЕ НУЛЯ</text> </svg></div>
+<p style="margin: 0 0 17px;">Локальные тома привязывают Pod к конкретному серверу. Пока сервер не вернётся, замене негде запуститься. Для СУБД с собственной репликацией это приемлемо и даже выгодно по производительности: потерянную копию создают заново из соседней. Для единственного экземпляра это означает, что данные недоступны ровно столько, сколько ремонтируется сервер.</p>
+<p style="margin: 0 0 17px;">Распределённое сетевое хранилище снимает привязку к узлу, но само становится частью расчёта. Если его копии данных лежат на тех же рабочих серверах, отказ узла одновременно уменьшает вычислительную мощность и запускает перестроение хранилища, нагружающее диски и сеть. Отказоустойчивость базы в этом случае зависит и от репликации самой СУБД, и от надёжности системы хранения.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Как разложить копии, чтобы их нельзя было потерять разом</h3>
+<p style="margin: 0 0 17px;">Число копий <code>replicas: 3</code> ничего не говорит о размещении. Планировщик по умолчанию старается учитывать доступные узлы и ограничения размещения, но само по себе количество реплик не гарантирует, что они окажутся в разных доменах отказа. Правило задаётся явно через ограничения распределения по топологии:</p>
+<div style="margin: 18px 0 22px; background: #0d1416; border: 1px solid #354449; overflow: hidden;">
+<div style="padding: 10px 15px; border-bottom: 1px solid #303c40; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">POD TOPOLOGY SPREAD</span> <span style="font-family: monospace; font-size: 10px; color: #718087;">YAML</span></div>
+<pre style="margin: 0; padding: 17px 18px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #d4e0e0; font-family: monospace; font-size: 12px; line-height: 1.8; box-sizing: border-box;">spec:
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: DoNotSchedule
+      nodeTaintsPolicy: Honor
+      labelSelector:
+        matchLabels:
+          app: orders
+      matchLabelKeys:
+        - pod-template-hash
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: ScheduleAnyway
+      labelSelector:
+        matchLabels:
+          app: orders</pre>
+</div>
+<p style="margin: 0 0 17px;">Первое правило требует, чтобы разница в числе копий между учитываемыми зонами не превышала единицы. Второе просит по возможности не складывать их на один сервер.</p>
+<div style="margin: 22px 0; padding: 19px; background: #0d1416; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">TOPOLOGY SPREAD / THREE REPLICAS</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 310" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Распределение трёх реплик orders по трём зонам доступности, по одной копии в каждой зоне, и дополнительное разделение по серверам."> <rect x="1" y="1" width="898" height="308" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">ZONE-LEVEL DISTRIBUTION</text> <path d="M25 43 H875" stroke="#344247"></path> <g> <rect x="28" y="65" width="258" height="186" fill="#111a1c" stroke="#536267"></rect> <rect x="321" y="65" width="258" height="186" fill="#111a1c" stroke="#536267"></rect> <rect x="614" y="65" width="258" height="186" fill="#111a1c" stroke="#536267"></rect> </g> <g font-family="monospace" font-size="11" fill="#9aa8ab" text-anchor="middle"> <text x="157" y="89">ZONE A</text> <text x="450" y="89">ZONE B</text> <text x="743" y="89">ZONE C</text> </g> <g> <rect x="61" y="112" width="192" height="104" fill="#172a28" stroke="#14b8a6"></rect> <rect x="354" y="112" width="192" height="104" fill="#172a28" stroke="#14b8a6"></rect> <rect x="647" y="112" width="192" height="104" fill="#172a28" stroke="#14b8a6"></rect> </g> <g font-family="Arial" text-anchor="middle"> <text x="157" y="150" fill="#e1e9e9" font-size="15" font-weight="600">orders-1</text> <text x="157" y="173" fill="#9fcac4" font-size="11">worker-a</text> <text x="450" y="150" fill="#e1e9e9" font-size="15" font-weight="600">orders-2</text> <text x="450" y="173" fill="#9fcac4" font-size="11">worker-b</text> <text x="743" y="150" fill="#e1e9e9" font-size="15" font-weight="600">orders-3</text> <text x="743" y="173" fill="#9fcac4" font-size="11">worker-c</text> </g> <g fill="#14b8a6"> <circle cx="157" cy="197" r="4"></circle> <circle cx="450" cy="197" r="4"></circle> <circle cx="743" cy="197" r="4"></circle> </g> <path d="M28 270 H872" stroke="#344247"></path> <text x="28" y="291" fill="#14b8a6" font-family="monospace" font-size="10">MAX SKEW = 1 / ONE REPLICA PER ZONE</text> </svg></div>
+<p style="margin: 0 0 17px;">Строка <code>nodeTaintsPolicy: Honor</code> решает проблему, которую легко не заметить до первой аварии. Без неё действует режим <code>Ignore</code>: при расчёте учитываются и узлы с taints, даже если они недоступны для размещения рассматриваемого Pod. Мёртвая зона может остаться в расчёте с нулём копий, и жёсткое требование равномерности запретит добавить замену в живые зоны: Pod останутся в состоянии <code>Pending</code>, то есть будут ожидать размещения.</p>
+<p style="margin: 0 0 17px;">При Honor учитываются только узлы, на которых размещение разрешено с учётом их taints и tolerations рассматриваемого Pod. Узел с taint <code>node.kubernetes.io/unreachable:NoSchedule</code> исключается из расчёта сразу после появления этой отметки, даже если Pod ещё сохраняет пятиминутное разрешение на пребывание на нём (<code>NoExecute</code>). Поэтому исключение узла из расчёта распределения и вытеснение Pod — два независимых события: первое может произойти раньше второго.</p>
+<div style="margin: 22px 0; padding: 18px 19px; background: #111719; border: 1px solid #354449;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #14b8a6; margin-bottom: 12px;">TWO INDEPENDENT MECHANISMS</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch;">
+<div style="flex: 1 1 220px; min-width: 0; padding: 13px; background: #172326; border: 1px solid #46565a;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; margin-bottom: 7px;">SCHEDULER</div>
+<div style="font-size: 14px; color: #e0e8e8; font-weight: 600; margin-bottom: 5px;">Исключение узла из расчёта</div>
+<p style="margin: 0; font-size: 12px; color: #9eabad; line-height: 1.55;">Honor учитывает доступность узлов для размещения с учётом taints и tolerations.</p>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; padding: 13px; background: #211e17; border: 1px solid #66563b;">
+<div style="font-family: monospace; font-size: 11px; color: #d5b477; margin-bottom: 7px;">NODE LIFECYCLE</div>
+<div style="font-size: 14px; color: #e0e8e8; font-weight: 600; margin-bottom: 5px;">Вытеснение Pod</div>
+<p style="margin: 0; font-size: 12px; color: #b5aaa0; line-height: 1.55;">NoExecute и tolerationSeconds определяют, сколько Pod может оставаться на недоступном узле.</p>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Параметр <code>matchLabelKeys</code> отделяет копии новой версии от старой, чтобы во время обновления они не искажали подсчёт. В актуальных версиях Kubernetes, начиная с 1.34, значения указанных ключей явно объединяются с <code>labelSelector</code> при создании Pod. Это стоит учитывать при переносе конфигураций между версиями. <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">Документация Kubernetes по распределению Pod</a>.</p>
+<p style="margin: 0 0 17px;">Жёсткий запрет соседства (required pod anti-affinity) по серверу гарантирует разнесение, но при трёх копиях и трёх узлах потеря одного оставляет замену без места, если оставшиеся узлы уже заняты соответствующими копиями. Это приемлемо, если двух копий хватает. Если нужно восстановить третью, правило делают предпочтительным, а не обязательным.</p>
+<p style="margin: 0 0 17px;">После возвращения узла работающие Pod сами обратно не распределяются. Кластер может месяцами жить с тремя копиями на двух серверах, пока их не перераспределит очередная выкладка или отдельный инструмент вроде descheduler.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Запас мощности считается по заявкам, а не по графику загрузки</h3>
+<p style="margin: 0 0 17px;">Планировщик размещает Pod по <code>requests</code>: объёму процессора и памяти, который приложение заявило как необходимый. Фактическое потребление он при выборе узла не учитывает. Сервер, загруженный на 20%, может быть полностью занят с точки зрения планирования.</p>
+<p style="margin: 0 0 17px;">Рассмотрим шесть рабочих узлов в трёх зонах, по два в каждой. На каждом для приложений доступно 30 vCPU (виртуальных процессорных ядер), всего 180. Это уже доступная для планируемых рабочих нагрузок мощность, после вычета системных резервов и ресурсов, занятых служебными Pod. Сумма заявок равна 126, то есть 70%.</p>
+<div style="margin: 23px 0; padding: 19px; background: #0d1416; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">CAPACITY / FAILURE SCENARIOS</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Расчёт доступной мощности шести узлов: исходные 180 vCPU, после потери одного узла 150, после потери зоны 120. Заявки составляют 126 vCPU."> <rect x="1" y="1" width="898" height="388" fill="#0c1214" stroke="#344247"></rect> <text x="25" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">REQUESTED CPU / AVAILABLE CAPACITY</text> <path d="M25 43 H875" stroke="#344247"></path> <g font-family="Arial" font-size="12" fill="#dce5e5"> <text x="28" y="78">Исходная мощность</text> <text x="28" y="161">Потеря одного узла</text> <text x="28" y="244">Потеря одной зоны</text> </g> <g> <rect x="250" y="58" width="500" height="28" fill="#1a282b"></rect> <rect x="250" y="58" width="350" height="28" fill="#14b8a6"></rect> <rect x="250" y="141" width="500" height="28" fill="#1a282b"></rect> <rect x="250" y="141" width="350" height="28" fill="#14b8a6"></rect> <rect x="250" y="224" width="500" height="28" fill="#1a282b"></rect> <rect x="250" y="224" width="350" height="28" fill="#14b8a6"></rect> </g> <g font-family="monospace" font-size="11"> <text x="615" y="77" fill="#dce5e5">126 / 180</text> <text x="615" y="160" fill="#dce5e5">126 / 150</text> <text x="615" y="243" fill="#dba09a">126 / 120</text> </g> <g font-family="Arial" font-size="11"> <text x="250" y="105" fill="#14b8a6">70% занято заявками</text> <text x="250" y="188" fill="#14b8a6">84% занято заявками</text> <text x="250" y="271" fill="#dba09a">6 vCPU не помещаются</text> </g> <path d="M250 290 H750" stroke="#344247"></path> <g font-family="monospace" font-size="10" fill="#829196"> <text x="250" y="310">0</text> <text x="600" y="310" text-anchor="middle">126 vCPU</text> <text x="750" y="310" text-anchor="end">180 vCPU</text> </g> <rect x="28" y="333" width="844" height="35" fill="#211e17" stroke="#66563b"></rect> <text x="45" y="355" fill="#d5b477" font-family="monospace" font-size="11">ДЛЯ ПОТЕРИ ОДНОЙ ИЗ ТРЁХ ЗОН: НЕ БОЛЕЕ 120 vCPU ЗАЯВОК</text> </svg>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: #9aa8ab;">Доступная мощность, занятая заявкамиОстаток мощности</div>
+</div>
+<p style="margin: 0 0 17px;">При потере одного узла остаётся 150, заявки помещаются с загрузкой 84%. При потере зоны остаётся 120, и шесть ядер не размещаются. Чтобы пережить отказ зоны из трёх равных, суммарные заявки не должны превышать двух третей мощности, здесь 120 vCPU. Такой же расчёт повторяется для памяти. Реальный результат хуже арифметического: Pod с заявкой 8 ядер не поместится, даже если на четырёх узлах свободно по 3.</p>
+<p style="margin: 0 0 17px;">И даже этот расчёт не учитывает все ограничения размещения. Pod могут мешать affinity, anti-affinity, topology spread, taints и лимит числа Pod на узле. Поэтому наличие свободных ресурсов в сумме ещё не означает, что планировщик сможет разместить конкретный экземпляр.</p>
+<p style="margin: 0 0 17px;">Если запаса на всё не хватает, порядок восстановления задают классы приоритета (PriorityClass). Pod с высоким приоритетом, не нашедший места, вытесняет менее важные. Аналитические расчёты и тестовые окружения уступают приёму заказов. Когда высший приоритет получают все, приоритетов не существует.</p>
+<p style="margin: 0 0 17px;">В собственном ЦОД новый сервер не появляется по запросу автомасштабирования за несколько минут. Резерв либо уже включён, либо лежит на складе, и тогда срок восстановления полной мощности измеряется часами или неделями поставки.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Что PodDisruptionBudget защищает и чего не защищает</h3>
+<p style="margin: 0 0 17px;">PodDisruptionBudget (PDB, бюджет прерываний) ограничивает, сколько копий приложения можно одновременно убрать добровольно: при освобождении узла командой <code>kubectl drain</code> и других операциях, которые используют Eviction API. Его часто принимают за гарантию минимального числа копий. Сгоревший блок питания с PDB не согласуется: непроизвольное нарушение доступности он не предотвращает, хотя такое нарушение учитывается в бюджете. Вытеснение из-за недоступности узла также не блокируется бюджетом.</p>
+<div style="margin: 18px 0 22px; background: #0d1416; border: 1px solid #354449; overflow: hidden;">
+<div style="padding: 10px 15px; border-bottom: 1px solid #303c40; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px;">POD DISRUPTION BUDGET</span> <span style="font-family: monospace; font-size: 10px; color: #718087;">YAML</span></div>
+<pre style="margin: 0; padding: 17px 18px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #d4e0e0; font-family: monospace; font-size: 12px; line-height: 1.8; box-sizing: border-box;">apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: orders
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: orders
+  unhealthyPodEvictionPolicy: AlwaysAllow</pre>
+</div>
+<p style="margin: 0 0 17px;">Последняя строка позволяет удалять уже неготовые работающие Pod при добровольной эвакуации узла, даже если обычные условия PDB не выполнены. Это помогает не блокировать <code>drain</code> из-за экземпляра, который уже не обслуживает запросы. Но <code>AlwaysAllow</code> не означает, что можно без ограничений удалить здоровые копии: они по-прежнему защищены бюджетом.</p>
+<div style="margin: 22px 0; padding: 18px 19px; background: #101719; border: 1px solid #354247; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #14b8a6; margin-bottom: 14px;">VOLUNTARY VS INVOLUNTARY DISRUPTION</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<div style="flex: 1 1 240px; min-width: 0; padding: 14px; background: #142321; border: 1px solid #285b55;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; margin-bottom: 8px;">VOLUNTARY</div>
+<div style="font-size: 14px; color: #e0e8e8; font-weight: 600; margin-bottom: 7px;">Добровольное прерывание</div>
+<p style="margin: 0; color: #aab8b8; font-size: 12px; line-height: 1.6;">Например, <code>kubectl drain</code>. Eviction API проверяет PDB и может отказать в вытеснении.</p>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; padding: 14px; background: #211718; border: 1px solid #68413d;">
+<div style="font-family: monospace; font-size: 11px; color: #d58b84; margin-bottom: 8px;">INVOLUNTARY</div>
+<div style="font-size: 14px; color: #e0e8e8; font-weight: 600; margin-bottom: 7px;">Непроизвольный отказ</div>
+<p style="margin: 0; color: #b9aaaa; font-size: 12px; line-height: 1.6;">Например, отказ питания или потеря узла. PDB не может предотвратить физическую аварию.</p>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Бюджет, запрещающий любое прерывание, например <code>minAvailable: 1</code> при одной копии, не повышает надёжность: он останавливает добровольное обслуживание узлов, но не спасает приложение от аварии. <a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/" target="_blank" rel="noopener" style="color: #14b8a6; text-decoration: underline; text-underline-offset: 3px;">Документация Kubernetes о PDB и прерываниях</a>.</p>
+<p style="margin: 0 0 17px;">Плановое выключение отличается от аварии. Узел сначала освобождают, копии заранее создаются в других местах. Механизм graceful node shutdown позволяет kubelet корректно завершить контейнеры при штатной остановке сервера, но при обрыве питания не участвует. Поэтому успешный <code>drain</code> не является проверкой отказоустойчивости.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Служебные компоненты, без которых живые узлы бесполезны</h3>
+<p style="margin: 0 0 17px;">Приложение с тремя копиями недоступно, если единственный входной контроллер стоял на погибшем сервере. Та же проверка на число копий и размещение проводится для всего, от чего зависят приложения:</p>
+<ul style="margin: 0 0 20px; padding-left: 22px; color: #c5d0d1; line-height: 1.75;">
+<li style="margin-bottom: 7px;">DNS внутри кластера, обычно CoreDNS: без него сервисы не находят друг друга по именам;</li>
+<li style="margin-bottom: 7px;">входной контроллер (Ingress или Gateway), принимающий внешний трафик, и внешний адрес, который должен переходить на живой узел;</li>
+<li style="margin-bottom: 7px;">сетевой плагин по стандарту CNI (Container Network Interface) и драйверы хранения CSI (Container Storage Interface), в частности их центральные управляющие части;</li>
+<li>реестр образов, служба сертификатов, управление секретами, система мониторинга.</li>
+</ul>
+<div style="margin: 22px 0; padding: 18px; background: #0d1416; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">CONTROL PLANE / DEPENDENCY CHAIN</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Зависимости восстановления Pod: API Server обращается к admission webhook, затем нужны реестр образов, DNS и сетевые компоненты. Недоступность одного обязательного звена может остановить создание или запуск Pod."> <rect x="1" y="1" width="898" height="388" fill="#0c1214" stroke="#344247"></rect> <text x="24" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">POD RECOVERY / REQUIRED SERVICES</text> <path d="M24 42 H876" stroke="#344247"></path> <rect x="28" y="68" width="170" height="58" rx="3" fill="#172326" stroke="#537078"></rect> <text x="113" y="92" text-anchor="middle" fill="#e1e9e9" font-family="Arial" font-size="14" font-weight="600">API Server</text> <text x="113" y="110" text-anchor="middle" fill="#8e9da1" font-family="monospace" font-size="10">создание Pod</text> <path d="M198 97 H250" stroke="#718186" stroke-width="1.5"></path> <path d="M242 91 L250 97 L242 103" fill="none" stroke="#718186" stroke-width="1.5"></path> <rect x="258" y="68" width="190" height="58" rx="3" fill="#172326" stroke="#537078"></rect> <text x="353" y="92" text-anchor="middle" fill="#e1e9e9" font-family="Arial" font-size="14" font-weight="600">Admission webhook</text> <text x="353" y="110" text-anchor="middle" fill="#8e9da1" font-family="monospace" font-size="10">проверка объекта</text> <path d="M448 97 H500" stroke="#718186" stroke-width="1.5"></path> <path d="M492 91 L500 97 L492 103" fill="none" stroke="#718186" stroke-width="1.5"></path> <rect x="508" y="68" width="170" height="58" rx="3" fill="#172326" stroke="#537078"></rect> <text x="593" y="92" text-anchor="middle" fill="#e1e9e9" font-family="Arial" font-size="14" font-weight="600">Pod принят</text> <text x="593" y="110" text-anchor="middle" fill="#8e9da1" font-family="monospace" font-size="10">объект сохранён</text> <path d="M678 97 H730" stroke="#718186" stroke-width="1.5"></path> <path d="M722 91 L730 97 L722 103" fill="none" stroke="#718186" stroke-width="1.5"></path> <rect x="738" y="68" width="134" height="58" rx="3" fill="#172326" stroke="#537078"></rect> <text x="805" y="92" text-anchor="middle" fill="#e1e9e9" font-family="Arial" font-size="13" font-weight="600">Запуск</text> <text x="805" y="110" text-anchor="middle" fill="#8e9da1" font-family="monospace" font-size="10">контейнера</text> <!-- Три зависимости: линии и наконечники одного серого цвета --> <path d="M805 126 V174 H593 V194 M593 174 H353 V194 M805 174 V194" fill="none" stroke="#526267" stroke-width="1.2"></path> <path d="M347 186 L353 194 L359 186" fill="none" stroke="#526267" stroke-width="1.5"></path> <path d="M587 186 L593 194 L599 186" fill="none" stroke="#526267" stroke-width="1.5"></path> <path d="M799 186 L805 194 L811 186" fill="none" stroke="#526267" stroke-width="1.5"></path> <g> <rect x="258" y="202" width="190" height="66" rx="3" fill="#201a19" stroke="#704641"></rect> <text x="353" y="227" text-anchor="middle" fill="#e0b0a9" font-family="Arial" font-size="13" font-weight="600">DNS / Service</text> <text x="353" y="246" text-anchor="middle" fill="#ad9895" font-family="monospace" font-size="10">доступность по имени</text> <rect x="498" y="202" width="190" height="66" rx="3" fill="#201a19" stroke="#704641"></rect> <text x="593" y="227" text-anchor="middle" fill="#e0b0a9" font-family="Arial" font-size="13" font-weight="600">Registry</text> <text x="593" y="246" text-anchor="middle" fill="#ad9895" font-family="monospace" font-size="10">загрузка образа</text> <rect x="738" y="202" width="134" height="66" rx="3" fill="#201a19" stroke="#704641"></rect> <text x="805" y="227" text-anchor="middle" fill="#e0b0a9" font-family="Arial" font-size="13" font-weight="600">CNI / CSI</text> <text x="805" y="246" text-anchor="middle" fill="#ad9895" font-family="monospace" font-size="10">сеть и тома</text> </g> <g font-family="monospace" font-size="10" fill="#9aa7aa"> <text x="28" y="303">ОТКАЗ ОБЯЗАТЕЛЬНОЙ ЗАВИСИМОСТИ</text> <text x="28" y="327" fill="#d58b84">Webhook недоступен при Fail</text> <text x="310" y="327" fill="#d58b84">Registry недоступен</text> <text x="550" y="327" fill="#d58b84">Сеть или хранилище недоступны</text> </g> <path d="M28 342 H872" stroke="#344247"></path> <text x="28" y="365" fill="#aebabc" font-family="Arial" font-size="12">Копии приложения не устраняют отказ компонентов, необходимых для его создания и запуска.</text> <text x="850" y="380" text-anchor="end" fill="#526267" font-family="monospace" font-size="9" letter-spacing="1.5">LOG-AI</text> </svg></div>
+<p style="margin: 0 0 17px;">Особого внимания требуют вебхуки допуска (admission webhooks): внешние проверки, через которые API-сервер пропускает объект перед сохранением. Если политика отказа установлена в <code>Fail</code>, а служба проверки лежала на погибшем узле, создание Pod отклоняется. Может возникнуть замкнутый круг: замену проверяющей службы нельзя создать, потому что некому её проверить.</p>
+<p style="margin: 0 0 17px;">Такие вебхуки размещают в нескольких копиях и разных доменах отказа, проверяют доступность их Service и DNS, настраивают таймауты и политику отказа с учётом того, насколько опасно пропустить объект без проверки. Для служебных пространств имён, включая пространство самого вебхука, отдельно проверяют, не возникает ли циклическая зависимость при восстановлении. Исключать их из проверок автоматически не следует: это может обойти необходимые ограничения безопасности.</p>
+<p style="margin: 0 0 17px;">В закрытом контуре без доступа в интернет реестр образов превращается в критичную зависимость. Новый узел для замены не имеет образа в локальном кэше. Если реестр был в одной копии на отказавшем сервере, замена останется в состоянии <code>ImagePullBackOff</code>, то есть в цикле неудачных попыток загрузки. Реестр резервируют или размещают вне кластера, который от него зависит. Важно также заранее проверить, что нужные образы действительно доступны с новых узлов и не требуют недоступных секретов или сертификатов.</p>
+<p style="margin: 0 0 17px;">Система наблюдения, целиком расположенная внутри кластера, замолкает вместе с ним. Хотя бы проверка доступности API и ключевых сервисов выполняется снаружи.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Поведение приложения решает, заметят ли отказ пользователи</h3>
+<p style="margin: 0 0 17px;">Кластер заменяет процесс, но не знает, на каком шаге тот остановился. Обработчик мог списать товар со склада и погибнуть до отметки о выполнении. Сообщение из очереди будет доставлено повторно, и без идемпотентности (свойства, при котором повторное выполнение не меняет результат) операция применится дважды. Обычно помогают уникальный идентификатор операции и проверка, выполнялась ли она, в той же транзакции, что и само изменение.</p>
+<div style="margin: 22px 0; padding: 18px; background: #0d1416; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">RETRY / IDEMPOTENCY</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 300" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Повторная доставка сообщения после сбоя: без проверки уникального идентификатора операция выполняется повторно, с идемпотентной проверкой изменение применяется только один раз."> <rect x="1" y="1" width="898" height="298" fill="#0c1214" stroke="#344247"></rect> <g font-family="monospace" font-size="10" letter-spacing="1.2"> <text x="25" y="28" fill="#d58b84">БЕЗ ИДЕМПОТЕНТНОСТИ</text> <text x="470" y="28" fill="#14b8a6">С ПРОВЕРКОЙ ID</text> </g> <path d="M25 40 H425 M470 40 H875" stroke="#344247"></path> <g> <rect x="25" y="61" width="112" height="43" rx="3" fill="#172326" stroke="#52676d"></rect> <text x="81" y="87" fill="#dce5e5" font-family="Arial" font-size="12" text-anchor="middle">Сообщение</text> <path d="M137 82 H169" stroke="#718186" stroke-width="1.4"></path> <path d="M161 76 L169 82 L161 88" fill="none" stroke="#718186" stroke-width="1.4"></path> <rect x="177" y="61" width="112" height="43" rx="3" fill="#172326" stroke="#52676d"></rect> <text x="233" y="87" fill="#dce5e5" font-family="Arial" font-size="12" text-anchor="middle">Списание</text> <path d="M289 82 H321" stroke="#718186" stroke-width="1.4"></path> <path d="M313 76 L321 82 L313 88" fill="none" stroke="#718186" stroke-width="1.4"></path> <rect x="329" y="61" width="75" height="43" rx="3" fill="#2a1b1a" stroke="#704641"></rect> <text x="366" y="87" fill="#e0b0a9" font-family="Arial" font-size="11" text-anchor="middle">Сбой</text> <path d="M366 104 V126 H81 V112" fill="none" stroke="#d58b84" stroke-width="1.4" stroke-dasharray="4 4"></path> <path d="M75 120 L81 112 L87 120" fill="none" stroke="#d58b84" stroke-width="1.4"></path> <text x="222" y="143" fill="#d58b84" font-family="Arial" font-size="11" text-anchor="middle">Повторная доставка</text> <rect x="25" y="180" width="379" height="48" rx="3" fill="#211918" stroke="#704641"></rect> <text x="214" y="200" fill="#e0b0a9" font-family="Arial" font-size="12" text-anchor="middle">Операция применяется повторно</text> <text x="214" y="216" fill="#ad9895" font-family="monospace" font-size="10" text-anchor="middle">риск двойного списания</text> </g> <g> <rect x="470" y="61" width="112" height="43" rx="3" fill="#172326" stroke="#52676d"></rect> <text x="526" y="87" fill="#dce5e5" font-family="Arial" font-size="12" text-anchor="middle">Сообщение</text> <path d="M582 82 H614" stroke="#718186" stroke-width="1.4"></path> <path d="M606 76 L614 82 L606 88" fill="none" stroke="#718186" stroke-width="1.4"></path> <rect x="622" y="61" width="112" height="43" rx="3" fill="#172326" stroke="#52676d"></rect> <text x="678" y="87" fill="#dce5e5" font-family="Arial" font-size="12" text-anchor="middle">Проверка ID</text> <path d="M678 104 V126 H526 V148" fill="none" stroke="#718186" stroke-width="1.3"></path> <path d="M520 140 L526 148 L532 140" fill="none" stroke="#718186" stroke-width="1.3"></path> <rect x="470" y="157" width="112" height="43" rx="3" fill="#142321" stroke="#285b55"></rect> <text x="526" y="183" fill="#b9e5dd" font-family="Arial" font-size="12" text-anchor="middle">Новая операция</text> <path d="M582 178 H614" stroke="#718186" stroke-width="1.4"></path> <path d="M606 172 L614 178 L606 184" fill="none" stroke="#718186" stroke-width="1.4"></path> <rect x="622" y="157" width="112" height="43" rx="3" fill="#142321" stroke="#285b55"></rect> <text x="678" y="183" fill="#b9e5dd" font-family="Arial" font-size="12" text-anchor="middle">Одна запись</text> <path d="M734 178 H766" stroke="#718186" stroke-width="1.4"></path> <path d="M758 172 L766 178 L758 184" fill="none" stroke="#718186" stroke-width="1.4"></path> <rect x="774" y="157" width="101" height="43" rx="3" fill="#142321" stroke="#285b55"></rect> <text x="824" y="183" fill="#b9e5dd" font-family="Arial" font-size="11" text-anchor="middle">Результат</text> <!-- Горизонтальный участок и наконечник на исходных координатах --> <path d="M703 98 V131 H824 V148" fill="none" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="4 4"></path> <path d="M818 140 L824 148 L830 140" fill="none" stroke="#14b8a6" stroke-width="1.3"></path> <text x="770" y="126" fill="#14b8a6" font-family="Arial" font-size="10" text-anchor="middle">ID уже выполнен</text> <rect x="470" y="237" width="405" height="35" rx="2" fill="#142321" stroke="#285b55"></rect> <text x="672" y="259" fill="#b9e5dd" font-family="Arial" font-size="11" text-anchor="middle">Повтор не создаёт второе изменение</text> </g> <text x="850" y="289" text-anchor="end" fill="#526267" font-family="monospace" font-size="9" letter-spacing="1.5">LOG-AI</text> </svg></div>
+<p style="margin: 0 0 17px;">Повторы запросов нужны с ограничением числа, нарастающей паузой и случайным разбросом. Без этого после отказа все клиенты одновременно бьют по двум оставшимся копиям и доводят их до перегрузки. Повторять безопасно только те операции, для которых предусмотрена защита от повторного выполнения. Иначе восстановление доступности обернётся повторными списаниями, заказами или изменениями данных.</p>
+<p style="margin: 0 0 17px;">Проверка готовности (readiness probe) решает, можно ли направлять трафик на Pod. Проверка живости (liveness probe) решает, пора ли перезапустить контейнер. Если проверка живости обращается к общей базе, то кратковременная недоступность базы перезапустит все копии всех сервисов и добавит к отказу шторм стартов. Поэтому liveness обычно проверяет способность самого процесса продолжать работу, а готовность обслуживать запросы — readiness.</p>
+<div style="margin: 22px 0; padding: 18px; background: #101719; border: 1px solid #354247; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #14b8a6; margin-bottom: 14px;">PROBE RESPONSIBILITIES</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<div style="flex: 1 1 230px; min-width: 0; padding: 14px; background: #142321; border: 1px solid #285b55;">
+<div style="font-family: monospace; font-size: 11px; color: #14b8a6; margin-bottom: 8px;">READINESS</div>
+<div style="font-size: 14px; color: #e0e8e8; font-weight: 600; margin-bottom: 7px;">Можно ли направлять трафик?</div>
+<p style="margin: 0; color: #aab8b8; font-size: 12px; line-height: 1.6;">Если Pod не готов обслуживать запросы, он исключается из маршрутизации.</p>
+</div>
+<div style="flex: 1 1 230px; min-width: 0; padding: 14px; background: #1a2023; border: 1px solid #46565b;">
+<div style="font-family: monospace; font-size: 11px; color: #b9c5c7; margin-bottom: 8px;">LIVENESS</div>
+<div style="font-size: 14px; color: #e0e8e8; font-weight: 600; margin-bottom: 7px;">Нужно ли перезапустить процесс?</div>
+<p style="margin: 0; color: #aab8b8; font-size: 12px; line-height: 1.6;">Если процесс перестал нормально работать, kubelet может перезапустить контейнер.</p>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Задачи, которые должен выполнять только один экземпляр, например ночное формирование отчётности, не защищаются параметром <code>replicas: 1</code>. На отрезанном узле старый процесс может продолжать работу, пока новый уже запущен. Требуется блокировка с ограниченным сроком действия и защитой от записи опоздавшего владельца. Одного распределённого lock недостаточно, если старый исполнитель после потери блокировки всё ещё способен записать результат: для этого используют fencing token или другой способ отклонять операции устаревшего владельца.</p>
+<p style="margin: 0 0 17px;">Состояние сессий, загруженные файлы и очереди в памяти выносятся во внешние системы. Иначе третья копия есть, а пользователь всё равно теряет заполненную корзину.</p>
+<h3 style="margin: 36px 0 16px; color: #e9eeee; font-size: 19px; font-weight: 650; line-height: 1.4;">Проверка отказом и эксплуатационные расходы</h3>
+<p style="margin: 0 0 17px;">Настройки отказоустойчивости остаются предположением, пока сервер не выключали под нагрузкой. Испытание начинают на стенде, повторяющем топологию, затем проводят в рабочей среде в согласованное окно. Минимальный набор сценариев:</p>
+<ul style="margin: 0 0 20px; padding-left: 22px; color: #c5d0d1; line-height: 1.75;">
+<li style="margin-bottom: 7px;">выключение питания рабочего узла без предварительного освобождения;</li>
+<li style="margin-bottom: 7px;">отключение сети узла при работающем сервере, чтобы увидеть риск двойной записи;</li>
+<li style="margin-bottom: 7px;">остановка одного управляющего узла, затем того, где находится лидер etcd;</li>
+<li style="margin-bottom: 7px;">потеря целой зоны или стойки;</li>
+<li>восстановление etcd из вчерашнего снимка на чистых машинах.</li>
+</ul>
+<div style="margin: 22px 0; padding: 18px; background: #0d1416; border: 1px solid #354449; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.2px; color: #14b8a6;">FAILURE TEST / VALIDATION MATRIX</span> <span style="font-family: monospace; font-size: 10px; color: #78878b;">LOG-AI</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Матрица испытаний отказоустойчивости: пять сценариев отказа и четыре измеряемых результата — длительность ошибок, время восстановления, зависшие Pod и объём ручных действий."> <rect x="1" y="1" width="898" height="388" fill="#0c1214" stroke="#344247"></rect> <text x="24" y="29" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">SCENARIO → OBSERVABLE RESULT</text> <path d="M24 43 H876" stroke="#344247"></path> <text x="30" y="69" fill="#849397" font-family="monospace" font-size="10">СЦЕНАРИЙ ОТКАЗА</text> <text x="510" y="69" fill="#849397" font-family="monospace" font-size="10">ЧТО ИЗМЕРЯЕТСЯ</text> <path d="M475 54 V350" stroke="#344247" stroke-dasharray="3 5"></path> <g font-family="Arial" font-size="12"> <g fill="#dce5e5"> <text x="30" y="108">Потеря питания узла</text> <text x="30" y="157">Отключение сети узла</text> <text x="30" y="206">Остановка control plane / etcd</text> <text x="30" y="255">Потеря зоны или стойки</text> <text x="30" y="304">Восстановление из snapshot</text> </g> <g fill="#aebabc" font-size="11"> <text x="510" y="108">Длительность ошибок клиентов</text> <text x="510" y="157">Время восстановления числа копий</text> <text x="510" y="206">Pod в Pending / Terminating</text> <text x="510" y="255">Количество ручных действий</text> <text x="510" y="304">Фактический RPO и потерянные операции</text> </g> </g> <g stroke="#344247"> <path d="M24 124 H876 M24 173 H876 M24 222 H876 M24 271 H876 M24 320 H876"></path> </g> <g fill="#14b8a6"> <circle cx="488" cy="104" r="3"></circle><circle cx="488" cy="153" r="3"></circle><circle cx="488" cy="202" r="3"></circle><circle cx="488" cy="251" r="3"></circle><circle cx="488" cy="300" r="3"></circle> </g> <text x="30" y="358" fill="#78878b" font-family="monospace" font-size="10">РЕЗУЛЬТАТ ИСПЫТАНИЯ ДОЛЖЕН БЫТЬ ИЗМЕРИМЫМ</text> <text x="876" y="358" text-anchor="end" fill="#78878b" font-family="monospace" font-size="10">RTO / RPO</text> </svg></div>
+<p style="margin: 0 0 17px;">Измеряются четыре величины: сколько секунд шли ошибки у клиентов; за сколько восстановилось заданное число копий; какие Pod остались в <code>Pending</code> или <code>Terminating</code> и почему; сколько ручных действий понадобилось. Первые две сравниваются с RTO сервиса. Для систем с данными дополнительно проверяют фактический RPO: какие подтверждённые операции удалось сохранить и что потерялось после переключения или восстановления из снимка.</p>
+<p style="margin: 0 0 17px;">Для постоянного наблюдения нужны оповещения о неготовых узлах, отсутствии лидера etcd и частой его смене, копиях меньше заданного числа, давно ожидающих Pod и устаревших снимках. Отдельным показателем служит доля заявленных ресурсов от мощности, остающейся после отказа крупнейшего домена. Она растёт незаметно: кластер, переживавший потерю зоны весной, к осени из-за новых приложений может этого уже не уметь.</p>
+<div style="margin: 22px 0; padding: 18px; background: #101719; border: 1px solid #354247; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #14b8a6; margin-bottom: 13px;">CONTINUOUS RESILIENCE MONITORING</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<div style="flex: 1 1 175px; min-width: 0; padding: 12px; background: #151e21; border: 1px solid #354449;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">01 / NODES</div>
+<div style="font-size: 13px; color: #e0e8e8;">Неготовые узлы</div>
+</div>
+<div style="flex: 1 1 175px; min-width: 0; padding: 12px; background: #151e21; border: 1px solid #354449;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">02 / ETCD</div>
+<div style="font-size: 13px; color: #e0e8e8;">Лидер и частота его смены</div>
+</div>
+<div style="flex: 1 1 175px; min-width: 0; padding: 12px; background: #151e21; border: 1px solid #354449;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">03 / REPLICAS</div>
+<div style="font-size: 13px; color: #e0e8e8;">Копий меньше заданного числа</div>
+</div>
+<div style="flex: 1 1 175px; min-width: 0; padding: 12px; background: #151e21; border: 1px solid #354449;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">04 / POD STATE</div>
+<div style="font-size: 13px; color: #e0e8e8;">Долго ожидающие Pod</div>
+</div>
+<div style="flex: 1 1 175px; min-width: 0; padding: 12px; background: #151e21; border: 1px solid #354449;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">05 / BACKUP</div>
+<div style="font-size: 13px; color: #e0e8e8;">Устаревшие снимки</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Расходы складываются из запасных серверов, трёх управляющих узлов и балансировщика, копий приложений, репликации хранилищ и регулярного труда. Труд обычно недооценивают: проверка снимков, повторные учения после обновлений, сопровождение операторов баз данных, инструкции для дежурных. Обновление версии Kubernetes способно изменить значения по умолчанию, поэтому сроки реакции перепроверяют, а не переносят из старой документации. Для дистрибутивов и управляемых сервисов это особенно существенно: поставщик может задать собственные пороги или закрыть доступ к их изменению.</p>
+<div style="margin: 24px 0; padding: 20px; background: #111a1c; border: 1px solid #3c5558; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.3px; color: #14b8a6; margin-bottom: 12px;">ПРИНЦИП ВЫБОРА УРОВНЯ ЗАЩИТЫ</div>
+<p style="margin: 0 0 16px; color: #dce5e5; font-size: 15px; line-height: 1.65;">Выбор уровня защиты удобно делать по одному вопросу к каждому сервису: сколько секунд он может не отвечать.</p>
+<div style="display: flex; flex-direction: column; gap: 0;">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #344247;">
+<div style="flex: 0 0 92px; font-family: monospace; font-size: 12px; color: #aab8b8;">Десятки минут</div>
+<div style="color: #c5d0d1; font-size: 13px; line-height: 1.6;">Если допустимы десятки минут и нет состояния, хватает автоматического пересоздания.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #344247;">
+<div style="flex: 0 0 92px; font-family: monospace; font-size: 12px; color: #aab8b8;">Минуты</div>
+<div style="color: #c5d0d1; font-size: 13px; line-height: 1.6;">Если минуты, нужны несколько копий, разнесённых по доменам отказа, и запас мощности.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #344247;">
+<div style="flex: 0 0 92px; font-family: monospace; font-size: 12px; color: #aab8b8;">Секунды</div>
+<div style="color: #c5d0d1; font-size: 13px; line-height: 1.6;">Если секунды, решающими становятся таймауты и повторы в клиентах, потому что кластер заметит пропажу узла позже.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #344247;">
+<div style="flex: 0 0 92px; font-family: monospace; font-size: 12px; color: #d58b84;">Данные</div>
+<div style="color: #c5d0d1; font-size: 13px; line-height: 1.6;">Если же сервис хранит данные и существует в одном экземпляре, никакая настройка планировщика его отказоустойчивым не сделает: это свойство должно быть в самой системе хранения.</div>
+</div>
+</div>
+</div>
+<p> </p>
+<!-- СЕКЦИЯ: ПЕРЕЛИНКОВКА / СВЯЗАННЫЕ МАТЕРИАЛЫ ЭКСПЕРТИЗЫ -->
+<div style="max-width: 1100px; margin: 60px auto 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">НАВИГАЦИЯ // SUGGESTED_READING</div>
+<!-- Сетка ссылок (Честная ширина 1100px без сужения) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box;"><!-- КАРТОЧКА 1: Про протоколы оборудования -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ИНФРАСТРУКТУРА ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Локальный ИИ: когда он действительно нужен</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/lokalnyy-ii-kogda-on-deystvitelno-nuzhen/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 2: Граница между MES и ERP -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // БЕЗОПАСНОСТЬ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Почему пароля недостаточно</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/pochemu-parolya-nedostatochno/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 3: Полная связка производства с IT -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ИНФРАСТРУКТУРА ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Что происходит с системой после запуска</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/chto-proishodit-s-sistemoy-posle-zapuska/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+</div>
+</div>
+<!-- СЕКЦИЯ: УНИВЕРСАЛЬНАЯ НАВИГАЦИЯ ХАБА (ФИНАЛ СТРАНИЦЫ) -->
+<div style="max-width: 1100px; margin: 20px auto 80px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; width: 100%; box-sizing: border-box;"><!-- Левая колонка: Переход в каталог знаний -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ EXPERTISE JOURNAL ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Все инженерные материалы и экспертные статьи</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/ekspertiza/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">перейти к каталогу ──►</a></div>
+</div>
+<!-- Правая колонка: Переход в полный глоссарий -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ CORE GLOSSARY ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Полный алфавитный справочник ИТ-терминов</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/glossariy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">открыть справочник ──►</a></div>
+</div>
+</div>
+</div>
+</div>            
+         </div>
+
+      </article>
+
+
+
+
+</main>
+<footer class="footer ">
+    <div class="wrapper">
+        
+            <div class="footer__copyright">
+                <p> </p>
+<p> </p>
+            </div>
+
+        
+            <button id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top">
+                <svg width="20" height="20">
+                    <use xlink:href="https://log-ai.ru/assets/svg/svg-map.svg#toparrow"/>
+                </svg>
+            </button>
+    </div>
+</footer>
+
+<script defer src="https://log-ai.ru/assets/js/scripts.min.js?v&#x3D;d0fc1030089a37f93a2d51bf6d07565c"></script>
+
+<script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script>
+
+    <script>        
+        var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }
+    </script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') !== 'monument') return;
+
+  const IMAGE_URL = 'https://log-ai.ru/media/files/Interstellar.jpeg';
+  const AUDIO_URL = 'https://log-ai.ru/media/files/interstellar.mp3';
+
+  // Защита от повторного запуска
+  if (document.getElementById('log-ai-monument')) return;
+
+  const monument = document.createElement('div');
+  monument.id = 'log-ai-monument';
+
+  const root = document.documentElement;
+  const body = document.body;
+
+  const previousRootOverflow = root.style.overflow;
+  const previousBodyOverflow = body.style.overflow;
+  const previousBodyPosition = body.style.position;
+  const previousBodyTop = body.style.top;
+  const previousBodyWidth = body.style.width;
+  const previousScrollX = window.scrollX;
+  const previousScrollY = window.scrollY;
+
+  root.style.overflow = 'hidden';
+  body.style.overflow = 'hidden';
+  body.style.position = 'fixed';
+  body.style.top = `-${previousScrollY}px`;
+  body.style.width = '100%';
+
+  monument.innerHTML = `
+    <div class="monument-universe"></div>
+    <canvas class="monument-stars"></canvas>
+    <div class="monument-shade"></div>
+
+    <div class="monument-frame">
+      <p class="monument-overline">ARCHIVUM · LOG-AI · MMXXVI</p>
+
+      <div class="monument-rule"></div>
+
+      <h1>PER ASPERA<br><span>AD ASTRA</span></h1>
+
+      <p class="monument-translation">
+        THROUGH HARDSHIP, TO THE STARS
+      </p>
+
+      <div class="monument-message">
+        <p>TO THOSE WHO BUILD BEYOND THE LIMITS OF THEIR TIME.</p>
+        <p>TO THOSE WHO CONTINUE WHEN THE OUTCOME IS UNKNOWN.</p>
+        <p>TO THOSE WHO WILL DISCOVER THIS LONG AFTER ITS CREATION.</p>
+      </div>
+
+      <p class="monument-declaration">
+        YOU WERE NOT THE FIRST TO LOOK AT THE STARS.<br>
+        BUT YOU MAY BE AMONG THOSE WHO REACH THEM.
+      </p>
+
+      <div class="monument-rule"></div>
+          
+      <p class="monument-translation">
+        A MARK LEFT IN THE MACHINE.
+      </p>   
+
+      <p class="monument-signature">
+        LOG·AI·ARCHITECTI·MMXXVI
+      </p>
+
+      <p class="monument-exit" id="monument-hint">
+        [ CLICK ANYWHERE TO RETURN ]
+      </p>
+    </div>
+  `;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #log-ai-monument {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: #03040a;
+      color: #e5dfd3;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      box-sizing: border-box;
+      cursor: pointer;
+      isolation: isolate;
+      opacity: 0;
+      animation: logai-monument-appear 1.8s ease forwards;
+    }
+
+    #log-ai-monument .monument-universe {
+      position: fixed;
+      inset: -3%;
+      z-index: -3;
+      background-image: url("https://log-ai.ru/media/files/Interstellar.jpeg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      animation: logai-cosmic-drift 35s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center,
+          rgba(0,0,0,.24) 0%,
+          rgba(0,0,0,.52) 65%,
+          rgba(0,0,0,.78) 100%),
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,.42),
+          rgba(0,0,0,.18) 45%,
+          rgba(0,0,0,.62)
+        );
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-frame {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 30px 0;
+      text-shadow: 0 2px 18px rgba(0,0,0,.9);
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-translation,
+    #log-ai-monument .monument-signature,
+    #log-ai-monument .monument-exit {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-signature {
+      color: #c0a16a;
+    }
+
+    #log-ai-monument .monument-rule {
+      height: 1px;
+      width: 160px;
+      max-width: 60%;
+      margin: 30px auto;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #a68a55,
+        transparent
+      );
+      box-shadow: 0 0 12px rgba(190,155,90,.2);
+    }
+
+    #log-ai-monument h1 {
+      margin: 35px 0 18px;
+      font-size: clamp(30px, 7vw, 58px);
+      line-height: 1.5;
+      letter-spacing: .16em;
+      font-weight: 400;
+      color: #f4f0e8;
+    }
+
+    #log-ai-monument h1 span {
+      color: #d2b77e;
+    }
+
+    #log-ai-monument .monument-translation {
+      color: #c0b8aa;
+    }
+
+    #log-ai-monument .monument-message {
+      margin: 55px auto 38px;
+      max-width: 490px;
+      color: #e0d9cd;
+      font-size: 13px;
+      line-height: 2.2;
+      letter-spacing: .035em;
+    }
+
+    #log-ai-monument .monument-message p {
+      margin: 0 0 12px;
+    }
+
+    #log-ai-monument .monument-declaration {
+      color: #e0c48a;
+      font-size: 12px;
+      line-height: 2.3;
+      letter-spacing: .08em;
+    }
+
+    #log-ai-monument .monument-exit {
+      margin-top: 36px;
+      color: #c0b8aa;
+      font-size: 9px;
+      letter-spacing: .18em;
+    }
+
+    @keyframes logai-monument-appear {
+      to { opacity: 1; }
+    }
+
+    @keyframes logai-cosmic-drift {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.13); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #log-ai-monument,
+      #log-ai-monument .monument-universe {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+  document.body.appendChild(monument);
+
+  // Тонкие, редкие звёзды
+  const canvas = monument.querySelector('.monument-stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let frameId = null;
+  let closed = false;
+
+  function resizeStars() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      length: 8 + Math.random() * 25,
+      speed: 0.25 + Math.random() * 0.75,
+      alpha: 0.15 + Math.random() * 0.5,
+      delay: Math.random() * 500
+    }));
+  }
+
+  function drawStars() {
+    if (closed) return;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (const star of stars) {
+      star.delay -= 1;
+
+      if (star.delay <= 0) {
+        star.y += star.speed;
+        star.x -= star.speed * 0.35;
+
+        ctx.beginPath();
+        ctx.moveTo(star.x, star.y);
+        ctx.lineTo(star.x - star.length * 0.35,
+                   star.y - star.length);
+
+        ctx.strokeStyle = `rgba(210,220,255,${star.alpha})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        if (star.y > h + 30 || star.x < -30) {
+          star.x = Math.random() * w + 30;
+          star.y = -Math.random() * h * 0.4;
+          star.delay = 30 + Math.random() * 180;
+        }
+      }
+    }
+
+    frameId = requestAnimationFrame(drawStars);
+  }
+
+  resizeStars();
+  drawStars();
+
+  window.addEventListener('resize', resizeStars);
+
+  // Музыка
+  const audio = document.createElement('audio');
+  audio.id = 'monument-audio';
+  audio.src = AUDIO_URL;
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = 0.35;
+  document.body.appendChild(audio);
+
+  let playing = false;
+  let starting = false;
+
+  const hint = document.getElementById('monument-hint');
+
+  function startMusic() {
+    if (closed || starting || playing) return;
+
+    starting = true;
+
+    audio.play().then(() => {
+      starting = false;
+
+      if (closed) {
+        audio.pause();
+        return;
+      }
+
+      playing = true;
+      hint.textContent = '[ CLICK ANYWHERE TO RETURN ]';
+    }).catch((error) => {
+      starting = false;
+
+      if (closed) return;
+
+      if (error.name === 'NotAllowedError') {
+        hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+        return;
+      }
+
+      console.warn('LOG-AI audio:', error.name, error.message);
+      hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+    });
+  }
+
+  function closeMonument() {
+    if (closed) return;
+    closed = true;
+
+    cancelAnimationFrame(frameId);
+    window.removeEventListener('resize', resizeStars);
+    window.removeEventListener('keydown', onKeyDown);
+
+    audio.pause();
+    audio.remove();
+    monument.remove();
+    style.remove();
+
+    root.style.overflow = previousRootOverflow;
+    body.style.overflow = previousBodyOverflow;
+    body.style.position = previousBodyPosition;
+    body.style.top = previousBodyTop;
+    body.style.width = previousBodyWidth;
+
+    window.scrollTo(previousScrollX, previousScrollY);
+
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('mode');
+
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+    );
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape') closeMonument();
+  }
+
+  monument.addEventListener('click', () => {
+    if (closed) return;
+
+    if (playing) {
+      closeMonument();
+    } else {
+      startMusic();
+    }
+  });
+
+  window.addEventListener('keydown', onKeyDown);
+
+  // Первая попытка автоматического запуска
+  startMusic();
+})();
+</script>
+
+
+
+<script>
+(function () {
+    // ВНИМАНИЕ!!!!!!!!!!!!!!!!!!!!Плавный инерционный скролл только для мыши/тачпада
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let animationFrame = null;
+
+    // ===== НАСТРОЙКИ =====
+    const SPEED = 0.70;       // 0.4 = медленнее, 0.65 = средне, 1.0 = быстрее
+    const SMOOTHNESS = 0.13;  // 0.08 = мягче, 0.12 = средне, 0.18 = быстрее
+    const MAX_STEP = 500;     // максимальный шаг одного движения колеса
+    // =====================
+
+    function animateScroll() {
+        currentY += (targetY - currentY) * SMOOTHNESS;
+
+        if (Math.abs(targetY - currentY) < 0.5) {
+            currentY = targetY;
+            window.scrollTo(0, currentY);
+            animationFrame = null;
+            return;
+        }
+
+        window.scrollTo(0, currentY);
+        animationFrame = requestAnimationFrame(animateScroll);
+    }
+
+    window.addEventListener('wheel', function (event) {
+
+    // Если глобус активирован кликом —
+    // колесо полностью отдаём Globe.gl для zoom.
+    const globe = event.target.closest('#globeViz');
+
+    if (globe && globe.dataset.interacting === 'true') {
+        return;
+    }
+
+    // Внутренний скролл AI-чата не трогаем
+    if (event.target.closest('#logai-window, #logai-msgs')) {
+        return;
+    }
+
+    event.preventDefault();
+
+        let delta = event.deltaY * SPEED;
+
+        // Ограничиваем слишком резкие движения
+        delta = Math.max(-MAX_STEP, Math.min(MAX_STEP, delta));
+
+        targetY += delta;
+
+        // Не даём уйти выше/ниже страницы
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = Math.max(0, Math.min(targetY, maxY));
+
+        if (!animationFrame) {
+            animationFrame = requestAnimationFrame(animateScroll);
+        }
+    }, { passive: false });
+
+    // Синхронизация, если страницу прокрутили другим способом
+    window.addEventListener('scroll', function () {
+        if (!animationFrame) {
+            targetY = window.scrollY;
+            currentY = window.scrollY;
+        }
+    }, { passive: true });
+
+})();
+</script>
+
+
+
+<!-- 🌐 НАШ ЛИЧНЫЙ КОНТРАСТНЫЙ ПОДВАЛ (ЗАЖАТ В 1100PX БЕЗ ТЕГА FOOTER) -->
+<div id="logai-footer-mobile" style="max-width: 1100px; width: 100%; margin: 0 auto; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box;">
+
+<!-- СЛОЙ 1: ПОЧТА И ОПИСАНИЕ -->
+<div style="margin: 0 auto 20px auto; padding-top: 40px; text-align: center; margin-bottom: 40px;">
+
+<a href="mailto:info@log-ai.ru" style="font-size: 24px; font-family: 'SF Mono', Monaco, monospace; color: #e5e7eb; text-decoration: none; font-weight: 500; transition: color 0.3s; letter-spacing: 0.3px;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#e5e7eb'">info@log-ai.ru</a>
+
+<p style="color: #aaaaaa; font-size: 15px; line-height: 1.6; max-width: 750px; margin: 15px auto 0 auto;">Пришлите описание задачи, техническое задание или ссылку на существующую систему. Мы оценим задачу и определим возможные варианты реализации.</p>
+
+</div>
+
+<!-- СЛОЙ 2: БЕЗОПАСНОСТЬ (PRIVATE CLOUD CONTOUR) -->
+<div style="max-width: 850px; margin: 0 auto 40px auto; text-align: center; background: #000000; padding: 0; box-sizing: border-box;">
+
+<p style="color: #aaaaaa; font-size: 14px; line-height: 1.6; margin: 0;"><span style="color: #4ade80; margin-right: 6px;">🔒</span> Данные и доступ к системам заказчика обрабатываются в соответствии с согласованными требованиями к безопасности и конфиденциальности. Условия доступа, хранения и обработки данных определяются архитектурой проекта и договором.</p>
+
+</div>
+
+<!-- СЛОЙ 3: ЮРИДИЧЕСКИЙ ДИСКЛЕЙМЕР -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; box-sizing: border-box; width: 100%; margin-bottom: 30px;">
+
+<p style="color: #666666; font-size: 12px; line-height: 1.6; margin: 0; width: 100%; text-align: justify;">Сайт носит исключительно информационный характер и не является публичной офертой в соответствии со статьёй 437 Гражданского кодекса РФ. Цены, состав и условия предоставления услуг уточняются при проектировании решения и фиксируются в договоре. Условия технического сопровождения и уровень сервиса могут дополнительно определяться отдельным соглашением (SLA).</p>
+</div>
+<!-- СЛОЙ 4: КОПИРАЙТ, РЕКВИЗИТЫ И ЗАКОННЫЕ ССЫЛКИ -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; width: 100%; box-sizing: border-box;">
+
+<div style="color: #666666; font-size: 12px; line-height: 1.5; text-align: left;">© 2026  Log-AI<br>Автоматизация бизнеса и ИИ-решения под ключ. Работаем по всей России и СНГ.<br>ИП Скопец Антон Викторович<br>ИНН 741709<span></span>260870 · ОГРНИП 326745600<span></span>204228<br>Все права защищены.</div>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-family: sans-serif;"><a href="/privacy-policy/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Политика конфиденциальности</a> <a href="/terms/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Пользовательское соглашение</a></div>
+</div>
+</div>
+   
+<style>
+@media screen and (max-width: 600px) {
+  #logai-footer-mobile {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>  
+    
+
+<style>
+    /* Анимации и точки */
+    @keyframes logai-bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } }
+    .logai-dots { display: flex !important; flex-direction: row !important; gap: 4px !important; align-items: center !important; height: 12px !important; }
+    .logai-dots span { display: inline-block; width: 5px; height: 5px; background: #aaa !important; border-radius: 50%; animation: logai-bounce 1.4s infinite ease-in-out; }
+    .logai-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .logai-dots span:nth-child(3) { animation-delay: 0.4s; }
+    
+    #logai-msgs::-webkit-scrollbar { width: 5px; }
+    #logai-msgs::-webkit-scrollbar-thumb { background: #666; border-radius: 10px; }
+    
+    /* Сообщения и текст */
+    #logai-msgs div { white-space: pre-wrap !important; word-wrap: break-word !important; padding: 12px 16px !important; margin-bottom: 5px !important; display: flex; flex-direction: column; justify-content: center; }
+    #logai-msgs div p { margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; }
+    #logai-msgs { gap: 12px !important; padding: 20px !important; }
+
+    /* Поле ввода и кнопка отправить */
+    #logai-input { flex: 1 !important; padding: 12px 18px !important; border-radius: 20px !important; background: #4a4e56 !important; border: 1px solid rgba(255,255,255,0.1) !important; outline: none !important; color: #fff !important; font-size: 15px !important; resize: none !important; max-height: 120px !important; line-height: 1.4 !important; }
+    #logai-send-btn { background-color: #007bff !important; border: none !important; width: 45px !important; height: 45px !important; border-radius: 50% !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; color: white !important; font-size: 24px !important; padding: 0 !important; flex-shrink: 0 !important; }
+
+    /* ГЛАВНЫЕ СТИЛИ (чтобы кнопка и окно не исчезали) */
+    #logai-btn {
+        position: fixed !important; bottom: 40px !important; right: 110px !important;
+        width: 65px !important; height: 65px !important; border-radius: 50% !important;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        cursor: pointer !important; z-index: 10000 !important; box-shadow: 0 10px 25px rgba(0,123,255,0.4);
+    }
+
+    #logai-window {
+        display: none; position: fixed !important; bottom: 115px !important; right: 110px !important;
+        width: 380px !important; height: 600px !important; background: #3b3e45 !important;
+        border-radius: 24px !important; flex-direction: column; overflow: hidden;
+        z-index: 10000 !important; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        border: 1px solid rgba(255,255,255,0.15) !important;
+    }
+
+        /* АДАПТИВ ДЛЯ МОБИЛОК: ЧАТ НА ВЕСЬ ЭКРАН */
+    @media screen and (max-width: 480px) {
+        #logai-window { 
+            right: 0 !important; 
+            left: 0 !important; 
+            bottom: 0 !important; 
+            width: 100% !important; 
+            height: 100% !important; /* Растягиваем окно на 100% экрана смартфона */
+            border-radius: 0 !important; /* Убираем скругления углов, чтобы чат сел монолитом */
+            z-index: 999999 !important; /* Перекрываем все кнопки в ноль */
+        }
+        
+        #logai-btn { 
+            bottom: 80px !important; /* Твоя родная высота кнопки, когда чат закрыт */
+            right: 22px !important;  /* Твой родной сдвиг кнопки */
+            z-index: 999998 !important; /* Когда чат открыт, кнопка останется под ним и не будет торчать */
+        }
+    }
+</style>
+
+<!-- УНУТРЕННИЙ ФИКС: ЗАСТАВЛЯЕМ PUBLII УВИДЕТЬ НАСТРОЙКИ НА ТЕЛЕФОНЕ -->
+<div id="logai-widget" style="position: fixed; bottom: var(--widget-bottom, 20px); right: var(--widget-right, 20px); z-index: 9999;">
+  
+    <div id="logai-btn" onclick="toggleLogAI()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <div id="logai-window">
+        <!-- ШАПКА ОКНА С РОБОТОМ -->
+        <div style="background: #2d3035; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <!-- ИКОНКА РОБОТА -->
+                <div style="width:35px; height:35px; background:#007bff; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(0,123,255,0.5);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8V4H8"></path>
+                        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                        <path d="M2 14h2"></path>
+                        <path d="M20 14h2"></path>
+                        <path d="M15 13v2"></path>
+                        <path d="M9 13v2"></path>
+                    </svg>
+                </div>
+                <span style="font-weight:600; color:#fff; font-size:16px; letter-spacing: 0.5px;">AI Ассистент</span>
+            </div>
+            <span onclick="toggleLogAI()" style="cursor:pointer; color:#fff; font-size:35px; line-height: 0.7; opacity: 0.7;">&times;</span>
+        </div>
+
+        <div id="logai-msgs" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; background:#3b3e45;"></div>
+
+        <!-- НИЖНЯЯ ПАНЕЛЬ С СЕТКОЙ И ДИСКЛЕЙМЕРОМ -->
+        <div style="padding:15px 15px 8px 15px; background:#2d3035; display:flex; flex-direction:column; border-top: 1px solid rgba(255,255,255,0.1);">
+            <!-- Строка ввода и кнопка -->
+            <div style="display:flex; gap:10px; align-items:flex-end; width:100%;">
+                <textarea id="logai-input" rows="1" placeholder="Напишите..." oninput="this.style.height='';this.style.height=this.scrollHeight+'px'"></textarea>
+                <button id="logai-send-btn" onclick="sendLogAI()">➤</button>
+            </div>
+            
+            <!-- Юридическая строка: бледная, мелкая, строго по центру -->
+            <div style="text-align:center; font-size:10px; color:#ffffff; opacity:0.3; margin-top:6px; font-family:sans-serif; pointer-events:none; user-select:none;">
+                ИИ может ошибаться
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    const API_URL = 'https://api2.log-ai.ru';
+    const MY_CLIENT_ID = 'client_arhitektor_2'; // МЕНЯТЬ ТУТ
+    const MY_BOT_PATH = 'arhitektor_2';  // МЕНЯТЬ ТУТ 
+    
+       let logSid;
+    try {
+        logSid = localStorage.getItem('logai_sid');
+        if (!logSid) {
+            logSid = 's_' + Math.random().toString(36).substr(2, 12);
+            localStorage.setItem('logai_sid', logSid);
+        }
+    } catch (e) {
+        // Если доступ к памяти закрыт (инкогнито), создаем временный ID
+        logSid = 'temp_' + Math.random().toString(36).substr(2, 12);
+    }
+
+    // Переименовали, чтобы избежать конфликтов
+    let chatIsWaiting = false;
+    let historyLoaded = false;
+    let activeMessageId = null;
+    let pollController = null;
+    let pollTimeoutId = null;
+
+
+       function toggleLogAI() {
+        const w = document.getElementById('logai-window');
+        const isOpen = (window.getComputedStyle(w).display === 'none');
+        
+        if (isOpen) {
+            w.style.display = 'flex';
+            if (!historyLoaded) {
+                loadChatHistory();
+            } 
+            // Если чат в режиме ожидания (точки), пинаем сервер сразу при открытии
+            else if (chatIsWaiting && activeMessageId) {
+                const dotsContainer = document.querySelector('.logai-dots')?.parentElement;
+                if (dotsContainer) {
+                    startPolling(activeMessageId, dotsContainer);
+                }
+            }
+        } else {
+            w.style.display = 'none';
+            // УБРАЛИ stopPolling(), чтобы ИИ докачивал ответ, даже когда окно закрыто
+        }
+    }
+
+
+    function updateInputState() {
+        const input = document.getElementById('logai-input');
+        const btn = document.getElementById('logai-send-btn');
+        if (input) {
+            input.disabled = chatIsWaiting;
+            input.style.opacity = chatIsWaiting ? '0.5' : '1';
+        }
+        if (btn) btn.style.opacity = chatIsWaiting ? '0.5' : '1';
+    }
+
+    function stopPolling() {
+        if (activeMessageId) localStorage.removeItem('poll_start_' + activeMessageId);
+        if (pollController) pollController.abort();
+        if (pollTimeoutId) clearTimeout(pollTimeoutId);
+    
+        pollController = null;
+        pollTimeoutId = null;
+        activeMessageId = null;
+        chatIsWaiting = false;
+        updateInputState();
+    }
+
+    function addLogMsg(txt, isAi) {
+        const d = document.createElement('div');
+        d.style = `padding:12px 16px; border-radius:18px; max-width:82%; font-size:14px; line-height:1.5; margin-bottom:10px; 
+                   ${isAi ? 'align-self:flex-start; background:#4a4e56; color:#dbdee1; border-bottom-left-radius:4px;' 
+                         : 'align-self:flex-end; background:#007bff; color:white; border-bottom-right-radius:4px; box-shadow:0 4px 12px rgba(0,123,255,0.25);'}`;
+
+        if (txt === 'dots') {
+   // ИСПРАВЛЕНО: Добавлен явный текст ожидания рядом с анимацией точек для лучшего UX
+   d.innerHTML = '<div style="display:flex; align-items:center; gap:8px;">' +
+                 '<span style="font-style:italic; opacity:0.8;">ИИ подбирает ответ...</span>' +
+                 '<div class="logai-dots"><span></span><span></span><span></span></div>' +
+                 '</div>';
+ } else {
+   d.innerHTML = typeof marked !== 'undefined' ? marked.parse(txt) : txt;
+ }
+
+        const box = document.getElementById('logai-msgs');
+        box.appendChild(d);
+        box.scrollTop = box.scrollHeight;
+        return d;
+    }
+
+async function loadChatHistory() {
+    const box = document.getElementById('logai-msgs');
+    try {
+        box.innerHTML = '';
+
+        const res = await fetch(`${API_URL}/history/${logSid}?platform=site&clientId=${MY_CLIENT_ID}`);
+        const data = await res.json();
+
+        if (Array.isArray(data.items) && data.items.length > 0) {
+            data.items.forEach((m, index) => {
+                // 1. Показываем сообщение пользователя
+                if (m.message) {
+                    addLogMsg(m.message, false);
+                }
+
+                // 2. Если есть готовый ответ — показываем
+                if (m.answer) {
+                    addLogMsg(m.answer, true);
+                } 
+                // 3. ИСПРАВЛЕНО: Четкое чтение m.message_id из базы данных без путаницы с регистрами
+                else if (m.message_id && index === data.items.length - 1) {
+                    chatIsWaiting = true;
+                    activeMessageId = m.message_id; // Используем m.message_id
+                    
+                    const aiMsg = addLogMsg('dots', true);
+                    startPolling(m.message_id, aiMsg); 
+                }
+            });
+        } else {
+            addLogMsg("Здравствуйте! Я ваш ИИ-ассистент. Чем могу помочь?", true);
+        }
+
+        historyLoaded = true;
+        updateInputState();
+
+    } catch (e) {
+        console.error('History error:', e);
+        addLogMsg("Не удалось загрузить историю чата", true);
+    }
+}
+
+
+async function sendLogAI() {
+    if (chatIsWaiting) return;
+
+    const input = document.getElementById('logai-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    // ЖЕЛЕЗНЫЙ ДЕБАУНС: блокируем повторный клик в первую же микросекунду
+    chatIsWaiting = true;
+    updateInputState();
+
+    addLogMsg(msg, false);
+    
+    input.value = ''; 
+    input.style.height = 'auto'; 
+
+    const aiMsg = addLogMsg('dots', true);
+
+    try {
+        const res = await fetch(`${API_URL}/send`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                sessionId: logSid,
+                message: msg,
+                clientId: MY_CLIENT_ID,
+                platform: 'site',
+                botPath: MY_BOT_PATH
+            })
+        });
+
+        // ИСПРАВЛЕНО: Обработка HTTP-ошибок. Передаем false третьим параметром, чтобы не было звука при ошибке
+        if (!res.ok) {
+            let errorMsg = "⚠️ Сервер временно недоступен";
+            if (res.status === 429) errorMsg = "🚫 Слишком много запросов. Подождите немного.";
+            else if (res.status === 403) {
+                try {
+                    const errData = await res.json();
+                    errorMsg = errData.reason || "🚫 Доступ ограничен.";
+                } catch (_) {
+                    errorMsg = "🚫 Доступ ограничен.";
+                }
+            }
+            finish(errorMsg, aiMsg, false); // false — звук НЕ играет
+            return;
+        }
+
+        const data = await res.json();
+
+        if (data.blocked) {
+            finish(data.reason || data.message || "🚫 Сообщение заблокировано", aiMsg, false); // false — без звука
+            return;
+        }
+
+        if (data.messageId) {
+            activeMessageId = data.messageId;
+            startPolling(data.messageId, aiMsg);
+        } else {
+            finish("⚠️ Ошибка регистрации сообщения (нет messageId)", aiMsg, false);
+        }
+    } catch (e) {
+        console.error(e);
+        finish("⚠️ Ошибка связи с сервером. Проверьте интернет.", aiMsg, false);
+    }
+} // Скобка закрывает саму функцию send
+    function startPolling(messageId, aiMsg) {
+        activeMessageId = messageId;
+        pollController = new AbortController();
+        let savedTime = localStorage.getItem('poll_start_' + messageId);
+        if (!savedTime) {
+            savedTime = Date.now().toString();
+            localStorage.setItem('poll_start_' + messageId, savedTime);
+        }
+        let startTime = parseInt(savedTime, 10);
+        let statusChanged = false; // Чтобы не менять текст постоянно
+
+        const poll = async () => {
+            if (activeMessageId !== messageId) return;
+
+            const elapsed = (Date.now() - startTime) / 1000; // секунд прошло
+
+            // 1. На 40-й секунде меняем текст на "Сложный вопрос"
+            if (elapsed > 40 && !statusChanged) {
+                const dots = aiMsg.querySelector('.logai-dots');
+                aiMsg.innerHTML = '🤖 Вопрос сложный, анализирую данные...';
+                if (dots) aiMsg.appendChild(dots); 
+                statusChanged = true;
+            }
+
+            // 2. Лимит ожидания - 10 минут (600 секунд)
+            if (elapsed > 600) {
+                finish("🤖 Извините, ИИ перегружен или запрос слишком сложный. Пожалуйста, попробуйте позже.", aiMsg);
+                return;
+            }
+
+            // 3. Умный интервал: до 50 сек — каждые 3 сек, потом — каждые 10 сек
+            let nextInterval = (elapsed > 50) ? 10000 : 3000;
+
+            try {
+                // Добавили ?t=... чтобы телефон каждый раз реально спрашивал сервер, а не брал из кэша
+                const r = await fetch(`${API_URL}/get-answer/${messageId}?sessionId=${logSid}&clientId=${MY_CLIENT_ID}&t=${Date.now()}`, {
+                    signal: pollController.signal 
+                });
+                const d = await r.json();
+                const finalAnswer = d.answer || (d.status !== 'pending' ? d.answer : null);
+
+                if (finalAnswer) {
+                    finish(finalAnswer, aiMsg);
+                } else {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            }
+        };
+        poll();
+    }
+
+function finish(text, msgElement, isSuccess = true) {
+    if (msgElement) {
+        msgElement.innerHTML = typeof marked !== 'undefined' ? marked.parse(text) : text;
+        
+        // Звук играет строго при успешном ответе ИИ, при ошибках или банах — тишина
+        if (isSuccess) {
+            try {
+                // ТВОЙ ОРИГИНАЛЬНЫЙ РАБОЧИЙ ПУТЬ: Кэш сбрасывается, файл проигрывается без ошибок 404
+                const audio = new Audio('https://api.log-ai.ru/notify.mp3?v=' + Date.now());
+                audio.volume = 0.4;
+                audio.play().catch(e => console.log("Нужен клик"));
+            } catch (e) {}
+        }
+    }
+    stopPolling();
+}
+
+
+    // Enter для отправки
+    document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('logai-input');
+    if (input) {
+      input.addEventListener('keypress', (e) => {
+        // ИСПРАВЛЕНО: Добавлена проверка !chatIsWaiting, чтобы клавиатура намертво блокировалась во время ожидания ИИ
+        if (e.key === 'Enter' && !e.shiftKey && !chatIsWaiting) {
+          e.preventDefault();
+          sendLogAI();
+        }
+      });
+
+      // ИСПРАВЛЕНО: Текстовое поле плавно растёт вниз до 150px, если текст длинный
+      input.addEventListener('input', function() {
+        this.style.height = 'auto'; 
+        this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+      });
+    }
+    });
+</script>
+
+<!-- ================================================================= -->
+<!-- ДИЗАЙН И ЛОГИКА АДАПТИВНОГО КУКИ-БАННЕРА (ПОД ПК И СМАРТФОНЫ) -->
+<!-- ================================================================= -->
+<div id="cookie-notice-wrapper" style="position: fixed; bottom: 0; left: 0; width: 100%; background: #111111; border-top: 1px solid #222222; padding: 10px 15px; box-sizing: border-box; z-index: 99999; display: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 15px; font-family: sans-serif;">
+    <span style="color: #888888; font-size: 12px; line-height: 1.4; text-align: left;">
+        Наш сайт использует файлы cookie для корректной работы. Подробнее — в <a href="/privacy-policy/" style="color: #bfa15f; text-decoration: underline;">Политике конфиденциальности</a>.
+    </span>
+    <button onclick="dismissCookieNotice()" style="background: #bfa15f; color: #000000; border: none; padding: 5px 14px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: opacity 0.2s; white-space: nowrap;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Принять</button>
+</div>
+
+<!-- Мобильные стили (перестраивают баннер в столбик на экранах меньше 600px) -->
+<style>
+    @media (max-width: 600px) {
+        #cookie-notice-wrapper {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 10px !important;
+            padding: 12px 15px !important;
+        }
+        #cookie-notice-wrapper span {
+            text-align: center !important;
+            font-size: 11px !important;
+        }
+        #cookie-notice-wrapper button {
+            width: 100% !important;
+            padding: 8px !important;
+            font-size: 12px !important;
+        }
+    }
+</style>
+
+<script>
+    (function() {
+        var storageKey = 'logai_cookies_accepted';
+        if (!localStorage.getItem(storageKey)) {
+            document.getElementById('cookie-notice-wrapper').style.display = 'flex';
+        }
+    })();
+
+    function dismissCookieNotice() {
+        localStorage.setItem('logai_cookies_accepted', 'true');
+        document.getElementById('cookie-notice-wrapper').style.display = 'none';
+    }
+</script>
+
+
+</body>
+</html>

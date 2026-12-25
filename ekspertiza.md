@@ -3306,8 +3306,7 @@ ARTICLE / 184
 Контейнеризация и виртуализация решают разные инфраструктурные задачи и предъявляют различные требования к эксплуатации, изоляции и управлению ресурсами. Рассматриваются особенности Kubernetes и виртуальных машин, затраты на сопровождение, требования к отказоустойчивости и сценарии, в которых контейнерная инфраструктура действительно оправдана.
 
  
-ЧИТАТЬ →](/kubernetes-ili-virtualnye-mashiny-chto-vybrat-dlya-korporativnoy-infrastruktury/)
-LEGACY_MONOLITH  CODE_BASE  CONFIG_INI  LOCAL_STATE      ADAPTER_LAYER DOCKERFILE · ENV_VARS · VOLUME_MOUNT      DEPLOYMENT REPLICAS: 3 POD_TEMPLATE    SERVICE CLUSTER_IP PORT: 8080    CONFIGMAP ENV_INJECT NO_CODE_EDIT    PVC_STORAGE STATE_PERSIST RWO_MODE ✔
+ЧИТАТЬ →](/kubernetes-ili-virtualnye-mashiny-chto-vybrat-dlya-korporativnoy-infrastruktury/) [LEGACY_MONOLITH  CODE_BASE  CONFIG_INI  LOCAL_STATE      ADAPTER_LAYER DOCKERFILE · ENV_VARS · VOLUME_MOUNT      DEPLOYMENT REPLICAS: 3 POD_TEMPLATE    SERVICE CLUSTER_IP PORT: 8080    CONFIGMAP ENV_INJECT NO_CODE_EDIT    PVC_STORAGE STATE_PERSIST RWO_MODE ✔
 LEGACY_TO_K8S // 185
 CONTAINERIZE · K8S_MANIFEST · STATEFUL_PVC
 
@@ -3319,8 +3318,7 @@ ARTICLE / 185
 Перенос существующего корпоративного приложения в Kubernetes требует адаптации процессов запуска, конфигурации, хранения данных и взаимодействия с инфраструктурными сервисами. Основные технические задачи — контейнеризация приложения, управление зависимостями, настройка сетевого взаимодействия, организация постоянного хранения и постепенный переход от традиционной серверной модели к контейнерной эксплуатации.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-perenesti-legacy-prilozhenie-v-kubernetes-bez-polnoy-pererabotki-arhitektury/)
 STATEFULSET · POD_LAYER   POD_DB_PRIMARY PVC: data-primary-0    POD_DB_REPLICA PVC: data-replica-1    POD_APP_STATE PVC: cache-vol           CSI_DRIVER_LAYER · VOLUME_PROVISIONING · DYNAMIC_BINDING          BLOCK_STORAGE SAN · iSCSI · FC RWO · LOW_LATENCY    SHARED_FILESYSTEM NFS · CEPHFS · EFS RWX · MULTI_POD    SNAPSHOT_ENGINE BACKUP · RESTORE PIT_RECOVERY ✔
 K8S_STORAGE_ARCH // 186
 CSI_DRIVER · PV_PVC_BIND · STATEFUL_REPLICA

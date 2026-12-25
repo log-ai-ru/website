@@ -3270,8 +3270,7 @@ ARTICLE / 181
 При переносе файлового хранилища с Windows Server на Linux недостаточно скопировать каталоги и документы: необходимо разобраться, как новая платформа будет интерпретировать существующие разрешения. NTFS ACL, POSIX ACL и механизмы Samba по-разному работают с владельцами, группами и наследованием прав. Поэтому миграция включает сопоставление моделей доступа, перенос атрибутов файлов и каталогов, настройку Samba и проверку того, какие ресурсы действительно доступны каждому пользователю.
 
  
-ЧИТАТЬ →](/migraciya-faylovyh-serverov-windows-na-linux-samba-s-sohraneniem-ntfs-acl-i-prav-dostupa/)
-POWER_BI_SRC  DAX_MEASURES  DATA_MODEL  RLS_SECURITY    BI_MIGRATOR  DAX → SQL/CALC  METADATA_MAP        TARGET_BI_SYS  CALC_FIELDS  ROLE_ACCESS  DATA_VERIFY ✔
+ЧИТАТЬ →](/migraciya-faylovyh-serverov-windows-na-linux-samba-s-sohraneniem-ntfs-acl-i-prav-dostupa/) [POWER_BI_SRC  DAX_MEASURES  DATA_MODEL  RLS_SECURITY    BI_MIGRATOR  DAX → SQL/CALC  METADATA_MAP        TARGET_BI_SYS  CALC_FIELDS  ROLE_ACCESS  DATA_VERIFY ✔
 BI_MIGRATION // 182
 DAX_TRANSLATE · MODEL_MIGRATE · RLS_MAP
 
@@ -3283,9 +3282,7 @@ ARTICLE / 182
 Переход с Power BI на российскую BI-платформу требует переноса не только визуальных отчётов, но и лежащей в их основе аналитической модели. Основные задачи включают адаптацию вычисляемых показателей и мер, перенос связей между наборами данных, источников, фильтров и ролевой модели доступа, а также сверку результатов расчётов между исходной и целевой системами.
 
  
-ЧИТАТЬ →
-
-TARGET BPM    TRIGGERS EVENT_HOOKS     CONDITIONS IF_ELSE_BRANCH     CONNECTORS REST_SOAP_LINK     ERROR_FLOW RETRY_FALLBACK     POWER AUTOMATE      CORP SYSTEMS      SCENARIO_MIGRATION · API_REBIND
+ЧИТАТЬ →](/migraciya-otchyotov-i-modeley-dannyh-iz-power-bi-v-rossiyskie-bi-sistemy/) [TARGET BPM    TRIGGERS EVENT_HOOKS     CONDITIONS IF_ELSE_BRANCH     CONNECTORS REST_SOAP_LINK     ERROR_FLOW RETRY_FALLBACK     POWER AUTOMATE      CORP SYSTEMS      SCENARIO_MIGRATION · API_REBIND
 BPM_MIGRATION // 183
 WORKFLOW_MIGRATE · API_INTEGRATION · ERROR_HANDLE
 
@@ -3297,8 +3294,7 @@ ARTICLE / 183
 Замена Microsoft Power Automate и других зарубежных платформ автоматизации требует переноса существующих сценариев, триггеров, условий выполнения и подключений к корпоративным системам. Важную роль играют архитектурные особенности альтернативных платформ, перенос логики процессов, интеграция через API, обработка ошибок и совместимость с действующей ИТ-инфраструктурой.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/chem-zamenit-microsoft-power-automate-i-zarubezhnye-platformy-integracii-biznes-processov/)
 VIRTUAL_MACHINES  HYPERVISOR_LAYER  GUEST_OS_1  APP_A  GUEST_OS_2  APP_B    KUBERNETES  HOST_OS_SHARED  CONTAINER_ENGINE  POD_1  APP  POD_2  APP  POD_3  APP
 INFRA_ARCH_COMPARE // 184
 HYPERVISOR_OVERHEAD · SHARED_KERNEL · POD_ORCHESTRATION

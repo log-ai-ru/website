@@ -3318,8 +3318,7 @@ ARTICLE / 185
 Перенос существующего корпоративного приложения в Kubernetes требует адаптации процессов запуска, конфигурации, хранения данных и взаимодействия с инфраструктурными сервисами. Основные технические задачи — контейнеризация приложения, управление зависимостями, настройка сетевого взаимодействия, организация постоянного хранения и постепенный переход от традиционной серверной модели к контейнерной эксплуатации.
 
  
-ЧИТАТЬ →](/kak-perenesti-legacy-prilozhenie-v-kubernetes-bez-polnoy-pererabotki-arhitektury/)
-STATEFULSET · POD_LAYER   POD_DB_PRIMARY PVC: data-primary-0    POD_DB_REPLICA PVC: data-replica-1    POD_APP_STATE PVC: cache-vol           CSI_DRIVER_LAYER · VOLUME_PROVISIONING · DYNAMIC_BINDING          BLOCK_STORAGE SAN · iSCSI · FC RWO · LOW_LATENCY    SHARED_FILESYSTEM NFS · CEPHFS · EFS RWX · MULTI_POD    SNAPSHOT_ENGINE BACKUP · RESTORE PIT_RECOVERY ✔
+ЧИТАТЬ →](/kak-perenesti-legacy-prilozhenie-v-kubernetes-bez-polnoy-pererabotki-arhitektury/) [STATEFULSET · POD_LAYER   POD_DB_PRIMARY PVC: data-primary-0    POD_DB_REPLICA PVC: data-replica-1    POD_APP_STATE PVC: cache-vol           CSI_DRIVER_LAYER · VOLUME_PROVISIONING · DYNAMIC_BINDING          BLOCK_STORAGE SAN · iSCSI · FC RWO · LOW_LATENCY    SHARED_FILESYSTEM NFS · CEPHFS · EFS RWX · MULTI_POD    SNAPSHOT_ENGINE BACKUP · RESTORE PIT_RECOVERY ✔
 K8S_STORAGE_ARCH // 186
 CSI_DRIVER · PV_PVC_BIND · STATEFUL_REPLICA
 
@@ -3331,8 +3330,7 @@ ARTICLE / 186
 Запуск приложений с постоянными данными в Kubernetes требует отдельной архитектуры хранения, поскольку жизненный цикл контейнеров не предполагает сохранения локального состояния. Рассматриваются StatefulSet, PersistentVolume, PersistentVolumeClaim и Container Storage Interface (CSI), подключение внешних систем хранения, организация отказоустойчивости и обеспечение сохранности данных при пересоздании и перемещении контейнеров.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-organizovat-hranenie-postoyannyh-dannyh-i-baz-dannyh-v-kubernetes/)
 CONTROL_PLANE_HA    ETCD_QUORUM: 3/3    WORKER_NODE_1 [FAIL]   APP_POD TERMINATING     RESCHEDULE   WORKER_NODE_2 [OK]   APP_POD RUNNING     AUTO_HEALING · FAILOVER · ETCD_QUORUM
 K8S_HA_ARCH // 187
 NODE_FAILOVER · POD_RESCHEDULE · ETCD_QUORUM

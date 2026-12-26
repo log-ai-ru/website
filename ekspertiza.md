@@ -3342,8 +3342,7 @@ ARTICLE / 187
 Отказ отдельных серверов Kubernetes-кластера может привести к недоступности приложений, потере вычислительных ресурсов и нарушению работы управляющих компонентов. Рассматриваются распределение control plane, механизмы планирования и пересоздания Pod, резервирование критичных компонентов, кворум etcd и поведение приложений при потере worker-узлов.
 
  
-ЧИТАТЬ →](/kak-obespechit-otkazoustoychivost-kubernetes-klastera-pri-vyhode-iz-stroya-uzlov/)
-SRC_CLUSTER  DEPLOYMENTS · PODS  SECRETS · CONFIGMAPS  PERSISTENT_VOLUMES    MIGRATION BRIDGE          TGT_CLUSTER  DEPLOYMENTS · PODS  SECRETS · CONFIGMAPS  PERSISTENT_VOLUMES
+ЧИТАТЬ →](/kak-obespechit-otkazoustoychivost-kubernetes-klastera-pri-vyhode-iz-stroya-uzlov/) [SRC_CLUSTER  DEPLOYMENTS · PODS  SECRETS · CONFIGMAPS  PERSISTENT_VOLUMES    MIGRATION BRIDGE          TGT_CLUSTER  DEPLOYMENTS · PODS  SECRETS · CONFIGMAPS  PERSISTENT_VOLUMES
 K8S_CLUSTER_MIGRATION // 188
 MANIFEST_SYNC · PV_MIGRATE · TRAFFIC_CUTOVER
 
@@ -3355,8 +3354,7 @@ ARTICLE / 188
 Миграция между Kubernetes-кластерами затрагивает не только контейнерные приложения, но и конфигурации, секреты, сетевые политики, постоянные тома и связанные инфраструктурные компоненты. Основные вопросы — перенос Kubernetes-манифестов, восстановление состояния приложений, миграция Persistent Volumes, синхронизация данных и переключение трафика без нарушения работы корпоративных сервисов.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-perenesti-korporativnuyu-infrastrukturu-mezhdu-kubernetes-klasterami/)
 K8S POD APP     VAULT SECRETS     ENCRYPT AES · TLS
 K8S_SECRETS // 189
 VAULT_INTEGRATION · SECRET_ROTATION · AES_ENCRYPT

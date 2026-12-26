@@ -3366,8 +3366,7 @@ ARTICLE / 189
 Хранение учётных данных, API-ключей, сертификатов и других секретов непосредственно в конфигурациях приложений создаёт дополнительные риски компрометации корпоративной инфраструктуры. Для защиты используются Kubernetes Secrets, внешние системы управления секретами, интеграция с HashiCorp Vault, механизмы шифрования, разграничение доступа и автоматическая ротация чувствительных данных.
 
  
-ЧИТАТЬ →](/kak-organizovat-bezopasnoe-hranenie-sekretov-i-paroley-v-kubernetes/)
-IDP PLATFORM     TEAM · A      TEAM · B      TEAM · C      CI/CD · K8S · CATALOG
+ЧИТАТЬ →](/kak-organizovat-bezopasnoe-hranenie-sekretov-i-paroley-v-kubernetes/) [IDP PLATFORM     TEAM · A      TEAM · B      TEAM · C      CI/CD · K8S · CATALOG
 IDP_PLATFORM // 190
 DEV_PLATFORM · SELF_SERVICE · TEAM_AUTONOMY
 
@@ -3379,8 +3378,7 @@ ARTICLE / 190
 Развитие корпоративной разработки с несколькими независимыми командами требует стандартизации инфраструктурных процессов и предоставления разработчикам единого набора инструментов. Публикация посвящена архитектуре Internal Developer Platform, каталогам сервисов, шаблонам развёртывания, самообслуживанию инфраструктурных ресурсов и интеграции CI/CD с Kubernetes.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-postroit-vnutrennyuyu-platformu-razrabotki-internal-developer-platform-dlya-neskolkih-komand/)
 KUBERNETES CLUSTER  NAMESPACE A  RESOURCE QUOTA  WORKLOADS   NAMESPACE B  RESOURCE QUOTA  WORKLOADS
 K8S_MULTITENANCY // 191
 MULTITENANCY · NAMESPACE_ISOLATION · RESOURCE_QUOTA

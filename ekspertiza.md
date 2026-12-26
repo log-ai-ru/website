@@ -3354,8 +3354,7 @@ ARTICLE / 188
 Миграция между Kubernetes-кластерами затрагивает не только контейнерные приложения, но и конфигурации, секреты, сетевые политики, постоянные тома и связанные инфраструктурные компоненты. Основные вопросы — перенос Kubernetes-манифестов, восстановление состояния приложений, миграция Persistent Volumes, синхронизация данных и переключение трафика без нарушения работы корпоративных сервисов.
 
  
-ЧИТАТЬ →](/kak-perenesti-korporativnuyu-infrastrukturu-mezhdu-kubernetes-klasterami/)
-K8S POD APP     VAULT SECRETS     ENCRYPT AES · TLS
+ЧИТАТЬ →](/kak-perenesti-korporativnuyu-infrastrukturu-mezhdu-kubernetes-klasterami/) [K8S POD APP     VAULT SECRETS     ENCRYPT AES · TLS
 K8S_SECRETS // 189
 VAULT_INTEGRATION · SECRET_ROTATION · AES_ENCRYPT
 
@@ -3367,8 +3366,7 @@ ARTICLE / 189
 Хранение учётных данных, API-ключей, сертификатов и других секретов непосредственно в конфигурациях приложений создаёт дополнительные риски компрометации корпоративной инфраструктуры. Для защиты используются Kubernetes Secrets, внешние системы управления секретами, интеграция с HashiCorp Vault, механизмы шифрования, разграничение доступа и автоматическая ротация чувствительных данных.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-organizovat-bezopasnoe-hranenie-sekretov-i-paroley-v-kubernetes/)
 IDP PLATFORM     TEAM · A      TEAM · B      TEAM · C      CI/CD · K8S · CATALOG
 IDP_PLATFORM // 190
 DEV_PLATFORM · SELF_SERVICE · TEAM_AUTONOMY

@@ -38,7 +38,7 @@
                     },
                     "headline": "Когда компании не нужен ИИ | LOG-AI",
                     "datePublished": "2026-10-10T17:07+05:00",
-                    "dateModified": "2026-11-11T17:36+05:00",
+                    "dateModified": "2026-12-29T08:50+05:00",
                     "author": {
                         "@id": "https://log-ai.ru/#organization"
                     },
@@ -445,526 +445,459 @@
             <p> </p>
 <p> </p>
 <p> </p>
-<!-- СЕКЦИЯ: ЗАЧЕМ ВООБЩЕ ВОЗНИКАЕТ ЭТОТ ВОПРОС -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">АНАЛИЗ_ТЕХНОЛОГИЙ // AI_FALLACY_EXAMINATION</div>
-<!-- Базовое введение секции -->
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 20px 0;">Не каждую задачу стоит решать с помощью ИИ. Когда искусственный интеллект действительно создаёт ценность, а когда правила, интеграция систем и обычная автоматизация оказываются надёжнее, проще и экономически оправданнее?</p>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Зачем вообще возникает этот вопрос</h3>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 25px 0;">ИИ сегодня часто выбирают до разбора задачи.</p>
-<!-- Инспекционный интерфейс сравнения: Иллюзии ожидания vs Реальность эксплуатации -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">РЕВИЗИЯ_ОЖИДАНИЙ // EXPECTATIONS_VS_REALITY</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box; margin-bottom: 30px;"><!-- Карточка ожиданий -->
-<div style="background: #000000; border: 1px dashed #ff6b6b; padding: 20px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; margin-bottom: 15px; font-weight: bold;">[ ОЖИДАНИЕ // ДРАЙВЕРЫ ВЫБОРА ]</div>
-<ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #aaaaaa;">
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> так сейчас делают</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> конкуренты уже внедряют</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> нейросеть закроет сразу несколько проблем</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> пусть само понимает и само решает</li>
-</ul>
-</div>
-<!-- Карточка реальности -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 20px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; margin-bottom: 15px; font-weight: bold;">[ РЕАЛЬНОСТЬ // ИТОГ ЭКСПЕРИМЕНТА ]</div>
-<ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #aaaaaa;">
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> часть сценариев работает</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> часть ошибается уверенно</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> сопровождение оказывается дороже ожиданий</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> исходная боль закрыта частично или не закрыта</li>
-</ul>
-</div>
-</div>
-<!-- Рисунок кодом SVG строго по шаблону конвейера -->
-<div style="max-width: 1100px; margin: 0 auto 35px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 270"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Ошибка в порядке действий --> <text x="190" y="20" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Ошибочная последовательность действий:</text> <path d="M 190 26 L 190 55" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="75" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">1. Выбор технологии (ИИ)</text> <line x1="190" y1="81" x2="190" y2="110" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="130" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">2. Поиск бизнес-задачи под ИИ</text> <line x1="190" y1="136" x2="190" y2="165" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="185" fill="#ff6b6b" font-family="'SF Mono', Monaco, monospace" font-size="11" font-weight="bold" text-anchor="middle">Результат: неконтролируемый эксперимент</text> <line x1="190" y1="191" x2="190" y2="210" stroke="#165c52" stroke-width="1.2"></line> <text x="190" y="230" fill="#ffffff" font-family="'SF Mono', Monaco, monospace" font-size="11" text-anchor="middle">Удорожание сопровождения системы</text> </svg></div>
-<!-- Финальный контрактный вердикт -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">КРИТИЧЕСКАЯ_ОШИБКА // ARCHITECTURAL_ORDER_FALLACY</div>
-<div style="border-left: 3px solid #5c1616; padding-left: 20px; margin: 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0 0 10px 0;">Главная ошибка не в самой технологии.</p>
-<p style="font-size: 15px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">&gt; Ошибка в порядке действий: сначала выбрали ИИ, потом начали искать, куда бы его пристроить.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: БАЗОВАЯ РАЗВИЛКА -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">ПРОЕКТИРОВАНИЕ // ARCHITECTURAL_DECISION_TREE</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Базовая развилка</h3>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 25px 0;">Перед любым ИИ-проектом есть один первичный вопрос:<br><span style="color: #ffffff; font-weight: bold;">Задачу можно надёжно описать правилами и статусами или для неё нужно понимать смысл?</span></p>
-<!-- СХЕМА РАЗВИЛКИ (АККУРАТНЫЙ ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 200"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Что нужно системе? --> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Что нужно системе?</text> <!-- Разветвление --> <path d="M 190 26 L 190 45 L 90 45 L 90 60" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 190 26 L 190 45 L 290 45 L 290 60" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Левая ветка --> <text x="90" y="75" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">Выполнить правило</text> <text x="90" y="90" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">по известным условиям</text> <path d="M 90 98 L 90 125" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="90" y="145" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Обычная автоматизация</text> <text x="90" y="160" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">или интеграция</text> <!-- Правая ветка --> <text x="290" y="75" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">Понять содержание</text> <text x="290" y="90" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">текста / документа / запроса</text> <path d="M 290 98 L 290 125" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="290" y="145" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Зона ИИ</text> </svg></div>
-<!-- Примеры детерминированных условий (Блок консоли) -->
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 15px 0;">Если процесс сводится к условиям вида:</p>
-<div style="max-width: 520px; font-size: 13px; color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; background: #050807; border: 1px dashed #165c52; padding: 20px; margin: 0 0 20px 0; box-sizing: border-box; line-height: 1.5;">если статус = «оплачен» → передать дальше<br>если поле пустое → остановить<br>если сумма &gt; X → отправить на согласование</div>
-<!-- Сравнительный вердикт на применимость автоматизации -->
-<div style="display: grid; grid-template-columns: 1fr; max-width: 520px; margin-bottom: 25px; box-sizing: border-box; font-family: 'SF Mono', Monaco, monospace; font-size: 13px;">
-<div style="background: #0a1f1c; padding: 10px 15px; border-radius: 2px; border: 1px solid #14b8a6;"><span style="color: #14b8a6; font-weight: bold;">Для этого участка процесса достаточно обычной автоматизации: условия однозначны, а результат можно проверить формальными правилами.</span></div>
-</div>
-<!-- Когда ИИ действительно нужен -->
-<div style="background: #000000; border-left: 2px solid #14b8a6; padding-left: 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #aaaaaa; margin: 0;">Если сотрудник читает, интерпретирует и сопоставляет формулировки и только потом действует, тогда разговор об ИИ становится уместным.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: ЛОЖНЫЙ МАРШРУТ ВНЕДРЕНИЯ ИИ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">АНАЛИЗ_ОШИБОК // ANTI_PATTERN_ROUTE</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Как выглядит неправильный путь</h3>
-<!-- СХЕМА ЛОЖНОГО МАРШРУТА (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 340"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Шаг 1 --> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Есть боль в процессе</text> <path d="M 190 26 L 190 55" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Шаг 2 --> <text x="190" y="70" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">“Нам нужен ИИ”</text> <line x1="190" y1="76" x2="190" y2="105" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 3 --> <text x="190" y="120" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Ищем, куда пристроить нейросеть</text> <line x1="190" y1="126" x2="190" y2="155" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 4 --> <text x="190" y="170" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Запускаем пилот без понятных метрик</text> <line x1="190" y1="176" x2="190" y2="205" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 5 --> <text x="190" y="220" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Получаем систему, которую трудно объяснить</text> <line x1="190" y1="226" x2="190" y2="255" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 6 --> <text x="190" y="270" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Эффект размыт, доверие падает</text> </svg></div>
-<!-- Текстовое описание рисков ложного пути -->
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 20px 0;">Этот путь опасен тем, что выглядит современным.</p>
-<!-- Сравнительный вердикт на упущенный этап -->
-<div style="display: grid; grid-template-columns: 1fr; max-width: 550px; margin-bottom: 10px; box-sizing: border-box; font-family: 'SF Mono', Monaco, monospace; font-size: 13px;">
-<div style="background: #200b0b; padding: 12px 15px; border-radius: 2px; border: 1px solid #ff6b6b;"><span style="color: #ff6b6b; font-weight: bold;">Но он пропускает главный этап: понимание, какая именно работа должна исчезнуть.</span></div>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: РАБОЧИЙ МАРШРУТ ВНЕДРЕНИЯ ИИ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">ПРОЕКТИРОВАНИЕ // OPERATIONAL_VALID_ROUTE</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Как выглядит правильный путь</h3>
-<!-- СХЕМА РАБОЧЕГО МАРШРУТА (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 340"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Шаг 1 --> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Есть боль</text> <path d="M 190 26 L 190 45" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Шаг 2 --> <text x="190" y="60" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Разложить процесс</text> <line x1="190" y1="66" x2="190" y2="85" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 3 --> <text x="190" y="100" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Какие операции сотрудник выполняет вручную?</text> <!-- Тройной разветвитель --> <path d="M 190 106 L 190 120 L 70 120 L 70 135" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 190 106 L 190 135" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 190 106 L 190 120 L 310 120 L 310 135" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Ветка 1 --> <text x="70" y="150" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">перенос данных</text> <line x1="70" y1="156" x2="70" y2="175" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="70" y="190" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">интеграция</text> <!-- Ветка 2 --> <text x="190" y="150" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">проверка условий</text> <line x1="190" y1="156" x2="190" y2="175" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="190" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">правила</text> <!-- Ветка 3 --> <text x="310" y="150" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">чтение и разбор смысла</text> <line x1="310" y1="156" x2="310" y2="175" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="310" y="190" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">возможный ИИ</text> <!-- Схождение --> <path d="M 70 196 L 70 215 L 190 215 L 190 230" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 190 196 L 190 230" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 310 196 L 310 215 L 190 215 L 190 230" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Финал --> <text x="190" y="245" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Собрать контур</text> <line x1="190" y1="251" x2="190" y2="270" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="285" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Измерить эффект</text> </svg></div>
-<!-- Текстовое описание рисков ложного пути -->
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 20px 0;">ИИ появляется не в начале.</p>
-<!-- Сравнительный вердикт на упущенный этап -->
-<div style="display: grid; grid-template-columns: 1fr; max-width: 550px; margin-bottom: 10px; box-sizing: border-box; font-family: 'SF Mono', Monaco, monospace; font-size: 13px;">
-<div style="background: #0a1f1c; padding: 10px 15px; border-radius: 2px; border: 1px solid #14b8a6;"><span style="color: #14b8a6; font-weight: bold;">Он появляется только на том участке, где без разбора содержания действительно не обойтись.</span></div>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: КЕЙС 1 — ИНТЕГРАЦИЯ ВМЕСТО ИИ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">КЕЙС_1 // INTEGRATION_OVER_AI</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Кейс 1. Хотели ИИ — хватило интеграции</h3>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">Компания оптовой торговли.</p>
-<p style="font-size: 15px; color: #ffffff; margin: 0 0 20px 0; font-weight: bold; border-left: 3px solid #ff6b6b; padding-left: 15px;">Запрос звучал так: “Сделайте ИИ, чтобы заявки с почты сами заводились в CRM и 1С”.</p>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 15px 0;">На разборе выяснилось:</p>
-<!-- Сетка выявленных факторов на разборе -->
-<ul style="list-style: none; padding: 0; margin: 0 0 30px 0; font-size: 15px; color: #aaaaaa; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 20px; width: 100%; box-sizing: border-box;">
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> большинство писем шаблонные</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> нужные поля повторяются</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> менеджер в основном копирует данные между системами</li>
-</ul>
-<!-- Что сделали (Технологические ячейки) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">РЕАЛИЗАЦИЯ // DETERMINISTIC_AUTOMATION</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; width: 100%; box-sizing: border-box; margin-bottom: 30px;">
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[fn]</span>разбор писем по шаблонам и формальным правилам</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[fn]</span>извлечение полей с проверкой обязательных значений</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[fn]</span>создание сделки после проверки данных</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[fn]</span>передача в учётную систему</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[fn]</span>человеку — письма, которые не удалось надёжно обработать автоматически</p>
-</div>
-</div>
-<!-- Эффект контура -->
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 25px 0;">Эффект появился быстро: стоимость владения оказалась ниже, а поведение системы было прозрачным.</p>
-<!-- Вывод (Архитектурный контракт из примера 2) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">АРХИТЕКТУРНЫЙ_ВЕРДИКТ // ROOT_CAUSE_RESOLUTION</div>
-<div style="border-left: 3px solid #165c52; padding-left: 20px; margin: 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0 0 5px 0;">Вывод:</p>
-<p style="font-size: 15px; color: #14b8a6; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">&gt; если боль в переносе данных, начинать нужно со связки систем, а не с нейросети.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: КЕЙС 2 — ПРАВИЛА ВМЕСТО ИИ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">КЕЙС_2 // RULES_OVER_AI</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Кейс 2. Хотели ИИ — хватило правил</h3>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">Розничная компания.</p>
-<p style="font-size: 15px; color: #ffffff; margin: 0 0 20px 0; font-weight: bold; border-left: 3px solid #ff6b6b; padding-left: 15px;">Запрос: «Нужен ИИ для автоматического решения по возвратам».</p>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 15px 0;">Оказалось:</p>
-<!-- Сетка факторов исходного состояния -->
-<ul style="list-style: none; padding: 0; margin: 0 0 30px 0; font-size: 15px; color: #aaaaaa; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 20px; width: 100%; box-sizing: border-box;">
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> правила возврата уже есть</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> исключения редкие</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> спорные случаи и так уходят старшему сотруднику</li>
-</ul>
-<!-- Сетка реализованного сценария (Технологические ячейки) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">РЕАЛИЗАЦИЯ // DETERMINISTIC_DECISION_FLOW</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; width: 100%; box-sizing: border-box; margin-bottom: 30px;">
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[fn]</span>проверка условий</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[fn]</span>автоматическое одобрение или отказ</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[fn]</span>эскалация только для спорных ситуаций</p>
-</div>
-</div>
-<!-- Замечание о рисках ИИ на финансовых операциях -->
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">ИИ здесь мог бы добавить гибкости, но при этом снизить предсказуемость принятия решений.</p>
-<p style="font-size: 15px; color: #ff6b6b; font-weight: bold; margin: 0 0 25px 0;">Для процесса возврата денег такой компромисс обычно не оправдан, если действующие правила уже покрывают основные сценарии.</p>
-<!-- Вывод (Архитектурный контракт из примера 2) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">АРХИТЕКТУРНЫЙ_ВЕРДИКТ // RISK_DILUTION_WARNING</div>
-<div style="border-left: 3px solid #165c52; padding-left: 20px; margin: 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0 0 5px 0;">Вывод:</p>
-<p style="font-size: 15px; color: #14b8a6; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">&gt; если правила стабильны, ИИ часто не усиливает процесс, а размывает его.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: КЕЙС 3 — ПРИМЕНЕНИЕ ИИ ПО НАЗНАЧЕНИЮ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">КЕЙС_3 // VALUABLE_AI_APPLICATION</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Кейс 3. Где ИИ был уместен</h3>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">Сервисная компания с большим потоком обращений.</p>
-<p style="font-size: 15px; color: #ffffff; margin: 0 0 20px 0; font-weight: bold; border-left: 3px solid #14b8a6; padding-left: 15px;">Менеджеры тратили время не на «перенос статуса», а на чтение длинных сообщений и понимание того, чего хочет клиент.</p>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 15px 0;">Признаки:</p>
-<!-- Сетка признаков применимости ИИ -->
-<ul style="list-style: none; padding: 0; margin: 0 0 30px 0; font-size: 15px; color: #aaaaaa; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 20px; width: 100%; box-sizing: border-box;">
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> формулировки разные</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> шаблоны закрывают только часть</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> важно понять намерение</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> после классификации уже можно включать обычные правила</li>
-</ul>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 15px 0;">Здесь ИИ закрыл узкое место:</p>
-<!-- СХЕМА КОНВЕЙЕРА ИИ (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 270"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Входящее сообщение</text> <path d="M 190 26 L 190 55" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="75" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">ИИ: определить тип обращения и его суть</text> <line x1="190" y1="81" x2="190" y2="110" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="130" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Правила: куда направить и что создать</text> <line x1="190" y1="136" x2="190" y2="165" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="185" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Системы: CRM / задача / ответ</text> <line x1="190" y1="191" x2="190" y2="220" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="240" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Человек: только нестандартные случаи</text> </svg></div>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 20px 0;">ИИ не заменил процесс.</p>
-<!-- Вывод (Архитектурный контракт из примера 2) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">АРХИТЕКТУРНЫЙ_ВЕРДИКТ // TARGETED_AI_VALUE</div>
-<div style="border-left: 3px solid #165c52; padding-left: 20px; margin: 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #14b8a6; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">&gt; Он убрал самую дорогую ручную часть — первичное понимание текста.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: ТРИ ИНСТРУМЕНТА И СРАВНЕНИЕ ПОДХОДОВ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">МАТРИЦА_ИНСТРУМЕНТОВ // ARCHITECTURAL_TOOLSET_MAPPING</div>
-<!-- Заголовок секции -->
-<h2 style="color: #ffffff; font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.3; letter-spacing: -0.5px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Три инструмента, которые постоянно путают</h2>
-<!-- СХЕМА СВЯЗЕЙ ПРОБЛЕМ И ИНСТРУМЕНТОВ (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ВИЗУАЛИЗАЦИЯ // ЧТО ЧЕМ ЗАКРЫВАЕТСЯ</div>
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 340"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Линия 1: Данные не ходят --> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Данные не ходят между системами</text> <path d="M 190 26 L 190 45" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="60" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Интеграция</text> <!-- Линия 2: Одинаковые действия --> <line x1="190" y1="66" x2="190" y2="90" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="105" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Одинаковые действия по условиям</text> <path d="M 190 111 L 190 135" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="150" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Правила / сценарии</text> <!-- Линия 3: Нужно понимать текст --> <line x1="190" y1="156" x2="190" y2="180" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="195" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Нужно понимать текст и документы</text> <path d="M 190 201 L 190 225" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="240" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">ИИ</text> <!-- Линия 4: Смешанный контур --> <line x1="190" y1="246" x2="190" y2="270" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="285" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Нужно и интерпретировать данные, и выполнить действие</text> <path d="M 190 291 L 190 310" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="325" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">ИИ + правила + интеграции</text> </svg></div>
-<!-- Разбор путаницы (Бордовый предупреждающий блок) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">САМАЯ_ЧАСТАЯ_ПУТАНИЦА // COMMON_MISCONCEPTION</div>
-<div style="border-left: 3px solid #5c1616; padding-left: 20px; margin: 0 0 30px 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0 0 10px 0;">«Хотим ИИ, чтобы 1С, CRM и сайт сами обменивались данными»</p>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">Это не задача нейросети.</p>
-<p style="font-size: 15px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">&gt; Это задача интеграционного контура.</p>
-</div>
-<!-- Сравнительная таблица переработанная в адаптивные карточки -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">СРАВНИТЕЛЬНЫЙ_АНАЛИЗ_ПОДХОДОВ // STRATEGY_COMPARISON</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; width: 100%; box-sizing: border-box;"><!-- Карточка: Правила -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">Правила</div>
-<div style="font-size: 13px; color: #14b8a6; margin-bottom: 4px;"><strong>[+]</strong> Максимальная предсказуемость</div>
-<div style="font-size: 13px; color: #ff6b6b; margin-bottom: 8px;"><strong>[-]</strong> Плохо переносит хаос формулировок</div>
-<div style="font-size: 13px; color: #aaaaaa; border-top: 1px dashed #165c52; padding-top: 6px;"><strong>Выбор:</strong> стабильный формальный процесс</div>
-</div>
-<!-- Карточка: Интеграция -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">Интеграция</div>
-<div style="font-size: 13px; color: #14b8a6; margin-bottom: 4px;"><strong>[+]</strong> Надёжный обмен данными и статусами</div>
-<div style="font-size: 13px; color: #ff6b6b; margin-bottom: 8px;"><strong>[-]</strong> Не понимает смысл</div>
-<div style="font-size: 13px; color: #aaaaaa; border-top: 1px dashed #165c52; padding-top: 6px;"><strong>Выбор:</strong> связка систем</div>
-</div>
-<!-- Карточка: ИИ -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">ИИ</div>
-<div style="font-size: 13px; color: #14b8a6; margin-bottom: 4px;"><strong>[+]</strong> Работа с неструктурированным содержанием</div>
-<div style="font-size: 13px; color: #ff6b6b; margin-bottom: 8px;"><strong>[-]</strong> Нужны данные, контроль, сопровождение</div>
-<div style="font-size: 13px; color: #aaaaaa; border-top: 1px dashed #165c52; padding-top: 6px;"><strong>Выбор:</strong> разбор текста, документов, намерений</div>
-</div>
-<!-- Карточка: Смешанный контур -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">Смешанный контур</div>
-<div style="font-size: 13px; color: #14b8a6; margin-bottom: 4px;"><strong>[+]</strong> Гибкость + управляемость</div>
-<div style="font-size: 13px; color: #ff6b6b; margin-bottom: 8px;"><strong>[-]</strong> Сложнее проектировать</div>
-<div style="font-size: 13px; color: #aaaaaa; border-top: 1px dashed #165c52; padding-top: 6px;"><strong>Выбор:</strong> процессы, где нужно сочетать интерпретацию содержания с формальными проверками и управляемым исполнением</div>
-</div>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: ГДЕ ИИ ПОЧТИ НАВЕРНЯКА НЕ НУЖЕН -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">КРИТЕРИИ_ОГРАНИЧЕНИЯ // AI_EXCLUSION_ZONE</div>
-<!-- Заголовок секции -->
-<h2 style="color: #ffffff; font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.3; letter-spacing: -0.5px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Где ИИ почти наверняка не нужен</h2>
-<!-- Сетка зон исключения ИИ (Адаптивный Grid на базе технологических карточек) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">АНАЛИЗ_НЕПРИМЕНИМОСТИ // ANTI_TARGET_SCENARIOS</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; width: 100%; box-sizing: border-box; margin-bottom: 30px;"><!-- Карточка 1 -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">1. Основная боль — ручной перенос данных</div>
-<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 8px 0;">Сотрудник открывает одну систему и перекладывает поля в другую.</p>
-<div style="font-size: 13px; color: #14b8a6; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">Это интеграция.</div>
-</div>
-<!-- Карточка 2 -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">2. Условия уже известны и редко меняются</div>
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;">Тогда лучше жёсткий сценарий.</p>
-</div>
-<!-- Карточка 3 -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">3. Операций мало</div>
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;">Если операция выполняется редко, стоимость разработки и сопровождения ИИ часто превышает стоимость ручной обработки.</p>
-</div>
-<!-- Карточка 4 -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">4. Ошибка слишком дорогая, а контроля нет</div>
-<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 8px 0;">Финансы, юридически значимые действия, отгрузка, начисления.</p>
-<div style="font-size: 13px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">ИИ может готовить черновик, но не должен бесконтрольно завершать критичное действие.</div>
-</div>
-<!-- Карточка 5 -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">5. Нет надёжной базы знаний</div>
-<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 8px 0;">Нет актуальных регламентов, примеров, нормальных справочников, истории решений.</p>
-<div style="font-size: 13px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">Если задача требует ответов по внутренним регламентам и документам, то отсутствие актуальных источников повышает риск ошибок и неподтверждённых ответов. Сначала нужно подготовить базу знаний и определить правила проверки результата.</div>
-</div>
-<!-- Карточка 6 -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 8px;">6. Не построена даже базовая автоматизация</div>
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;">Сначала пытаются компенсировать хаос с помощью нейросети.</p>
-</div>
-</div>
-<!-- Архитектурный контракт из примера 2 (Выделено цветом уязвимости) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">АНТИПАТТЕРН_ПРОЕКТИРОВАНИЯ // CHAOS_AUTOMATION_WARNING</div>
-<div style="border-left: 3px solid #5c1616; padding-left: 20px; margin: 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">Это плохая стратегия:</p>
-<p style="font-size: 15px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">&gt; ИИ не заменяет отсутствующие статусы, владельцев процесса и дисциплину данных.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: ГДЕ ИИ ДЕЙСТВИТЕЛЬНО УМЕСТЕН -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">ПРИМЕНИМОСТЬ // TARGETED_AI_ZONE</div>
-<!-- Заголовок секции -->
-<h2 style="color: #ffffff; font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.3; letter-spacing: -0.5px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Где ИИ действительно уместен</h2>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 20px 0;">ИИ стоит рассматривать, когда одновременно выполняются несколько условий:</p>
-<!-- Сетка условий применимости (Адаптивный Grid на базе технологических карточек) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">КРИТЕРИИ_ВНЕДРЕНИЯ // AI_PREREQUISITES</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; width: 100%; box-sizing: border-box; margin-bottom: 30px;">
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-size: 14px; color: #aaaaaa;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace;">[cond]</span> Входные данные — текст, документ, сообщение, заявка свободной формы</div>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-size: 14px; color: #aaaaaa;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace;">[cond]</span> Заранее невозможно описать все возможные ситуации полным набором условий if/else</div>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-size: 14px; color: #aaaaaa;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace;">[cond]</span> Результат можно проверить до критичного действия</div>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-size: 14px; color: #aaaaaa;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace;">[cond]</span> Есть достаточный объём операций, чтобы эффект был заметен</div>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 15px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-size: 14px; color: #aaaaaa;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace;">[cond]</span> Есть материалы, на которые система сможет опираться</div>
-</div>
-</div>
-<p style="font-size: 16px; color: #ffffff; margin: 0 0 20px 0; font-weight: bold; border-left: 3px solid #14b8a6; padding-left: 15px;">Тогда полезны сценарии:</p>
-<!-- Перечень эффективных сценариев -->
-<ul style="list-style: none; padding: 0; margin: 0 0 35px 0; font-size: 15px; color: #aaaaaa; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 20px; width: 100%; box-sizing: border-box;">
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> классификация обращений</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> извлечение полей из документов</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> маршрутизация по смыслу</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> подготовка ответа по базе знаний</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> помощник сотрудника по регламентам и внутренним материалам</li>
-</ul>
-<!-- СХЕМА УМЕСТНОГО КОНТУРА (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ВИЗУАЛИЗАЦИЯ // УМЕСТНЫЙ КОНТУР ОБРАБОТКИ</div>
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 340"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Шаг 1 --> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Неструктурированный вход</text> <path d="M 190 26 L 190 55" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Шаг 2 --> <text x="190" y="70" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">ИИ: понять / извлечь / классифицировать</text> <line x1="190" y1="76" x2="190" y2="105" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 3 --> <text x="190" y="120" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Правила: что делать с результатом</text> <line x1="190" y1="126" x2="190" y2="155" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 4 --> <text x="190" y="170" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Интеграции: куда записать и что запустить</text> <line x1="190" y1="176" x2="190" y2="205" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 5 --> <text x="190" y="220" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Проверка человеком нестандартных случаев</text> </svg></div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: ЭКОНОМИКА И СТОИМОСТЬ ВЛАДЕНИЯ ИИ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">ЭКОНОМИКА // TOTAL_COST_OF_OWNERSHIP</div>
-<!-- Заголовок секции -->
-<h2 style="color: #ffffff; font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.3; letter-spacing: -0.5px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Экономика: почему ИИ часто обходится дороже ожидаемого</h2>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">На старте обычно считают разработку.</p>
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0 0 25px 0; border-left: 3px solid #14b8a6; padding-left: 15px;">В реальности стоимость владения шире.</p>
-<!-- СХЕМА СТРУКТУРЫ ЗАТРАТ (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ВИЗУАЛИЗАЦИЯ // ИЗ ЧЕГО СКЛАДЫВАЕТСЯ ЦЕНА</div>
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 430"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Видимая часть --> <text x="190" y="20" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Видимая часть</text> <path d="M 190 26 L 190 45" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="60" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- проектирование</text> <text x="190" y="75" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- разработка</text> <text x="190" y="90" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- запуск</text> <!-- Переход --> <line x1="190" y1="96" x2="190" y2="120" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Менее заметная часть --> <text x="190" y="135" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Менее заметная часть</text> <path d="M 190 141 L 190 160" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="175" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- подготовка базы знаний</text> <text x="190" y="190" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- поддержка актуальности материалов</text> <text x="190" y="205" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- контроль качества</text> <text x="190" y="220" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- разбор ошибок</text> <text x="190" y="235" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- донастройка сценариев</text> <text x="190" y="250" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- API / инфраструктура</text> <text x="190" y="265" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">- время сотрудников на проверку спорных случаев</text> <!-- Финал конвейера --> <line x1="190" y1="271" x2="190" y2="295" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="315" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Полная стоимость владения (TCO)</text> </svg></div>
-<!-- Текстовое описание характера систем -->
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">Обычная автоматизация после запуска часто становится «тихой»:</p>
-<div style="background: #000000; border-left: 2px solid #14b8a6; padding-left: 15px; margin-bottom: 20px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;">сделали контур — он отрабатывает одинаково.</p>
-</div>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">ИИ так ведёт себя реже.</p>
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0 0 35px 0;">Его нужно сопровождать как полноценную рабочую систему, а не воспринимать как решение, которое достаточно запустить один раз.</p>
-<!-- Позиционирование честного вопроса (Бордовый предупреждающий блок) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ЭКОНОМИЧЕСКИЙ_СЦЕНАРИЙ // INVESTMENT_VALIDATION</div>
-<div style="border-left: 3px solid #5c1616; padding-left: 20px; margin: 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0 0 10px 0;">Поэтому правильный экономический вопрос не:</p>
-<p style="font-size: 15px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace; margin-bottom: 10px;">«Сколько стоит внедрить ИИ?»</p>
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin-bottom: 10px;">А:</p>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 10px 0;">«Что мы получим сверх решения на правилах и интеграциях — и готовы ли платить за это сопровождение?»</p>
-<p style="font-size: 15px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">&gt; Если честный ответ — «почти ничего сверх», ИИ не нужен.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: ЛОЖНЫЕ СИГНАЛЫ ВЫБОРА ИИ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">ДИАГНОСТИКА // FALSE_AI_SIGNALS</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Ложные сигналы, из-за которых выбирают ИИ</h3>
-<!-- СХЕМА СВЯЗЕЙ ЛОЖНЫХ ИНДИКАТОРОВ (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ВИЗУАЛИЗАЦИЯ // ЛОЖНЫЕ ИНДИКАТОРЫ</div>
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 415"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Линия 1 --> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">«Слишком много ручной работы»</text> <path d="M 190 26 L 190 45" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="60" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Не описан процесс</text> <!-- Линия 2 --> <line x1="190" y1="66" x2="190" y2="90" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="105" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">“Данные в разных системах”</text> <path d="M 190 111 L 190 135" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="150" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Нет интеграций</text> <!-- Линия 3 --> <line x1="190" y1="156" x2="190" y2="180" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="195" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">“Сотрудники ошибаются”</text> <path d="M 190 201 L 190 225" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="240" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Нет контролей и статусов</text> <!-- Линия 4 --> <line x1="190" y1="246" x2="190" y2="270" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="285" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">«Хотим, чтобы система сама понимала»</text> <path d="M 190 291 L 190 315" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="330" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Не хотите формализовать правила</text> <!-- Линия 5 --> <line x1="190" y1="336" x2="190" y2="360" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="375" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">“Конкуренты внедряют ИИ”</text> <path d="M 190 381 L 190 400" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="415" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">У конкурентов может быть другая боль</text> </svg></div>
-<!-- Текстовый анализ обхода базовой автоматизации -->
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 20px 0;">ИИ здесь становится способом обойти скучную, но необходимую работу:</p>
-<!-- Перечисление задач базового контура (Адаптивные карточки на базе примера 3) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ФУНДАМЕНТ_АВТОМАТИЗАЦИИ // CORE_PROCESS_REQUIREMENTS</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; width: 100%; box-sizing: border-box;">
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[task]</span> разложить процесс</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[task]</span> назначить ответственность</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[task]</span> связать системы</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[task]</span> убрать лишние ручные шаги</p>
-</div>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: ПРАКТИЧЕСКИЙ ТЕСТ ПЕРЕД СТАРТОМ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">ТЕСТИРОВАНИЕ // FEASIBILITY_CHECKLIST</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Практический тест перед стартом</h3>
-<div style="background: #000000; border-left: 3px solid #165c52; padding-left: 15px; margin-bottom: 25px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0;">Отвечайте без желания «выглядеть прогрессивно».</p>
-</div>
-<!-- Чек-лист вопросов (Адаптивный Grid на базе технологических ячеек) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ВОПРОСЫ_АУДИТА // FEASIBILITY_QUESTIONS</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; width: 100%; box-sizing: border-box; margin-bottom: 30px;">
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[?]</span> Какую конкретную ручную операцию мы хотим убрать?</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[?]</span> Почему её нельзя закрыть правилами?</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[?]</span> Почему её нельзя закрыть интеграцией?</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[?]</span> Входные данные правда неструктурированные?</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[?]</span> Есть ли материалы, на которые ИИ будет опираться?</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[?]</span> Где человек обязан проверить результат?</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[?]</span> Как мы измерим эффект через 30–90 дней?</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[?]</span> Понимаем ли стоимость сопровождения после запуска?</p>
-</div>
-</div>
-<!-- СХЕМА РЕШЕНИЯ ПО ТЕСТУ (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ВИЗУАЛИЗАЦИЯ // РЕШЕНИЕ ПО ТЕСТУ</div>
-<div style="max-width: 1100px; margin: 0 auto 10px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 340"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Линия 1: Правила / Интеграция --> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Если боль закрывается правилами / интеграцией</text> <path d="M 190 26 L 190 55" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="70" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">➔ ИИ не нужен</text> <!-- Линия 2: Точечный ИИ --> <line x1="190" y1="76" x2="190" y2="105" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="120" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Если нужен разбор смысла, есть данные и контроль</text> <path d="M 190 126 L 190 155" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="170" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">➔ ИИ рассматривать точечно</text> <!-- Линия 3: Сначала порядок --> <line x1="190" y1="176" x2="190" y2="205" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="220" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Если нет метрики, базы и владельца процесса</text> <path d="M 190 226 L 190 255" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <text x="190" y="270" fill="#ff6b6b" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">➔ сначала порядок, потом технология</text> </svg></div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: ЧТО ДЕЛАТЬ ВМЕСТО ИИ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">АЛЬТЕРНАТИВНЫЕ_МЕХАНИЗМЫ // PROCESS_REENGINEERING</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Что делать вместо ИИ, если он не нужен</h3>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 20px 0;">Иногда лучшее решение выглядит скромно:</p>
-<!-- Сетка базовых шагов оптимизации процесса (Адаптивный Grid на базе технологических ячеек) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">РЕГЛАМЕНТ_ОПТИМИЗАЦИИ // PROCESS_CLEANUP_STEPS</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; width: 100%; box-sizing: border-box; margin-bottom: 30px;">
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[step]</span> описать процесс end-to-end</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[step]</span> убрать лишние ручные переносы</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[step]</span> ввести статусы и ответственных</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[step]</span> связать системы</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[step]</span> формализовать исключения</p>
-</div>
-<div style="background: #000000; border: 1px solid #165c52; padding: 12px 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 14px; color: #aaaaaa; margin: 0;"><span style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; margin-right: 5px;">[step]</span> оставить человеку только нестандартные случаи</p>
-</div>
-</div>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0 0 20px 0;">После этого часто выясняется, что «нужен ИИ» — это название другой проблемы:</p>
-<!-- Корневой архитектурный вывод (Аварийный бордовый блок из примера 2) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">КОРНЕВОЙ_ДИАГНОЗ // ROOT_PROBLEM_IDENTIFICATION</div>
-<div style="border-left: 3px solid #5c1616; padding-left: 20px; margin: 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">&gt; хаос в процессе, разрыв между системами или отсутствие правил.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: СВОДНАЯ КАРТА РЕШЕНИЯ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">ИТОГИ // FINAL_DECISION_MAP</div>
-<!-- Заголовок подблока -->
-<h3 style="color: #ffffff; font-size: clamp(20px, 2.8vw, 24px); font-weight: bold; line-height: 1.2; letter-spacing: -0.4px; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 20px 0; text-transform: uppercase;">Сводная карта решения</h3>
-<!-- СХЕМА СВОДНОЙ КАРТЫ (ВЕКТОРНЫЙ SVG СТРОГО ПО ВАШЕМУ КРИТЕРИЮ МАКСИМАЛЬНОЙ КОМПАКТНОСТИ 380px) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ВИЗУАЛИЗАЦИЯ // ФИНАЛЬНАЯ КАРТА АРХИТЕКТУРЫ</div>
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 340"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Входной узел --> <text x="190" y="20" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Боль в процессе</text> <path d="M 190 26 L 190 45" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Анализ --> <text x="190" y="60" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Разложить действия человека</text> <!-- Тройной разветвитель --> <path d="M 190 66 L 190 80 L 70 80 L 70 95" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 190 66 L 190 95" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 190 66 L 190 80 L 310 80 L 310 95" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Столбец 1: Перенос данных --> <text x="70" y="110" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">Перенос данных</text> <line x1="70" y1="116" x2="70" y2="135" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="70" y="150" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">Интеграция</text> <!-- Столбец 2: Проверка условий --> <text x="190" y="110" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">Проверка условий</text> <line x1="190" y1="116" x2="190" y2="135" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="190" y="150" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">Правила</text> <!-- Столбец 3: Чтение и интерпретация --> <text x="310" y="110" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">Чтение / смысл</text> <line x1="310" y1="116" x2="310" y2="135" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <text x="310" y="150" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Возможный ИИ</text> <!-- Схождение к смешанному контуру --> <path d="M 70 156 L 70 175 L 190 175 L 190 190" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 190 156 L 190 190" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <path d="M 310 156 L 310 175 L 190 175 L 190 190" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Целевой контур --> <text x="190" y="205" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Смешанный контур</text> <line x1="190" y1="211" x2="190" y2="235" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Эксплуатация --> <text x="190" y="250" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">Метрики / контроль / сопровождение</text> </svg></div>
-<!-- Резюме (Выделенный блок из примера 3) -->
-<div style="background: #000000; border-left: 2px solid #14b8a6; padding-left: 15px; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ffffff; font-weight: bold; margin: 0 0 5px 0;">ИИ — один из блоков карты.</p>
-<p style="font-size: 15px; color: #aaaaaa; margin: 0;">Не вся карта.</p>
-</div>
-</div>
-<p> </p>
-<!-- СЕКЦИЯ: КОРОТКИЙ ВЫВОД И ФИНАЛЬНЫЙ МАРШРУТ -->
-<div style="max-width: 1100px; margin: 0 auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">ИТОГИ_АНАЛИЗА // ARCHITECTURAL_DECISION_SUMMARY</div>
-<!-- Инспекционный интерфейс: Критерии выбора архитектурного решения -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">МАТРИЦА_ЦЕЛЕСООБРАЗНОСТИ // AI_DECISION_MATRIX</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box; margin-bottom: 30px;"><!-- Когда ИИ НЕ НУЖЕН -->
-<div style="background: #000000; border: 1px dashed #ff6b6b; padding: 20px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #ff6b6b; margin-bottom: 15px; font-weight: bold;">[ ЗОНА ИСКЛЮЧЕНИЯ // ИИ НЕ НУЖЕН ]</div>
-<ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #aaaaaa;">
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> проблема в передаче данных между системами</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> процесс формализуется правилами</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> объём операций небольшой</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> нет базы знаний и порядка в данных</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #ff6b6b;">›</span> нет контура контроля на критичных действиях</li>
-</ul>
-</div>
-<!-- Когда ИИ НУЖЕН -->
-<div style="background: #000000; border: 1px solid #165c52; padding: 20px; box-sizing: border-box; border-radius: 4px;">
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; margin-bottom: 15px; font-weight: bold;">[ ЦЕЛЕВАЯ ЗОНА // ИИ НУЖЕН ]</div>
-<ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #aaaaaa;">
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> люди теряют время на чтение, разбор и интерпретацию</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> разнообразие формулировок не удаётся обработать простыми правилами</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> есть на что опереться</li>
-<li style="position: relative; padding-left: 20px; margin-bottom: 8px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> результат встраивается в процесс</li>
-<li style="position: relative; padding-left: 20px;"><span style="position: absolute; left: 0; color: #14b8a6;">›</span> эффект можно измерить</li>
-</ul>
-</div>
-</div>
-<!-- Логические выводы по роли ИИ -->
-<p style="font-size: 15px; color: #14b8a6; font-weight: bold; margin: 0 0 10px 0;">ИИ хорошо усиливает выстроенную систему.</p>
-<div style="border-left: 3px solid #5c1616; padding-left: 20px; margin: 0 0 35px 0; box-sizing: border-box; width: 100%;">
-<p style="font-size: 15px; color: #ff6b6b; font-weight: bold; font-family: 'SF Mono', Monaco, monospace;">Плохо заменяет отсутствующий процесс, недостаточные интеграции и отсутствие формализованных правил.</p>
-</div>
-<!-- СХЕМА ЗРЕДОГО МАРШРУТА ПРОЕКТИРОВАНИЯ (ВЕКТОРНЫЙ SVG СТРОГО ПО ШАБЛОНУ КОНВЕЙЕРА 380px) -->
-<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; margin-bottom: 15px;">ВИЗУАЛИЗАЦИЯ // ФУНДАМЕНТАЛЬНЫЙ ПОРЯДОК ПРОЕКТИРОВАНИЯ</div>
-<div style="max-width: 1100px; margin: 0 auto 30px auto; padding: 0; background: none; box-sizing: border-box; width: 100%; text-align: center;"><svg style="width: 100%; height: auto; max-width: 380px; display: block; margin: 0 auto;" viewbox="0 0 380 270"> <defs> <marker id="pipe-arrow" viewbox="0 0 10 10" refx="6" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse"> <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#165c52"></path> </marker> </defs> <!-- Шаг 1 --> <text x="190" y="20" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">1. Процесс</text> <path d="M 190 26 L 190 55" fill="none" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></path> <!-- Шаг 2 --> <text x="190" y="70" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">2. Данные</text> <line x1="190" y1="76" x2="190" y2="105" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 3 --> <text x="190" y="120" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="middle">3. Правила / интеграции</text> <line x1="190" y1="126" x2="190" y2="155" stroke="#165c52" stroke-width="1.2" marker-end="url(#pipe-arrow)"></line> <!-- Шаг 4 --> <text x="190" y="170" fill="#14b8a6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">4. ИИ только там, где без смысла не обойтись</text> <!-- Риск обратного порядка --> <line x1="190" y1="176" x2="190" y2="200" stroke="#165c52" stroke-width="1.2"></line> <text x="190" y="220" fill="#ff6b6b" font-family="'SF Mono', Monaco, monospace" font-size="11" font-weight="bold" text-anchor="middle">Обратный порядок почти всегда дороже</text> <text x="190" y="235" fill="#aaaaaa" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">и не даёт ожидаемого эффекта</text> </svg></div>
-</div>
+<div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #e5e7eb; font-size: 16px; line-height: 1.75;">
+<div style="margin: 0 0 34px; padding: 24px 26px; border-left: 3px solid #14b8a6; background: #111719; box-sizing: border-box;">
+<p style="margin: 0 0 18px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 2px; font-weight: bold;">LOG-AI / ENGINEERING ANALYSIS</p>
+<p style="margin: 0 0 16px; font-size: 18px; line-height: 1.7; color: #f3f4f6;">Языковая модель, которой поручили определить, просрочена ли оплата по договору, почти всегда ответит правильно. Всё неудобство сосредоточено в слове «почти»: сравнение двух корректно определённых и приведённых к единому формату дат в программе даёт воспроизводимый результат, не требует видеокарты и не меняет поведение после обновления версии приложения, если логика расчёта осталась прежней.</p>
+<p style="margin: 0 0 16px;">Пример нарочито простой, но та же подмена происходит и в менее очевидных случаях. На вопрос «может ли искусственный интеллект (ИИ) это сделать» почти для любой задачи с текстом, документами или числами можно ответить утвердительно и показать убедительную демонстрацию. Десять удачных примеров доказывают, что результат достижим. Они ничего не говорят о том, как часто он будет неверным на десяти тысячах, кто это заметит и сколько будет стоить исправление.</p>
+<p style="margin: 0; color: #d1d5db;">Полезнее другой вопрос: что вероятностный компонент даёт на конкретном шаге сверх обычного программного решения и чем за эту прибавку придётся платить. Он задаётся именно про шаг, а не про процесс целиком. В обработке одной заявки могут соседствовать участок, где без модели не обойтись, и пять участков, где она только добавит неопределённости.</p>
+</div>
+<section style="margin: 0 0 42px;">
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f9fafb; font-size: 24px; line-height: 1.35; font-weight: bold;">Что скрывается за словом «ИИ» в постановке задачи</h2>
+<p style="margin: 0 0 17px;">Под одним названием обсуждают инструменты с разными свойствами, и спор «нужен или не нужен» часто идёт о разных вещах.</p>
+<div style="margin: 25px 0; padding: 20px; background: #101719; border: 1px solid #293638; box-sizing: border-box;">
+<p style="margin: 0 0 17px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.8px; font-weight: bold;">LOG-AI / TOOL CLASSIFICATION</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 10px;">
+<div style="padding: 17px; background: #171e20; border: 1px solid #344044; border-top: 2px solid #14b8a6;">
+<p style="margin: 0 0 9px; color: #14b8a6; font-family: monospace; font-size: 11px;">01 / RULE ENGINE</p>
+<p style="margin: 0 0 7px; color: #f3f4f6; font-size: 17px; font-weight: bold;">Правила</p>
+<p style="margin: 0; color: #aeb8bb; font-size: 13px; line-height: 1.55;">Явные условия, таблицы решений и заранее определённые действия.</p>
+</div>
+<div style="padding: 17px; background: #171e20; border: 1px solid #344044; border-top: 2px solid #14b8a6;">
+<p style="margin: 0 0 9px; color: #14b8a6; font-family: monospace; font-size: 11px;">02 / MACHINE LEARNING</p>
+<p style="margin: 0 0 7px; color: #f3f4f6; font-size: 17px; font-weight: bold;">Классическое ML</p>
+<p style="margin: 0; color: #aeb8bb; font-size: 13px; line-height: 1.55;">Обучение на исторических примерах и прогнозирование чисел или классов.</p>
+</div>
+<div style="padding: 17px; background: #171e20; border: 1px solid #344044; border-top: 2px solid #14b8a6;">
+<p style="margin: 0 0 9px; color: #14b8a6; font-family: monospace; font-size: 11px;">03 / LANGUAGE MODEL</p>
+<p style="margin: 0 0 7px; color: #f3f4f6; font-size: 17px; font-weight: bold;">LLM</p>
+<p style="margin: 0; color: #aeb8bb; font-size: 13px; line-height: 1.55;">Интерпретация свободного текста, извлечение сведений и генерация ответов.</p>
+</div>
+<div style="padding: 17px; background: #171e20; border: 1px solid #344044; border-top: 2px solid #14b8a6;">
+<p style="margin: 0 0 9px; color: #14b8a6; font-family: monospace; font-size: 11px;">04 / OPTIMIZATION</p>
+<p style="margin: 0 0 7px; color: #f3f4f6; font-size: 17px; font-weight: bold;">Оптимизация</p>
+<p style="margin: 0; color: #aeb8bb; font-size: 13px; line-height: 1.55;">Поиск подходящего решения при заданных ограничениях.</p>
+</div>
+</div>
+<p style="margin: 15px 0 0; color: #778589; font-size: 12px; line-height: 1.5;">Четыре подхода различаются не названием технологии, а характером решаемой задачи.</p>
+</div>
+<p style="margin: 0 0 17px;">Правила представляют собой явно записанные условия вида «если выполнено это, сделать то», в том числе собранные в таблицы решений, где каждая строка задаёт сочетание признаков и действие. Классическое машинное обучение (machine learning, ML) строит модель по историческим примерам и предсказывает число или класс: спрос, вероятность неоплаты, тип дефекта. Большая языковая модель (large language model, LLM) работает с текстом свободной формы: пересказывает, извлекает сведения, составляет черновики. Математическая оптимизация ищет подходящее решение при заданных ограничениях, например расписание, в котором ни один водитель не работает дольше допустимого. Это не строгая классификация по научным направлениям: LLM тоже относится к машинному обучению, но здесь инструменты разделены по характеру решаемых задач и способу применения.</p>
+<p style="margin: 0 0 17px;">Принципиальная граница проходит между детерминированной логикой и вероятностным механизмом генерации. Детерминированный алгоритм при одинаковых входах и одной версии логики выдаёт одинаковый результат, который следует из записанных условий. Языковая модель формирует распределение вероятностей возможных продолжений и генерирует ответ на его основе. Способ генерации может быть детерминированным, например при выборе наиболее вероятного следующего токена, но это не гарантирует правильности ответа. Установка нулевой температуры уменьшает случайность выборки, однако не превращает модель в систему с гарантированной корректностью. Полное совпадение результатов также не всегда обеспечивается при смене версии модели, вычислительной инфраструктуры или настроек сервиса.</p>
+<div style="margin: 24px 0; padding: 20px; background: #111719; border: 1px solid #344044; box-sizing: border-box;">
+<p style="margin: 0 0 16px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.5px; font-weight: bold;">LOG-AI / EXECUTION MODEL</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение детерминированного алгоритма и вероятностной языковой модели"> <defs> <marker id="lai-a1" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> <marker id="lai-a2" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#8b989c" stroke-width="1.2"></path></marker> </defs> <rect x="1" y="1" width="898" height="428" rx="3" fill="#101719" stroke="#344044"></rect> <text x="26" y="32" fill="#14b8a6" font-size="11" font-family="monospace" letter-spacing="2">SYSTEM BEHAVIOR / COMPARISON</text> <line x1="450" y1="53" x2="450" y2="400" stroke="#344044" stroke-width="1"></line> <text x="32" y="82" fill="#e5e7eb" font-size="17" font-weight="700">Детерминированная логика</text> <text x="32" y="103" fill="#849397" font-size="11" font-family="monospace">FIXED RULES / SAME INPUT → SAME OUTPUT</text> <rect x="32" y="128" width="150" height="66" rx="3" fill="#192426" stroke="#526164"></rect> <text x="107" y="155" fill="#e5e7eb" font-size="13" text-anchor="middle">Входные данные</text> <text x="107" y="175" fill="#849397" font-size="10" text-anchor="middle">INPUT</text> <path d="M182 161 H221" fill="none" stroke="#14b8a6" stroke-width="2" marker-end="url(#lai-a1)"></path> <rect x="226" y="128" width="190" height="66" rx="3" fill="#142725" stroke="#14b8a6"></rect> <text x="321" y="155" fill="#f3f4f6" font-size="13" text-anchor="middle">Правила и условия</text> <text x="321" y="175" fill="#14b8a6" font-size="10" text-anchor="middle">RULE ENGINE</text> <path d="M321 194 V224 H107 V254" fill="none" stroke="#14b8a6" stroke-width="2" marker-end="url(#lai-a1)"></path> <rect x="32" y="260" width="150" height="66" rx="3" fill="#192426" stroke="#14b8a6"></rect> <text x="107" y="287" fill="#f3f4f6" font-size="13" text-anchor="middle">Результат</text> <text x="107" y="307" fill="#14b8a6" font-size="10" text-anchor="middle">PREDICTABLE</text> <rect x="226" y="260" width="190" height="66" rx="3" fill="#192426" stroke="#526164"></rect> <text x="321" y="287" fill="#d1d5db" font-size="12" text-anchor="middle">Воспроизводимость</text> <text x="321" y="307" fill="#849397" font-size="10" text-anchor="middle">FIXED LOGIC</text> <path d="M182 293 H221" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-a1)"></path> <text x="32" y="369" fill="#849397" font-size="11">Одинаковая логика и входы</text> <text x="32" y="386" fill="#14b8a6" font-size="11" font-family="monospace">→ Одинаковый результат</text> <text x="480" y="82" fill="#e5e7eb" font-size="17" font-weight="700">Вероятностная генерация</text> <text x="480" y="103" fill="#849397" font-size="11" font-family="monospace">PROBABILITY / TOKEN GENERATION</text> <rect x="480" y="128" width="150" height="66" rx="3" fill="#192426" stroke="#526164"></rect> <text x="555" y="155" fill="#e5e7eb" font-size="13" text-anchor="middle">Входной запрос</text> <text x="555" y="175" fill="#849397" font-size="10" text-anchor="middle">PROMPT</text> <path d="M630 161 H669" fill="none" stroke="#8b989c" stroke-width="1.5" marker-end="url(#lai-a2)"></path> <rect x="674" y="128" width="194" height="66" rx="3" fill="#192426" stroke="#526164"></rect> <text x="771" y="155" fill="#e5e7eb" font-size="13" text-anchor="middle">Языковая модель</text> <text x="771" y="175" fill="#849397" font-size="10" text-anchor="middle">LLM</text> <path d="M771 194 V225" fill="none" stroke="#8b989c" stroke-width="1.5" marker-end="url(#lai-a2)"></path> <rect x="674" y="232" width="194" height="94" rx="3" fill="#192426" stroke="#526164"></rect> <text x="771" y="255" fill="#d1d5db" font-size="12" text-anchor="middle">Распределение</text> <text x="771" y="272" fill="#d1d5db" font-size="12" text-anchor="middle">вероятностей</text> <path d="M771 280 V294 M771 294 L708 313 M771 294 L771 313 M771 294 L834 313" fill="none" stroke="#14b8a6" stroke-width="1.5"></path> <circle cx="708" cy="320" r="5" fill="#14b8a6"></circle> <circle cx="771" cy="320" r="5" fill="#8b989c"></circle> <circle cx="834" cy="320" r="5" fill="#526164"></circle> <text x="480" y="369" fill="#849397" font-size="11">Правдоподобный ответ не равен</text> <text x="480" y="386" fill="#14b8a6" font-size="11" font-family="monospace">→ Гарантированно верному ответу</text> <text x="875" y="414" fill="#526164" font-size="9" text-anchor="end" font-family="monospace">LOG-AI / 01</text> </svg></div>
+<p style="margin: 0 0 17px;">Отсюда следует, что фраза «ИИ здесь не нужен» может означать лишь «здесь не нужна языковая модель», тогда как статистический прогноз или оптимизатор вполне уместны.</p>
+<p style="margin: 0 0 17px;">Начинать перенос данных между системами следует с интеграции через программный интерфейс (API) или обмена файлами согласованного формата. Само перемещение данных не оправдывает применение модели. Она может помочь разработчику составить сопоставление полей, но не должна подменять механизм обмена.</p>
+<p style="margin: 0 0 17px;">Если требуется применить известное условие, исходной точкой должны быть правила или таблица решений. Модель может понадобиться, когда условие зависит от смысла свободного текста, который невозможно заранее привести к фиксированному набору признаков.</p>
+<p style="margin: 0 0 17px;">Для составления плана, маршрута или раскроя сначала рассматривают оптимизатор либо проверенную эвристику. Языковая модель может помочь перевести словесные пожелания в ограничения, но поиск решения с соблюдением этих ограничений лучше поручить специализированному алгоритму.</p>
+<p style="margin: 0 0 17px;">Прогнозирование числа обычно начинают с простых статистических методов. Более сложная модель оправдана, когда на результат влияют многочисленные взаимосвязанные факторы и имеется достаточно исторических данных для обучения и проверки.</p>
+<p style="margin: 0 0 17px;">Для поиска документа или позиции подходят поиск по словам, фильтры и словари синонимов. Смысловой поиск становится полезен, когда запрос и документ описывают одно и то же разными словами.</p>
+<p style="margin: 0 0 17px;">Наконец, для разбора свободного текста сначала стоит выяснить, можно ли организовать вход через форму и справочники. Если сведения поступают извне и навязать отправителю формат нельзя, модель может оказаться полезным инструментом извлечения информации.</p>
+<div style="margin: 22px 0; padding: 18px 20px; border-left: 2px solid #14b8a6; background: #111719;">
+<p style="margin: 0 0 10px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.5px;">INTEGRATION / IMPORTANT DISTINCTION</p>
+<p style="margin: 0; color: #e5e7eb;">Первая задача заслуживает отдельного внимания, потому что просьба «сделать, чтобы ИИ сам переносил данные из CRM (системы учёта клиентов и сделок) в учётную программу» встречается как постановка задачи. Модель не создаёт канал обмена, не решает, какая из систем является источником истины по контрагенту, и не гарантирует, что повторная передача не породит второй объект. Всё это решается проектированием интеграции: определением идентификаторов, правил сопоставления, обработки повторных сообщений, ошибок и конфликтов данных. После этого для модели на самом перемещении данных не остаётся работы.</p>
+</div>
+</section>
+<section style="margin: 0 0 42px;">
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f9fafb; font-size: 24px; line-height: 1.35; font-weight: bold;">Если ответ можно вычислить, его не следует угадывать</h2>
+<p style="margin: 0 0 17px;">Большая часть корпоративных решений определена заранее: договором, прайс-листом, положением о премировании, матрицей полномочий. Скидка зависит от сегмента клиента и суммы заказа. Маршрут согласования зависит от типа документа и лимита подписанта. Неустойка считается по формуле из договора: при долге 1 200 000 рублей, ставке 0,1 % в день и просрочке 17 дней получается 1 200 000 × 0,001 × 17 = 20 400 рублей.</p>
+<p style="margin: 0 0 17px;">Модель может посчитать это правильно. Но доказать, что она так же посчитает следующий случай, нельзя, а проверить каждый её расчёт означает выполнить его вторым, надёжным способом, который в таком случае и следовало использовать первым.</p>
+<p style="margin: 0 0 17px;">Есть и требование, о котором вспоминают позже: решение нужно уметь восстановить. Когда через полгода клиент оспаривает размер скидки, необходимо показать, какое условие действовало в день заказа. Правила позволяют это сделать, если хранить их как данные с периодом действия, а не зашивать в код или в текст инструкции для модели.</p>
+<p style="margin: 0 0 15px;">Например, правила скидок можно вынести в отдельную таблицу:</p>
+<div style="margin: 20px 0; padding: 19px; background: #0d1214; border: 1px solid #344044; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;"><span style="color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.5px;">SQL / DISCOUNT RULE ENGINE</span> <span style="color: #778589; font-family: monospace; font-size: 10px;">DATA MODEL</span></div>
+<pre style="margin: 0; padding: 16px; background: #090d0f; border: 1px solid #283437; color: #cbd5d1; font-family: monospace; font-size: 12px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; box-sizing: border-box;"><code>CREATE TABLE discount_rule (
+    rule_id        integer PRIMARY KEY,
+    priority       integer NOT NULL,
+    client_segment text,               -- NULL: любой сегмент
+    min_amount     numeric(14,2) NOT NULL DEFAULT 0,
+    discount_pct   numeric(5,2) NOT NULL,
+    valid_from     date NOT NULL,
+    valid_to       date
+                   CHECK (valid_to IS NULL OR valid_to &gt; valid_from)
+);
+
+SELECT rule_id, discount_pct
+FROM discount_rule
+WHERE (client_segment = :segment OR client_segment IS NULL)
+  AND :amount &gt;= min_amount
+  AND :order_date &gt;= valid_from
+  AND (valid_to IS NULL OR :order_date &lt; valid_to)
+ORDER BY priority, rule_id
+LIMIT 1;</code></pre>
+</div>
+<p style="margin: 0 0 17px;">В примере используется полуоткрытый интервал действия правила: дата начала <code style="color: #14b8a6; font-size: 14px;">valid_from</code> включается, а дата окончания <code style="color: #14b8a6; font-size: 14px;">valid_to</code> не включается. Иными словами, правило действует в диапазоне [valid_from, valid_to). Если <code style="color: #14b8a6; font-size: 14px;">valid_to</code> равна 1 декабря, заказы от 1 декабря уже не подпадают под это правило. Значение <code style="color: #14b8a6; font-size: 14px;">NULL</code> означает, что дата окончания не задана. Это часть контракта данных: если бизнес считает последний день действия включительно, условие и способ хранения границы нужно определить иначе.</p>
+<p style="margin: 0 0 17px;">При фиксации результата расчёта вместе с процентом следует сохранять применённый rule_id и исходные параметры заказа, участвовавшие в выборе правила. Тогда можно восстановить не только результат, но и условия его получения. Старые условия не заменяются новыми: в прежней записи закрывается срок действия, а новое условие добавляется отдельной строкой. В приведённой схеме меньшее значение priority означает более высокий приоритет. В примере используются именованные параметры прикладного слоя; их синтаксис зависит от драйвера или библиотеки доступа к базе данных.</p>
+<p style="margin: 0 0 17px;">Правила тоже ломаются, причём в предсказуемых местах. Если две действующие строки получили одинаковый приоритет и обе подходят под заказ, без дополнительного критерия СУБД вправе выбрать любую из них. В приведённом запросе эту роль выполняет rule_id: выбор становится воспроизводимым, но сам по себе не устраняет неоднозначность бизнес-логики. Для этого нужна проверка пересечений при добавлении правил и запрет конфликтующих сочетаний условий.</p>
+<p style="margin: 0 0 17px;">Пустой результат также должен обрабатываться явно: «ни одно условие не подошло» может означать нулевую скидку, а может означать дыру в таблице, и эти случаи нельзя смешивать. Преимущество такого решения не в безошибочности, а в том, что ошибку можно найти, воспроизвести, исправить и закрыть тестом.</p>
+</section>
+<section style="margin: 0 0 42px;">
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f9fafb; font-size: 24px; line-height: 1.35; font-weight: bold;">Сложные правила, незаписанные правила и суждение</h2>
+<p style="margin: 0 0 17px;">Довод «у нас слишком сложная логика, правилами её не описать» объединяет три разных состояния, которые требуют разных действий.</p>
+<div style="margin: 24px 0; padding: 20px; background: #101719; border: 1px solid #344044; box-sizing: border-box;">
+<p style="margin: 0 0 19px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.7px; font-weight: bold;">LOG-AI / RULE COMPLEXITY ANALYSIS</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Три состояния бизнес-логики: известные многочисленные правила, незаписанные знания сотрудников и отсутствие формализуемого правила"> <defs> <marker id="lai-complex-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> </defs> <rect x="1" y="1" width="898" height="428" rx="3" fill="#101719" stroke="#344044"></rect> <text x="26" y="32" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">DECISION LOGIC / THREE CONDITIONS</text> <path d="M26 53 H874" stroke="#344044"></path> <rect x="26" y="76" width="848" height="88" rx="3" fill="#182123" stroke="#526164"></rect> <rect x="26" y="76" width="4" height="88" fill="#14b8a6"></rect> <text x="48" y="102" fill="#14b8a6" font-family="monospace" font-size="11">STATE A</text> <text x="48" y="129" fill="#f3f4f6" font-size="17" font-weight="700">Правила известны, но их много</text> <text x="48" y="149" fill="#9ca9ac" font-size="12">Объём условий и исключений, а не отсутствие определённости.</text> <rect x="687" y="94" width="164" height="49" rx="2" fill="#142725" stroke="#14b8a6"></rect> <text x="769" y="114" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="middle">ACTION</text> <text x="769" y="132" fill="#e5e7eb" font-size="12" text-anchor="middle">Таблица правил</text> <rect x="26" y="181" width="848" height="88" rx="3" fill="#182123" stroke="#526164"></rect> <rect x="26" y="181" width="4" height="88" fill="#14b8a6"></rect> <text x="48" y="207" fill="#14b8a6" font-family="monospace" font-size="11">STATE B</text> <text x="48" y="234" fill="#f3f4f6" font-size="17" font-weight="700">Правила существуют только в головах</text> <text x="48" y="254" fill="#9ca9ac" font-size="12">Накопленный опыт и неформализованные ограничения.</text> <rect x="687" y="199" width="164" height="49" rx="2" fill="#142725" stroke="#14b8a6"></rect> <text x="769" y="219" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="middle">ACTION</text> <text x="769" y="237" fill="#e5e7eb" font-size="12" text-anchor="middle">Извлечение знаний</text> <rect x="26" y="286" width="848" height="88" rx="3" fill="#182123" stroke="#526164"></rect> <rect x="26" y="286" width="4" height="88" fill="#14b8a6"></rect> <text x="48" y="312" fill="#14b8a6" font-family="monospace" font-size="11">STATE C</text> <text x="48" y="339" fill="#f3f4f6" font-size="17" font-weight="700">Правила действительно нет</text> <text x="48" y="359" fill="#9ca9ac" font-size="12">Контекстная оценка содержания и профессиональное суждение.</text> <rect x="687" y="304" width="164" height="49" rx="2" fill="#142725" stroke="#14b8a6"></rect> <text x="769" y="324" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="middle">ACTION</text> <text x="769" y="342" fill="#e5e7eb" font-size="12" text-anchor="middle">Оценка модели</text> <path d="M450 164 V181 M450 269 V286" stroke="#14b8a6" stroke-width="1.2" stroke-dasharray="4 5"></path> <text x="26" y="405" fill="#849397" font-size="10" font-family="monospace">DIAGNOSIS FIRST / TECHNOLOGY SECOND</text> <text x="874" y="405" fill="#14b8a6" font-size="10" font-family="monospace" text-anchor="end">LOG-AI</text> </svg></div>
+<p style="margin: 0 0 17px;">Первое: правила известны, но их много. Двести строк тарифов с исключениями по регионам и клиентам выглядят пугающе, однако это объём, а не неопределённость. Модель, получившая те же двести строк в виде текста, сложность не уменьшит. Она спрячет её внутри ответа, где нельзя увидеть, какое исключение было пропущено.</p>
+<p style="margin: 0 0 17px;">Второе: правила существуют, но только в головах. Опытный диспетчер знает, что одному получателю нельзя отправлять машину после обеда, а у другого не принимают паллеты выше определённой высоты. Это нигде не записано. Модель не узнает такие сведения из воздуха, и их всё равно придётся извлекать: расспрашивать людей, разбирать прошлые случаи, выяснять противоречия между сменами.</p>
+<p style="margin: 0 0 17px;">Третье: правила действительно нет. Специалист читает обращение, оценивает тон, историю отношений, туманную формулировку проблемы и принимает решение, которое не сводится к перечню признаков. Здесь разговор о модели имеет основания.</p>
+<p style="margin: 0 0 17px;">Различить эти состояния помогает простое упражнение. Берутся двадцать недавних решений опытного исполнителя, и по каждому выясняется, на что он опирался. Ссылка на документ или повторяющееся «в таких случаях всегда так» означает материал для правил. Если большинство объяснений сводится к оценке конкретного содержания, правила закроют лишь часть потока. Результат часто оказывается смешанным, и это нормально: четырнадцать случаев уходят в таблицу, остальные шесть образуют отдельную очередь.</p>
+<div style="margin: 23px 0; padding: 19px 21px; background: #111719; border-left: 3px solid #14b8a6; box-sizing: border-box;">
+<p style="margin: 0 0 12px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.5px;">LOG-AI / DEVELOPMENT VS RUNTIME</p>
+<p style="margin: 0 0 13px; color: #f3f4f6; font-size: 16px; font-weight: bold;">Модель как инструмент разработки — не то же самое, что модель внутри рабочего процесса.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 10px;">
+<div style="padding: 15px; background: #192426; border: 1px solid #344044;">
+<p style="margin: 0 0 9px; color: #14b8a6; font-family: monospace; font-size: 10px;">DEVELOPMENT</p>
+<p style="margin: 0 0 8px; color: #f3f4f6; font-weight: bold;">Помогает написать правила</p>
+<p style="margin: 0; color: #aeb8bb; font-size: 13px; line-height: 1.55;">Черновик, регулярные выражения, тестовые случаи. Проверка специалистом и исполнение обычным кодом.</p>
+</div>
+<div style="padding: 15px; background: #192426; border: 1px solid #344044;">
+<p style="margin: 0 0 9px; color: #14b8a6; font-family: monospace; font-size: 10px;">RUNTIME</p>
+<p style="margin: 0 0 8px; color: #f3f4f6; font-weight: bold;">Заменяет правила</p>
+<p style="margin: 0; color: #aeb8bb; font-size: 13px; line-height: 1.55;">Модель участвует в каждой операции. Вероятностный ответ становится частью эксплуатации.</p>
+</div>
+</div>
+</div>
+<p style="margin: 0;">Отдельно необходимо различать <strong>модель, которая помогает написать правила</strong>, и <strong>модель, которая их заменяет</strong>. В первом варианте LLM на этапе разработки составляет черновик таблицы решений по тексту регламента, предлагает регулярные выражения (шаблоны для поиска фрагментов в тексте) и придумывает пограничные тестовые случаи. Специалист проверяет результат, тесты фиксируют поведение, а в рабочей системе исполняется обычный код. Выгода от модели получена один раз, при этом в эксплуатации не появляется ни вероятностных ответов, ни расходов на каждый запрос. Во втором варианте модель участвует в каждой операции, и вместе с ней в системе постоянно живут все её свойства.</p>
+</section>
+<section style="margin: 0 0 42px;">
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f9fafb; font-size: 24px; line-height: 1.35; font-weight: bold;">Свободный текст, который не обязан быть свободным</h2>
+<p style="margin: 0 0 17px;">Неструктурированный вход считается главным признаком задачи для ИИ. Прежде чем принимать этот признак, стоит выяснить, откуда неструктурированность взялась и можно ли устранить её без распознавания.</p>
+<p style="margin: 0 0 17px;">Заявки могут приходить письмами, потому что никто не сделал форму с обязательными полями. Но причина бывает и другой: отправитель не является сотрудником компании, не знает её внутренних категорий или должен описать нестандартную ситуацию, для которой невозможно заранее подготовить полный перечень вариантов. Причины простоя оборудования могут записываться комментариями вроде «опять то же самое», если в интерфейсе нет справочника кодов. При этом даже хороший справочник не отменяет необходимости свободного комментария для необычных отказов.</p>
+<p style="margin: 0 0 17px;">Поставщик присылает скан документа, хотя его учётная система сформировала этот документ из структурированных данных. В последнем случае цепочка выглядит особенно расточительно: данные напечатали, подписали, отсканировали, распознали средствами оптического распознавания символов (OCR), а затем модель пытается догадаться, где было какое поле.</p>
+<div style="margin: 24px 0; padding: 20px; background: #101719; border: 1px solid #344044; box-sizing: border-box;">
+<p style="margin: 0 0 16px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.7px; font-weight: bold;">LOG-AI / DOCUMENT DATA FLOW</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Сравнение прямого обмена структурированными данными и расточительной цепочки печати, сканирования, OCR и извлечения полей"> <defs> <marker id="lai-doc-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> <marker id="lai-doc-gray" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#778589" stroke-width="1.2"></path></marker> </defs> <rect x="1" y="1" width="898" height="428" rx="3" fill="#101719" stroke="#344044"></rect> <text x="26" y="31" fill="#14b8a6" font-size="10" font-family="monospace" letter-spacing="2">DATA TRANSPORT / TWO PATHS</text> <path d="M26 47 H874" stroke="#344044"></path> <text x="28" y="78" fill="#14b8a6" font-family="monospace" font-size="11">PATH A / STRUCTURED EXCHANGE</text> <rect x="28" y="95" width="174" height="76" rx="3" fill="#182426" stroke="#526164"></rect> <text x="115" y="124" text-anchor="middle" fill="#f3f4f6" font-size="13">Учётная система</text> <text x="115" y="145" text-anchor="middle" fill="#849397" font-size="10" font-family="monospace">SOURCE DATA</text> <path d="M202 133 H267" stroke="#14b8a6" stroke-width="2" fill="none" marker-end="url(#lai-doc-arrow)"></path> <rect x="273" y="95" width="174" height="76" rx="3" fill="#142725" stroke="#14b8a6"></rect> <text x="360" y="124" text-anchor="middle" fill="#f3f4f6" font-size="13">Электронный формат</text> <text x="360" y="145" text-anchor="middle" fill="#14b8a6" font-size="10" font-family="monospace">XML / EDI</text> <path d="M447 133 H512" stroke="#14b8a6" stroke-width="2" fill="none" marker-end="url(#lai-doc-arrow)"></path> <rect x="518" y="95" width="174" height="76" rx="3" fill="#182426" stroke="#526164"></rect> <text x="605" y="124" text-anchor="middle" fill="#f3f4f6" font-size="13">Обмен данными</text> <text x="605" y="145" text-anchor="middle" fill="#849397" font-size="10" font-family="monospace">EDI / API</text> <path d="M692 133 H757" stroke="#14b8a6" stroke-width="2" fill="none" marker-end="url(#lai-doc-arrow)"></path> <rect x="763" y="95" width="108" height="76" rx="3" fill="#142725" stroke="#14b8a6"></rect> <text x="817" y="124" text-anchor="middle" fill="#f3f4f6" font-size="13">Приём</text> <text x="817" y="145" text-anchor="middle" fill="#14b8a6" font-size="10" font-family="monospace">FIELDS</text> <text x="28" y="218" fill="#849397" font-family="monospace" font-size="11">PATH B / DOCUMENT RECONSTRUCTION</text> <rect x="28" y="237" width="128" height="69" rx="3" fill="#1a2022" stroke="#526164"></rect> <text x="92" y="266" text-anchor="middle" fill="#e5e7eb" font-size="12">Данные</text> <text x="92" y="285" text-anchor="middle" fill="#849397" font-size="10">SOURCE</text> <path d="M156 271 H179" stroke="#778589" stroke-width="1.5" marker-end="url(#lai-doc-gray)"></path> <rect x="185" y="237" width="128" height="69" rx="3" fill="#1a2022" stroke="#526164"></rect> <text x="249" y="266" text-anchor="middle" fill="#e5e7eb" font-size="12">Печать</text> <text x="249" y="285" text-anchor="middle" fill="#849397" font-size="10">PRINT</text> <path d="M313 271 H336" stroke="#778589" stroke-width="1.5" marker-end="url(#lai-doc-gray)"></path> <rect x="342" y="237" width="128" height="69" rx="3" fill="#1a2022" stroke="#526164"></rect> <text x="406" y="266" text-anchor="middle" fill="#e5e7eb" font-size="12">Сканирование</text> <text x="406" y="285" text-anchor="middle" fill="#849397" font-size="10">IMAGE</text> <path d="M470 271 H493" stroke="#778589" stroke-width="1.5" marker-end="url(#lai-doc-gray)"></path> <rect x="499" y="237" width="128" height="69" rx="3" fill="#1a2022" stroke="#526164"></rect> <text x="563" y="266" text-anchor="middle" fill="#e5e7eb" font-size="12">Распознавание</text> <text x="563" y="285" text-anchor="middle" fill="#849397" font-size="10">OCR</text> <path d="M627 271 H650" stroke="#778589" stroke-width="1.5" marker-end="url(#lai-doc-gray)"></path> <rect x="656" y="237" width="128" height="69" rx="3" fill="#1a2022" stroke="#526164"></rect> <text x="720" y="266" text-anchor="middle" fill="#e5e7eb" font-size="12">Извлечение</text> <text x="720" y="285" text-anchor="middle" fill="#849397" font-size="10">LLM / PARSER</text> <path d="M784 271 H807" stroke="#778589" stroke-width="1.5" marker-end="url(#lai-doc-gray)"></path> <rect x="813" y="237" width="58" height="69" rx="3" fill="#1a2022" stroke="#526164"></rect> <text x="842" y="266" text-anchor="middle" fill="#e5e7eb" font-size="12">Поля</text> <text x="842" y="285" text-anchor="middle" fill="#849397" font-size="9">DATA</text> <rect x="28" y="341" width="843" height="52" rx="2" fill="#142725" stroke="#14b8a6"></rect> <text x="47" y="362" fill="#14b8a6" font-size="10" font-family="monospace">ENGINEERING PRINCIPLE</text> <text x="47" y="380" fill="#e5e7eb" font-size="13">Если данные уже структурированы, передавайте данные, а не изображение документа.</text> <text x="871" y="414" fill="#14b8a6" font-size="9" font-family="monospace" text-anchor="end">LOG-AI</text> </svg></div>
+<p style="margin: 0 0 17px;">Для универсальных передаточных документов (УПД), счетов-фактур и ряда других документов существуют утверждённые налоговой службой электронные форматы на основе XML, языка разметки с заранее определённой структурой. В частности, действующий формат УПД 5.03 утверждён приказом ФНС от 19.12.2023 № ЕД-7-26/970@ с последующими изменениями. С 1 января 2026 года налогоплательщики не могут обмениваться через операторов ЭДО товарными накладными и актами выполненных работ в форматах, утверждённых приказами ФНС от 30.11.2015 № ММВ-7-10/551@ и № ММВ-7-10/552@. Для электронного оформления отгрузки товаров, выполнения работ и оказания услуг можно использовать формат УПД 5.03. Это изменение касается обмена документами в прежних форматах через операторов ЭДО, а не отмены бумажных первичных документов или возможности использовать неформализованные электронные документы. При корректно настроенном обмене через ЭДО в поддерживаемом формате сумма, ИНН и строки табличной части передаются в структурированном виде, а не как изображение.</p>
+<p style="margin: 0 0 17px;">Перевести на это удаётся не всех, поэтому оценивать нужно распределение потока. Пусть в месяц приходит 2000 документов, из них 1400 от пятнадцати постоянных контрагентов. Если эти пятнадцать переходят на ЭДО, распознавание требуется уже не для 2000 документов, а для оставшихся 600. При четырёх минутах ручного ввода это 2400 минут, или 40 часов в месяц. Проект распознавания, оправданный на полном потоке, на таком остатке может оказаться бессмысленным. Если же основную массу образуют разовые поставщики, физические лица или зарубежные отправители, формат на входе не продиктовать, и извлечение из изображений становится разумным.</p>
+<p style="margin: 0 0 15px;">Чем бы ни извлекались данные, их следует проверять формальными средствами. Например, у десятизначного ИНН организации последняя цифра является контрольной:</p>
+<div style="margin: 19px 0; padding: 18px; background: #0d1214; border: 1px solid #344044; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;"><span style="color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.4px;">PYTHON / INN VALIDATION</span> <span style="color: #778589; font-family: monospace; font-size: 10px;">INPUT CHECK</span></div>
+<pre style="margin: 0; padding: 15px; background: #090d0f; border: 1px solid #283437; color: #cbd5d1; font-family: monospace; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; box-sizing: border-box;"><code>def inn10_is_valid(inn: str) -&gt; bool:
+    if len(inn) != 10 or not (inn.isascii() and inn.isdigit()):
+        return False
+    weights = (2, 4, 10, 3, 5, 9, 4, 6, 8)
+    control = sum(w * int(d) for w, d in zip(weights, inn)) % 11 % 10
+    return control == int(inn[9])</code></pre>
+</div>
+<p style="margin: 0 0 17px;">Такая проверка отсеивает большинство случайных искажений, хотя и не все, и не доказывает, что номер принадлежит именно этому отправителю. Она проверяет контрольное число, а не существование организации или актуальность её регистрационных сведений. Для подтверждения принадлежности номера нужен поиск по справочнику контрагентов или проверка по официальным сведениям. Связка «извлечь, проверить контрольную цифру, найти в справочнике» важнее выбора самого извлекающего инструмента: без неё и модель, и шаблон способны уверенно передать дальше неверное значение.</p>
+</section>
+<section style="margin: 0 0 42px;">
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f9fafb; font-size: 24px; line-height: 1.35; font-weight: bold;">Нейросеть не нужна, а математика нужна</h2>
+<p style="margin: 0 0 17px;">Часть задач попадает в ИИ-проекты по инерции, хотя для них давно есть специализированные методы.</p>
+<p style="margin: 0 0 17px;">Планирование рейсов, загрузка станков, составление смен и раскрой материала описываются ограничениями и целевой функцией: вместимость, временные окна, продолжительность работы, минимум пробега или отходов. Оптимизатор ищет решение, соблюдающее жёсткие ограничения, и в зависимости от используемого метода может также искать оптимум целевой функции. При этом важно различать несколько результатов. Найденное допустимое решение означает, что ограничения соблюдены, но не обязательно доказано, что это лучший вариант. Статус оптимального решения означает, что оптимальность подтверждена в рамках заданной модели. Отдельный статус может означать, что решатель доказал отсутствие допустимого решения. Наконец, остановка по ограничению времени без найденного решения не доказывает, что расписание невозможно составить.</p>
+<div style="margin: 25px 0; padding: 20px; background: #101719; border: 1px solid #344044; box-sizing: border-box;">
+<p style="margin: 0 0 16px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.7px; font-weight: bold;">LOG-AI / CONSTRAINT OPTIMIZATION</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Архитектура задачи математической оптимизации: входные данные, ограничения, целевая функция, решатель и проверка результата"> <defs> <marker id="lai-opt-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.3"></path></marker> </defs> <rect x="1" y="1" width="898" height="428" rx="3" fill="#101719" stroke="#344044"></rect> <text x="25" y="31" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">OPTIMIZATION PIPELINE / SYSTEM MODEL</text> <path d="M25 47 H875" stroke="#344044"></path> <rect x="25" y="80" width="175" height="85" rx="3" fill="#192426" stroke="#526164"></rect> <text x="112" y="107" text-anchor="middle" fill="#f3f4f6" font-size="14" font-weight="700">Исходные данные</text> <text x="112" y="129" text-anchor="middle" fill="#9ca9ac" font-size="11">Ресурсы / задачи</text> <text x="112" y="147" text-anchor="middle" fill="#778589" font-family="monospace" font-size="9">INPUT</text> <path d="M200 122 H238" stroke="#14b8a6" stroke-width="1.7" marker-end="url(#lai-opt-arrow)"></path> <rect x="244" y="65" width="250" height="58" rx="3" fill="#142725" stroke="#14b8a6"></rect> <text x="369" y="89" text-anchor="middle" fill="#14b8a6" font-size="12" font-weight="700">Жёсткие ограничения</text> <text x="369" y="108" text-anchor="middle" fill="#cbd5d1" font-size="10">Условия, которые нельзя нарушать</text> <rect x="244" y="137" width="250" height="58" rx="3" fill="#192426" stroke="#526164"></rect> <text x="369" y="161" text-anchor="middle" fill="#e5e7eb" font-size="12" font-weight="700">Целевая функция</text> <text x="369" y="180" text-anchor="middle" fill="#9ca9ac" font-size="10">Пробег / стоимость / отходы</text> <path d="M494 94 H535 V130 H563" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-opt-arrow)"></path> <path d="M494 166 H535 V130" fill="none" stroke="#8b989c" stroke-width="1.5"></path> <rect x="569" y="89" width="173" height="82" rx="3" fill="#142725" stroke="#14b8a6" stroke-width="1.5"></rect> <text x="655" y="117" text-anchor="middle" fill="#f3f4f6" font-size="16" font-weight="700">Решатель</text> <text x="655" y="139" text-anchor="middle" fill="#14b8a6" font-family="monospace" font-size="10">SOLVER</text> <text x="655" y="155" text-anchor="middle" fill="#9ca9ac" font-size="9">Поиск решения</text> <path d="M742 130 H779" stroke="#14b8a6" stroke-width="1.7" marker-end="url(#lai-opt-arrow)"></path> <rect x="785" y="89" width="89" height="82" rx="3" fill="#192426" stroke="#526164"></rect> <text x="829" y="119" text-anchor="middle" fill="#f3f4f6" font-size="12">Решение</text> <text x="829" y="140" text-anchor="middle" fill="#9ca9ac" font-size="9">OUTPUT</text> <path d="M829 171 V224 H655 V254" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-opt-arrow)"></path> <rect x="451" y="260" width="408" height="105" rx="3" fill="#182123" stroke="#526164"></rect> <text x="475" y="285" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="1.3">RESULT STATUS</text> <circle cx="478" cy="311" r="4" fill="#14b8a6"></circle> <text x="492" y="315" fill="#e5e7eb" font-size="12">Допустимое решение</text> <circle cx="478" cy="335" r="4" fill="#14b8a6"></circle> <text x="492" y="339" fill="#e5e7eb" font-size="12">Оптимальность доказана</text> <circle cx="688" cy="311" r="4" fill="#8b989c"></circle> <text x="702" y="315" fill="#e5e7eb" font-size="12">Нет допустимого решения</text> <circle cx="688" cy="335" r="4" fill="#d69b45"></circle> <text x="702" y="339" fill="#e5e7eb" font-size="12">Остановка по времени</text> <path d="M25 260 H408 V365" fill="none" stroke="#344044" stroke-width="1" stroke-dasharray="4 5"></path> <text x="25" y="291" fill="#849397" font-size="11">Независимая проверка</text> <text x="25" y="311" fill="#849397" font-size="11">жёстких ограничений</text> <text x="25" y="344" fill="#14b8a6" font-family="monospace" font-size="10">VALIDATION</text> <path d="M408 312 H451" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-opt-arrow)"></path> <text x="875" y="407" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="end">LOG-AI / ENGINEERING MODEL</text> </svg></div>
+<p style="margin: 0 0 17px;">Языковая модель способна составить расписание, которое выглядит разумным и при этом ставит одного человека в две смены. Чтобы это обнаружить, достаточно независимо проверить результат по всем жёстким ограничениям. Для такой проверки нужен валидатор, но не полноценный оптимизатор: он проверяет готовое расписание, а не ищет лучшее. Если же требуется регулярно строить расписания с минимальным пробегом, соблюдением временных окон и множеством взаимосвязанных ограничений, специализированный оптимизатор решает задачу принципиально надёжнее генерации текста.</p>
+<p style="margin: 0 0 17px;">Прогнозирование спроса начинается с наивного прогноза («как на прошлой неделе» или «как в ту же неделю год назад») и скользящего среднего. Сложная модель обязана обыграть их на периоде, который не использовался при обучении. Но и выигрыш в точности ещё не равен выигрышу в деньгах. Возьмём товар, который расходуется примерно по 40 штук в неделю и заказывается только паллетой по 240 штук. При постоянном расходе 40 штук в неделю паллеты хватит на шесть недель, а при расходе 44 — примерно на пять с половиной. Это упрощённая оценка срока расходования одной партии: в ней не учитываются страховой запас, срок поставки, момент размещения заказа и другие параметры управления запасами. Уточнение прогноза на несколько штук сдвигает расчётный момент исчерпания запаса примерно на три-четыре дня, но не меняет размер заказа. Пока минимальная партия, график поставок или производственный цикл грубее ошибки прогноза, повышать точность может быть незачем.</p>
+<div style="margin: 23px 0; padding: 19px; background: #111719; border: 1px solid #344044; box-sizing: border-box;">
+<p style="margin: 0 0 14px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.5px;">FORECAST / BUSINESS IMPACT</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 10px;">
+<div style="padding: 16px; background: #192426; border: 1px solid #344044;">
+<p style="margin: 0 0 7px; color: #849397; font-family: monospace; font-size: 10px;">WEEKLY DEMAND A</p>
+<p style="margin: 0; color: #f3f4f6; font-size: 27px; font-weight: bold;">40 <span style="font-size: 13px; color: #9ca9ac;">шт.</span></p>
+<p style="margin: 0; color: #9ca9ac; font-size: 12px;">240 / 40 = 6 недель</p>
+</div>
+<div style="padding: 16px; background: #192426; border: 1px solid #344044;">
+<p style="margin: 0 0 7px; color: #849397; font-family: monospace; font-size: 10px;">WEEKLY DEMAND B</p>
+<p style="margin: 0; color: #f3f4f6; font-size: 27px; font-weight: bold;">44 <span style="font-size: 13px; color: #9ca9ac;">шт.</span></p>
+<p style="margin: 0; color: #9ca9ac; font-size: 12px;">240 / 44 ≈ 5,45 недели</p>
+</div>
+<div style="padding: 16px; background: #142725; border: 1px solid #14b8a6;">
+<p style="margin: 0 0 7px; color: #14b8a6; font-family: monospace; font-size: 10px;">ORDER BATCH</p>
+<p style="margin: 0; color: #f3f4f6; font-size: 27px; font-weight: bold;">240 <span style="font-size: 13px; color: #9ca9ac;">шт.</span></p>
+<p style="margin: 0; color: #9ca9ac; font-size: 12px;">Размер заказа неизменен</p>
+</div>
+</div>
+<p style="margin: 13px 0 0; color: #849397; font-size: 12px;">Уточнение прогноза меняет расчётный срок расходования, но не обязательно меняет закупочное решение.</p>
+</div>
+<p style="margin: 0 0 17px;">Обнаружение отклонений в показателях часто закрывается порогами и контрольными картами, то есть графиками с границами нормального разброса, рассчитанными по истории процесса. Обученная модель нужна тогда, когда нормальность определяется сочетанием многих параметров, каждый из которых по отдельности выглядит допустимо. Например, температура, вибрация и нагрузка станка могут не выходить за собственные пределы, но их сочетание будет указывать на изменение режима работы.</p>
+<p style="margin: 0 0 17px;">С поиском ловушка тоньше. Смысловой поиск через векторные представления (числовые описания смысла текста) хорош, когда сотрудник спрашивает про «отпуск по уходу», а в документе написано иначе. Но для артикулов, номеров договоров и маркировок близость написания не означает близости объектов. Подшипники 6204-2RS и 6205-2RS различаются одним знаком, а их внутренние диаметры составляют 20 и 25 миллиметров. Для таких запросов нужен точный поиск с нормализацией пробелов, дефисов и раскладки, а смысловой при необходимости добавляется вторым слоем.</p>
+<div style="margin: 24px 0; padding: 19px; background: #101719; border: 1px solid #344044; box-sizing: border-box;">
+<p style="margin: 0 0 14px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.5px;">LOG-AI / SEARCH ARCHITECTURE</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 350" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Архитектура гибридного поиска: точное совпадение идентификаторов и смысловой поиск по содержанию"> <defs> <marker id="lai-search-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> </defs> <rect x="1" y="1" width="898" height="348" rx="3" fill="#101719" stroke="#344044"></rect> <text x="25" y="30" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">HYBRID RETRIEVAL / TWO SEARCH MODES</text> <rect x="25" y="115" width="160" height="82" rx="3" fill="#192426" stroke="#526164"></rect> <text x="105" y="146" fill="#f3f4f6" font-size="14" text-anchor="middle">Запрос</text> <text x="105" y="168" fill="#849397" font-family="monospace" font-size="10" text-anchor="middle">USER INPUT</text> <path d="M185 156 H228 V95 H266" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-search-arrow)"></path> <path d="M228 156 V255 H266" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-search-arrow)"></path> <rect x="272" y="55" width="245" height="84" rx="3" fill="#142725" stroke="#14b8a6"></rect> <text x="394" y="82" fill="#14b8a6" font-size="13" font-weight="700" text-anchor="middle">Точный поиск</text> <text x="394" y="104" fill="#e5e7eb" font-size="11" text-anchor="middle">Артикулы / номера / ID</text> <text x="394" y="122" fill="#849397" font-family="monospace" font-size="9" text-anchor="middle">EXACT MATCH</text> <rect x="272" y="213" width="245" height="84" rx="3" fill="#192426" stroke="#526164"></rect> <text x="394" y="240" fill="#f3f4f6" font-size="13" font-weight="700" text-anchor="middle">Смысловой поиск</text> <text x="394" y="262" fill="#cbd5d1" font-size="11" text-anchor="middle">Контекст / формулировки</text> <text x="394" y="280" fill="#849397" font-family="monospace" font-size="9" text-anchor="middle">SEMANTIC MATCH</text> <path d="M517 97 H590 V156 H636" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-search-arrow)"></path> <path d="M517 255 H590 V156" fill="none" stroke="#8b989c" stroke-width="1.5"></path> <rect x="642" y="115" width="230" height="82" rx="3" fill="#142725" stroke="#14b8a6"></rect> <text x="757" y="146" fill="#f3f4f6" font-size="14" font-weight="700" text-anchor="middle">Объединение результатов</text> <text x="757" y="168" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="middle">RANK / FILTER / VERIFY</text> <text x="25" y="329" fill="#849397" font-size="11">Идентификаторы требуют точности. Свободные формулировки требуют понимания смысла.</text> <text x="872" y="329" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="end">LOG-AI</text> </svg></div>
+</section>
+<section style="margin: 0 0 42px;">
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f9fafb; font-size: 24px; line-height: 1.35; font-weight: bold;">Почему 98 % точности могут быть плохим результатом</h2>
+<p style="margin: 0 0 17px;">Показатель качества без указания единицы измерения мало что значит. Пусть модель извлекает из документа 20 полей и вероятность ошибки каждого поля составляет 2 %. Это не означает, что ошибки есть в 2 % документов: речь идёт именно о вероятности ошибки отдельного поля. Если ошибки полей независимы, доля документов, где верны все поля, равна 0,98 в двадцатой степени, то есть около 67 %. Примерно каждый третий документ содержит хотя бы одну ошибку. В действительности ошибки обычно скапливаются на плохих сканах и непривычных формах, поэтому долю безошибочных документов надо измерять напрямую, а не выводить из точности по полям. Но порядок разрыва между двумя метриками расчёт показывает.</p>
+<div style="margin: 24px 0; padding: 20px; background: #101719; border: 1px solid #344044; box-sizing: border-box;">
+<p style="margin: 0 0 16px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.7px; font-weight: bold;">LOG-AI / FIELD ACCURACY VS DOCUMENT ACCURACY</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Снижение вероятности полностью корректного документа при извлечении двадцати полей с точностью 98 процентов для каждого поля"> <rect x="1" y="1" width="898" height="388" rx="3" fill="#101719" stroke="#344044"></rect> <text x="26" y="32" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="2">ERROR ACCUMULATION / 20 FIELDS</text> <text x="40" y="82" fill="#9ca9ac" font-size="12">Точность одного поля</text> <text x="40" y="127" fill="#f3f4f6" font-size="35" font-weight="700">98%</text> <rect x="40" y="147" width="350" height="14" rx="2" fill="#293437"></rect> <rect x="40" y="147" width="343" height="14" rx="2" fill="#14b8a6"></rect> <text x="40" y="190" fill="#849397" font-size="11">Вероятность ошибки одного поля — 2%</text> <path d="M430 66 V220" stroke="#344044"></path> <text x="470" y="82" fill="#9ca9ac" font-size="12">Вероятность безошибочного документа</text> <text x="470" y="127" fill="#f3f4f6" font-size="35" font-weight="700">≈ 67%</text> <rect x="470" y="147" width="350" height="14" rx="2" fill="#293437"></rect> <rect x="470" y="147" width="234" height="14" rx="2" fill="#14b8a6"></rect> <text x="470" y="190" fill="#849397" font-size="11">0,98 в двадцатой степени</text> <path d="M40 232 H860" stroke="#344044"></path> <text x="40" y="263" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="1.5">DOCUMENT OUTCOME</text> <rect x="40" y="281" width="780" height="27" rx="2" fill="#293437"></rect> <rect x="40" y="281" width="523" height="27" rx="2" fill="#14b8a6"></rect> <rect x="563" y="281" width="257" height="27" rx="2" fill="#8b5555"></rect> <text x="40" y="330" fill="#14b8a6" font-size="12">≈ 67% — все поля верны</text> <text x="820" y="330" fill="#d99a9a" font-size="12" text-anchor="end">≈ 33% — есть ошибка</text> <text x="40" y="364" fill="#849397" font-size="10">МОДЕЛЬ НЕ ОБЯЗАТЕЛЬНО ОШИБАЕТСЯ В КАЖДОМ ПОЛЕ НЕЗАВИСИМО.</text> <text x="860" y="364" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="end">LOG-AI</text> </svg>
+<p style="margin: 13px 0 0; color: #849397; font-size: 12px;">Расчёт иллюстрирует независимую вероятность ошибок. В реальных документах ошибки могут быть зависимыми и группироваться по типам входов.</p>
+</div>
+<p style="margin: 0 0 17px;">Так же накапливаются ошибки в цепочках. Пять последовательных шагов, каждый из которых успешен в 95 % случаев, при независимости дают около 77 % успешных прохождений. Поэтому схема, где модель классифицирует обращение, затем извлекает реквизиты, выбирает действие, формирует параметры и сама проверяет результат, заметно хрупче той, где модель выполняет один шаг, а остальные отданы коду.</p>
+<div style="margin: 23px 0; padding: 20px; background: #101719; border: 1px solid #344044; box-sizing: border-box;">
+<p style="margin: 0 0 15px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.5px;">LOG-AI / PIPELINE RELIABILITY</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 310" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Пять последовательных этапов с успешностью 95 процентов каждый и итоговая вероятность успешного прохождения около 77 процентов"> <defs> <marker id="lai-pipe-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> </defs> <rect x="1" y="1" width="898" height="308" rx="3" fill="#101719" stroke="#344044"></rect> <text x="25" y="30" fill="#849397" font-family="monospace" font-size="10" letter-spacing="1.5">SERIAL EXECUTION / EACH STAGE: 95%</text> <g fill="#182426" stroke="#526164"> <rect x="25" y="77" width="145" height="75" rx="3"></rect> <rect x="205" y="77" width="145" height="75" rx="3"></rect> <rect x="385" y="77" width="145" height="75" rx="3"></rect> <rect x="565" y="77" width="145" height="75" rx="3"></rect> <rect x="745" y="77" width="130" height="75" rx="3"></rect> </g> <g fill="#f3f4f6" font-size="12" text-anchor="middle"> <text x="97" y="106">Классификация</text> <text x="277" y="106">Извлечение</text> <text x="457" y="106">Выбор действия</text> <text x="637" y="106">Параметры</text> <text x="810" y="106">Проверка</text> </g> <g fill="#14b8a6" font-family="monospace" font-size="11" text-anchor="middle"> <text x="97" y="130">95%</text> <text x="277" y="130">95%</text> <text x="457" y="130">95%</text> <text x="637" y="130">95%</text> <text x="810" y="130">95%</text> </g> <g stroke="#14b8a6" stroke-width="1.5" fill="none" marker-end="url(#lai-pipe-arrow)"> <path d="M170 114 H199"></path> <path d="M350 114 H379"></path> <path d="M530 114 H559"></path> <path d="M710 114 H739"></path> </g> <path d="M25 185 H875" stroke="#344044"></path> <text x="25" y="216" fill="#9ca9ac" font-size="12">Совместная вероятность успешного прохождения</text> <text x="25" y="263" fill="#f3f4f6" font-size="31" font-weight="700">0,95 × 0,95 × 0,95 × 0,95 × 0,95</text> <text x="875" y="264" fill="#14b8a6" font-size="30" font-weight="700" text-anchor="end">≈ 77%</text> <text x="875" y="289" fill="#849397" font-size="10" font-family="monospace" text-anchor="end">LOG-AI / END-TO-END</text> </svg></div>
+<p style="margin: 0 0 17px;">Хуже самой ошибки её незаметность. Модель не помечает, какое из двадцати полей придумано. Самооценка уверенности, которую модель может добавить к ответу в виде слов или числа, не равна вероятностям токенов или другим специальным оценкам, получаемым непосредственно из модели. Вероятности токенов характеризуют выбор модели на уровне отдельных элементов генерации, а не вероятность правильности всего ответа. На их основе можно строить специальные оценки уверенности и калибровать их на размеченной выборке, проверяя, насколько хорошо они предсказывают фактическую правильность ответа. Опираться приходится на внешние признаки. Сумма строк должна совпасть с итогом, номер заказа должен существовать, дата поставки не может предшествовать дате заключения договора. Для поля, которое нечем проверить автоматически, остаётся либо человек, либо согласие принимать ошибки как есть.</p>
+</section>
+<section style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #e5e7eb; font-size: 16px; line-height: 1.72;">
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f3f4f6; font-size: 24px; line-height: 1.3; font-weight: 650;">Когда проверка стоит почти столько же, сколько работа</h2>
+<p style="margin: 0 0 17px;">Распространённый ответ на ненадёжность модели звучит так: пусть готовит черновик, а сотрудник проверяет. Это рабочая схема при одном условии: проверить существенно дешевле, чем сделать.</p>
+<p style="margin: 0 0 17px;">Среднее время операции с моделью складывается из времени проверки и доли негодных черновиков, умноженной на время переделки. Положим, ответ на претензию покупателя пишется вручную 25 минут. С черновиком от модели нужно 18 минут на проверку, потому что каждую дату, ссылку на пункт договора и объём поставки необходимо сверить с первоисточником. Каждый пятый черновик переписывается с нуля, ещё за 25 минут. Среднее получается 18 + 0,2 × 25 = 23 минуты. Экономия составляет 2 минуты, или 8 %, до вычета расходов на саму систему.</p>
+<div style="margin: 24px 0; padding: 20px; border: 1px solid #374151; border-left: 3px solid #14b8a6; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 15px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase;">Среднее время одной операции</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;">
+<div style="flex: 1 1 150px; min-width: 0; padding: 15px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Ручная работа</div>
+<div style="margin: 5px 0; color: #f3f4f6; font-size: 30px; font-weight: 650; line-height: 1.2;">25 мин</div>
+<div style="color: #9ca3af; font-size: 12px;">Исходное время</div>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; padding: 15px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">С моделью</div>
+<div style="margin: 5px 0; color: #14b8a6; font-size: 30px; font-weight: 650; line-height: 1.2;">23 мин</div>
+<div style="color: #9ca3af; font-size: 12px;">18 + 0,2 × 25</div>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; padding: 15px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Экономия</div>
+<div style="margin: 5px 0; color: #14b8a6; font-size: 30px; font-weight: 650; line-height: 1.2;">8 %</div>
+<div style="color: #9ca3af; font-size: 12px;">До расходов на систему</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Другая картина при сортировке входящих обращений по отделам. Прочитать две строки и увидеть, что категория выбрана верно, можно за секунды, а неверное направление исправляется переадресацией. Асимметрия между проверкой и выполнением здесь есть, и модель способна окупиться.</p>
+<p style="margin: 0 0 17px;">У контроля человеком имеется ещё одна слабость. Когда 98 черновиков из 100 верны, проверяющий постепенно перестаёт читать и начинает подтверждать. На схеме процесса контроль остаётся, по существу его уже нет. Измерить это можно, подмешивая в очередь проверки заранее испорченные примеры, технически не способные уйти дальше, и наблюдая, какую долю из них замечают.</p>
+<div style="margin: 24px 0; padding: 19px; border: 1px solid #4b5563; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 13px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Проверка контроля человеком</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+<div style="flex: 1 1 145px; min-width: 0; padding: 13px; border: 1px solid #374151; background: #1f2937; box-sizing: border-box;">
+<div style="color: #f3f4f6; font-weight: 600;">Очередь черновиков</div>
+<div style="margin-top: 4px; color: #9ca3af; font-size: 13px;">Обычные и заранее испорченные примеры</div>
+</div>
+<div style="color: #14b8a6; font-size: 20px;">→</div>
+<div style="flex: 1 1 145px; min-width: 0; padding: 13px; border: 1px solid #14b8a6; background: #102b2a; box-sizing: border-box;">
+<div style="color: #f3f4f6; font-weight: 600;">Проверяющий</div>
+<div style="margin-top: 4px; color: #9ca3af; font-size: 13px;">Проверка и подтверждение результата</div>
+</div>
+<div style="color: #14b8a6; font-size: 20px;">→</div>
+<div style="flex: 1 1 145px; min-width: 0; padding: 13px; border: 1px solid #374151; background: #1f2937; box-sizing: border-box;">
+<div style="color: #f3f4f6; font-weight: 600;">Измерение</div>
+<div style="margin-top: 4px; color: #9ca3af; font-size: 13px;">Доля обнаруженных испорченных примеров</div>
+</div>
+</div>
+<div style="margin-top: 12px; padding-top: 11px; border-top: 1px solid #374151; color: #9ca3af; font-size: 12px;">LOG-AI / CONTROL VALIDATION</div>
+</div>
+<p style="margin: 0 0 17px;">Отдельный случай составляют решения о людях: отказ в услуге, отбор кандидатов, изменение условий для клиента. Здесь необходимо учитывать не только надёжность модели, но и требования законодательства о персональных данных.</p>
+<p style="margin: 0 0 17px;">Статья 16 закона № 152-ФЗ «О персональных данных» ограничивает принятие решений, порождающих юридические последствия для человека или иным образом затрагивающих его права и законные интересы, если они принимаются исключительно на основании автоматизированной обработки персональных данных. Такое решение допускается при наличии письменного согласия субъекта либо в случаях, предусмотренных федеральным законом, который одновременно устанавливает меры защиты его прав и законных интересов.</p>
+<p style="margin: 0 0 17px;">Оператор обязан разъяснить порядок принятия решения, возможные юридические последствия и порядок защиты прав субъекта, предоставить возможность возразить против решения. Полученное возражение необходимо рассмотреть в течение тридцати дней и уведомить человека о результатах. Это ограничение относится не только к нейросетям: обычный скрипт с жёсткими условиями тоже может выполнять исключительно автоматизированную обработку персональных данных. Замена модели правилами сама по себе не снимает требование закона.</p>
+<p style="margin: 0 0 22px;">При этом не всякое автоматическое изменение условий для клиента автоматически подпадает под статью 16. Необходимо установить, затрагивает ли решение права и законные интересы человека и действительно ли оно принято исключительно на основании автоматизированной обработки его персональных данных. Разница в другом: оператор обязан обеспечить предусмотренные законом права человека, а объяснить перечень условий, по которым принято решение, обычно проще, чем поведение вероятностной модели.</p>
+<div style="height: 1px; margin: 30px 0; background: #374151;"> </div>
+<h2 style="margin: 0 0 22px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f3f4f6; font-size: 24px; line-height: 1.3; font-weight: 650;">Когда модели не с чем сверяться</h2>
+<p style="margin: 0 0 17px;">Бывают задачи, где преждевременен не только выбор модели, но и сама оценка её качества.</p>
+<p style="margin: 0 0 17px;">Сто одинаковых случаев можно отдать двум опытным специалистам, чтобы они решали независимо друг от друга. Если их ответы совпали только в семидесяти случаях, это ещё не доказывает, что в остальных тридцати нет правильного ответа или эталона. Расхождение может быть следствием неоднозначных критериев, недостаточно подробного регламента, разной интерпретации входных данных, ошибки одного из специалистов или нескольких допустимых вариантов решения. Оно показывает, что критерии требуют проверки и согласования. Спорные примеры следует разобрать с ответственным экспертом, зафиксировать основания выбора и уточнить регламент там, где это необходимо.</p>
+<div style="margin: 23px 0; padding: 19px; border: 1px solid #374151; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 14px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Согласованность экспертной разметки</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<div style="flex: 1 1 130px; padding: 14px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Совпадение ответов</div>
+<div style="margin-top: 5px; color: #14b8a6; font-size: 28px; font-weight: 650; line-height: 1.2;">70</div>
+<div style="color: #9ca3af; font-size: 12px;">из 100 случаев</div>
+</div>
+<div style="flex: 1 1 130px; padding: 14px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Расхождение</div>
+<div style="margin-top: 5px; color: #f3f4f6; font-size: 28px; font-weight: 650; line-height: 1.2;">30</div>
+<div style="color: #9ca3af; font-size: 12px;">случаев требуют разбора</div>
+</div>
+</div>
+<div style="margin-top: 15px; display: flex; align-items: center; gap: 3px; height: 9px; overflow: hidden;">
+<div style="width: 70%; height: 100%; background: #14b8a6;"> </div>
+<div style="width: 30%; height: 100%; background: #6b7280;"> </div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; color: #9ca3af; font-size: 12px;">СовпалиНе совпали</div>
+<div style="margin-top: 13px; padding-top: 11px; border-top: 1px solid #374151; color: #9ca3af; font-size: 12px;">LOG-AI / REFERENCE QUALITY</div>
+</div>
+<p style="margin: 0 0 17px;">Заявление «модель точна на 85 %» при этом означает лишь, что она в такой мере повторяет того, чью разметку взяли за эталон. Если сам эталон непоследователен, такая метрика не даёт надёжной оценки качества решения. Сначала придётся согласовать критерии, и после этой работы часть расхождений нередко превращается в обычные правила.</p>
+<p style="margin: 0 0 17px;">Исторические данные тоже не равны эталону. В них сохранены прошлые ошибки, обходные приёмы и порядок, отменённый год назад. Модель, обученная на такой истории, добросовестно воспроизведёт то, от чего компания пытается избавиться. Сам факт, что решение часто встречалось в данных, не доказывает, что оно было правильным.</p>
+<p style="margin: 0 0 17px;">Редкие события создают свою трудность. Если у конкретного типа оборудования случается четыре отказа в год, за три года накопится двенадцать примеров, возможно с разными причинами. Строить по ним предсказание поломок вряд ли получится. Регламентное обслуживание, пороги по вибрации и температуре и аккуратная фиксация причин дадут больше, а заодно начнут накапливать те данные, которых сейчас не хватает.</p>
+<p style="margin: 0 0 17px;">То же относится к помощнику по внутренним документам. Когда в хранилище лежат три редакции регламента без пометки о действующей, модель может уверенно процитировать отменённую. Подключение поиска по базе знаний не определяет за компанию, какой документ имеет силу и кто за это отвечает. Сначала необходимо установить источник истины, версионирование, даты действия и порядок публикации документов. Только после этого имеет смысл оценивать качество поиска и генерации ответа.</p>
+</section>
+<h2 style="margin: 30px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f3f4f6; font-size: 24px; line-height: 1.3; font-weight: 650;">Как доказать, что модель не нужна, а не предположить это</h2>
+<p style="margin: 0 0 17px;">Отказ от ИИ из осторожности так же слабо обоснован, как его выбор из энтузиазма. Вопрос решается сравнением на реальных данных.</p>
+<p style="margin: 0 0 17px;">Берётся несколько сотен настоящих входов за некоторый период. Выборка должна отражать реальный состав потока: типичные документы, разные категории отправителей, сезонные и другие регулярно меняющиеся сценарии. Если редкие случаи способны существенно повлиять на результат, их следует включить в дополнительную выборку отдельно, не подменяя ею оценку частоты в основном потоке. В проверку входят и неудобные входы: пустые, написанные с опечатками, содержащие две просьбы сразу. Для них фиксируются правильные ответы. Затем за ограниченное время строится простейшее решение из правил и справочников, и на той же выборке измеряются доля обработанных автоматически, доля ошибок среди них и цена одной ошибки. После этого так же измеряется вариант с моделью. Примеры, по которым писались правила или подбирались инструкции для модели, из итоговой проверки исключаются. Если выборка использовалась для настройки, её нельзя одновременно считать независимой проверкой качества.</p>
+<p style="margin: 0 0 17px;">Пусть в месяц обрабатывается 1000 документов по 6 минут вручную. Правила уверенно забирают 720 и ошибаются в 0,5 % из них. Модель на всём потоке забирает 880 с долей ошибок 3 %. Третий вариант, каскад, сначала применяет правила, а модель получает только остаток из 280 документов: обрабатывает 160 и ошибается в 10 %, поскольку ей достаются трудные случаи. Исправление одной ошибки занимает 90 минут: найти неверную запись, отменить зависимые действия, связаться с участниками.</p>
+<div style="margin: 24px 0; padding: 20px; border: 1px solid #374151; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 16px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Сравнение трёх вариантов обработки</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 190px; min-width: 0; padding: 15px; border: 1px solid #374151; background: #1f2937; box-sizing: border-box;">
+<div style="color: #f3f4f6; font-size: 16px; font-weight: 650;">Правила</div>
+<div style="margin: 12px 0 5px; color: #14b8a6; font-size: 28px; font-weight: 650; line-height: 1.2;">720</div>
+<div style="color: #9ca3af; font-size: 12px;">автоматически обработано</div>
+<div style="margin-top: 13px; padding-top: 10px; border-top: 1px solid #374151; color: #d1d5db; font-size: 13px;">Ошибка: 0,5 %</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 15px; border: 1px solid #374151; background: #1f2937; box-sizing: border-box;">
+<div style="color: #f3f4f6; font-size: 16px; font-weight: 650;">Модель</div>
+<div style="margin: 12px 0 5px; color: #14b8a6; font-size: 28px; font-weight: 650; line-height: 1.2;">880</div>
+<div style="color: #9ca3af; font-size: 12px;">автоматически обработано</div>
+<div style="margin-top: 13px; padding-top: 10px; border-top: 1px solid #374151; color: #d1d5db; font-size: 13px;">Ошибка: 3 %</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 15px; border: 1px solid #14b8a6; background: #102b2a; box-sizing: border-box;">
+<div style="color: #f3f4f6; font-size: 16px; font-weight: 650;">Каскад</div>
+<div style="margin: 12px 0 5px; color: #14b8a6; font-size: 28px; font-weight: 650; line-height: 1.2;">880</div>
+<div style="color: #9ca3af; font-size: 12px;">720 правил + 160 моделью</div>
+<div style="margin-top: 13px; padding-top: 10px; border-top: 1px solid #28504c; color: #d1d5db; font-size: 13px;">Ошибка на участке модели: 10 %</div>
+</div>
+</div>
+<div style="margin-top: 14px; color: #9ca3af; font-size: 12px;">1000 документов в месяц · 6 минут ручной обработки · 90 минут на исправление одной ошибки</div>
+</div>
+<p style="margin: 0 0 17px;">При таких допущениях правила оставляют для ручной обработки 280 документов, то есть 1680 минут. Ожидаемое количество ошибок составляет 3,6: это 0,5 % от 720 автоматически обработанных документов. На исправление потребуется в среднем ещё 324 минуты. Общие трудозатраты составят 2004 минуты.</p>
+<p style="margin: 0 0 17px;">Модель на всём потоке оставляет вручную 120 документов, то есть 720 минут. Ожидаемое количество ошибок — 26,4, а их исправление займёт 2376 минут. Всего получится 3096 минут.</p>
+<p style="margin: 0 0 17px;">В каскадном варианте правила обрабатывают 720 документов, а модель берёт ещё 160 из оставшихся 280. Вручную остаётся 120 документов, или 720 минут. Ожидаемое количество ошибок складывается из 3,6 ошибки на участке правил и 16 ошибок на участке модели. Всего получается 19,6 ожидаемой ошибки. На исправление уйдёт 1764 минуты, а общие трудозатраты составят 2484 минуты.</p>
+<p style="margin: 0 0 17px;">Для сравнения, полностью ручная обработка без ошибок занимает 6000 минут.</p>
+<div style="margin: 24px 0; padding: 20px; border: 1px solid #374151; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 17px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Итоговые трудозатраты за месяц</div>
+<div style="display: flex; flex-direction: column; gap: 15px;">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: #d1d5db; font-size: 13px;">Правила<strong style="color: #f3f4f6;">2004 мин</strong></div>
+<div style="height: 10px; background: #374151; overflow: hidden;">
+<div style="width: 33.4%; height: 100%; background: #14b8a6;"> </div>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: #d1d5db; font-size: 13px;">Модель на всём потоке<strong style="color: #f3f4f6;">3096 мин</strong></div>
+<div style="height: 10px; background: #374151; overflow: hidden;">
+<div style="width: 51.6%; height: 100%; background: #9ca3af;"> </div>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: #d1d5db; font-size: 13px;">Каскад<strong style="color: #f3f4f6;">2484 мин</strong></div>
+<div style="height: 10px; background: #374151; overflow: hidden;">
+<div style="width: 41.4%; height: 100%; background: #6b7280;"> </div>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: #d1d5db; font-size: 13px;">Полностью вручную<strong style="color: #f3f4f6;">6000 мин</strong></div>
+<div style="height: 10px; background: #374151; overflow: hidden;">
+<div style="width: 100%; height: 100%; background: #4b5563;"> </div>
+</div>
+</div>
+</div>
+<div style="margin-top: 15px; padding-top: 11px; border-top: 1px solid #374151; color: #9ca3af; font-size: 12px;">LOG-AI / PROCESS COST COMPARISON</div>
+</div>
+<p style="margin: 0 0 17px;">Модель автоматизирует на 160 документов больше, чем правила, но суммарно проигрывает им. Результат зависит от цены ошибки. При десяти минутах на исправление правила потребуют 1716 минут, модель на всём потоке — 984, каскад — 916, и выбор разворачивается. Каскад перестаёт быть выгоднее правил, когда ошибка стоит дороже 60 минут, а модель на всём потоке — уже при цене выше примерно 42 минут. Доля автоматизации, взятая отдельно, эту разницу полностью скрывает.</p>
+<p style="margin: 0 0 17px;">Дробные количества ошибок здесь не означают, что в одном месяце можно получить 3,6 ошибочного документа. Это математическое ожидание, рассчитанное по заданным долям ошибок. Фактическое число будет целым и может отличаться от расчётного. Для сравнения вариантов на длинном горизонте ожидаемые значения удобны, но в рабочем процессе необходимо измерять реальные ошибки и их последствия.</p>
+<p style="margin: 0 0 17px;">У малых выборок есть ограничение. Если среди 300 проверенных ответов не нашлось ни одной ошибки, это ещё не нулевая вероятность: по приближённому статистическому «правилу трёх» с уверенностью около 95 % можно утверждать лишь, что доля ошибок не превышает 3/300, то есть 1 %. Различить 0,5 % и 1 % на такой выборке не получится. Когда редкая ошибка стоит дорого, требуется выборка в разы больше либо теневой режим, при котором решение долго работает параллельно с людьми и ни на что не влияет.</p>
+<h2 style="margin: 30px 0 20px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f3f4f6; font-size: 24px; line-height: 1.3; font-weight: 650;">Сколько операций нужно, чтобы модель окупилась</h2>
+<p style="margin: 0 0 17px;">Экономию от модели следует считать относительно простого решения, а не относительно полностью ручного труда. Иначе ей приписывается эффект, который дали бы интеграция и правила.</p>
+<p style="margin: 0 0 17px;">Помимо разработки у модели есть постоянные расходы. Эталонный набор примеров нужно пополнять, качество отслеживать, а после смены версии модели или формата входов проверять всё заново. Инфраструктура оплачивается либо по объёму обращений к внешнему сервису, либо как собственные серверы с графическими процессорами (GPU), которые стоят денег и во время простоя. Если во входах есть персональные данные или коммерческая тайна, внешний сервис может оказаться недопустим с учётом требований к обработке и передаче данных. Тогда в смету войдёт выполнение модели в закрытом контуре. Правила тоже требуют сопровождения, поэтому в расчёт берётся превышение расходов над простым вариантом.</p>
+<p style="margin: 0 0 17px;">Возьмём остаток потока, который после правил разбирается вручную по 8 минут на операцию. Модель с учётом проверки и исправлений сокращает чистые трудозатраты на 60 %. Это означает, что экономия уже учитывает время проверки результата и переделки ошибочных черновиков, а не только ускорение первоначальной обработки. Для расчёта приняты условные величины, показывающие только порядок: час сотрудника 1500 рублей, разработка 2 000 000 рублей, сопровождение и инфраструктура сверх простого решения 76 000 рублей в месяц.</p>
+<div style="margin: 24px 0; padding: 20px; border: 1px solid #374151; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 16px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Исходные параметры расчёта</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<div style="flex: 1 1 145px; min-width: 0; padding: 14px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Ручная операция</div>
+<div style="margin-top: 6px; color: #f3f4f6; font-size: 25px; font-weight: 650;">8 мин</div>
+</div>
+<div style="flex: 1 1 145px; min-width: 0; padding: 14px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Сокращение затрат</div>
+<div style="margin-top: 6px; color: #14b8a6; font-size: 25px; font-weight: 650;">60 %</div>
+</div>
+<div style="flex: 1 1 145px; min-width: 0; padding: 14px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Час сотрудника</div>
+<div style="margin-top: 6px; color: #f3f4f6; font-size: 25px; font-weight: 650;">1500 ₽</div>
+</div>
+<div style="flex: 1 1 145px; min-width: 0; padding: 14px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Разработка</div>
+<div style="margin-top: 6px; color: #f3f4f6; font-size: 25px; font-weight: 650;">2 млн ₽</div>
+</div>
+<div style="flex: 1 1 145px; min-width: 0; padding: 14px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Дополнительные расходы / месяц</div>
+<div style="margin-top: 6px; color: #f3f4f6; font-size: 25px; font-weight: 650;">76 000 ₽</div>
+</div>
+</div>
+<div style="margin-top: 14px; padding-top: 11px; border-top: 1px solid #374151; color: #9ca3af; font-size: 12px;">LOG-AI / UNIT ECONOMICS</div>
+</div>
+<p style="margin: 0 0 17px;">Одна операция экономит 4,8 минуты, или 120 рублей. Постоянные расходы покрываются при 76 000 / 120 ≈ 633,33 операции остатка в месяц. Поскольку операция не может быть дробной, минимальный порог — 634 операции. Ниже этого объёма проект не покроет даже постоянные расходы, сколь угодно долгим ни был бы горизонт.</p>
+<div style="margin: 22px 0; padding: 19px; border: 1px solid #14b8a6; background: #102b2a; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Порог покрытия постоянных расходов</div>
+<div style="margin: 9px 0 4px; color: #14b8a6; font-size: 38px; font-weight: bold; line-height: 1.15;">634</div>
+<div style="color: #d1d5db; font-size: 14px;">операции остатка в месяц</div>
+<div style="margin-top: 13px; padding-top: 11px; border-top: 1px solid #28504c; color: #d1d5db; font-size: 13px;">76 000 ₽ / 120 ₽ ≈ 633,33 операции. Минимальный целый порог — 634.</div>
+</div>
+<p style="margin: 0 0 17px;">Чтобы за два года вернуть и разработку, нужно ещё около 83 333 рублей чистой экономии ежемесячно. Вместе с постоянными расходами это примерно 159 333 рубля, что соответствует минимум 1328 операциям в месяц.</p>
+<p style="margin: 0 0 17px;">При 300 операциях модель экономит 36 000 рублей, а после вычета постоянных расходов каждый месяц приносит 40 000 рублей убытка. При 3000 экономия равна 360 000, чистый эффект — 284 000, а разработка возвращается примерно за семь месяцев.</p>
+<div style="margin: 24px 0; padding: 20px; border: 1px solid #374151; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 17px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Экономический результат при разном объёме</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 180px; min-width: 0; padding: 15px; border: 1px solid #7f3b3b; background: #211719; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">300 операций / месяц</div>
+<div style="margin: 9px 0; color: #fca5a5; font-size: 27px; font-weight: 650;">−40 000 ₽</div>
+<div style="color: #d1d5db; font-size: 13px;">Ежемесячный результат после постоянных расходов</div>
+</div>
+<div style="flex: 1 1 180px; min-width: 0; padding: 15px; border: 1px solid #28504c; background: #102b2a; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">3000 операций / месяц</div>
+<div style="margin: 9px 0; color: #14b8a6; font-size: 27px; font-weight: 650;">+284 000 ₽</div>
+<div style="color: #d1d5db; font-size: 13px;">Чистый эффект после постоянных расходов</div>
+</div>
+</div>
+<div style="margin-top: 14px; padding-top: 11px; border-top: 1px solid #374151; color: #9ca3af; font-size: 12px;">При 3000 операциях разработка возвращается примерно за семь месяцев.</div>
+</div>
+<p style="margin: 0 0 17px;">Если сокращение времени окажется не 60, а 40 %, порог покрытия постоянных расходов вырастет с 634 до 950 операций. Когда правила закрывают 70 % общего потока, нижнему порогу в 634 операции остатка соответствует примерно 2114 операций всего.</p>
+<div style="margin: 24px 0; padding: 20px; border: 1px solid #374151; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 15px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Чувствительность порога к эффективности модели</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 180px; padding: 15px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Сокращение затрат на 60 %</div>
+<div style="margin: 8px 0; color: #14b8a6; font-size: 29px; font-weight: 650;">634</div>
+<div style="color: #9ca3af; font-size: 12px;">операции остатка в месяц</div>
+</div>
+<div style="flex: 1 1 180px; padding: 15px; background: #1f2937; border: 1px solid #374151; box-sizing: border-box;">
+<div style="color: #9ca3af; font-size: 12px;">Сокращение затрат на 40 %</div>
+<div style="margin: 8px 0; color: #f3f4f6; font-size: 29px; font-weight: 650;">950</div>
+<div style="color: #9ca3af; font-size: 12px;">операций остатка в месяц</div>
+</div>
+</div>
+<div style="margin-top: 14px; padding-top: 11px; border-top: 1px solid #374151; color: #9ca3af; font-size: 12px;">LOG-AI / BREAK-EVEN SENSITIVITY</div>
+</div>
+<p style="margin: 0 0 17px;">Это сравнение отражает прямые трудозатраты при заданных допущениях, а не полную совокупную стоимость владения и риска. В нём не учтены, например, повторные ошибки после исправления, стоимость задержек, последствия ошибок, которые не удалось обнаружить, и возможные различия в сопровождении вариантов. Для реального решения эти факторы нужно оценивать отдельно: они могут изменить экономический результат, особенно если цена незамеченной ошибки высока.</p>
+<p style="margin: 0 0 17px;">Две оговорки меняют результат сильнее, чем цена модели. Освободившиеся минуты становятся деньгами, только если из них складывается реальная возможность: обойтись без найма, обработать больший объём, сократить сверхурочные. Двадцать минут в день у каждого из пятнадцати человек в отчёте выглядят внушительно, а в расходах могут не проявиться вовсе. С другой стороны, если в компании уже работает общая платформа для моделей с налаженными мониторингом и защитой, дополнительные расходы на ещё один сценарий ниже, и порог окупаемости смещается вниз.</p>
+<div style="height: 1px; margin: 30px 0; background: #374151;"> </div>
+<h2 style="margin: 0 0 20px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f3f4f6; font-size: 24px; line-height: 1.3; font-weight: 650;">Доводы, которые звучат на совещании</h2>
+<div style="margin: 0 0 13px; padding: 17px 18px; border: 1px solid #374151; border-left: 3px solid #6b7280; background: #111827; box-sizing: border-box;">
+<p style="margin: 0 0 9px; color: #f3f4f6; font-weight: 650;">«Правила придётся всё время дописывать, а модель подстроится сама».</p>
+<p style="margin: 0; color: #d1d5db;">Развёрнутая в компании модель обычно не учится на ходу. Новый порядок требует изменить инструкции, примеры или источники знаний и повторить проверку качества. В таблице правил то же изменение выглядит как строка с датой начала действия. Преимущество модели проявляется там, где меняются формулировки входов при неизменном смысле, а не там, где меняется сама политика.</p>
+</div>
+<div style="margin: 0 0 13px; padding: 17px 18px; border: 1px solid #374151; border-left: 3px solid #6b7280; background: #111827; box-sizing: border-box;">
+<p style="margin: 0 0 9px; color: #f3f4f6; font-weight: 650;">«Конкуренты уже внедрили».</p>
+<p style="margin: 0; color: #d1d5db;">Из такого сообщения неизвестно, на каком шаге работает модель, какой у них объём, что происходит с ошибками и окупилось ли это. Заимствовать можно гипотезу для проверки, но не вывод.</p>
+</div>
+<div style="margin: 0 0 22px; padding: 17px 18px; border: 1px solid #374151; border-left: 3px solid #6b7280; background: #111827; box-sizing: border-box;">
+<p style="margin: 0 0 9px; color: #f3f4f6; font-weight: 650;">«Начнём с модели, а порядок наведём по ходу».</p>
+<p style="margin: 0; color: #d1d5db;">Модель хорошо сглаживает беспорядок на входе: из противоречивых записей всё равно получается связный ответ. Из-за этого дефект данных перестаёт быть виден и дольше остаётся неисправленным. Если в процессе нет статусов, владельца и признака завершения, появление компонента, умеющего правдоподобно заполнять пробелы, их не создаст.</p>
+</div>
+<h2 style="margin: 0 0 20px; padding: 0 0 13px; border-bottom: 1px solid #374151; color: #f3f4f6; font-size: 24px; line-height: 1.3; font-weight: 650;">Как отказаться от модели и не закрыть к ней дорогу</h2>
+<p style="margin: 0 0 17px;">Решение «сейчас без ИИ» действует при нынешних объёме, составе входов и стоимости ошибки. Всё это меняется, поэтому шаг, на котором когда-нибудь может понадобиться интерпретация, полезно выделить в самостоятельный компонент с оговорённым форматом результата.</p>
+<p style="margin: 0 0 14px;">Например, результат классификации обращения можно сохранять в единой структуре:</p>
+<pre style="margin: 0 0 20px; padding: 18px; border: 1px solid #374151; background: #0b1220; color: #d1d5db; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; box-sizing: border-box;"><code>{
+  "input_id": "REQ-004821",
+  "step": "classify_request",
+  "result": "warranty_claim",
+  "decided_by": "human",
+  "rule_id": null,
+  "reason_code": "no_rule_matched",
+  "decided_at": "2026-12-08T11:42:00+03:00"
+}</code></pre>
+<p style="margin: 0 0 17px;">Сегодня в поле `decided_by` бывают значения `rule` и `human`. Позже появится `model` с указанием версии, а остальные части процесса переделывать не придётся. Если результат зависит от модели, полезно дополнительно сохранять идентификатор её версии, применённую конфигурацию и ссылку на исходный вход. Для решений по правилам сохраняется идентификатор конкретного правила. Это позволяет не только узнать, кто или что приняло решение, но и восстановить условия его получения.</p>
+<p style="margin: 0 0 17px;">Одновременно накапливается ценный материал: входы, с которыми правила не справились, и решения, принятые по ним людьми. Через несколько месяцев это готовая основа эталонного набора, собранная без отдельного проекта разметки, хотя до использования её придётся проверить на согласованность, уточнить критерии правильного ответа и убрать лишние персональные данные.</p>
+<p style="margin: 0 0 17px;">Тот же журнал подсказывает, когда вернуться к вопросу. Растёт доля случаев без подходящего правила, объём ручного остатка приблизился к порогу окупаемости, новые правила всё чаще конфликтуют со старыми, и каждое закрывает единичные входы. Если ничего из этого не происходит, отсутствие модели не является отставанием.</p>
+<div style="margin: 24px 0; padding: 19px; border: 1px solid #374151; background: #111827; box-sizing: border-box;">
+<div style="margin: 0 0 16px; color: #9ca3af; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Эволюция компонента классификации</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 9px;">
+<div style="flex: 1 1 150px; min-width: 0; padding: 14px; border: 1px solid #374151; background: #1f2937; box-sizing: border-box;">
+<div style="color: #14b8a6; font-size: 11px; font-weight: 650; letter-spacing: 1px;">СЕЙЧАС</div>
+<div style="margin: 7px 0; color: #f3f4f6; font-weight: 650;">Rule / Human</div>
+<div style="color: #9ca3af; font-size: 12px;">Решение по правилу или человеком</div>
+</div>
+<div style="display: flex; align-items: center; color: #14b8a6; font-size: 20px;">→</div>
+<div style="flex: 1 1 150px; min-width: 0; padding: 14px; border: 1px solid #14b8a6; background: #102b2a; box-sizing: border-box;">
+<div style="color: #14b8a6; font-size: 11px; font-weight: 650; letter-spacing: 1px;">ПОЗЖЕ</div>
+<div style="margin: 7px 0; color: #f3f4f6; font-weight: 650;">Rule / Human / Model</div>
+<div style="color: #9ca3af; font-size: 12px;">Новый исполнитель при прежнем формате результата</div>
+</div>
+</div>
+<div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #374151; color: #9ca3af; font-size: 12px;">Единый формат результата сохраняет совместимость остальных частей процесса.</div>
+<div style="margin-top: 9px; color: #9ca3af; font-size: 11px; letter-spacing: 1px;">LOG-AI / COMPONENT EVOLUTION</div>
+</div>
+<p style="margin: 0 0 17px;">Перед любым обсуждением конкретной нейросети полезно записать, как будет выглядеть неправильный ответ на выбранном шаге, кто первым его заметит и что тогда сделает. Когда честная запись звучит как «клиент, через месяц, а дальше разберёмся», сравнивать модели ещё рано.</p>
 <p> </p>
 <!-- СЕКЦИЯ: ПЕРЕЛИНКОВКА / СВЯЗАННЫЕ МАТЕРИАЛЫ ЭКСПЕРТИЗЫ -->
 <div style="max-width: 1100px; margin: 60px auto 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
@@ -1000,7 +933,7 @@
 </div>
 </div>
 <!-- СЕКЦИЯ: УНИВЕРСАЛЬНАЯ НАВИГАЦИЯ ХАБА (ФИНАЛ СТРАНИЦЫ) -->
-<div style="max-width: 1100px; margin: 20px auto 40px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
+<div style="max-width: 1100px; margin: 20px auto 80px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; width: 100%; box-sizing: border-box;"><!-- Левая колонка: Переход в каталог знаний -->
 <div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
 <div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
@@ -1018,6 +951,7 @@
 <p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Полный алфавитный справочник ИТ-терминов</p>
 </div>
 <div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/glossariy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">открыть справочник ──►</a></div>
+</div>
 </div>
 </div>
 </div>            

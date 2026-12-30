@@ -3378,8 +3378,7 @@ ARTICLE / 190
 Развитие корпоративной разработки с несколькими независимыми командами требует стандартизации инфраструктурных процессов и предоставления разработчикам единого набора инструментов. Публикация посвящена архитектуре Internal Developer Platform, каталогам сервисов, шаблонам развёртывания, самообслуживанию инфраструктурных ресурсов и интеграции CI/CD с Kubernetes.
 
  
-ЧИТАТЬ →](/kak-postroit-vnutrennyuyu-platformu-razrabotki-internal-developer-platform-dlya-neskolkih-komand/)
-KUBERNETES CLUSTER  NAMESPACE A  RESOURCE QUOTA  WORKLOADS   NAMESPACE B  RESOURCE QUOTA  WORKLOADS
+ЧИТАТЬ →](/kak-postroit-vnutrennyuyu-platformu-razrabotki-internal-developer-platform-dlya-neskolkih-komand/) [KUBERNETES CLUSTER  NAMESPACE A  RESOURCE QUOTA  WORKLOADS   NAMESPACE B  RESOURCE QUOTA  WORKLOADS
 K8S_MULTITENANCY // 191
 MULTITENANCY · NAMESPACE_ISOLATION · RESOURCE_QUOTA
 
@@ -3391,8 +3390,7 @@ ARTICLE / 191
 Совместное использование Kubernetes-кластера несколькими подразделениями требует разделения вычислительных ресурсов, сетевого взаимодействия и административных полномочий. Для организации изолированной среды применяются Namespaces, Resource Quotas, Limit Ranges, Network Policies и механизмы изоляции workloads, позволяющие безопасно размещать несколько команд в одном кластере без создания отдельной инфраструктуры для каждой из них.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/multitenantnost-v-kubernetes-kak-izolirovat-komandy-i-podrazdeleniya-v-odnom-klastere/)
 CONTROL PLANE      DRAIN CORDON      WORKER NODES
 K8S_ROLLING_UPDATE // 192
 K8S_UPGRADE · DRAIN_CORDON · ZERO_DOWNTIME

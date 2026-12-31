@@ -3450,8 +3450,7 @@ ARTICLE / 196
 Размещение языковых моделей в Kubernetes требует организации доступа контейнеров к GPU, распределения вычислительных ресурсов и управления нагрузкой между экземплярами моделей. Рассматриваются GPU-узлы, NVIDIA Device Plugin, передача ускорителей в контейнеры, конфигурация инференс-сервисов, масштабирование экземпляров и особенности использования видеопамяти при одновременной обработке запросов.
 
  
-ЧИТАТЬ →](/kak-razvernut-lokalnye-ii-modeli-v-kubernetes-s-ispolzovaniem-gpu/)
-ADMIN REQUEST ACCESS      PAM VAULT  TEMP_CREDS  SESSION_LOG      CRITICAL INFRA DB · SERVERS
+ЧИТАТЬ →](/kak-razvernut-lokalnye-ii-modeli-v-kubernetes-s-ispolzovaniem-gpu/) [ADMIN REQUEST ACCESS      PAM VAULT  TEMP_CREDS  SESSION_LOG      CRITICAL INFRA DB · SERVERS
 PAM_DEPLOYMENT // 197
 PAM_VAULT · TEMP_ACCESS · SESSION_AUDIT
 
@@ -3463,8 +3462,7 @@ ARTICLE / 197
 Привилегированные учётные записи администраторов предоставляют доступ к критичным системам, базам данных и инфраструктурным компонентам, поэтому требуют отдельного контроля. Внедрение Privileged Access Management (PAM) предполагает централизованное хранение паролей, выдачу временных полномочий, контроль административных сессий, регистрацию действий пользователей и построение соответствующей архитектуры управления доступом.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture/)
 SYS ADMIN      SoD GATE      CONF DATA
 ADMIN_ACCESS_LIMIT // 198
 SoD_ARCH · JIT_ACCESS · DATA_AUDIT

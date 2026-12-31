@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Внедрение PAM для управления привилегированным доступом | LOG-AI</title>
+
+    <meta name="description" content="Пошаговое внедрение PAM: архитектура сессионного прокси, JIT-доступ, ротация паролей, закрытие обходов SSH/RDP, требования ФСТЭК № 117, 239 и Указа № 250.">
+    
+    <meta name="generator" content="Publii Open-Source CMS for Static Site">
+
+    <link rel="canonical" href="https://log-ai.ru/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture/">
+    
+    <meta property="og:title" content="Внедрение PAM для управления привилегированным доступом | LOG-AI"><meta property="og:image" content="https://log-ai.ru/media/website/Log-ai-Logo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="LOG-AI"><meta property="og:description" content="Пошаговое внедрение PAM: архитектура сессионного прокси, JIT-доступ, ротация паролей, закрытие обходов SSH/RDP, требования ФСТЭК № 117, 239 и Указа № 250."><meta property="og:url" content="https://log-ai.ru/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture/"><meta property="og:type" content="article">
+
+
+
+    
+
+    <link rel="stylesheet" href="https://log-ai.ru/assets/css/style.css?v&#x3D;b1f5980528b3cc19f4018c94aea81f52">
+
+
+
+
+
+
+
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "@id": "https://log-ai.ru/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture/#article",
+                    "mainEntityOfPage": {
+                        "@type": "WebPage",
+                        "@id": "https://log-ai.ru/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture/"
+                    },
+                    "headline": "Внедрение PAM для управления привилегированным доступом | LOG-AI",
+                    "datePublished": "2026-12-31T12:12+05:00",
+                    "dateModified": "2026-12-31T12:32+05:00",
+                    "author": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "publisher": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "inLanguage": "ru-RU"
+                                    }
+                </script>
+
+
+
+
+
+    <noscript>
+        <style>
+            img[loading] {
+                opacity: 1;
+            }
+        </style>
+    </noscript>
+
+    <style>body, html, main, #page, .wrapper, .main { background: #000000 !important; background-color: #000000 !important; }</style>
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="/media/files/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/files/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/files/favicon-180.png">
+<meta name="yandex-verification" content="9d14e10b64f3b76c" />
+<meta name="google-site-verification" content="-rKktnoSCGCLZToW-jcZeKu5WvWFGuLKdLwwyCux0-M" />
+<link rel="alternate" type="text/markdown" href="https://log-ai.ru/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture.md"><link rel="describedby" href="https://log-ai.ru/llms.txt"></head>
+
+<body class=" page-template">
+    <header class="top js-header">
+   <a class="logo" href="https://log-ai.ru/">
+         LOG-AI
+   </a>
+         <nav class="navbar js-navbar">
+            <button
+               class="navbar__toggle js-toggle"
+               aria-label="Menu"
+               aria-haspopup="true"
+               aria-expanded="false">
+               <span class="navbar__toggle-box">
+                  <span class="navbar__toggle-inner">Menu</span>
+               </span>
+            </button>
+          <ul class="navbar__menu">
+                   <li>
+                     <a
+                        href="https://log-ai.ru/"
+                           target="_self"
+      >
+                        Главная
+                    </a>
+      
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Услуги
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-obrabotki-zayavok-i-lidov/"
+                                          target="_self"
+                     >
+                                       Автоматизация обработки заявок и лидов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-biznes-processov-integracii-dannye-i-skvoznye-scenarii/"
+                                          target="_self"
+                     >
+                                       Автоматизация бизнес-процессов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/sbor-i-obrabotka-dannyh/"
+                                          target="_self"
+                     >
+                                       Сбор и обработка данных
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ii-dlya-biznesa-i-nejrosetej/"
+                                          target="_self"
+                     >
+                                       ИИ для бизнеса и нейросети
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/specializirovannye-cifrovye-sistemy/"
+                                          target="_self"
+                     >
+                                       Специализированные цифровые системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/individualnye-korporativnye-sistemy/"
+                                          target="_self"
+                     >
+                                       Корпоративные системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/tehnicheskoe-soprovozhdenie/"
+                                          target="_self"
+                     >
+                                       Техническое сопровождение
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/it-audit-i-predproektnoe-obsledovanie/"
+                                          title="/it-audit-i-predproektnoe-obsledovanie/"
+                                          target="_self"
+                     >
+                                       ИТ-аудит и предпроектное обследование
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          title="/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          target="_self"
+                     >
+                                       Облачный и инфраструктурный консалтинг
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Решения
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakie-sistemy-my-integriruem/"
+                                          target="_self"
+                     >
+                                       Какие системы мы интегрируем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-rabotaet-ii-v-biznese/"
+                                          target="_self"
+                     >
+                                       Как работает ИИ в бизнесе
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/resheniya-po-zadacham/"
+                                          target="_self"
+                     >
+                                       Решения по задачам
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-proizvodstva/"
+                                          target="_self"
+                     >
+                                       Для производства
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-logistiki-i-skladov/"
+                                          target="_self"
+                     >
+                                       Для логистики и складов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-optovoy-torgovli/"
+                                          target="_self"
+                     >
+                                       Для оптовой торговли
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-e-commerce/"
+                                          target="_self"
+                     >
+                                       Для e-commerce 
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Реализация
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-my-rabotaem/"
+                                          target="_self"
+                     >
+                                       Как мы работаем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/dokumentaciya-sistemy/"
+                                          target="_self"
+                     >
+                                       Документация системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/infrastruktura-i-razmeshchenie/"
+                                          target="_self"
+                     >
+                                       Инфраструктура и размещение
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Выбор
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakuyu-avtomatizaciyu-vybrat/"
+                                          target="_self"
+                     >
+                                       Какую автоматизацию выбрать
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/chto-avtomatizirovat-v-biznese-v-pervuyu-ochered/"
+                                          target="_self"
+                     >
+                                       Что автоматизировать в бизнесе в первую очередь
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-podgotovit-biznes-k-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как подготовить бизнес к автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-vnedrit-avtomatizaciyu/"
+                                          target="_self"
+                     >
+                                       Как внедрить автоматизацию
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-ocenit-rezultat-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как оценить результат автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/stoimost-razrabotki/"
+                                          target="_self"
+                     >
+                                       Стоимость разработки
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="# "
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        О нас
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/inzhenernyy-sostav/"
+                                          target="_self"
+                     >
+                                       Инженерный состав
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/keysy/"
+                                          target="_self"
+                     >
+                                       Кейсы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/glossariy/"
+                                          target="_self"
+                     >
+                                       Глоссарий
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ekspertiza/"
+                                          target="_self"
+                     >
+                                       Экспертиза
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/bezopasnost-sistem-dannyh-i-infrastruktury/"
+                                          target="_self"
+                     >
+                                       Безопасность
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+          </ul>
+         </nav>
+</header>
+<main class="page">
+      <article class="content">
+         <div class="hero hero--noimage">
+            <header class="hero__content hero__content--centered">
+               <div class="wrapper">
+                  <h1>Как внедрить PAM для управления привилегированным доступом к корпоративной инфраструктуре</h1>
+                </div>
+            </header>
+
+         </div>
+
+         <div class="entry-wrapper content__entry">           
+            <p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; word-wrap: break-word;">
+<p style="margin: 0 0 20px; color: #d1d5db; font-size: 17px; line-height: 1.8;">Журнал сервера базы данных фиксирует всё добросовестно: пользователь <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">postgres</code> подключился с адреса 10.20.4.17, отключил триггер, поправил несколько тысяч строк и вышел. Не хватает в нём только человека. Адрес, положим, принадлежит общему терминальному серверу, где в тот момент работали шестеро, а пароль <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">postgres</code> знают эти шестеро, двое уволившихся и подрядчик, настраивавший репликацию в позапрошлом году. Технический разбор на этом заканчивается и начинается опрос коллег.</p>
+<p style="margin: 0 0 20px; color: #cbd5d1;">PAM (Privileged Access Management, управление привилегированным доступом) — это класс систем и связанный с ними порядок работы. Администратор входит под собственным именем, получает право на конкретный ресурс на определённое время и, как правило, не узнаёт пароль учётной записи, под которой работает. Подключение за него выполняет система, она же ведёт запись и закрывает доступ по окончании срока.</p>
+<p style="margin: 0 0 30px; color: #cbd5d1;">Установка продукта сама по себе такого порядка не создаёт. Можно развернуть хранилище, загрузить в него пароли, включить запись сессий и при этом оставить серверы доступными напрямую, а права учётных записей прежними. PAM в такой инфраструктуре числится, а на сервере по-прежнему работает безымянный <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">postgres</code> с того же терминального сервера.</p>
+<div style="margin: 34px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #34413f;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">ACCESS GOVERNANCE / RISK ANALYSIS</span></div>
+<h2 style="margin: 0; color: #f3f4f6; font-size: 25px; line-height: 1.3; font-weight: bold;">Во что обходится пароль, который знают несколько человек</h2>
+</div>
+<p style="margin: 0 0 20px;">Счёт за общие пароли приходит задолго до взлома, например в день увольнения системного администратора. Возьмём инфраструктуру, где он имел доступ к 120 локальным учётным записям серверов, 45 административным записям баз данных и приложений, 80 сетевым устройствам и 95 консолям: гипервизоров, систем хранения и резервного копирования, контроллеров удалённого управления серверами. Всего 340 секретов. Если ручная смена одного пароля с проверкой, где он используется, и отметкой в реестре занимает 10 минут, получается 3400 минут, около 57 часов. Два инженера, работая параллельно и не отвлекаясь ни на что другое, потратят три с половиной восьмичасовых дня.</p>
+<div style="margin: 25px 0 28px; padding: 22px; border: 1px solid #344b47; background: #0b1112; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">PASSWORD ROTATION / MANUAL WORKLOAD</span> <span style="font-family: monospace; font-size: 10px; color: #7f918e;">340 SECRETS</span></div>
+<div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;">
+<div style="font-size: clamp(42px,8vw,64px); font-weight: bold; line-height: 1; color: #f3f4f6; letter-spacing: -2px;">57<span style="font-size: 24px; color: #14b8a6; letter-spacing: 0;"> ч</span></div>
+<div style="padding-bottom: 7px; color: #82918e; font-size: 12px;">расчётное время ручной смены всех секретов</div>
+</div>
+<div style="display: flex; gap: 3px; width: 100%; height: 9px; margin-bottom: 13px;">
+<div style="flex: 120; background: #14b8a6;"> </div>
+<div style="flex: 45; background: #0e8f83;"> </div>
+<div style="flex: 80; background: #246b65;"> </div>
+<div style="flex: 95; background: #40514e;"> </div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 20px;">
+<div style="display: flex; align-items: center; gap: 7px;"><span style="font-size: 12px; color: #aab8b5;">120 серверных записей</span></div>
+<div style="display: flex; align-items: center; gap: 7px;"><span style="font-size: 12px; color: #aab8b5;">45 записей БД и приложений</span></div>
+<div style="display: flex; align-items: center; gap: 7px;"><span style="font-size: 12px; color: #aab8b5;">80 сетевых устройств</span></div>
+<div style="display: flex; align-items: center; gap: 7px;"><span style="font-size: 12px; color: #aab8b5;">95 управляющих консолей</span></div>
+</div>
+<div style="padding-top: 15px; border-top: 1px solid #283735; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;"><span style="font-size: 13px; color: #9ca3af;">340 секретов × 10 минут</span> <span style="font-family: monospace; font-size: 13px; color: #5eead4;">3400 MINUTES</span></div>
+</div>
+<p style="margin: 0 0 20px;">Всё это время прежние пароли действуют. Типовой исход при такой арифметике: меняют десяток самых заметных, остальное переносят на «после релиза».</p>
+<p style="margin: 0 0 20px;">Другие расходы видны хуже. Расследование изменения, сделанного под общей записью, строится на косвенных уликах. Подрядчику, которому нужно обслужить один сервер, открывают сетевой доступ в сегмент и сообщают пароль, после чего ограничить его этим сервером можно только договорённостью. Постоянные административные права превращают кражу одной учётной записи в доступ ко всему, что эта запись вообще может.</p>
+<div style="margin: 24px 0; padding: 19px 21px; border-left: 3px solid #14b8a6; background: #0c1414;">
+<div style="margin-bottom: 8px; font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6;">PAM / ACCESS LIFECYCLE</div>
+<p style="margin: 0; color: #d1d5db;">PAM меняет саму задачу увольнения: закрывается один вход — в PAM, — а секреты, которыми она управляет и для которых настроена рабочая ротация, система может сменить автоматически. Это не гарантирует смену всех паролей и ключей, к которым сотрудник когда-либо имел доступ. Если секрет был выдан человеку, сохранён вне PAM или используется в системе без подходящего коннектора, его придётся менять отдельно. Персональные административные записи на самих ресурсах, если они есть, тоже блокируются отдельно. Поэтому блокировка входа в PAM не заменяет смену известных сотруднику секретов: если у бывшего сотрудника остался пароль или ключ для прямого подключения, одного отключения его учётной записи в PAM недостаточно.</p>
+</div>
+<div style="margin: 38px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #34413f;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">PRIVILEGE MODEL / INFRASTRUCTURE SCOPE</span></div>
+<h2 style="margin: 0; color: #f3f4f6; font-size: 25px; line-height: 1.3; font-weight: bold;">Что считать привилегированным доступом</h2>
+</div>
+<p style="margin: 0 0 20px;">Привилегия — это возможность изменить поведение системы или чужие права либо получить данные в обход правил приложения. Сюда относятся и права, позволяющие влиять на безопасность или доступность инфраструктуры, даже если они не дают прямого доступа к пользовательским данным.</p>
+<p style="margin: 0 0 20px;">Под определение попадают персональные административные записи вроде <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">petrova-adm</code>; встроенные и общие (<code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">root</code>, <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">Administrator</code>, <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">sa</code>, <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">postgres</code>, пароль режима настройки на коммутаторе); технологические, под которыми программы обращаются друг к другу; аварийные; записи подрядчиков и техподдержки поставщиков.</p>
+<p style="margin: 0 0 20px;">Инвентаризация по списку «серверных администраторов» пропускает часть самых сильных прав. Администратор виртуализации способен скопировать диск контроллера домена и унести в этой копии учётные данные всей организации. Администратор резервного копирования может восстановить любой сервер на стороне и прочитать его. Контроллер удалённого управления (BMC, у производителей серверов — iLO, iDRAC и аналоги) позволяет перезагрузить машину со своего образа. Исполнитель конвейера сборки и доставки (CI/CD), выкладывающий релизы в продуктив, держит ключи от него. К этому же кругу относятся администраторы центра сертификации, сетевой инфраструктуры и систем управления журналами: изменение их настроек способно ослабить защиту сразу нескольких систем.</p>
+<div style="margin: 28px 0 25px; padding: 20px 18px; border: 1px solid #344b47; background: #090f10; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">PRIVILEGE EXPOSURE MAP</span> <span style="font-family: monospace; font-size: 10px; color: #748783;">LOG-AI / SECURITY ARCHITECTURE</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Карта привилегированного доступа: критические инфраструктурные компоненты и системы, способные влиять на безопасность организации"> <defs> <stop offset="0" stop-color="#142523"></stop><stop offset="1" stop-color="#0b1213"></stop> </defs> <rect x="1" y="1" width="898" height="428" rx="3" fill="#080d0e" stroke="#293b38"></rect> <path d="M28 52 H872" stroke="#263b37" stroke-width="1"></path> <text x="30" y="35" fill="#14b8a6" font-family="monospace" font-size="12" letter-spacing="2">CONTROL PLANE / PRIVILEGED DOMAINS</text> <text x="870" y="35" fill="#6f8580" font-family="monospace" font-size="10" text-anchor="end">LOG-AI</text> <rect x="285" y="76" width="330" height="78" rx="3" fill="url(#pamCoreA)" stroke="#14b8a6" stroke-width="1.5"></rect> <rect x="285" y="76" width="4" height="78" fill="#14b8a6"></rect> <text x="310" y="103" fill="#5eead4" font-family="monospace" font-size="11" letter-spacing="1.3">CRITICAL CONTROL PLANE</text> <text x="310" y="129" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="20" font-weight="700">Идентичность и управление</text> <path d="M450 154 V190 M145 190 H755 M145 190 V211 M348 190 V211 M552 190 V211 M755 190 V211" stroke="#14b8a6" stroke-width="1.5" fill="none"></path> <!-- Четыре бирюзовых наконечника --> <path d="M139 211 L145 220 L151 211" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"></path> <path d="M342 211 L348 220 L354 211" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"></path> <path d="M546 211 L552 220 L558 211" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"></path> <path d="M749 211 L755 220 L761 211" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"></path> <g> <rect x="35" y="220" width="220" height="80" rx="3" fill="#101819" stroke="#3b514d"></rect> <text x="53" y="246" fill="#14b8a6" font-family="monospace" font-size="10">01 / VIRTUALIZATION</text> <text x="53" y="272" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="16" font-weight="700">Гипервизоры</text> <text x="53" y="288" fill="#849590" font-family="Arial,sans-serif" font-size="11">Доступ к дискам и ВМ</text> </g> <g> <rect x="275" y="220" width="220" height="80" rx="3" fill="#101819" stroke="#3b514d"></rect> <text x="293" y="246" fill="#14b8a6" font-family="monospace" font-size="10">02 / DATA RECOVERY</text> <text x="293" y="272" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="16" font-weight="700">Резервное копирование</text> <text x="293" y="288" fill="#849590" font-family="Arial,sans-serif" font-size="11">Восстановление и чтение</text> </g> <g> <rect x="515" y="220" width="170" height="80" rx="3" fill="#101819" stroke="#3b514d"></rect> <text x="533" y="246" fill="#14b8a6" font-family="monospace" font-size="10">03 / NETWORK</text> <text x="533" y="272" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="16" font-weight="700">Сеть и BMC</text> <text x="533" y="288" fill="#849590" font-family="Arial,sans-serif" font-size="11">Управление узлами</text> </g> <g> <rect x="705" y="220" width="160" height="80" rx="3" fill="#101819" stroke="#3b514d"></rect> <text x="723" y="246" fill="#14b8a6" font-family="monospace" font-size="10">04 / DELIVERY</text> <text x="723" y="272" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="16" font-weight="700">CI/CD</text> <text x="723" y="288" fill="#849590" font-family="Arial,sans-serif" font-size="11">Релизы в продуктив</text> </g> <path d="M145 300 V331 H755 V300 M450 331 V351" fill="none" stroke="#53635f" stroke-width="1.2" stroke-dasharray="5 5"></path> <!-- Один серый наконечник нижней пунктирной линии --> <path d="M444 343 L450 352 L456 343" fill="none" stroke="#53635f" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter"></path> <rect x="275" y="354" width="350" height="49" rx="3" fill="#111918" stroke="#14b8a6" stroke-dasharray="4 3"></rect> <text x="450" y="375" fill="#d1d5db" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Центр сертификации · SIEM · PAM</text> <text x="450" y="391" fill="#7e928d" font-family="monospace" font-size="10" text-anchor="middle">TRUST BOUNDARY / SECURITY DEPENDENCIES</text> <text x="30" y="417" fill="#60736e" font-family="monospace" font-size="9">LOG-AI / PRIVILEGED ACCESS MANAGEMENT</text> <text x="870" y="417" fill="#60736e" font-family="monospace" font-size="9" text-anchor="end">INFRASTRUCTURE SCOPE</text> </svg>
+<div style="margin-top: 13px; padding-top: 12px; border-top: 1px solid #263936; color: #879792; font-size: 12px; line-height: 1.6;">Привилегии находятся не только на серверах: управляющие компоненты инфраструктуры способны влиять на безопасность сразу нескольких систем.</div>
+</div>
+<p style="margin: 0 0 20px;">Поэтому ресурсы делят на уровни. Нулевой управляет идентичностью и всем остальным: контроллеры домена, центр сертификации, гипервизоры, резервное копирование и сама PAM. Первый — серверы и приложения, второй — рабочие станции. Учётные данные верхнего уровня не должны появляться на машинах нижнего: доменный администратор, вошедший на обычный компьютер, оставляет там материал для кражи учётных данных.</p>
+<p> </p>
+<div style="margin: 38px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #34413f;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">SECURITY ARCHITECTURE / SYSTEM BOUNDARIES</span></div>
+<h2 style="margin: 0; color: #f3f4f6; font-size: 25px; line-height: 1.3; font-weight: bold;">Чем PAM отличается от соседних систем</h2>
+</div>
+<div style="margin: 20px 0 25px; display: flex; flex-direction: column; gap: 9px;">
+<div style="padding: 17px 19px; border: 1px solid #344440; background: #0b1112; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;"><span style="font-size: 16px; font-weight: bold; color: #f3f4f6;">IdM/IGA</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; letter-spacing: 1px;">IDENTITY GOVERNANCE</span></div>
+<p style="margin: 0; color: #c2ceca; font-size: 14px; line-height: 1.7;">**IdM/IGA — управление учётными записями и ролями по кадровому циклу.** Отвечает на вопрос, что сотруднику положено по должности. Само по себе не проводит и не записывает административные сессии.</p>
+</div>
+<div style="padding: 17px 19px; border: 1px solid #344440; background: #0b1112; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;"><span style="font-size: 16px; font-weight: bold; color: #f3f4f6;">MFA</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; letter-spacing: 1px;">AUTHENTICATION</span></div>
+<p style="margin: 0; color: #c2ceca; font-size: 14px; line-height: 1.7;">**MFA — многофакторная аутентификация.** Подтверждает, что перед системой тот, за кого себя выдаёт пользователь. Но не ограничивает то, что ему доступно после входа.</p>
+</div>
+<div style="padding: 17px 19px; border: 1px solid #344440; background: #0b1112; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;"><span style="font-size: 16px; font-weight: bold; color: #f3f4f6;">Менеджер секретов</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; letter-spacing: 1px;">SECRETS DELIVERY</span></div>
+<p style="margin: 0; color: #c2ceca; font-size: 14px; line-height: 1.7;">**Менеджер секретов.** Помогает программе получить пароль или ключ. Не контролирует действия людей, использующих привилегированные записи. При этом границы между менеджерами секретов и PAM в современных продуктах могут пересекаться: отдельные решения поддерживают функции обеих категорий.</p>
+</div>
+<div style="padding: 17px 19px; border: 1px solid #344440; background: #0b1112; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;"><span style="font-size: 16px; font-weight: bold; color: #f3f4f6;">Jump host</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; letter-spacing: 1px;">NETWORK ACCESS</span></div>
+<p style="margin: 0; color: #c2ceca; font-size: 14px; line-height: 1.7;">**Промежуточный сервер (jump host).** Определяет, через какую точку идти в сегмент. Не обязательно управляет паролями целевых систем и не гарантирует запись действий.</p>
+</div>
+<div style="padding: 17px 19px; border: 1px solid #344440; background: #0b1112; box-sizing: border-box;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;"><span style="font-size: 16px; font-weight: bold; color: #f3f4f6;">SIEM</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; letter-spacing: 1px;">SECURITY MONITORING</span></div>
+<p style="margin: 0; color: #c2ceca; font-size: 14px; line-height: 1.7;">**SIEM — сбор и сопоставление событий безопасности.** Помогает понять, что происходило и похоже ли это на атаку. Самостоятельно не выдаёт и не отзывает доступ.</p>
+</div>
+</div>
+<div style="margin: 27px 0; padding: 21px; border: 1px solid #594b32; background: #14120e; box-sizing: border-box;">
+<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 12px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #d6a64c;">ARCHITECTURAL DISTINCTION / 01</span></div>
+<p style="margin: 0 0 12px; color: #e5e7eb; font-size: 15px; line-height: 1.75;">Две путаницы обходятся особенно дорого. Обычный переход по SSH (протоколу защищённого удалённого управления) через промежуточный сервер в режиме <code style="color: #f0c77e; background: #242016; padding: 2px 5px; border: 1px solid #594b32; border-radius: 3px;">ProxyJump</code> шифрует канал между клиентом и целевой системой насквозь, поэтому посредник видит поток байтов, но не команды. Сессионный прокси PAM устроен иначе: он принимает соединение пользователя и открывает собственное к серверу. Благодаря этому он может анализировать происходящее и записывать сессию, но по той же причине становится критичным звеном.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px;">
+<div style="flex: 1 1 190px; min-width: 0; padding: 12px; border: 1px solid #51452f; background: #0d0e0d;">
+<div style="font-family: monospace; font-size: 10px; color: #d6a64c; margin-bottom: 6px;">PROXYJUMP</div>
+<div style="font-size: 13px; color: #d1d5db;">Зашифрованный сквозной канал. Посредник не видит команды.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 12px; border: 1px solid #51452f; background: #0d0e0d;">
+<div style="font-family: monospace; font-size: 10px; color: #d6a64c; margin-bottom: 6px;">PAM SESSION PROXY</div>
+<div style="font-size: 13px; color: #d1d5db;">Два отдельных соединения. Прокси обрабатывает и записывает сессию.</div>
+</div>
+</div>
+</div>
+<div style="margin: 27px 0; padding: 21px; border: 1px solid #594b32; background: #14120e; box-sizing: border-box;">
+<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 12px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #d6a64c;">ARCHITECTURAL DISTINCTION / 02</span></div>
+<p style="margin: 0; color: #e5e7eb; font-size: 15px; line-height: 1.75;">Вторая путаница касается полномочий. PAM не уменьшает права учётной записи на сервере: выданный через неё <code style="color: #f0c77e; background: #242016; padding: 2px 5px; border: 1px solid #594b32; border-radius: 3px;">root</code> остаётся <code style="color: #f0c77e; background: #242016; padding: 2px 5px; border: 1px solid #594b32; border-radius: 3px;">root</code>. Минимальные права настраиваются в самой системе — правилами <code style="color: #f0c77e; background: #242016; padding: 2px 5px; border: 1px solid #594b32; border-radius: 3px;">sudo</code>, делегированием в каталоге, ролями СУБД (систем управления базами данных), — а PAM решает, кто и когда этой записью воспользуется. Некоторые продукты умеют дополнительно ограничивать команды или управлять повышением прав через агент, но это отдельные механизмы, которые нужно проверять для конкретного продукта и способа подключения.</p>
+</div>
+<div style="margin: 43px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #34413f;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">SESSION LIFECYCLE / PAM INTERNAL ARCHITECTURE</span></div>
+<h2 style="margin: 0; color: #f3f4f6; font-size: 25px; line-height: 1.3; font-weight: bold;">Путь административной сессии: из чего состоит PAM</h2>
+</div>
+<p style="margin: 0 0 21px; color: #cbd5d1;">Внутри обычно шесть частей. Портал принимает пользователя, проверяя его по корпоративному каталогу и второму фактору. Движок политик решает, кому, к какому ресурсу, под какой записью, в какое время и с чьим согласованием можно подключаться. Хранилище держит секреты в зашифрованном виде, а мастер-ключ защищается отдельно: аппаратным модулем безопасности (HSM) или разделением на части между несколькими людьми. Прокси-серверы обслуживают протоколы: SSH, RDP (удалённый рабочий стол Windows), протоколы СУБД, веб-интерфейсы. Модуль смены паролей обращается к целевым системам через коннекторы. Архив копит записи сессий и журнал событий.</p>
+<div style="margin: 25px 0 29px; padding: 20px 16px; border: 1px solid #344b47; background: #080e0f; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 17px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">PAM / INTERNAL COMPONENTS</span> <span style="font-family: monospace; font-size: 10px; color: #71837e;">6 CORE MODULES</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Архитектура PAM из шести компонентов: портал, движок политик, хранилище секретов, прокси, модуль ротации паролей и архив аудита"> <defs> <marker id="pamFlowArrowB" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.3"></path> </marker> <marker id="pamFlowArrowG" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#71827d" stroke-width="1.2"></path> </marker> </defs> <rect x="1" y="1" width="898" height="428" rx="3" fill="#080d0e" stroke="#293b38"></rect> <path d="M24 50 H876" stroke="#293b38"></path> <text x="27" y="31" fill="#14b8a6" font-family="monospace" font-size="12" letter-spacing="2">PRIVILEGED ACCESS CONTROL PLANE</text> <text x="873" y="31" fill="#71837e" font-family="monospace" font-size="10" text-anchor="end">LOG-AI</text> <rect x="30" y="76" width="185" height="85" rx="3" fill="#101b1a" stroke="#14b8a6" stroke-width="1.4"></rect> <rect x="30" y="76" width="4" height="85" fill="#14b8a6"></rect> <text x="48" y="99" fill="#5eead4" font-family="monospace" font-size="10">01 / ENTRY</text> <text x="48" y="124" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="18" font-weight="700">Портал</text> <text x="48" y="143" fill="#8ea19b" font-family="Arial,sans-serif" font-size="11">Каталог + MFA</text> <path d="M215 119 H252" stroke="#14b8a6" stroke-width="1.5" fill="none" marker-end="url(#pamFlowArrowB)"></path> <rect x="260" y="76" width="200" height="85" rx="3" fill="#101b1a" stroke="#14b8a6" stroke-width="1.4"></rect> <rect x="260" y="76" width="4" height="85" fill="#14b8a6"></rect> <text x="278" y="99" fill="#5eead4" font-family="monospace" font-size="10">02 / DECISION</text> <text x="278" y="124" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="18" font-weight="700">Движок политик</text> <text x="278" y="143" fill="#8ea19b" font-family="Arial,sans-serif" font-size="11">Права · время · согласование</text> <path d="M460 119 H497" stroke="#14b8a6" stroke-width="1.5" fill="none" marker-end="url(#pamFlowArrowB)"></path> <rect x="505" y="76" width="175" height="85" rx="3" fill="#101b1a" stroke="#14b8a6" stroke-width="1.4"></rect> <rect x="505" y="76" width="4" height="85" fill="#14b8a6"></rect> <text x="523" y="99" fill="#5eead4" font-family="monospace" font-size="10">03 / SECRET STORE</text> <text x="523" y="124" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="18" font-weight="700">Хранилище</text> <text x="523" y="143" fill="#8ea19b" font-family="Arial,sans-serif" font-size="11">Шифрование · HSM</text> <path d="M592 161 V194 H440 V210" stroke="#14b8a6" stroke-width="1.5" fill="none" marker-end="url(#pamFlowArrowB)"></path> <rect x="30" y="218" width="250" height="86" rx="3" fill="#111719" stroke="#3b514d"></rect> <text x="48" y="242" fill="#5eead4" font-family="monospace" font-size="10">04 / SESSION PROXY</text> <text x="48" y="268" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="18" font-weight="700">Прокси-серверы</text> <text x="48" y="288" fill="#8ea19b" font-family="Arial,sans-serif" font-size="11">SSH · RDP · SQL · Web</text> <path d="M280 260 H307" stroke="#14b8a6" stroke-width="1.5" fill="none" marker-end="url(#pamFlowArrowB)"></path> <rect x="315" y="218" width="250" height="86" rx="3" fill="#111719" stroke="#3b514d"></rect> <text x="333" y="242" fill="#5eead4" font-family="monospace" font-size="10">05 / PASSWORD ROTATION</text> <text x="333" y="268" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="18" font-weight="700">Модуль смены</text> <text x="333" y="288" fill="#8ea19b" font-family="Arial,sans-serif" font-size="11">Коннекторы целевых систем</text> <path d="M565 260 H592" stroke="#14b8a6" stroke-width="1.5" fill="none" marker-end="url(#pamFlowArrowB)"></path> <rect x="600" y="218" width="270" height="86" rx="3" fill="#111719" stroke="#3b514d"></rect> <text x="618" y="242" fill="#5eead4" font-family="monospace" font-size="10">06 / AUDIT &amp; RECORDING</text> <text x="618" y="268" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="18" font-weight="700">Архив и аудит</text> <text x="618" y="288" fill="#8ea19b" font-family="Arial,sans-serif" font-size="11">Записи · события · история</text> <path d="M155 161 V190 H155 V210" stroke="#71827d" stroke-width="1.2" fill="none" stroke-dasharray="4 4" marker-end="url(#pamFlowArrowG)"></path> <path d="M155 304 V329 H585 V286 H592" stroke="#71827d" stroke-width="1.2" fill="none" stroke-dasharray="4 4" marker-end="url(#pamFlowArrowG)"></path> <path d="M440 304 V329" stroke="#71827d" stroke-width="1.2" fill="none" stroke-dasharray="4 4"></path> <rect x="30" y="353" width="840" height="47" rx="3" fill="#0d1515" stroke="#344b47"></rect> <text x="49" y="373" fill="#5eead4" font-family="monospace" font-size="10" letter-spacing="1">INTEGRATION LAYER</text> <text x="49" y="389" fill="#c1cfca" font-family="Arial,sans-serif" font-size="12">Корпоративный каталог · целевые серверы · SIEM · системы хранения журналов</text> <text x="29" y="418" fill="#60736e" font-family="monospace" font-size="9">LOG-AI / PAM COMPONENT MODEL</text> <text x="871" y="418" fill="#60736e" font-family="monospace" font-size="9" text-anchor="end">CONCEPTUAL ARCHITECTURE</text> </svg>
+<div style="display: flex; flex-wrap: wrap; gap: 15px 20px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #283735;">
+<div style="display: flex; align-items: center; gap: 7px; font-size: 11px; color: #91a19c;">Основной поток</div>
+<div style="display: flex; align-items: center; gap: 7px; font-size: 11px; color: #91a19c;">Интеграции и аудит</div>
+</div>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1;">Пусть инженеру Петровой нужно перезапустить репликацию на сервере <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">db-prod-02</code>. Она входит в PAM под своей записью, подтверждает вход вторым фактором, выбирает ресурс и целевую запись <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">dbadmin</code>, указывает номер заявки. Движок политик сверяет её роль, время, адрес источника и необходимость согласования. Прокси берёт ключ из хранилища и соединяется с сервером, причём на компьютер Петровой ключ не передаётся. Дальше трафик идёт через прокси, который пишет сессию и применяет предусмотренные для этого протокола ограничения. По завершении событие уходит в SIEM.</p>
+<div style="margin: 25px 0 28px; padding: 21px; border: 1px solid #344b47; background: #090f10; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 19px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">SESSION TRACE / DB-PROD-02</span> <span style="font-family: monospace; font-size: 10px; color: #82918e;">IDENTITY → RESOURCE</span></div>
+<div style="display: flex; flex-direction: column; gap: 0;">
+<div style="display: flex; gap: 15px; align-items: stretch;">
+<div style="width: 30px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 27px; height: 27px; border: 1px solid #14b8a6; background: #10201e; color: #5eead4; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 11px;">01</div>
+<div style="width: 1px; flex: 1; min-height: 32px; background: #38534d;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 3px 0 21px;">
+<div style="font-size: 15px; font-weight: bold; color: #f3f4f6;">Идентификация</div>
+<div style="font-size: 13px; color: #8f9e99; margin-top: 4px;">Петрова входит под персональной учётной записью и подтверждает второй фактор.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: stretch;">
+<div style="width: 30px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 27px; height: 27px; border: 1px solid #14b8a6; background: #10201e; color: #5eead4; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 11px;">02</div>
+<div style="width: 1px; flex: 1; min-height: 32px; background: #38534d;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 3px 0 21px;">
+<div style="font-size: 15px; font-weight: bold; color: #f3f4f6;">Выбор задачи</div>
+<div style="font-size: 13px; color: #8f9e99; margin-top: 4px;">Ресурс <code style="color: #5eead4;">db-prod-02</code>, целевая запись <code style="color: #5eead4;">dbadmin</code>, номер заявки.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: stretch;">
+<div style="width: 30px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 27px; height: 27px; border: 1px solid #14b8a6; background: #10201e; color: #5eead4; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 11px;">03</div>
+<div style="width: 1px; flex: 1; min-height: 32px; background: #38534d;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 3px 0 21px;">
+<div style="font-size: 15px; font-weight: bold; color: #f3f4f6;">Проверка политики</div>
+<div style="font-size: 13px; color: #8f9e99; margin-top: 4px;">Проверяются роль, время, адрес источника и необходимость согласования.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: stretch;">
+<div style="width: 30px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 27px; height: 27px; border: 1px solid #14b8a6; background: #10201e; color: #5eead4; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 11px;">04</div>
+<div style="width: 1px; flex: 1; min-height: 32px; background: #38534d;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 3px 0 21px;">
+<div style="font-size: 15px; font-weight: bold; color: #f3f4f6;">Получение секрета</div>
+<div style="font-size: 13px; color: #8f9e99; margin-top: 4px;">Прокси получает ключ из хранилища. На рабочую станцию Петровой секрет не передаётся.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: stretch;">
+<div style="width: 30px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 27px; height: 27px; border: 1px solid #14b8a6; background: #10201e; color: #5eead4; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 11px;">05</div>
+<div style="width: 1px; flex: 1; min-height: 32px; background: #38534d;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 3px 0 21px;">
+<div style="font-size: 15px; font-weight: bold; color: #f3f4f6;">Подключение и запись</div>
+<div style="font-size: 13px; color: #8f9e99; margin-top: 4px;">Прокси соединяется с сервером, пропускает трафик, записывает сессию и применяет предусмотренные ограничения.</div>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: stretch;">
+<div style="width: 30px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 27px; height: 27px; border: 1px solid #14b8a6; background: #10201e; color: #5eead4; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 11px;">06</div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 3px 0 3px;">
+<div style="font-size: 15px; font-weight: bold; color: #f3f4f6;">Завершение и аудит</div>
+<div style="font-size: 13px; color: #8f9e99; margin-top: 4px;">Событие отправляется в SIEM, запись сохраняется в архиве PAM.</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 19px; padding: 13px 15px; border-left: 2px solid #14b8a6; background: #101918;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1px; color: #5eead4; margin-bottom: 5px;">SESSION CONTEXT</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: #b9c7c2;">USER: petrovaACCOUNT: dbadminHOST: db-prod-02TRACE: PAM → SIEM</div>
+</div>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1;">Из схемы следует не самая очевидная вещь. Сервер видит подключение записи <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">dbadmin</code> с адреса шлюза, а связь с Петровой хранится только в PAM. Для разбора инцидента нужны оба журнала с синхронизированным временем, и журнал PAM не должен удаляться раньше серверного. Важно также сохранить идентификатор заявки и целевой ресурс: одного имени пользователя PAM недостаточно, чтобы восстановить, на каком основании выполнялась операция.</p>
+<div style="margin: 25px 0; padding: 20px 21px; border: 1px solid #594b32; background: #14120e; box-sizing: border-box;">
+<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 10px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.3px; color: #d6a64c;">AUDIT REQUIREMENT / CORRELATION</span></div>
+<div style="font-size: 14px; color: #e5e7eb; line-height: 1.75;">Серверный журнал показывает целевую учётную запись. PAM связывает её с человеком и заявкой. Без синхронизации времени и сохранения обоих источников полноценная реконструкция действий становится ненадёжной.</div>
+</div>
+<div style="margin: 38px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #34413f;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">SESSION CONTROL / ACCESS METHODS</span></div>
+<h2 style="margin: 0; color: #f3f4f6; font-size: 25px; line-height: 1.3; font-weight: bold;">Прокси, выдача пароля и агент</h2>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1;">Прокси даёт широкий контроль почти без доработки серверов, но ограничен поддерживаемыми протоколами, а вся административная работа начинает зависеть от его доступности. Привычные клиенты (<code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">ssh</code>, штатный клиент RDP, DBeaver) часто можно сохранить, и это заметно снижает сопротивление администраторов. Веб-консоли и толстые клиенты запускают на управляемом сервере публикации и записывают как видео, если конкретная PAM поддерживает такой способ работы.</p>
+<p style="margin: 0 0 20px; color: #cbd5d1;">Глубина контроля зависит от протокола. В SSH прокси может записывать терминальный поток и ограничивать отдельные действия, но не всегда понимает смысл команды, запущенной внутри скрипта. В RDP запись экрана показывает интерфейс, но не заменяет аудит действий Windows. Прокси СУБД способен разбирать SQL-запросы, если реализован соответствующий протокольный анализ. Поэтому наличие записи сессии ещё не означает, что продукт умеет предотвращать любые нежелательные действия.</p>
+<p style="margin: 0 0 25px; color: #cbd5d1;">Выдача пароля человеку на время нужна там, где проксировать нечего: физическая консоль, редкое оборудование. После возврата пароль меняют, иначе секрет так и остаётся известным. При этом выдачу нужно учитывать отдельно: PAM должна фиксировать, кто получил пароль, на какой срок и для какого ресурса. Агент на целевом сервере позволяет повышать права для отдельных команд и видеть запускаемые процессы, зато его надо устанавливать и обновлять на каждой машине. Обычно эти режимы сочетают: прокси для основной массы, выдачу пароля как оформленное исключение с владельцем, агенты там, где цена ошибки оправдывает их сопровождение.</p>
+<div style="margin: 27px 0 30px; padding: 20px 17px; border: 1px solid #344b47; background: #090f10; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">PAM / THREE ACCESS PATHS</span> <span style="font-family: monospace; font-size: 10px; color: #748783;">CONTROL MODEL</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Три механизма PAM: прокси-сессия, временная выдача секрета и агент на целевом сервере"> <defs> <marker id="accessArrow01" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto" markerunits="userSpaceOnUse"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.3"></path> </marker> <marker id="accessArrow02" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto" markerunits="userSpaceOnUse"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#b68b49" stroke-width="1.3"></path> </marker> <marker id="accessArrow03" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto" markerunits="userSpaceOnUse"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#82968f" stroke-width="1.3"></path> </marker> </defs> <rect x="1" y="1" width="898" height="428" rx="3" fill="#080d0e" stroke="#293b38"></rect> <text x="27" y="31" fill="#14b8a6" font-family="monospace" font-size="12" letter-spacing="2">ACCESS EXECUTION MODELS</text> <text x="872" y="31" fill="#71837e" font-family="monospace" font-size="10" text-anchor="end">LOG-AI</text> <path d="M27 47 H873" stroke="#293b38"></path> <!-- 01 / SESSION PROXY --> <g> <rect x="27" y="68" width="846" height="104" rx="3" fill="#101817" stroke="#3b514d"></rect> <rect x="27" y="68" width="4" height="104" fill="#14b8a6"></rect> <text x="47" y="91" fill="#5eead4" font-family="monospace" font-size="10" letter-spacing="1.2">01 / SESSION PROXY</text> <rect x="48" y="108" width="130" height="42" rx="2" fill="#17211f" stroke="#53635e"></rect> <text x="113" y="134" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Администратор</text> <path d="M178 129 H265" stroke="#14b8a6" stroke-width="1.5" fill="none" marker-end="url(#accessArrow01)"></path> <rect x="273" y="108" width="170" height="42" rx="2" fill="#10201e" stroke="#14b8a6"></rect> <text x="358" y="125" fill="#5eead4" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">PAM Proxy</text> <text x="358" y="140" fill="#8da19a" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">Запись и контроль</text> <path d="M443 129 H530" stroke="#14b8a6" stroke-width="1.5" fill="none" marker-end="url(#accessArrow01)"></path> <rect x="538" y="108" width="165" height="42" rx="2" fill="#17211f" stroke="#53635e"></rect> <text x="620" y="134" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Целевой сервер</text> <path d="M703 129 H744" stroke="#53635e" stroke-width="1" stroke-dasharray="3 3"></path> <text x="755" y="125" fill="#5eead4" font-family="monospace" font-size="10">AUDIT</text> <text x="755" y="140" fill="#849590" font-family="Arial,sans-serif" font-size="10">Сессия</text> </g> <!-- 02 / TEMPORARY SECRET CHECKOUT --> <g> <rect x="27" y="185" width="846" height="104" rx="3" fill="#101817" stroke="#3b514d"></rect> <rect x="27" y="185" width="4" height="104" fill="#b68b49"></rect> <text x="47" y="208" fill="#d6b477" font-family="monospace" font-size="10" letter-spacing="1.2">02 / TEMPORARY SECRET CHECKOUT</text> <rect x="48" y="225" width="130" height="42" rx="2" fill="#1a1914" stroke="#594b32"></rect> <text x="113" y="251" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Администратор</text> <path d="M178 246 H265" stroke="#b68b49" stroke-width="1.5" fill="none" marker-end="url(#accessArrow02)"></path> <rect x="273" y="225" width="170" height="42" rx="2" fill="#1a1914" stroke="#806a43"></rect> <text x="358" y="242" fill="#e4c48a" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">PAM Vault</text> <text x="358" y="257" fill="#a29479" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">Выдача секрета</text> <path d="M443 246 H530" stroke="#b68b49" stroke-width="1.5" fill="none" marker-end="url(#accessArrow02)"></path> <rect x="538" y="225" width="165" height="42" rx="2" fill="#1a1914" stroke="#806a43"></rect> <text x="620" y="251" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Прямое подключение</text> <path d="M703 246 H744" stroke="#806a43" stroke-width="1" stroke-dasharray="3 3"></path> <text x="755" y="242" fill="#d6b477" font-family="monospace" font-size="10">ROTATE</text> <text x="755" y="257" fill="#a29479" font-family="Arial,sans-serif" font-size="10">После выдачи</text> </g> <!-- 03 / ENDPOINT AGENT --> <g> <rect x="27" y="302" width="846" height="104" rx="3" fill="#101817" stroke="#3b514d"></rect> <rect x="27" y="302" width="4" height="104" fill="#6c8981"></rect> <text x="47" y="325" fill="#9db8ae" font-family="monospace" font-size="10" letter-spacing="1.2">03 / ENDPOINT AGENT</text> <rect x="48" y="342" width="130" height="42" rx="2" fill="#17211f" stroke="#53635e"></rect> <text x="113" y="368" fill="#e5e7eb" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Администратор</text> <path d="M178 363 H265" stroke="#82968f" stroke-width="1.5" fill="none" marker-end="url(#accessArrow03)"></path> <rect x="273" y="342" width="170" height="42" rx="2" fill="#15201e" stroke="#536b61"></rect> <text x="358" y="359" fill="#c6d8d0" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">PAM / Policy</text> <text x="358" y="374" fill="#8da19a" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">Правила повышения прав</text> <path d="M443 363 H530" stroke="#82968f" stroke-width="1.5" fill="none" marker-end="url(#accessArrow03)"></path> <rect x="538" y="342" width="165" height="42" rx="2" fill="#15201e" stroke="#536b61"></rect> <text x="620" y="359" fill="#c6d8d0" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Agent</text> <text x="620" y="374" fill="#8da19a" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">Процессы и команды</text> <path d="M703 363 H744" stroke="#536b61" stroke-width="1" stroke-dasharray="3 3"></path> <text x="755" y="359" fill="#9db8ae" font-family="monospace" font-size="10">LOCAL</text> <text x="755" y="374" fill="#849590" font-family="Arial,sans-serif" font-size="10">Контроль узла</text> </g> <text x="27" y="419" fill="#60736e" font-family="monospace" font-size="9">LOG-AI / PRIVILEGED SESSION ARCHITECTURE</text> <text x="873" y="419" fill="#60736e" font-family="monospace" font-size="9" text-anchor="end">THREE EXECUTION PATHS</text> </svg>
+<div style="margin-top: 13px; padding-top: 12px; border-top: 1px solid #283735; font-size: 12px; line-height: 1.65; color: #879792;">Три механизма решают разные задачи. Прокси контролирует канал, выдача передаёт секрет человеку, агент работает непосредственно на целевой машине.</div>
+</div>
+<div style="margin: 43px 0 18px; padding: 0 0 13px; border-bottom: 1px solid #34413f;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 9px; flex-wrap: wrap;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">JUST-IN-TIME / TEMPORARY PRIVILEGES</span></div>
+<h2 style="margin: 0; color: #f3f4f6; font-size: 25px; line-height: 1.3; font-weight: bold;">Временный доступ: что на самом деле истекает по таймеру</h2>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1;">Доступ по требованию (Just-in-Time, JIT) означает, что право появляется под задачу и исчезает после неё. Под этим названием скрываются три механизма с разными гарантиями. В первом PAM временно разрешает подключаться к постоянной записи: истекает разрешение в PAM, а права на сервере остаются, и защита держится, пока к этой записи нет другого пути. Во втором личную запись сотрудника на время включают в привилегированную группу. В третьем под задачу создают одноразовую учётную запись или выпускают короткоживущий сертификат.</p>
+<p style="margin: 0 0 20px; color: #cbd5d1;">Таймер прежде всего управляет новыми входами. Открытая сессия Windows сохраняет полученный при входе маркер доступа с набором групп и разрешений. Изменение членства в группе не переписывает уже выданный маркер задним числом. Билет Kerberos (протокола доменной аутентификации), по которому запрашиваются доступы к другим серверам, также имеет собственный срок действия. В Active Directory время жизни TGT (Ticket-Granting Ticket, билета выдачи билетов) по умолчанию составляет 10 часов, если политика домена не задаёт другое значение. Это не срок жизни всех Kerberos-билетов и не таймер Windows-сеанса.</p>
+<p style="margin: 0 0 20px; color: #cbd5d1;">В Active Directory есть необязательная функция с названием Privileged Access Management: она позволяет задавать срок членства в группе и использовать механизм временного членства, связанный с ограниченным сроком действия Kerberos-билетов. Но это механизм каталога, а не система класса PAM. И даже он не означает, что все уже открытые подключения и выданные разрешения исчезнут в ту же секунду, когда истечёт членство.</p>
+<p style="margin: 0 0 14px; color: #cbd5d1;">С SSH картина похожая. Сертификат на два часа выпускается так:</p>
+<div style="margin: 15px 0 21px; border: 1px solid #344b47; background: #080e0f; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid #293b38;"><span style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #14b8a6;">SSH / CERTIFICATE SIGNING</span> <span style="font-family: monospace; font-size: 10px; color: #71837e;">OPENSSH</span></div>
+<pre style="margin: 0; padding: 16px; color: #d1d5db; font-family: monospace; font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box;">ssh-keygen -s pam_user_ca -I "petrova/CHG-4182" -n dbadmin -V +2h petrova.pub</pre>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1;">Параметр <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">-I</code> задаёт идентификатор, который сервер пишет в свой журнал, <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">-n</code> определяет principal — имя, под которым сертификат разрешает вход, <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">-V</code> — срок действия. Связь с человеком появляется прямо на сервере, если идентификатор сертификата содержит его имя или номер заявки и журналы сохраняют эту информацию. Через два часа новая аутентификация по сертификату будет отклонена, но уже открытая оболочка продолжит работать. Более того, запущенные из неё фоновые процессы, туннели и другие соединения могут пережить закрытие исходного клиентского окна. Для полного отзыва доступа нужно отдельно завершать сессию и связанные с ней процессы. Ключ, подписывающий такие сертификаты, становится одним из самых ценных секретов инфраструктуры.</p>
+<p style="margin: 0 0 14px; color: #cbd5d1;">В PostgreSQL временную роль можно создать так:</p>
+<div style="margin: 15px 0 21px; border: 1px solid #344b47; background: #080e0f; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid #293b38;"><span style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #14b8a6;">POSTGRESQL / TEMPORARY ROLE</span> <span style="font-family: monospace; font-size: 10px; color: #71837e;">SQL</span></div>
+<pre style="margin: 0; padding: 16px; color: #d1d5db; font-family: monospace; font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box;">CREATE ROLE tmp_petrova_4182 LOGIN PASSWORD :'pwd'
+  VALID UNTIL '2027-03-12 18:00+03';
+GRANT db_support TO tmp_petrova_4182;</pre>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1;"><code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">VALID UNTIL</code> ограничивает срок действия пароля и проверяется при парольной аутентификации. Это не срок жизни самой роли: при входе через другой метод аутентификации ограничение не сработает. Членство в <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">db_support</code> тоже не исчезает автоматически по истечении срока пароля. Поэтому временность здесь обеспечивается не одной строкой <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">VALID UNTIL</code>, а всей процедурой выдачи и отзыва доступа. Обозначение <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">:'pwd'</code> — подстановка переменной клиента <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">psql</code>, а не самостоятельный синтаксис SQL.</p>
+<div style="margin: 25px 0 22px; padding: 20px 17px; border: 1px solid #344b47; background: #090f10; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6;">ACCESS REVOCATION / POSTGRESQL</span> <span style="font-family: monospace; font-size: 10px; color: #748783;">THREE OPERATIONS</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; gap: 13px; align-items: center; padding: 13px; border: 1px solid #344b47; background: #101817;"><span style="font-family: monospace; color: #14b8a6; font-size: 12px;">01</span>
+<div style="min-width: 0; flex: 1;">
+<div style="font-family: monospace; font-size: 13px; color: #5eead4; overflow-wrap: anywhere;">ALTER ROLE ... NOLOGIN</div>
+<div style="font-size: 12px; color: #9aa9a4; margin-top: 4px;">Блокировка новых подключений.</div>
+</div>
+</div>
+<div style="display: flex; gap: 13px; align-items: center; padding: 13px; border: 1px solid #344b47; background: #101817;"><span style="font-family: monospace; color: #14b8a6; font-size: 12px;">02</span>
+<div style="min-width: 0; flex: 1;">
+<div style="font-family: monospace; font-size: 13px; color: #5eead4; overflow-wrap: anywhere;">pg_terminate_backend(pid)</div>
+<div style="font-size: 12px; color: #9aa9a4; margin-top: 4px;">Завершение уже открытых серверных процессов.</div>
+</div>
+</div>
+<div style="display: flex; gap: 13px; align-items: center; padding: 13px; border: 1px solid #344b47; background: #101817;"><span style="font-family: monospace; color: #14b8a6; font-size: 12px;">03</span>
+<div style="min-width: 0; flex: 1;">
+<div style="font-family: monospace; font-size: 13px; color: #5eead4; overflow-wrap: anywhere;">DROP ROLE</div>
+<div style="font-size: 12px; color: #9aa9a4; margin-top: 4px;">Удаление роли после проверки зависимостей.</div>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 14px; color: #cbd5d1;">Полный отзыв выглядит иначе:</p>
+<div style="margin: 15px 0 21px; border: 1px solid #344b47; background: #080e0f; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid #293b38;"><span style="font-family: monospace; font-size: 10px; letter-spacing: 1.2px; color: #14b8a6;">POSTGRESQL / ACCESS REVOCATION</span> <span style="font-family: monospace; font-size: 10px; color: #71837e;">SQL</span></div>
+<pre style="margin: 0; padding: 16px; color: #d1d5db; font-family: monospace; font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box;">ALTER ROLE tmp_petrova_4182 NOLOGIN;
+SELECT pg_terminate_backend(pid)
+FROM pg_stat_activity
+WHERE usename = 'tmp_petrova_4182';
+DROP ROLE tmp_petrova_4182;</pre>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1;"><code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">NOLOGIN</code> запрещает новые подключения под этой ролью, а <code style="color: #5eead4; background: #111b1b; padding: 2px 5px; border: 1px solid #263d39; border-radius: 3px;">pg_terminate_backend</code> завершает существующие серверные процессы. Последняя команда не выполнится, если под ролью успели создать таблицу или другие объекты либо остались зависимости: их сначала придётся передать другому владельцу или удалить. При срочном отзыве сначала блокируют вход и завершают сессии, а удаление роли выполняют после проверки зависимостей.</p>
+<div style="margin: 27px 0 25px; padding: 20px 18px; border: 1px solid #344b47; background: #090f10; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 11px; letter-spacing: 1.4px; color: #14b8a6; margin-bottom: 17px;">JIT / WHAT ACTUALLY EXPIRES</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 330" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Временная шкала JIT: срок действия разрешения, сертификата и уже открытой сессии заканчивается в разные моменты"> <rect x="1" y="1" width="898" height="328" rx="3" fill="#080d0e" stroke="#293b38"></rect> <text x="26" y="29" fill="#14b8a6" font-family="monospace" font-size="11" letter-spacing="1.5">AUTHORIZATION TIMELINE</text> <text x="874" y="29" fill="#71837e" font-family="monospace" font-size="10" text-anchor="end">LOG-AI</text> <path d="M180 53 V281" stroke="#53635e" stroke-width="1"></path> <path d="M180 77 H860" stroke="#293b38"></path> <text x="28" y="104" fill="#cbd5d1" font-family="Arial,sans-serif" font-size="13">PAM-разрешение</text> <rect x="180" y="87" width="335" height="24" rx="2" fill="#14584f"></rect> <path d="M515 84 V114" stroke="#14b8a6" stroke-width="1.5"></path> <text x="526" y="103" fill="#5eead4" font-family="monospace" font-size="10">EXPIRED</text> <text x="28" y="158" fill="#cbd5d1" font-family="Arial,sans-serif" font-size="13">SSH-сертификат</text> <rect x="180" y="141" width="465" height="24" rx="2" fill="#14584f"></rect> <path d="M645 138 V168" stroke="#14b8a6" stroke-width="1.5"></path> <text x="656" y="157" fill="#5eead4" font-family="monospace" font-size="10">EXPIRED</text> <text x="28" y="212" fill="#cbd5d1" font-family="Arial,sans-serif" font-size="13">Открытая сессия</text> <rect x="180" y="195" width="650" height="24" rx="2" fill="#59452a"></rect> <path d="M645 190 V225" stroke="#d6a64c" stroke-width="1.5" stroke-dasharray="3 3"></path> <text x="656" y="211" fill="#e4c48a" font-family="monospace" font-size="10">STILL ACTIVE</text> <path d="M180 250 H850" stroke="#53635e" stroke-width="1"></path> <path d="M180 245 V255 M515 245 V255 M645 245 V255 M830 245 V255" stroke="#71837e"></path> <text x="180" y="271" fill="#879792" font-family="monospace" font-size="10" text-anchor="middle">START</text> <text x="515" y="271" fill="#879792" font-family="monospace" font-size="10" text-anchor="middle">T1</text> <text x="645" y="271" fill="#879792" font-family="monospace" font-size="10" text-anchor="middle">T2</text> <text x="830" y="271" fill="#879792" font-family="monospace" font-size="10" text-anchor="middle">T3</text> <rect x="26" y="289" width="848" height="25" rx="2" fill="#151613"></rect> <text x="39" y="306" fill="#d6b477" font-family="Arial,sans-serif" font-size="11">Истечение допуска или сертификата само по себе не завершает уже открытую сессию.</text> </svg>
+<div style="margin-top: 12px; color: #849590; font-size: 11px; line-height: 1.6;">Концептуальная временная шкала. Конкретные сроки и механизмы отзыва зависят от протокола и конфигурации целевой системы.</div>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1;">Доступ можно считать отозванным, когда новый вход невозможен, а уже открытые сессии и связанные с ними процессы завершены либо переведены под контроль другого механизма. При этом принудительный обрыв посреди переноса данных сам способен навредить, поэтому политики различают случаи. При штатном истечении срока пользователя предупреждают и позволяют продлить доступ по согласованию. Подрядчика вне окна работ и увольняемого отключают немедленно.</p>
+<p style="margin: 0 0 28px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Согласование настраивают с учётом ночи. Если дежурному инженеру в разгар аварии нужно одобрение спящего руководителя, после первого такого случая у него появится запасной пароль в заметках. Дежурной смене доступ выдают автоматически по графику с номером инцидента и проверяют постфактум, а согласование вторым лицом оставляют для плановых работ на критичных уровнях.</p>
+<div style="margin: 34px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #354442; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.4px;">CREDENTIAL LIFECYCLE / ROTATION</div>
+<h3 style="margin: 0; color: #f0f4f2; font-size: 22px; line-height: 1.35; font-weight: 650;">Где ломается автоматическая смена паролей</h3>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">С общими записями для людей всё довольно просто: пароль знает только хранилище, менять его можно хоть после каждой сессии. Но если под одной записью одновременно работают несколько администраторов, ротация после завершения первой сессии может помешать остальным. Их уже открытые подключения, возможно, продолжат работать, но новое подключение или повторная аутентификация с прежним паролем завершатся ошибкой. Поэтому PAM должна учитывать параллельные сессии и не менять общий секрет, пока другие пользователи ещё выполняют работу.</p>
+<p style="margin: 0 0 22px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Технологические записи устроены хуже. Их пароль живёт в конфигурации приложения, в службе Windows, в задании планировщика, в строке подключения и в скрипте на сервере, о котором все забыли. После смены в каталоге часть служб продолжает работать на ранее установленных сеансах и падает только при перезапуске, иногда через несколько дней, когда связь со сменой пароля уже никто не ищет.</p>
+<div style="margin: 24px 0; padding: 17px 18px; background: #0b1112; border: 1px solid #354442; border-left: 3px solid #d6a64c; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 12px; color: #d6b477; font-family: monospace; font-size: 11px; letter-spacing: 1.1px;">FAILURE POINT / 02</div>
+<p style="margin: 0; color: #e5eae7; font-size: 15px; line-height: 1.65;">Вторая точка отказа — порядок самих действий:</p>
+<pre style="display: block; width: 100%; max-width: 100%; margin: 14px 0 0; padding: 15px; background: #080d0e; border: 1px solid #283532; border-radius: 2px; box-sizing: border-box; color: #c8d5d0; font-family: monospace; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow: hidden;"><code style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;">new = сгенерировать()
+хранилище.сохранить(new, статус="ожидает")    # old остаётся текущим
+сервер.установить_пароль(new)
+
+если сервер.вход(new):
+    хранилище.сделать_текущим(new)
+иначе если сервер.вход(old):
+    хранилище.отменить_ожидающий(new)
+иначе:
+    тревога("пароль на ресурсе не совпадает с хранилищем")</code></pre>
+</div>
+<p style="margin: 0 0 22px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Новый пароль сохраняют до применения: если сначала изменить его на сервере, а потом потерять связь с хранилищем, секрет не будет знать никто. На случай расхождения заводят учётную запись восстановления (reconciliation account), способную сбросить пароль; она сама привилегированная и защищается соответственно. Проверка с неверным паролем засчитывается как неудачная попытка входа, и неосторожный коннектор блокирует запись, которую пытался спасти. Поэтому перед проверкой нужно учитывать политику блокировки целевой системы и не допускать многократных автоматических попыток. Расхождение возникает и без сбоев PAM: сервер восстановили из копии месячной давности, и на нём снова старый пароль. Поэтому хранилище ведёт историю версий.</p>
+<p style="margin: 0 0 20px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Ротацию технологической записи включают после того, как составлен перечень всех мест её использования. Простой при смене устраняют схемой с двумя записями: пока приложения работают под одной, у второй меняют пароль, затем происходит переключение. Такой подход подходит не везде: приложение должно поддерживать смену учётной записи без остановки или иметь возможность переключиться на резервную. Где возможно, задачу отдают платформе. Групповые управляемые учётные записи служб (gMSA) в Active Directory получают пароль, который генерирует и меняет сам домен. Встроенный механизм Windows LAPS задаёт каждой машине собственный пароль локального администратора и хранит его в каталоге. Выдача секретов приложениям через программный интерфейс (API) — смежная задача менеджера секретов. PAM и менеджер секретов могут работать вместе, но не следует считать их взаимозаменяемыми.</p>
+<div style="margin: 34px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.4px;">SESSION AUDIT / VISIBILITY LIMITS</div>
+<h3 style="margin: 0; color: #f0f4f2; font-size: 22px; line-height: 1.35; font-weight: 650;">Запись сессий показывает экран, но не намерение</h3>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">SSH-сессия записывается как текстовый поток, по которому можно искать. Работа по RDP и в графических клиентах сохраняется как видео, иногда с заголовками окон и распознанным текстом. Прокси СУБД фиксирует запросы, передача файлов отмечается отдельно.</p>
+<div style="margin: 22px 0 25px; padding: 17px; background: #0b1112; border: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 15px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.2px;">OBSERVABILITY / THREE EVIDENCE SOURCES</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; min-width: 0;">
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; background: #101819; border: 1px solid #344440; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px;">01 / SESSION</div>
+<div style="margin-bottom: 6px; color: #f0f4f2; font-size: 15px; font-weight: 600;">Запись прокси</div>
+<div style="color: #aebbb6; font-size: 13px; line-height: 1.6;">SSH — текстовый поток. RDP и графические клиенты — видео. Прокси СУБД — запросы. Передача файлов — отдельные отметки.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; background: #101819; border: 1px solid #344440; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px;">02 / ENDPOINT</div>
+<div style="margin-bottom: 6px; color: #f0f4f2; font-size: 15px; font-weight: 600;">Журналы узла</div>
+<div style="color: #aebbb6; font-size: 13px; line-height: 1.6;">auditd в Linux, создание процессов и журналирование блоков сценариев PowerShell в Windows.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; background: #101819; border: 1px solid #344440; box-sizing: border-box;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px;">03 / NETWORK</div>
+<div style="margin-bottom: 6px; color: #f0f4f2; font-size: 15px; font-weight: 600;">Сетевые события</div>
+<div style="color: #aebbb6; font-size: 13px; line-height: 1.6;">Подключения с целевого сервера к следующим узлам и события на этих узлах регистрируются отдельно.</div>
+</div>
+</div>
+<div style="margin-top: 12px; padding: 11px 13px; border-left: 2px solid #d6a64c; background: #151613; color: #d9c69e; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere;">Запись действий в прокси не равна полному контролю над тем, что выполняется внутри скриптов и за пределами целевой сессии.</div>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">На часть вопросов запись не отвечает. Команда <code style="color: #e4c48a; overflow-wrap: anywhere;">./fix.sh</code> на экране ничего не говорит о содержимом скрипта. Фильтр запрещённых команд защищает от ошибки, например случайного <code style="color: #e4c48a; overflow-wrap: anywhere;">DROP TABLE</code> на продуктиве, но не от намеренного обхода: то же действие выполняется из скрипта, редактора или другой утилиты. Жёсткие ограничения задают правами на самом ресурсе, а запись дополняют журналами узла: подсистемой аудита <code style="color: #e4c48a;">auditd</code> в Linux, событиями создания процессов и журналированием блоков сценариев PowerShell в Windows. Переход с целевого сервера дальше по сети PAM видит как набранные символы, а не как отдельный доступ. Если важно отслеживать и такие переходы, нужно отдельно регистрировать сетевые подключения и события на последующих узлах.</p>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Смотреть всё подряд не получится. Положим, 30 администраторов открывают по 4 сессии в день, а просмотр одной занимает 5 минут: на 120 сессий нужно 10 часов ежедневно. Разбор строят по риску: аварийные доступы, подрядчики, нулевой уровень, подключения без заявки, сработавшие правила и небольшая случайная выборка. Для подрядчика на критичной системе имеет смысл наблюдение в реальном времени с возможностью прервать сессию.</p>
+<div style="margin: 20px 0 24px; padding: 16px; background: #0b1112; border: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 12px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.1px;">REVIEW CAPACITY / DAILY LOAD</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;">
+<div style="flex: 1 1 115px; min-width: 0; padding: 12px; background: #101819; border: 1px solid #2d3b38;">
+<div style="color: #899a94; font-family: monospace; font-size: 10px;">ADMINS</div>
+<div style="margin-top: 5px; color: #f0f4f2; font-size: 25px; font-weight: 650;">30</div>
+</div>
+<div style="flex: 1 1 115px; min-width: 0; padding: 12px; background: #101819; border: 1px solid #2d3b38;">
+<div style="color: #899a94; font-family: monospace; font-size: 10px;">SESSIONS / DAY</div>
+<div style="margin-top: 5px; color: #f0f4f2; font-size: 25px; font-weight: 650;">120</div>
+</div>
+<div style="flex: 1 1 115px; min-width: 0; padding: 12px; background: #101819; border: 1px solid #2d3b38;">
+<div style="color: #899a94; font-family: monospace; font-size: 10px;">REVIEW TIME</div>
+<div style="margin-top: 5px; color: #f0f4f2; font-size: 25px; font-weight: 650;">10 ч</div>
+</div>
+</div>
+<div style="margin-top: 10px; color: #899a94; font-size: 12px; line-height: 1.55;">Расчёт: 30 администраторов × 4 сессии × 5 минут просмотра.</div>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Объём архива тоже считается на салфетке. Если те же 30 человек проводят по 4 часа в день в графических сессиях, за 220 рабочих дней набирается 26 400 часов. При 50–200 МБ на час это примерно 1,3–5,3 ТБ в год. Оценка условная: фактический расход зависит от разрешения, активности на экране и настроек кодирования. Это ориентир для предварительного расчёта, а не универсальная характеристика графической записи. Текстовые записи на этом фоне почти ничего не весят, поэтому сроки хранения задают по категориям, а не одним числом.</p>
+<div style="margin: 20px 0 24px; padding: 16px; background: #0b1112; border: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 12px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.1px;">ARCHIVE CAPACITY / ANNUAL ESTIMATE</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;">
+<div style="flex: 1 1 150px; min-width: 0; padding: 12px; background: #101819; border: 1px solid #2d3b38;">
+<div style="color: #899a94; font-family: monospace; font-size: 10px;">SESSION HOURS</div>
+<div style="margin-top: 5px; color: #f0f4f2; font-size: 24px; font-weight: 650;">26 400</div>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; padding: 12px; background: #101819; border: 1px solid #2d3b38;">
+<div style="color: #899a94; font-family: monospace; font-size: 10px;">VIDEO DATA / HOUR</div>
+<div style="margin-top: 5px; color: #f0f4f2; font-size: 24px; font-weight: 650;">50–200 МБ</div>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; padding: 12px; background: #101819; border: 1px solid #2d3b38;">
+<div style="color: #899a94; font-family: monospace; font-size: 10px;">ANNUAL STORAGE</div>
+<div style="margin-top: 5px; color: #14b8a6; font-size: 24px; font-weight: 650;">1,3–5,3 ТБ</div>
+</div>
+</div>
+<div style="margin-top: 10px; color: #899a94; font-size: 12px; line-height: 1.55;">Оценка для 30 администраторов, 4 часов графических сессий в день и 220 рабочих дней.</div>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Сам архив является конфиденциальным хранилищем. На записях видны персональные данные из таблиц, внутренние документы, а иногда и пароль, набранный в открытое поле. Если запись позволяет связать действия с конкретным работником или содержит сведения о других определяемых лицах, её обработка подпадает под требования 152-ФЗ о персональных данных. При этом сам факт записи сессии не означает, что для любой такой обработки обязательно нужно отдельное согласие: оператор должен определить законное основание, конкретную цель и состав обрабатываемых данных.</p>
+<div style="margin: 20px 0 28px; padding: 16px 18px; background: #0b1112; border: 1px solid #354442; border-left: 3px solid #14b8a6; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.1px;">ARCHIVE CONTROL</div>
+<p style="margin: 0; color: #e1e8e4; font-size: 14px; line-height: 1.7;">Доступ к архиву ограничивают, просмотр записей тоже журналируют, удалить запись собственной сессии не должен никто. Срок хранения устанавливают с учётом цели обработки и применимых требований, а не просто по максимальному объёму диска. Сотрудников заранее знакомят с порядком записи и обработки данных через соответствующие локальные документы. Для подрядчиков условия доступа, записи и использования материалов закрепляют в договоре и документах, определяющих порядок обработки данных.</p>
+</div>
+<div style="margin: 38px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.4px;">ENFORCEMENT / DIRECT ACCESS</div>
+<h3 style="margin: 0; color: #f0f4f2; font-size: 22px; line-height: 1.35; font-weight: 650;">Пока открыт прямой вход, PAM остаётся необязательной</h3>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Обойти PAM можно разными путями. Остаётся старый SSH-ключ в файле <code style="color: #e4c48a; overflow-wrap: anywhere;">authorized_keys</code>, локальная запись, заведённая «на всякий случай», консоль гипервизора, контроллер управления сервером, восстановление копии на стороне.</p>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">На уровне сети порты управления (SSH, RDP, средство удалённого управления Windows WinRM, порты СУБД) открывают только для шлюзов PAM и аварийных станций. На уровне узла ограничение дублируют настройкой, потому что правила сетевого экрана рано или поздно кто-нибудь расширит. Если PAM подключается по сертификатам, фрагмент конфигурации OpenSSH может выглядеть так:</p>
+<div style="margin: 18px 0 22px; padding: 14px; background: #080d0e; border: 1px solid #354442; box-sizing: border-box; min-width: 0; max-width: 100%; overflow: hidden;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 10px;"><span style="color: #14b8a6; font-family: monospace; font-size: 11px;">OPENSSH / SERVER CONFIG</span> <span style="color: #71827c; font-family: monospace; font-size: 10px;">sshd_config</span></div>
+<pre style="display: block; width: 100%; max-width: 100%; margin: 0; color: #d2ded9; font-family: monospace; font-size: 12px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box;"><code style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;">PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+TrustedUserCAKeys /etc/ssh/pam_user_ca.pub
+AuthorizedKeysFile none
+AllowUsers *@10.20.5.0/28 emergency@10.20.9.5
+
+Match User emergency
+    AuthorizedKeysFile /etc/ssh/emergency_keys</code></pre>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Это пример для конкретной схемы, а не универсальный готовый конфиг. <code style="color: #e4c48a;">AllowUsers</code> ограничивает имена пользователей и адреса источников, с которых разрешено подключение. Сертификат должен содержать principal, соответствующий целевой учётной записи, под которой выполняется вход. Строка <code style="color: #e4c48a;">AuthorizedKeysFile none</code> отключает забытые личные ключи в домашних каталогах. При этом сертификаты пользователей, подписанные доверенным центром, продолжают работать через <code style="color: #e4c48a;">TrustedUserCAKeys</code>, а аварийная запись получает отдельный файл ключей. Перед применением нужно проверить, что аварийный вход действительно доступен с предусмотренного адреса и использует именно тот способ аутентификации, который задан для него.</p>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Ловушка кроется в порядке чтения: для большинства параметров OpenSSH берёт первое встреченное значение. Поэтому файл, подключённый раньше через <code style="color: #e4c48a;">Include</code> (например, созданный средствами первичной настройки облачного образа), может оставить нежелательное значение параметра. При этом директивы <code style="color: #e4c48a;">Match</code> обрабатываются с учётом условий подключения, и итоговые настройки могут отличаться для разных пользователей и адресов. Если используются условия <code style="color: #e4c48a;">Match Host</code>, нужно учитывать, что в контексте проверки это разрешённое имя хоста, с которого подключается клиент, а не имя целевого сервера.</p>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Проверяют не отдельный файл, а итоговую конфигурацию. Для этого используют:</p>
+<div style="margin: 18px 0 22px; padding: 14px; background: #080d0e; border: 1px solid #354442; box-sizing: border-box; min-width: 0; max-width: 100%; overflow: hidden;">
+<div style="margin-bottom: 10px; color: #14b8a6; font-family: monospace; font-size: 11px;">CONFIGURATION VALIDATION / EFFECTIVE PARAMETERS</div>
+<pre style="display: block; width: 100%; max-width: 100%; margin: 0; color: #d2ded9; font-family: monospace; font-size: 12px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box;"><code style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;">sshd -t
+sshd -T -C user=dbadmin,host=pam-gateway.example.org,addr=10.20.5.10,laddr=10.20.4.20,lport=22</code></pre>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Первая команда проверяет синтаксис, вторая показывает эффективные параметры с учётом контекста подключения. В примере не задан параметр <code style="color: #e4c48a;">host</code>: его добавляют только тогда, когда конфигурация содержит условия <code style="color: #e4c48a;">Match Host</code>, и указывают настоящее разрешённое имя клиентской машины. Перед применением изменений необходимо проверить доступность аварийного входа и не закрывать текущую административную сессию до успешной проверки новой конфигурации.</p>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Настройки со временем расползаются, и нужен контроль по факту. Правило для SIEM, записанное запросом, может выглядеть так:</p>
+<div style="margin: 18px 0 22px; padding: 14px; background: #080d0e; border: 1px solid #354442; box-sizing: border-box; min-width: 0; max-width: 100%; overflow: hidden;">
+<div style="margin-bottom: 10px; color: #14b8a6; font-family: monospace; font-size: 11px;">SIEM / DIRECT AUTHENTICATION DETECTION</div>
+<pre style="display: block; width: 100%; max-width: 100%; margin: 0; color: #d2ded9; font-family: monospace; font-size: 12px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box;"><code style="white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;">SELECT e.host, e.account, e.source_ip, e.event_time
+FROM auth_events e
+WHERE e.outcome = 'success'
+  AND EXISTS (
+      SELECT 1
+      FROM privileged_accounts p
+      WHERE p.account = e.account
+  )
+  AND NOT EXISTS (
+      SELECT 1
+      FROM pam_gateways g
+      WHERE g.ip = e.source_ip
+  )
+  AND e.event_time &gt; now() - interval '1 day';</code></pre>
+</div>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Это упрощённый пример логики корреляции, а не готовое правило для любой SIEM. Предполагается, что события аутентификации приведены к единому формату, адреса шлюзов известны, а IP-адрес источника определяется достоверно. В реальной инфраструктуре учитывают NAT, IPv6, промежуточные узлы и особенности журналирования разных систем.</p>
+<p style="margin: 0 0 17px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Каждая строка результата — это либо аварийный вход, у которого должен быть инцидент, либо брешь. В выборку попадёт и автоматизация, которая ходит на серверы напрямую: система управления конфигурациями, конвейер доставки, агент резервного копирования. Её переводят на получение секретов или сертификатов из PAM или менеджера секретов, а пока это не сделано, оформляют исключением с источником, учётной записью, владельцем и датой окончания. Исключение без даты становится архитектурой.</p>
+<div style="margin: 20px 0 26px; padding: 16px 18px; background: #0b1112; border: 1px solid #354442; border-left: 3px solid #d6a64c; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 8px; color: #d6b477; font-family: monospace; font-size: 11px; letter-spacing: 1.1px;">EXCEPTION CONTROL</div>
+<p style="margin: 0; color: #e1e8e4; font-size: 14px; line-height: 1.7;">Прямое подключение автоматизации должно иметь конкретный источник, учётную запись, владельца и дату окончания исключения. Исключение без даты становится архитектурой.</p>
+</div>
+<p style="margin: 0 0 20px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Есть граница, которую PAM не закрывает: рабочее место администратора. Вредоносная программа на ноутбуке, с которого открыта законная сессия, действует внутри выданного доступа. Поэтому для администрирования верхних уровней выделяют отдельные станции без почты и свободного выхода в интернет. Их защищают и контролируют отдельно: если атакующий получил управление такой станцией, он может воспользоваться уже выданными полномочиями администратора, даже не зная пароля целевой записи.</p>
+<div style="margin: 36px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.4px;">RESILIENCE / BREAK-GLASS / RECOVERY</div>
+<h3 style="margin: 0; color: #f0f4f2; font-size: 22px; line-height: 1.35; font-weight: 650;">Что произойдёт, когда PAM перестанет работать</h3>
+</div>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Неприятный сценарий часто заложен в самой схеме размещения. PAM развёрнута виртуальной машиной в кластере виртуализации и проверяет пользователей по домену, контроллеры которого живут там же, как и сервер второго фактора. Пароли гипервизоров и режима восстановления службы каталогов (DSRM) хранятся только в PAM. Отказ системы хранения останавливает кластер. Для восстановления нужен пароль гипервизора, он находится в PAM, а PAM — одна из остановившихся машин.</p>
+<div style="margin: 24px 0 25px; padding: 17px; background: #0b1112; border: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 14px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.2px;">FAILURE CHAIN / CIRCULAR DEPENDENCY</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="Цепочка взаимозависимостей при отказе PAM: виртуализация, домен, второй фактор и хранилище"> <defs> <marker id="pamFailArrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#71837e" stroke-width="1.2"></path> </marker> <marker id="pamFailRed" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#d16f68" stroke-width="1.2"></path> </marker> <marker id="pamFailAmber" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#d6a64c" stroke-width="1.2"></path> </marker> </defs> <rect x="22" y="18" width="856" height="42" rx="2" fill="#121a1a" stroke="#344440"></rect> <text x="40" y="44" fill="#9caaa5" font-family="monospace" font-size="11">NORMAL ARCHITECTURE</text> <text x="858" y="44" fill="#14b8a6" font-family="monospace" font-size="11" text-anchor="end">SHARED INFRASTRUCTURE</text> <rect x="34" y="93" width="250" height="78" rx="2" fill="#101819" stroke="#53635e"></rect> <text x="52" y="119" fill="#14b8a6" font-family="monospace" font-size="11">01 / VIRTUALIZATION</text> <text x="52" y="144" fill="#edf2ef" font-family="Arial,sans-serif" font-size="16">Кластер и хранилище</text> <text x="52" y="160" fill="#899a94" font-family="Arial,sans-serif" font-size="11">Запуск виртуальных машин</text> <rect x="326" y="93" width="250" height="78" rx="2" fill="#101819" stroke="#53635e"></rect> <text x="344" y="119" fill="#14b8a6" font-family="monospace" font-size="11">02 / IDENTITY</text> <text x="344" y="144" fill="#edf2ef" font-family="Arial,sans-serif" font-size="16">Домен и второй фактор</text> <text x="344" y="160" fill="#899a94" font-family="Arial,sans-serif" font-size="11">Проверка пользователей</text> <rect x="618" y="93" width="248" height="78" rx="2" fill="#101819" stroke="#14b8a6"></rect> <text x="636" y="119" fill="#14b8a6" font-family="monospace" font-size="11">03 / PAM</text> <text x="636" y="144" fill="#edf2ef" font-family="Arial,sans-serif" font-size="16">Шлюз и хранилище секретов</text> <text x="636" y="160" fill="#899a94" font-family="Arial,sans-serif" font-size="11">В том же кластере</text> <path d="M284 132 H318" stroke="#71837e" stroke-width="1.5" marker-end="url(#pamFailArrow)"></path> <path d="M576 132 H610" stroke="#71837e" stroke-width="1.5" marker-end="url(#pamFailArrow)"></path> <path d="M742 171 V222 H485 V180" fill="none" stroke="#71837e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#pamFailArrow)"></path> <text x="631" y="214" fill="#9aa9a3" font-family="monospace" font-size="10" text-anchor="middle">AUTHENTICATION DEPENDENCY</text> <rect x="34" y="256" width="832" height="62" rx="2" fill="#1b1514" stroke="#8e514b"></rect> <text x="54" y="281" fill="#d16f68" font-family="monospace" font-size="11">FAILURE / STORAGE OUTAGE</text> <text x="54" y="301" fill="#f0e5e2" font-family="Arial,sans-serif" font-size="14">Кластер останавливается вместе с PAM, доменом и сервером второго фактора.</text> <path d="M450 171 V246" stroke="#d16f68" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#pamFailRed)"></path> <rect x="34" y="347" width="832" height="58" rx="2" fill="#101819" stroke="#d6a64c"></rect> <text x="54" y="371" fill="#d6b477" font-family="monospace" font-size="11">RECOVERY BLOCKED</text> <text x="54" y="390" fill="#e5e9e6" font-family="Arial,sans-serif" font-size="14">Пароль гипервизора нужен для восстановления, но находится в остановившейся PAM.</text> <path d="M450 318 V337" stroke="#d6a64c" stroke-width="1.5" marker-end="url(#pamFailAmber)"></path> <text x="858" y="424" fill="#71837e" font-family="monospace" font-size="9" text-anchor="end">LOG-AI / RESILIENCE MODEL</text> </svg>
+<div style="margin-top: 11px; color: #849590; font-size: 11px; line-height: 1.6;">Концептуальная схема взаимозависимостей. Она показывает риск общей инфраструктуры, а не универсальную архитектуру PAM.</div>
+</div>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Аварийный доступ (break-glass, по образу стекла, которое разбивают при пожаре) проектируют до того, как в хранилище попадёт первый пароль. Это малый набор локальных записей, не зависящих ни от PAM, ни от домена, ни от инфраструктуры второго фактора. Их секреты лежат офлайн: в опечатанном конверте в сейфе или частями у двух ответственных. Любое использование порождает тревогу по независимому каналу, после него пароль меняют. Доступ периодически, например раз в квартал, проверяют настоящим входом: в непроверенном конверте может лежать давно не действующий пароль.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Несколько узлов прокси и репликация хранилища закрывают отказ сервера, но не порчу данных и не потерю площадки. Нужна резервная копия, причём проверять следует восстановление из неё вместе с ключами: копия зашифрованного хранилища без мастер-ключа бесполезна. Открытые сессии при переключении узлов могут обрываться, и это учитывают в регламенте длительных работ.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Для такой системы заранее определяют RTO — допустимое время восстановления, и RPO — допустимую потерю данных. Проверяют не только доступность резервного узла, но и восстановление хранилища, мастер-ключей, сертификатов, политик и связей с каталогом. При репликации важно исключить ситуацию, когда два узла после потери связи продолжают независимо менять одни и те же секреты. Аварийный план должен описывать, какой узел остаётся рабочим, как возвращается второй и как сверяются изменения, сделанные во время отказа.</p>
+<div style="margin: 20px 0 28px; padding: 16px; background: #0b1112; border: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 13px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.2px;">RECOVERY OBJECTIVES</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; min-width: 0;">
+<div style="flex: 1 1 220px; min-width: 0; padding: 14px; background: #101819; border: 1px solid #344440; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 12px;">RTO</div>
+<div style="margin: 7px 0; color: #f0f4f2; font-size: 17px; font-weight: 600;">Допустимое время восстановления</div>
+<div style="color: #9baaa4; font-size: 13px; line-height: 1.55;">Как быстро система должна вернуться в рабочее состояние.</div>
+</div>
+<div style="flex: 1 1 220px; min-width: 0; padding: 14px; background: #101819; border: 1px solid #344440; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 12px;">RPO</div>
+<div style="margin: 7px 0; color: #f0f4f2; font-size: 17px; font-weight: 600;">Допустимая потеря данных</div>
+<div style="color: #9baaa4; font-size: 13px; line-height: 1.55;">Какой объём изменений допустимо потерять при восстановлении.</div>
+</div>
+</div>
+</div>
+<div style="margin: 32px 0 16px; padding: 15px 17px; background: #101819; border: 1px solid #354442; border-left: 3px solid #14b8a6; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 9px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.2px;">TRUST BOUNDARY / PAM ADMINISTRATOR</div>
+<h4 style="margin: 0; color: #f0f4f2; font-size: 19px; line-height: 1.4; font-weight: 600;">Система, в которой лежат ключи от всего</h4>
+</div>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Её администратор технически способен выдать себе любой доступ, поэтому полномочия разделяют. Настраивающий политики не согласует собственные запросы, журнал событий уходит в SIEM, где администратор PAM ничего не может исправить, архив не очищается теми, кто в нём записан. Портал по возможности не публикуют в интернет. Обновления безопасности PAM получает не позже других критичных компонентов: прокси разбирает сетевые протоколы и может содержать уязвимости, как любой такой разборщик.</p>
+<p style="margin: 0 0 24px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Самостоятельно проверять свои действия администратор PAM тоже не должен. Изменения политик, выдача секретов, просмотр и удаление записей, операции с мастер-ключами должны попадать в независимый журнал. Для критичных операций полезно разделение обязанностей: один сотрудник меняет настройки, другой согласует изменение, третий контролирует результат. Это не устраняет риск злоупотребления полностью, но не позволяет одному человеку незаметно изменить всю цепочку контроля.</p>
+<div style="margin: 36px 0 18px; padding: 0 0 12px; border-bottom: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.4px;">REGULATORY FRAMEWORK / RUSSIA</div>
+<h3 style="margin: 0; color: #f0f4f2; font-size: 22px; line-height: 1.35; font-weight: 650;">Требования регуляторов</h3>
+</div>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Набор обязательных норм зависит от того, какие системы защищаются и к какой категории относится организация. Для государственных информационных систем и других систем государственных органов, государственных унитарных предприятий и государственных учреждений с 1 марта 2026 года действует приказ ФСТЭК России № 117. Его пункт 48 требует исключить получение привилегированного доступа лицами, которым он не положен, использовать минимально необходимые права, персонализировать учётные записи с возможностью создавать другие привилегированные записи, применять строгую аутентификацию, а при технической невозможности — усиленную многофакторную. В одной привилегированной учётной записи или одной группе привилегированных учётных записей нельзя совмещать роли системного администрирования, разработки и тестирования программных и программно-аппаратных средств, а также администрирования безопасности.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Требования к неиспользуемым и встроенным привилегированным записям различаются. Неиспользуемые записи должны быть заблокированы и удалены. Встроенные записи после завершения настройки и установки конфигураций должны быть отключены. Если отключить их невозможно, их переименовывают; аутентификационную информацию таких записей также изменяют. Переименование неиспользуемой записи не заменяет её блокировку и удаление.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Изменения, внесённые приказом № 137 от 8 мая 2026 года, не затронули пункт 48. Основная часть поправок действует с 1 сентября 2026 года, отдельное положение — с 1 марта 2027 года. Поэтому для требований к привилегированному доступу по-прежнему применяется прежняя редакция пункта 48.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Методический документ ФСТЭК от 12 апреля 2026 года в разделе 3.10 раскрывает, как эти требования реализовать на практике. В нём важно различать требования к реализации и требования к усилению. Первые описывают процедуры, которые должны быть обеспечены при предоставлении привилегированного доступа: кому его можно выдавать, как создавать и закреплять записи, ограничивать их права, применять аутентификацию, регистрировать и контролировать действия. Вторые содержат дополнительные меры и способы усиления защиты. В частности, применение средств управления привилегированными учётными записями, включая предоставление возможности их использования, учёта, изменения, блокирования и контроля, вынесено именно в требования к усилению. Это не делает необязательными сами процедуры управления привилегированными записями и не означает, что их можно не выполнять, если PAM не установлена.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">В требованиях к реализации отдельно закреплено, что привилегированные записи должны быть закреплены за соответствующими работниками и использоваться по назначению, в рамках служебной необходимости и заявленных целей. Групповые привилегированные записи допускаются при условии однозначной идентификации лиц, которые используют их в конкретный момент времени. Встроенные привилегированные записи разрешено использовать для первоначальной настройки, ремонта, технического обслуживания, аварийного восстановления при отсутствии возможности использовать другие привилегированные записи, а также для создания локальных учётных записей главных администраторов. Такие главные администраторы должны быть персонально закреплены за работниками, а их действия — регистрироваться и контролироваться. Их привилегированные записи не должны иметь удалённого доступа.</p>
+<div style="margin: 22px 0 24px; padding: 16px; background: #0b1112; border: 1px solid #354442; box-sizing: border-box; min-width: 0;">
+<div style="margin-bottom: 13px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.2px;">SECTION 3.10 / IMPLEMENTATION REQUIREMENTS</div>
+<p style="margin: 0 0 13px; color: #e3eae6; font-size: 14px; line-height: 1.6;">В частности, документ предусматривает следующие правила:</p>
+<div style="display: flex; flex-direction: column; gap: 9px; min-width: 0;">
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 11px; background: #101819; border: 1px solid #2d3b38; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 28px; color: #14b8a6; font-family: monospace; font-size: 12px;">01</div>
+<div style="min-width: 0; color: #cbd5d1; font-size: 14px; line-height: 1.65;">аутентификационная информация привилегированных записей меняется не реже одного раза в шесть месяцев, кроме случаев использования сертификатов безопасности;</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 11px; background: #101819; border: 1px solid #2d3b38; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 28px; color: #14b8a6; font-family: monospace; font-size: 12px;">02</div>
+<div style="min-width: 0; color: #cbd5d1; font-size: 14px; line-height: 1.65;">пароль, заданный производителем по умолчанию, меняется при первоначальной настройке, а секреты, созданные при настройке, ремонте или сервисном обслуживании, — после завершения работ;</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 11px; background: #101819; border: 1px solid #2d3b38; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 28px; color: #14b8a6; font-family: monospace; font-size: 12px;">03</div>
+<div style="min-width: 0; color: #cbd5d1; font-size: 14px; line-height: 1.65;">одинаковая аутентификационная информация не должна использоваться для привилегированных, неперсонифицированных технологических привилегированных и непривилегированных записей;</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 11px; background: #101819; border: 1px solid #2d3b38; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 28px; color: #14b8a6; font-family: monospace; font-size: 12px;">04</div>
+<div style="min-width: 0; color: #cbd5d1; font-size: 14px; line-height: 1.65;">временная привилегированная запись создаётся с указанием срока и состава работ, подлежит учёту и контролю, а после истечения срока блокируется и в самой информационной системе, и в PAM, если она используется;</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 11px; background: #101819; border: 1px solid #2d3b38; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 28px; color: #14b8a6; font-family: monospace; font-size: 12px;">05</div>
+<div style="min-width: 0; color: #cbd5d1; font-size: 14px; line-height: 1.65;">запись сотрудника, отстранённого от выполнения обязанностей, блокируется не позднее чем через восемь часов. Одновременно меняется аутентификационная информация всех записей, к которым этот сотрудник имел доступ;</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 11px; background: #101819; border: 1px solid #2d3b38; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 28px; color: #14b8a6; font-family: monospace; font-size: 12px;">06</div>
+<div style="min-width: 0; color: #cbd5d1; font-size: 14px; line-height: 1.65;">учётные записи главных администраторов, создающих, изменяющих и блокирующих другие привилегированные записи, персонализируются и не должны иметь удалённого доступа;</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 11px; background: #101819; border: 1px solid #2d3b38; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 28px; color: #14b8a6; font-family: monospace; font-size: 12px;">07</div>
+<div style="min-width: 0; color: #cbd5d1; font-size: 14px; line-height: 1.65;">системные администраторы и администраторы безопасности не используют мобильные устройства для привилегированного доступа.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Восьмичасовой срок относится именно к блокировке привилегированной записи отстранённого работника. Но пока не сменены общие пароли, которые он знал, блокировка даёт немного, и 57 часов ручной работы выглядят здесь совсем плохо.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">В требованиях к усилению раздел 3.10 перечисляет дополнительные меры. Среди них — выделенные для администрирования программно-аппаратные средства и доступ к системам по протоколам управления только с таких рабочих мест; применение средств управления привилегированными учётными записями для предоставления возможности их использования, учёта, изменения, блокирования и контроля; оформление изменений записей по заявкам и передача сведений о них специалистам по защите информации. К усилениям также относятся ежегодная оценка знаний системных администраторов и администраторов безопасности, постоянный мониторинг удалённых привилегированных сессий с хранением журналов не менее шести месяцев, геопозиционирование и контроль передаваемых файлов. Эти меры нельзя смешивать с базовыми требованиями к реализации: усиления мероприятий (процессов) применяются по решению оператора, а выбор и адаптация базовых мер защиты определяются отдельно — с учётом класса защищённости и условий эксплуатации. Поэтому некорректно считать PAM обязательным продуктом для каждой организации, но столь же неверно трактовать необязательность конкретного PAM-решения как необязательность всего комплекса процедур управления привилегированным доступом.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Сам методический документ распространяется не только на системы, регулируемые приказом № 117. В его области применения прямо указаны и значимые объекты критической информационной инфраструктуры, для которых действует приказ ФСТЭК № 239. При этом конкретный набор мер определяется с учётом применимых требований, класса защищённости и условий эксплуатации. Компаниям, на которые эти нормы не распространяются, раздел 3.10 всё равно пригодится как подробная спецификация порядка работы с привилегированными записями, но использовать его как прямое юридическое обязательство для всех организаций нельзя.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Строгая аутентификация по ГОСТ Р 58833-2020 — это многофакторная взаимная аутентификация с использованием криптографических протоколов аутентификации. В схеме с прокси человек проходит проверку на входе в PAM, а к целевому ресурсу подключается уже система. Но одного факта, что пользователь прошёл MFA перед PAM, недостаточно, чтобы автоматически признать всю схему соответствующей требованиям строгой аутентификации. Отдельно от определения стандарта нужно оценить архитектуру: как связаны личность пользователя, его устройство, выданные полномочия и целевая сессия, каким образом исключается подмена пользователя и как регистрируются действия под целевой записью. Если PAM использует обычный пароль общей учётной записи, это обстоятельство также должно учитываться при оценке всей схемы. Обоснование закрепляют в документах по защите информации, а открытый прямой вход к ресурсу может лишить такую схему смысла.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Для информационных систем персональных данных на конец 2026 года продолжает действовать приказ ФСТЭК № 21. Проект его замены сам по себе не отменяет действующий документ: до принятия и вступления в силу нового нормативного акта применяются действующие требования. Финансовые организации ориентируются на нормативные акты Банка России и ГОСТ Р 57580.1.</p>
+<p style="margin: 0 0 18px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">Организации, на которые распространяется Указ Президента № 250, с 1 января 2025 года не вправе использовать средства защиты информации, происходящие из недружественных государств или выпускаемые подконтрольными им производителями. Это ограничение относится к установленному указом кругу органов и организаций, а не ко всем российским компаниям без исключения. Где требуется сертифицированное средство, по реестру ФСТЭК проверяют срок действия сертификата и конкретную версию продукта. Наличие сертификата у семейства продуктов не означает, что любая его версия автоматически сертифицирована.</p>
+<p style="margin: 0 0 24px; color: #cbd5d1; font-size: 15px; line-height: 1.75;">В других странах СНГ действуют собственные нормы: в Беларуси — акты Оперативно-аналитического центра, в Казахстане — единые требования в области ИКТ и информационной безопасности. Российскую матрицу соответствия на них без проверки переносить нельзя.</p>
+<section style="margin: 32px 0 28px; max-width: 100%; box-sizing: border-box;">
+<h2 style="margin: 0 0 18px; color: #fff; font-size: 24px; line-height: 1.3; font-weight: 650;">Выбор продукта</h2>
+<p style="margin: 0 0 18px; color: #d0d7d6; font-size: 16px; line-height: 1.75;">Среди российских решений этого класса есть СКДПУ НТ, Indeed PAM, Solar SafeInspect. Свободный шлюз Apache Guacamole даёт доступ по RDP и SSH через браузер, но полноценной PAM с управлением секретами не является. Сравнивать полезнее не списки функций, а покрытие собственного ландшафта: проксируются ли все нужные протоколы и консоли, есть ли коннекторы смены паролей для имеющегося оборудования и СУБД и можно ли написать свой, пригоден ли API для автоматизации, как устроены кластер и восстановление. Отдельно проверяют, какие действия действительно контролируются в каждом протоколе, а какие только записываются. Модель лицензирования (по пользователям, ресурсам или одновременным сессиям) при большом числе эпизодических подрядчиков заметно меняет итоговую сумму.</p>
+<div style="margin: 22px 0; padding: 18px; border: 1px solid #354442; background: #090f10; box-sizing: border-box; max-width: 100%;">
+<div style="margin-bottom: 15px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase;">Критерии технической оценки</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; max-width: 100%;">
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #293635; background: #0d1516; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 11px; margin-bottom: 7px;">01 / PROTOCOLS</div>
+<div style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Покрытие подключений</div>
+<div style="color: #aab5b3; font-size: 13px; line-height: 1.55;">Проксирование необходимых протоколов, консолей и каналов администрирования.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #293635; background: #0d1516; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 11px; margin-bottom: 7px;">02 / CONNECTORS</div>
+<div style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Управление секретами</div>
+<div style="color: #aab5b3; font-size: 13px; line-height: 1.55;">Готовые коннекторы смены паролей для оборудования и СУБД, возможность разработки собственных.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #293635; background: #0d1516; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 11px; margin-bottom: 7px;">03 / API</div>
+<div style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Автоматизация</div>
+<div style="color: #aab5b3; font-size: 13px; line-height: 1.55;">Пригодность API для интеграции с существующими процессами и инструментами.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #293635; background: #0d1516; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 11px; margin-bottom: 7px;">04 / HA &amp; RECOVERY</div>
+<div style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Отказоустойчивость</div>
+<div style="color: #aab5b3; font-size: 13px; line-height: 1.55;">Архитектура кластера, резервирование и реальная процедура восстановления.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #293635; background: #0d1516; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 11px; margin-bottom: 7px;">05 / CONTROL</div>
+<div style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Глубина контроля</div>
+<div style="color: #aab5b3; font-size: 13px; line-height: 1.55;">Какие действия система контролирует непосредственно, а какие только фиксирует в записи.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; border: 1px solid #293635; background: #0d1516; box-sizing: border-box;">
+<div style="color: #14b8a6; font-family: monospace; font-size: 11px; margin-bottom: 7px;">06 / LICENSING</div>
+<div style="color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 5px;">Модель лицензирования</div>
+<div style="color: #aab5b3; font-size: 13px; line-height: 1.55;">Расчёт стоимости по пользователям, ресурсам или одновременным сессиям.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 12px; color: #d0d7d6; font-size: 16px; line-height: 1.75;">При замене зарубежной PAM переносят в основном учёт: перечень записей, секреты, политики, порядок согласований. Коннекторы настраивают заново. Архив сессий в формате прежней системы обычно не импортируется, поэтому заранее решают, чем его просматривать до конца срока хранения. Переносить нужно не только сами секреты, но и связи между ними, владельцами, ресурсами и приложениями. Иначе после миграции пароль окажется в новом хранилище, а информация о том, где он используется и кто отвечает за его смену, потеряется.</p>
+<div style="margin: 20px 0 0; padding: 16px; border-left: 3px solid #d59b43; background: #17140e; box-sizing: border-box; max-width: 100%;">
+<div style="margin-bottom: 7px; color: #d59b43; font-family: monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;">Риск миграции</div>
+<div style="color: #e4ded1; font-size: 14px; line-height: 1.65;">Перенос самого пароля не означает перенос контекста его использования. Связи между секретом, владельцем, ресурсом и приложением должны сохраниться отдельно.</div>
+</div>
+</section>
+<section style="margin: 36px 0 30px; max-width: 100%; box-sizing: border-box;">
+<h2 style="margin: 0 0 18px; color: #fff; font-size: 24px; line-height: 1.3; font-weight: 650;">Внедрение по этапам</h2>
+<div style="margin: 0 0 20px; padding: 17px; border: 1px solid #354442; background: #090f10; box-sizing: border-box; max-width: 100%;">
+<div style="margin-bottom: 15px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase;">Последовательность внедрения</div>
+<div style="display: flex; flex-direction: column; gap: 0; max-width: 100%;">
+<div style="display: flex; gap: 14px; min-width: 0; padding: 13px 0; border-bottom: 1px solid #293635; box-sizing: border-box;">
+<div style="flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 13px;">01</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 6px; color: #fff; font-size: 16px; font-weight: 650;">Инвентаризация</div>
+<div style="color: #c0c9c7; font-size: 14px; line-height: 1.7;">Учётные записи на серверах и в каталоге с учётом вложенных групп, суперпользователи СУБД, оборудование, консоли, SSH-ключи, технологические записи и места использования их паролей. Отдельно проверяют учётные записи виртуализации, резервного копирования, сетевого оборудования, BMC и систем доставки приложений. Этап закончен, когда у каждой привилегированной записи есть ответственный человек, а ненужные заблокированы и удалены.</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px; min-width: 0; padding: 13px 0; border-bottom: 1px solid #293635; box-sizing: border-box;">
+<div style="flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 13px;">02</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 6px; color: #fff; font-size: 16px; font-weight: 650;">Модель доступа</div>
+<div style="color: #c0c9c7; font-size: 14px; line-height: 1.7;">Уровни, роли, правила согласования, порядок дежурных и аварийных доступов. Для типовых задач администраторов должно быть ясно, под какой записью и на каком основании они выполняются. Здесь же определяют, какие записи должны быть персональными, какие допустимо оставить общими и как будет устанавливаться личность человека при использовании общей записи.</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px; min-width: 0; padding: 13px 0; border-bottom: 1px solid #293635; box-sizing: border-box;">
+<div style="flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 13px;">03</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 6px; color: #fff; font-size: 16px; font-weight: 650;">Фундамент</div>
+<div style="color: #c0c9c7; font-size: 14px; line-height: 1.7;">Отказоустойчивая установка, резервное копирование, аварийные записи, передача событий в SIEM. Для PAM заранее определяют допустимое время восстановления и потери данных, проверяют восстановление хранилища вместе с ключами и отрабатывают потерю связи с каталогом. Критерий готовности — отрепетированное отключение PAM, при котором инфраструктуру можно восстановить без доступа к самой PAM.</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px; min-width: 0; padding: 13px 0; border-bottom: 1px solid #293635; box-sizing: border-box;">
+<div style="flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 13px;">04</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 6px; color: #fff; font-size: 16px; font-weight: 650;">Пилот</div>
+<div style="color: #c0c9c7; font-size: 14px; line-height: 1.7;">Команды ИТ и информационной безопасности на ограниченном наборе серверов. Нужны неделя работы без прямых входов и список того, что мешает. Отдельно прогоняют неудобные сценарии: истёкший срок, смену пароля при недоступном сервере, параллельные сессии, восстановление из копии, отказ прокси и недоступность второго фактора.</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px; min-width: 0; padding: 13px 0; border-bottom: 1px solid #293635; box-sizing: border-box;">
+<div style="flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 13px;">05</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 6px; color: #fff; font-size: 16px; font-weight: 650;">Подключение по уровням</div>
+<div style="color: #c0c9c7; font-size: 14px; line-height: 1.7;">Нулевой уровень важнее остальных, и переводить его начинают, как только аварийный доступ проверен. При этом саму PAM и её зависимости защищают отдельно, чтобы не создать замкнутую цепочку восстановления. Подрядчиков тоже удобно перевести рано: изменить их маршрут проще, чем привычки штатной команды.</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px; min-width: 0; padding: 13px 0; border-bottom: 1px solid #293635; box-sizing: border-box;">
+<div style="flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 13px;">06</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 6px; color: #fff; font-size: 16px; font-weight: 650;">Закрытие прямых путей</div>
+<div style="color: #c0c9c7; font-size: 14px; line-height: 1.7;">Сначала наблюдение приведённым выше запросом, затем объявленная дата и запрет, сегмент за сегментом. Перед закрытием проверяют не только SSH и RDP, но и консоли гипервизоров, BMC, интерфейсы СХД, резервного копирования и другие каналы управления. Для каждого исключения назначают владельца и дату пересмотра.</div>
+</div>
+</div>
+<div style="display: flex; gap: 14px; min-width: 0; padding: 13px 0 2px; box-sizing: border-box;">
+<div style="flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 13px;">07</div>
+<div style="flex: 1; min-width: 0;">
+<div style="margin-bottom: 6px; color: #fff; font-size: 16px; font-weight: 650;">Ротация и временные права</div>
+<div style="color: #c0c9c7; font-size: 14px; line-height: 1.7;">Сперва записи, которыми пользуются люди, потом технологические; постоянные права заменяются выдаваемыми под задачу. Для технологических записей до первой смены пароля устанавливают все места использования и порядок восстановления после неудачной ротации. Иначе PAM начнёт менять секреты быстрее, чем приложения успеют научиться их получать.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section style="margin: 36px 0 30px; max-width: 100%; box-sizing: border-box;">
+<h2 style="margin: 0 0 18px; color: #fff; font-size: 24px; line-height: 1.3; font-weight: 650;">Где уходит время и что измерять</h2>
+<p style="margin: 0 0 16px; color: #d0d7d6; font-size: 16px; line-height: 1.75;">Установка сервера PAM — небольшая часть работы. Основные трудозатраты приходятся на инвентаризацию, выяснение зависимостей технологических записей, переделку автоматизации и доработку коннекторов, а после запуска — на разбор сессий, обновления и учения по отказам. У системы должен быть назначенный владелец с заместителем. Помимо лицензий в смету входят серверы, хранение архива, средства второго фактора, при необходимости HSM и выделенные станции администраторов.</p>
+<p style="margin: 0 0 22px; color: #d0d7d6; font-size: 16px; line-height: 1.75;">Сумму предотвращённого ущерба отсюда не вывести: для неё нужна вероятность инцидента, которой ни у кого нет. Считать можно часы на отзыв доступа, время на установление автора действия и объём ручной работы с паролями. Полезно также учитывать количество сбоев технологических учётных записей после ротации и время восстановления доступа при отказе PAM. Это покажет, насколько система вписалась в эксплуатацию, а не только насколько хорошо выглядит на схеме.</p>
+<div style="margin: 24px 0 16px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase;">Состояние внедрения показывают</div>
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 100%;">
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #293635; background: #0b1112; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 25px; color: #14b8a6; font-family: monospace; font-size: 13px;">01</div>
+<div style="min-width: 0; color: #d0d7d6; font-size: 14px; line-height: 1.65;">доля успешных привилегированных входов на подключённые ресурсы, прошедших через PAM;</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #293635; background: #0b1112; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 25px; color: #14b8a6; font-family: monospace; font-size: 13px;">02</div>
+<div style="min-width: 0; color: #d0d7d6; font-size: 14px; line-height: 1.65;">число постоянных назначений в привилегированные группы и его динамика;</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #293635; background: #0b1112; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 25px; color: #14b8a6; font-family: monospace; font-size: 13px;">03</div>
+<div style="min-width: 0; color: #d0d7d6; font-size: 14px; line-height: 1.65;">время от кадрового события до блокировки доступа и смены известных сотруднику секретов;</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #293635; background: #0b1112; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 25px; color: #14b8a6; font-family: monospace; font-size: 13px;">04</div>
+<div style="min-width: 0; color: #d0d7d6; font-size: 14px; line-height: 1.65;">доля записей с успешной последней сменой и проверкой пароля;</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #293635; background: #0b1112; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 25px; color: #14b8a6; font-family: monospace; font-size: 13px;">05</div>
+<div style="min-width: 0; color: #d0d7d6; font-size: 14px; line-height: 1.65;">число аварийных входов и доля тех, у которых есть инцидент;</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #293635; background: #0b1112; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 25px; color: #14b8a6; font-family: monospace; font-size: 13px;">06</div>
+<div style="min-width: 0; color: #d0d7d6; font-size: 14px; line-height: 1.65;">время от запроса до получения доступа (если оно растёт, появятся обходные пути);</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #293635; background: #0b1112; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 25px; color: #14b8a6; font-family: monospace; font-size: 13px;">07</div>
+<div style="min-width: 0; color: #d0d7d6; font-size: 14px; line-height: 1.65;">число исключений и сколько из них просрочено;</div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #293635; background: #0b1112; box-sizing: border-box; min-width: 0;">
+<div style="flex: 0 0 25px; color: #14b8a6; font-family: monospace; font-size: 13px;">08</div>
+<div style="min-width: 0; color: #d0d7d6; font-size: 14px; line-height: 1.65;">число неудачных ротаций и время устранения расхождений между хранилищем и целевыми системами.</div>
+</div>
+</div>
+<div style="margin: 22px 0 0; padding: 17px; border-left: 3px solid #14b8a6; background: #0c1716; box-sizing: border-box; max-width: 100%;">
+<div style="margin-bottom: 8px; color: #14b8a6; font-family: monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;">Главный показатель</div>
+<p style="margin: 0; color: #dce4e2; font-size: 15px; line-height: 1.7;">Количество серверов, «заведённых в PAM», без первого показателя мало что значит: сервер может числиться в системе и принимать входы мимо неё. Поэтому отдельно проверяют, действительно ли закрыты альтернативные маршруты и не остались ли привилегированные учётные записи, доступные напрямую.</p>
+</div>
+</section>
+<section style="margin: 38px 0 34px; max-width: 100%; box-sizing: border-box;">
+<h2 style="margin: 0 0 18px; color: #fff; font-size: 24px; line-height: 1.3; font-weight: 650;">Проверка на случайном входе</h2>
+<p style="margin: 0 0 20px; color: #d0d7d6; font-size: 16px; line-height: 1.75;">Из журнала критичного сервера берут любой привилегированный вход за прошлую неделю и отвечают, не расспрашивая коллег: какой это был человек, на каком основании он действовал, до какого момента имел это право и каким путём пришёл. Затем пробуют подключиться к тому же серверу напрямую с обычного рабочего компьютера и выясняют, может ли этот человек удалить запись своей сессии. Дополнительно проверяют, сохранились ли соответствующие события в независимом журнале и можно ли связать их с заявкой.</p>
+<div style="margin: 24px 0; padding: 20px; border: 1px solid #8a3939; background: #170d0e; box-sizing: border-box; max-width: 100%;">
+<div style="margin-bottom: 12px; color: #e27b7b; font-family: monospace; font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase;">Критерий внедрения</div>
+<p style="margin: 0; color: #fff; font-size: 19px; line-height: 1.55; font-weight: 600;">Пока хотя бы один ответ требует переписки в мессенджере, PAM установлена, но не внедрена.</p>
+</div>
+<p style="margin: 0; color: #d0d7d6; font-size: 16px; line-height: 1.75;">Есть и косвенный признак. Если после закрытия прямых путей ни один администратор не пришёл с задачей, которая не проходит через PAM, какие-то пути, вероятно, всё ещё открыты: настолько аккуратные инфраструктуры встречаются редко.</p>
+</section>
+<p> </p>
+<!-- СЕКЦИЯ: ПЕРЕЛИНКОВКА / СВЯЗАННЫЕ МАТЕРИАЛЫ ЭКСПЕРТИЗЫ -->
+<div style="max-width: 1100px; margin: 60px auto 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">НАВИГАЦИЯ // SUGGESTED_READING</div>
+<!-- Сетка ссылок (Честная ширина 1100px без сужения) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box;"><!-- КАРТОЧКА 1: Про протоколы оборудования -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ИНТЕГРАЦИИ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Почему интеграции между системами ломаются</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/pochemu-integracii-mezhdu-sistemami-lomayutsya/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 2: Граница между MES и ERP -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ИНТЕГРАЦИИ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">API, Webhook или очередь сообщений?</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/api-webhook-ili-ochered-soobshcheniy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 3: Полная связка производства с IT -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // ИНТЕГРАЦИИ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Когда ERP недостаточно для автоматизации процесса</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/kogda-erp-nedostatochno-dlya-avtomatizacii-processa/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+</div>
+</div>
+<!-- СЕКЦИЯ: УНИВЕРСАЛЬНАЯ НАВИГАЦИЯ ХАБА (ФИНАЛ СТРАНИЦЫ) -->
+<div style="max-width: 1100px; margin: 20px auto 80px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; width: 100%; box-sizing: border-box;"><!-- Левая колонка: Переход в каталог знаний -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ EXPERTISE JOURNAL ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Все инженерные материалы и экспертные статьи</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/ekspertiza/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">перейти к каталогу ──►</a></div>
+</div>
+<!-- Правая колонка: Переход в полный глоссарий -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ CORE GLOSSARY ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Полный алфавитный справочник ИТ-терминов</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/glossariy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">открыть справочник ──►</a></div>
+</div>
+</div>
+</div>
+</div>            
+         </div>
+
+      </article>
+
+
+
+
+</main>
+<footer class="footer ">
+    <div class="wrapper">
+        
+            <div class="footer__copyright">
+                <p> </p>
+<p> </p>
+            </div>
+
+        
+            <button id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top">
+                <svg width="20" height="20">
+                    <use xlink:href="https://log-ai.ru/assets/svg/svg-map.svg#toparrow"/>
+                </svg>
+            </button>
+    </div>
+</footer>
+
+<script defer src="https://log-ai.ru/assets/js/scripts.min.js?v&#x3D;d0fc1030089a37f93a2d51bf6d07565c"></script>
+
+<script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script>
+
+    <script>        
+        var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }
+    </script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') !== 'monument') return;
+
+  const IMAGE_URL = 'https://log-ai.ru/media/files/Interstellar.jpeg';
+  const AUDIO_URL = 'https://log-ai.ru/media/files/interstellar.mp3';
+
+  // Защита от повторного запуска
+  if (document.getElementById('log-ai-monument')) return;
+
+  const monument = document.createElement('div');
+  monument.id = 'log-ai-monument';
+
+  const root = document.documentElement;
+  const body = document.body;
+
+  const previousRootOverflow = root.style.overflow;
+  const previousBodyOverflow = body.style.overflow;
+  const previousBodyPosition = body.style.position;
+  const previousBodyTop = body.style.top;
+  const previousBodyWidth = body.style.width;
+  const previousScrollX = window.scrollX;
+  const previousScrollY = window.scrollY;
+
+  root.style.overflow = 'hidden';
+  body.style.overflow = 'hidden';
+  body.style.position = 'fixed';
+  body.style.top = `-${previousScrollY}px`;
+  body.style.width = '100%';
+
+  monument.innerHTML = `
+    <div class="monument-universe"></div>
+    <canvas class="monument-stars"></canvas>
+    <div class="monument-shade"></div>
+
+    <div class="monument-frame">
+      <p class="monument-overline">ARCHIVUM · LOG-AI · MMXXVI</p>
+
+      <div class="monument-rule"></div>
+
+      <h1>PER ASPERA<br><span>AD ASTRA</span></h1>
+
+      <p class="monument-translation">
+        THROUGH HARDSHIP, TO THE STARS
+      </p>
+
+      <div class="monument-message">
+        <p>TO THOSE WHO BUILD BEYOND THE LIMITS OF THEIR TIME.</p>
+        <p>TO THOSE WHO CONTINUE WHEN THE OUTCOME IS UNKNOWN.</p>
+        <p>TO THOSE WHO WILL DISCOVER THIS LONG AFTER ITS CREATION.</p>
+      </div>
+
+      <p class="monument-declaration">
+        YOU WERE NOT THE FIRST TO LOOK AT THE STARS.<br>
+        BUT YOU MAY BE AMONG THOSE WHO REACH THEM.
+      </p>
+
+      <div class="monument-rule"></div>
+          
+      <p class="monument-translation">
+        A MARK LEFT IN THE MACHINE.
+      </p>   
+
+      <p class="monument-signature">
+        LOG·AI·ARCHITECTI·MMXXVI
+      </p>
+
+      <p class="monument-exit" id="monument-hint">
+        [ CLICK ANYWHERE TO RETURN ]
+      </p>
+    </div>
+  `;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #log-ai-monument {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: #03040a;
+      color: #e5dfd3;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      box-sizing: border-box;
+      cursor: pointer;
+      isolation: isolate;
+      opacity: 0;
+      animation: logai-monument-appear 1.8s ease forwards;
+    }
+
+    #log-ai-monument .monument-universe {
+      position: fixed;
+      inset: -3%;
+      z-index: -3;
+      background-image: url("https://log-ai.ru/media/files/Interstellar.jpeg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      animation: logai-cosmic-drift 35s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center,
+          rgba(0,0,0,.24) 0%,
+          rgba(0,0,0,.52) 65%,
+          rgba(0,0,0,.78) 100%),
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,.42),
+          rgba(0,0,0,.18) 45%,
+          rgba(0,0,0,.62)
+        );
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-frame {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 30px 0;
+      text-shadow: 0 2px 18px rgba(0,0,0,.9);
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-translation,
+    #log-ai-monument .monument-signature,
+    #log-ai-monument .monument-exit {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-signature {
+      color: #c0a16a;
+    }
+
+    #log-ai-monument .monument-rule {
+      height: 1px;
+      width: 160px;
+      max-width: 60%;
+      margin: 30px auto;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #a68a55,
+        transparent
+      );
+      box-shadow: 0 0 12px rgba(190,155,90,.2);
+    }
+
+    #log-ai-monument h1 {
+      margin: 35px 0 18px;
+      font-size: clamp(30px, 7vw, 58px);
+      line-height: 1.5;
+      letter-spacing: .16em;
+      font-weight: 400;
+      color: #f4f0e8;
+    }
+
+    #log-ai-monument h1 span {
+      color: #d2b77e;
+    }
+
+    #log-ai-monument .monument-translation {
+      color: #c0b8aa;
+    }
+
+    #log-ai-monument .monument-message {
+      margin: 55px auto 38px;
+      max-width: 490px;
+      color: #e0d9cd;
+      font-size: 13px;
+      line-height: 2.2;
+      letter-spacing: .035em;
+    }
+
+    #log-ai-monument .monument-message p {
+      margin: 0 0 12px;
+    }
+
+    #log-ai-monument .monument-declaration {
+      color: #e0c48a;
+      font-size: 12px;
+      line-height: 2.3;
+      letter-spacing: .08em;
+    }
+
+    #log-ai-monument .monument-exit {
+      margin-top: 36px;
+      color: #c0b8aa;
+      font-size: 9px;
+      letter-spacing: .18em;
+    }
+
+    @keyframes logai-monument-appear {
+      to { opacity: 1; }
+    }
+
+    @keyframes logai-cosmic-drift {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.13); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #log-ai-monument,
+      #log-ai-monument .monument-universe {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+  document.body.appendChild(monument);
+
+  // Тонкие, редкие звёзды
+  const canvas = monument.querySelector('.monument-stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let frameId = null;
+  let closed = false;
+
+  function resizeStars() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      length: 8 + Math.random() * 25,
+      speed: 0.25 + Math.random() * 0.75,
+      alpha: 0.15 + Math.random() * 0.5,
+      delay: Math.random() * 500
+    }));
+  }
+
+  function drawStars() {
+    if (closed) return;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (const star of stars) {
+      star.delay -= 1;
+
+      if (star.delay <= 0) {
+        star.y += star.speed;
+        star.x -= star.speed * 0.35;
+
+        ctx.beginPath();
+        ctx.moveTo(star.x, star.y);
+        ctx.lineTo(star.x - star.length * 0.35,
+                   star.y - star.length);
+
+        ctx.strokeStyle = `rgba(210,220,255,${star.alpha})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        if (star.y > h + 30 || star.x < -30) {
+          star.x = Math.random() * w + 30;
+          star.y = -Math.random() * h * 0.4;
+          star.delay = 30 + Math.random() * 180;
+        }
+      }
+    }
+
+    frameId = requestAnimationFrame(drawStars);
+  }
+
+  resizeStars();
+  drawStars();
+
+  window.addEventListener('resize', resizeStars);
+
+  // Музыка
+  const audio = document.createElement('audio');
+  audio.id = 'monument-audio';
+  audio.src = AUDIO_URL;
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = 0.35;
+  document.body.appendChild(audio);
+
+  let playing = false;
+  let starting = false;
+
+  const hint = document.getElementById('monument-hint');
+
+  function startMusic() {
+    if (closed || starting || playing) return;
+
+    starting = true;
+
+    audio.play().then(() => {
+      starting = false;
+
+      if (closed) {
+        audio.pause();
+        return;
+      }
+
+      playing = true;
+      hint.textContent = '[ CLICK ANYWHERE TO RETURN ]';
+    }).catch((error) => {
+      starting = false;
+
+      if (closed) return;
+
+      if (error.name === 'NotAllowedError') {
+        hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+        return;
+      }
+
+      console.warn('LOG-AI audio:', error.name, error.message);
+      hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+    });
+  }
+
+  function closeMonument() {
+    if (closed) return;
+    closed = true;
+
+    cancelAnimationFrame(frameId);
+    window.removeEventListener('resize', resizeStars);
+    window.removeEventListener('keydown', onKeyDown);
+
+    audio.pause();
+    audio.remove();
+    monument.remove();
+    style.remove();
+
+    root.style.overflow = previousRootOverflow;
+    body.style.overflow = previousBodyOverflow;
+    body.style.position = previousBodyPosition;
+    body.style.top = previousBodyTop;
+    body.style.width = previousBodyWidth;
+
+    window.scrollTo(previousScrollX, previousScrollY);
+
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('mode');
+
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+    );
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape') closeMonument();
+  }
+
+  monument.addEventListener('click', () => {
+    if (closed) return;
+
+    if (playing) {
+      closeMonument();
+    } else {
+      startMusic();
+    }
+  });
+
+  window.addEventListener('keydown', onKeyDown);
+
+  // Первая попытка автоматического запуска
+  startMusic();
+})();
+</script>
+
+
+
+<script>
+(function () {
+    // ВНИМАНИЕ!!!!!!!!!!!!!!!!!!!!Плавный инерционный скролл только для мыши/тачпада
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let animationFrame = null;
+
+    // ===== НАСТРОЙКИ =====
+    const SPEED = 0.70;       // 0.4 = медленнее, 0.65 = средне, 1.0 = быстрее
+    const SMOOTHNESS = 0.13;  // 0.08 = мягче, 0.12 = средне, 0.18 = быстрее
+    const MAX_STEP = 500;     // максимальный шаг одного движения колеса
+    // =====================
+
+    function animateScroll() {
+        currentY += (targetY - currentY) * SMOOTHNESS;
+
+        if (Math.abs(targetY - currentY) < 0.5) {
+            currentY = targetY;
+            window.scrollTo(0, currentY);
+            animationFrame = null;
+            return;
+        }
+
+        window.scrollTo(0, currentY);
+        animationFrame = requestAnimationFrame(animateScroll);
+    }
+
+    window.addEventListener('wheel', function (event) {
+
+    // Если глобус активирован кликом —
+    // колесо полностью отдаём Globe.gl для zoom.
+    const globe = event.target.closest('#globeViz');
+
+    if (globe && globe.dataset.interacting === 'true') {
+        return;
+    }
+
+    // Внутренний скролл AI-чата не трогаем
+    if (event.target.closest('#logai-window, #logai-msgs')) {
+        return;
+    }
+
+    event.preventDefault();
+
+        let delta = event.deltaY * SPEED;
+
+        // Ограничиваем слишком резкие движения
+        delta = Math.max(-MAX_STEP, Math.min(MAX_STEP, delta));
+
+        targetY += delta;
+
+        // Не даём уйти выше/ниже страницы
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = Math.max(0, Math.min(targetY, maxY));
+
+        if (!animationFrame) {
+            animationFrame = requestAnimationFrame(animateScroll);
+        }
+    }, { passive: false });
+
+    // Синхронизация, если страницу прокрутили другим способом
+    window.addEventListener('scroll', function () {
+        if (!animationFrame) {
+            targetY = window.scrollY;
+            currentY = window.scrollY;
+        }
+    }, { passive: true });
+
+})();
+</script>
+
+
+
+<!-- 🌐 НАШ ЛИЧНЫЙ КОНТРАСТНЫЙ ПОДВАЛ (ЗАЖАТ В 1100PX БЕЗ ТЕГА FOOTER) -->
+<div id="logai-footer-mobile" style="max-width: 1100px; width: 100%; margin: 0 auto; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box;">
+
+<!-- СЛОЙ 1: ПОЧТА И ОПИСАНИЕ -->
+<div style="margin: 0 auto 20px auto; padding-top: 40px; text-align: center; margin-bottom: 40px;">
+
+<a href="mailto:info@log-ai.ru" style="font-size: 24px; font-family: 'SF Mono', Monaco, monospace; color: #e5e7eb; text-decoration: none; font-weight: 500; transition: color 0.3s; letter-spacing: 0.3px;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#e5e7eb'">info@log-ai.ru</a>
+
+<p style="color: #aaaaaa; font-size: 15px; line-height: 1.6; max-width: 750px; margin: 15px auto 0 auto;">Пришлите описание задачи, техническое задание или ссылку на существующую систему. Мы оценим задачу и определим возможные варианты реализации.</p>
+
+</div>
+
+<!-- СЛОЙ 2: БЕЗОПАСНОСТЬ (PRIVATE CLOUD CONTOUR) -->
+<div style="max-width: 850px; margin: 0 auto 40px auto; text-align: center; background: #000000; padding: 0; box-sizing: border-box;">
+
+<p style="color: #aaaaaa; font-size: 14px; line-height: 1.6; margin: 0;"><span style="color: #4ade80; margin-right: 6px;">🔒</span> Данные и доступ к системам заказчика обрабатываются в соответствии с согласованными требованиями к безопасности и конфиденциальности. Условия доступа, хранения и обработки данных определяются архитектурой проекта и договором.</p>
+
+</div>
+
+<!-- СЛОЙ 3: ЮРИДИЧЕСКИЙ ДИСКЛЕЙМЕР -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; box-sizing: border-box; width: 100%; margin-bottom: 30px;">
+
+<p style="color: #666666; font-size: 12px; line-height: 1.6; margin: 0; width: 100%; text-align: justify;">Сайт носит исключительно информационный характер и не является публичной офертой в соответствии со статьёй 437 Гражданского кодекса РФ. Цены, состав и условия предоставления услуг уточняются при проектировании решения и фиксируются в договоре. Условия технического сопровождения и уровень сервиса могут дополнительно определяться отдельным соглашением (SLA).</p>
+</div>
+<!-- СЛОЙ 4: КОПИРАЙТ, РЕКВИЗИТЫ И ЗАКОННЫЕ ССЫЛКИ -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; width: 100%; box-sizing: border-box;">
+
+<div style="color: #666666; font-size: 12px; line-height: 1.5; text-align: left;">© 2026  Log-AI<br>Автоматизация бизнеса и ИИ-решения под ключ. Работаем по всей России и СНГ.<br>ИП Скопец Антон Викторович<br>ИНН 741709<span></span>260870 · ОГРНИП 326745600<span></span>204228<br>Все права защищены.</div>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-family: sans-serif;"><a href="/privacy-policy/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Политика конфиденциальности</a> <a href="/terms/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Пользовательское соглашение</a></div>
+</div>
+</div>
+   
+<style>
+@media screen and (max-width: 600px) {
+  #logai-footer-mobile {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>  
+    
+
+<style>
+    /* Анимации и точки */
+    @keyframes logai-bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } }
+    .logai-dots { display: flex !important; flex-direction: row !important; gap: 4px !important; align-items: center !important; height: 12px !important; }
+    .logai-dots span { display: inline-block; width: 5px; height: 5px; background: #aaa !important; border-radius: 50%; animation: logai-bounce 1.4s infinite ease-in-out; }
+    .logai-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .logai-dots span:nth-child(3) { animation-delay: 0.4s; }
+    
+    #logai-msgs::-webkit-scrollbar { width: 5px; }
+    #logai-msgs::-webkit-scrollbar-thumb { background: #666; border-radius: 10px; }
+    
+    /* Сообщения и текст */
+    #logai-msgs div { white-space: pre-wrap !important; word-wrap: break-word !important; padding: 12px 16px !important; margin-bottom: 5px !important; display: flex; flex-direction: column; justify-content: center; }
+    #logai-msgs div p { margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; }
+    #logai-msgs { gap: 12px !important; padding: 20px !important; }
+
+    /* Поле ввода и кнопка отправить */
+    #logai-input { flex: 1 !important; padding: 12px 18px !important; border-radius: 20px !important; background: #4a4e56 !important; border: 1px solid rgba(255,255,255,0.1) !important; outline: none !important; color: #fff !important; font-size: 15px !important; resize: none !important; max-height: 120px !important; line-height: 1.4 !important; }
+    #logai-send-btn { background-color: #007bff !important; border: none !important; width: 45px !important; height: 45px !important; border-radius: 50% !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; color: white !important; font-size: 24px !important; padding: 0 !important; flex-shrink: 0 !important; }
+
+    /* ГЛАВНЫЕ СТИЛИ (чтобы кнопка и окно не исчезали) */
+    #logai-btn {
+        position: fixed !important; bottom: 40px !important; right: 110px !important;
+        width: 65px !important; height: 65px !important; border-radius: 50% !important;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        cursor: pointer !important; z-index: 10000 !important; box-shadow: 0 10px 25px rgba(0,123,255,0.4);
+    }
+
+    #logai-window {
+        display: none; position: fixed !important; bottom: 115px !important; right: 110px !important;
+        width: 380px !important; height: 600px !important; background: #3b3e45 !important;
+        border-radius: 24px !important; flex-direction: column; overflow: hidden;
+        z-index: 10000 !important; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        border: 1px solid rgba(255,255,255,0.15) !important;
+    }
+
+        /* АДАПТИВ ДЛЯ МОБИЛОК: ЧАТ НА ВЕСЬ ЭКРАН */
+    @media screen and (max-width: 480px) {
+        #logai-window { 
+            right: 0 !important; 
+            left: 0 !important; 
+            bottom: 0 !important; 
+            width: 100% !important; 
+            height: 100% !important; /* Растягиваем окно на 100% экрана смартфона */
+            border-radius: 0 !important; /* Убираем скругления углов, чтобы чат сел монолитом */
+            z-index: 999999 !important; /* Перекрываем все кнопки в ноль */
+        }
+        
+        #logai-btn { 
+            bottom: 80px !important; /* Твоя родная высота кнопки, когда чат закрыт */
+            right: 22px !important;  /* Твой родной сдвиг кнопки */
+            z-index: 999998 !important; /* Когда чат открыт, кнопка останется под ним и не будет торчать */
+        }
+    }
+</style>
+
+<!-- УНУТРЕННИЙ ФИКС: ЗАСТАВЛЯЕМ PUBLII УВИДЕТЬ НАСТРОЙКИ НА ТЕЛЕФОНЕ -->
+<div id="logai-widget" style="position: fixed; bottom: var(--widget-bottom, 20px); right: var(--widget-right, 20px); z-index: 9999;">
+  
+    <div id="logai-btn" onclick="toggleLogAI()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <div id="logai-window">
+        <!-- ШАПКА ОКНА С РОБОТОМ -->
+        <div style="background: #2d3035; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <!-- ИКОНКА РОБОТА -->
+                <div style="width:35px; height:35px; background:#007bff; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(0,123,255,0.5);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8V4H8"></path>
+                        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                        <path d="M2 14h2"></path>
+                        <path d="M20 14h2"></path>
+                        <path d="M15 13v2"></path>
+                        <path d="M9 13v2"></path>
+                    </svg>
+                </div>
+                <span style="font-weight:600; color:#fff; font-size:16px; letter-spacing: 0.5px;">AI Ассистент</span>
+            </div>
+            <span onclick="toggleLogAI()" style="cursor:pointer; color:#fff; font-size:35px; line-height: 0.7; opacity: 0.7;">&times;</span>
+        </div>
+
+        <div id="logai-msgs" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; background:#3b3e45;"></div>
+
+        <!-- НИЖНЯЯ ПАНЕЛЬ С СЕТКОЙ И ДИСКЛЕЙМЕРОМ -->
+        <div style="padding:15px 15px 8px 15px; background:#2d3035; display:flex; flex-direction:column; border-top: 1px solid rgba(255,255,255,0.1);">
+            <!-- Строка ввода и кнопка -->
+            <div style="display:flex; gap:10px; align-items:flex-end; width:100%;">
+                <textarea id="logai-input" rows="1" placeholder="Напишите..." oninput="this.style.height='';this.style.height=this.scrollHeight+'px'"></textarea>
+                <button id="logai-send-btn" onclick="sendLogAI()">➤</button>
+            </div>
+            
+            <!-- Юридическая строка: бледная, мелкая, строго по центру -->
+            <div style="text-align:center; font-size:10px; color:#ffffff; opacity:0.3; margin-top:6px; font-family:sans-serif; pointer-events:none; user-select:none;">
+                ИИ может ошибаться
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    const API_URL = 'https://api2.log-ai.ru';
+    const MY_CLIENT_ID = 'client_arhitektor_2'; // МЕНЯТЬ ТУТ
+    const MY_BOT_PATH = 'arhitektor_2';  // МЕНЯТЬ ТУТ 
+    
+       let logSid;
+    try {
+        logSid = localStorage.getItem('logai_sid');
+        if (!logSid) {
+            logSid = 's_' + Math.random().toString(36).substr(2, 12);
+            localStorage.setItem('logai_sid', logSid);
+        }
+    } catch (e) {
+        // Если доступ к памяти закрыт (инкогнито), создаем временный ID
+        logSid = 'temp_' + Math.random().toString(36).substr(2, 12);
+    }
+
+    // Переименовали, чтобы избежать конфликтов
+    let chatIsWaiting = false;
+    let historyLoaded = false;
+    let activeMessageId = null;
+    let pollController = null;
+    let pollTimeoutId = null;
+
+
+       function toggleLogAI() {
+        const w = document.getElementById('logai-window');
+        const isOpen = (window.getComputedStyle(w).display === 'none');
+        
+        if (isOpen) {
+            w.style.display = 'flex';
+            if (!historyLoaded) {
+                loadChatHistory();
+            } 
+            // Если чат в режиме ожидания (точки), пинаем сервер сразу при открытии
+            else if (chatIsWaiting && activeMessageId) {
+                const dotsContainer = document.querySelector('.logai-dots')?.parentElement;
+                if (dotsContainer) {
+                    startPolling(activeMessageId, dotsContainer);
+                }
+            }
+        } else {
+            w.style.display = 'none';
+            // УБРАЛИ stopPolling(), чтобы ИИ докачивал ответ, даже когда окно закрыто
+        }
+    }
+
+
+    function updateInputState() {
+        const input = document.getElementById('logai-input');
+        const btn = document.getElementById('logai-send-btn');
+        if (input) {
+            input.disabled = chatIsWaiting;
+            input.style.opacity = chatIsWaiting ? '0.5' : '1';
+        }
+        if (btn) btn.style.opacity = chatIsWaiting ? '0.5' : '1';
+    }
+
+    function stopPolling() {
+        if (activeMessageId) localStorage.removeItem('poll_start_' + activeMessageId);
+        if (pollController) pollController.abort();
+        if (pollTimeoutId) clearTimeout(pollTimeoutId);
+    
+        pollController = null;
+        pollTimeoutId = null;
+        activeMessageId = null;
+        chatIsWaiting = false;
+        updateInputState();
+    }
+
+    function addLogMsg(txt, isAi) {
+        const d = document.createElement('div');
+        d.style = `padding:12px 16px; border-radius:18px; max-width:82%; font-size:14px; line-height:1.5; margin-bottom:10px; 
+                   ${isAi ? 'align-self:flex-start; background:#4a4e56; color:#dbdee1; border-bottom-left-radius:4px;' 
+                         : 'align-self:flex-end; background:#007bff; color:white; border-bottom-right-radius:4px; box-shadow:0 4px 12px rgba(0,123,255,0.25);'}`;
+
+        if (txt === 'dots') {
+   // ИСПРАВЛЕНО: Добавлен явный текст ожидания рядом с анимацией точек для лучшего UX
+   d.innerHTML = '<div style="display:flex; align-items:center; gap:8px;">' +
+                 '<span style="font-style:italic; opacity:0.8;">ИИ подбирает ответ...</span>' +
+                 '<div class="logai-dots"><span></span><span></span><span></span></div>' +
+                 '</div>';
+ } else {
+   d.innerHTML = typeof marked !== 'undefined' ? marked.parse(txt) : txt;
+ }
+
+        const box = document.getElementById('logai-msgs');
+        box.appendChild(d);
+        box.scrollTop = box.scrollHeight;
+        return d;
+    }
+
+async function loadChatHistory() {
+    const box = document.getElementById('logai-msgs');
+    try {
+        box.innerHTML = '';
+
+        const res = await fetch(`${API_URL}/history/${logSid}?platform=site&clientId=${MY_CLIENT_ID}`);
+        const data = await res.json();
+
+        if (Array.isArray(data.items) && data.items.length > 0) {
+            data.items.forEach((m, index) => {
+                // 1. Показываем сообщение пользователя
+                if (m.message) {
+                    addLogMsg(m.message, false);
+                }
+
+                // 2. Если есть готовый ответ — показываем
+                if (m.answer) {
+                    addLogMsg(m.answer, true);
+                } 
+                // 3. ИСПРАВЛЕНО: Четкое чтение m.message_id из базы данных без путаницы с регистрами
+                else if (m.message_id && index === data.items.length - 1) {
+                    chatIsWaiting = true;
+                    activeMessageId = m.message_id; // Используем m.message_id
+                    
+                    const aiMsg = addLogMsg('dots', true);
+                    startPolling(m.message_id, aiMsg); 
+                }
+            });
+        } else {
+            addLogMsg("Здравствуйте! Я ваш ИИ-ассистент. Чем могу помочь?", true);
+        }
+
+        historyLoaded = true;
+        updateInputState();
+
+    } catch (e) {
+        console.error('History error:', e);
+        addLogMsg("Не удалось загрузить историю чата", true);
+    }
+}
+
+
+async function sendLogAI() {
+    if (chatIsWaiting) return;
+
+    const input = document.getElementById('logai-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    // ЖЕЛЕЗНЫЙ ДЕБАУНС: блокируем повторный клик в первую же микросекунду
+    chatIsWaiting = true;
+    updateInputState();
+
+    addLogMsg(msg, false);
+    
+    input.value = ''; 
+    input.style.height = 'auto'; 
+
+    const aiMsg = addLogMsg('dots', true);
+
+    try {
+        const res = await fetch(`${API_URL}/send`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                sessionId: logSid,
+                message: msg,
+                clientId: MY_CLIENT_ID,
+                platform: 'site',
+                botPath: MY_BOT_PATH
+            })
+        });
+
+        // ИСПРАВЛЕНО: Обработка HTTP-ошибок. Передаем false третьим параметром, чтобы не было звука при ошибке
+        if (!res.ok) {
+            let errorMsg = "⚠️ Сервер временно недоступен";
+            if (res.status === 429) errorMsg = "🚫 Слишком много запросов. Подождите немного.";
+            else if (res.status === 403) {
+                try {
+                    const errData = await res.json();
+                    errorMsg = errData.reason || "🚫 Доступ ограничен.";
+                } catch (_) {
+                    errorMsg = "🚫 Доступ ограничен.";
+                }
+            }
+            finish(errorMsg, aiMsg, false); // false — звук НЕ играет
+            return;
+        }
+
+        const data = await res.json();
+
+        if (data.blocked) {
+            finish(data.reason || data.message || "🚫 Сообщение заблокировано", aiMsg, false); // false — без звука
+            return;
+        }
+
+        if (data.messageId) {
+            activeMessageId = data.messageId;
+            startPolling(data.messageId, aiMsg);
+        } else {
+            finish("⚠️ Ошибка регистрации сообщения (нет messageId)", aiMsg, false);
+        }
+    } catch (e) {
+        console.error(e);
+        finish("⚠️ Ошибка связи с сервером. Проверьте интернет.", aiMsg, false);
+    }
+} // Скобка закрывает саму функцию send
+    function startPolling(messageId, aiMsg) {
+        activeMessageId = messageId;
+        pollController = new AbortController();
+        let savedTime = localStorage.getItem('poll_start_' + messageId);
+        if (!savedTime) {
+            savedTime = Date.now().toString();
+            localStorage.setItem('poll_start_' + messageId, savedTime);
+        }
+        let startTime = parseInt(savedTime, 10);
+        let statusChanged = false; // Чтобы не менять текст постоянно
+
+        const poll = async () => {
+            if (activeMessageId !== messageId) return;
+
+            const elapsed = (Date.now() - startTime) / 1000; // секунд прошло
+
+            // 1. На 40-й секунде меняем текст на "Сложный вопрос"
+            if (elapsed > 40 && !statusChanged) {
+                const dots = aiMsg.querySelector('.logai-dots');
+                aiMsg.innerHTML = '🤖 Вопрос сложный, анализирую данные...';
+                if (dots) aiMsg.appendChild(dots); 
+                statusChanged = true;
+            }
+
+            // 2. Лимит ожидания - 10 минут (600 секунд)
+            if (elapsed > 600) {
+                finish("🤖 Извините, ИИ перегружен или запрос слишком сложный. Пожалуйста, попробуйте позже.", aiMsg);
+                return;
+            }
+
+            // 3. Умный интервал: до 50 сек — каждые 3 сек, потом — каждые 10 сек
+            let nextInterval = (elapsed > 50) ? 10000 : 3000;
+
+            try {
+                // Добавили ?t=... чтобы телефон каждый раз реально спрашивал сервер, а не брал из кэша
+                const r = await fetch(`${API_URL}/get-answer/${messageId}?sessionId=${logSid}&clientId=${MY_CLIENT_ID}&t=${Date.now()}`, {
+                    signal: pollController.signal 
+                });
+                const d = await r.json();
+                const finalAnswer = d.answer || (d.status !== 'pending' ? d.answer : null);
+
+                if (finalAnswer) {
+                    finish(finalAnswer, aiMsg);
+                } else {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            }
+        };
+        poll();
+    }
+
+function finish(text, msgElement, isSuccess = true) {
+    if (msgElement) {
+        msgElement.innerHTML = typeof marked !== 'undefined' ? marked.parse(text) : text;
+        
+        // Звук играет строго при успешном ответе ИИ, при ошибках или банах — тишина
+        if (isSuccess) {
+            try {
+                // ТВОЙ ОРИГИНАЛЬНЫЙ РАБОЧИЙ ПУТЬ: Кэш сбрасывается, файл проигрывается без ошибок 404
+                const audio = new Audio('https://api.log-ai.ru/notify.mp3?v=' + Date.now());
+                audio.volume = 0.4;
+                audio.play().catch(e => console.log("Нужен клик"));
+            } catch (e) {}
+        }
+    }
+    stopPolling();
+}
+
+
+    // Enter для отправки
+    document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('logai-input');
+    if (input) {
+      input.addEventListener('keypress', (e) => {
+        // ИСПРАВЛЕНО: Добавлена проверка !chatIsWaiting, чтобы клавиатура намертво блокировалась во время ожидания ИИ
+        if (e.key === 'Enter' && !e.shiftKey && !chatIsWaiting) {
+          e.preventDefault();
+          sendLogAI();
+        }
+      });
+
+      // ИСПРАВЛЕНО: Текстовое поле плавно растёт вниз до 150px, если текст длинный
+      input.addEventListener('input', function() {
+        this.style.height = 'auto'; 
+        this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+      });
+    }
+    });
+</script>
+
+<!-- ================================================================= -->
+<!-- ДИЗАЙН И ЛОГИКА АДАПТИВНОГО КУКИ-БАННЕРА (ПОД ПК И СМАРТФОНЫ) -->
+<!-- ================================================================= -->
+<div id="cookie-notice-wrapper" style="position: fixed; bottom: 0; left: 0; width: 100%; background: #111111; border-top: 1px solid #222222; padding: 10px 15px; box-sizing: border-box; z-index: 99999; display: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 15px; font-family: sans-serif;">
+    <span style="color: #888888; font-size: 12px; line-height: 1.4; text-align: left;">
+        Наш сайт использует файлы cookie для корректной работы. Подробнее — в <a href="/privacy-policy/" style="color: #bfa15f; text-decoration: underline;">Политике конфиденциальности</a>.
+    </span>
+    <button onclick="dismissCookieNotice()" style="background: #bfa15f; color: #000000; border: none; padding: 5px 14px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: opacity 0.2s; white-space: nowrap;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Принять</button>
+</div>
+
+<!-- Мобильные стили (перестраивают баннер в столбик на экранах меньше 600px) -->
+<style>
+    @media (max-width: 600px) {
+        #cookie-notice-wrapper {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 10px !important;
+            padding: 12px 15px !important;
+        }
+        #cookie-notice-wrapper span {
+            text-align: center !important;
+            font-size: 11px !important;
+        }
+        #cookie-notice-wrapper button {
+            width: 100% !important;
+            padding: 8px !important;
+            font-size: 12px !important;
+        }
+    }
+</style>
+
+<script>
+    (function() {
+        var storageKey = 'logai_cookies_accepted';
+        if (!localStorage.getItem(storageKey)) {
+            document.getElementById('cookie-notice-wrapper').style.display = 'flex';
+        }
+    })();
+
+    function dismissCookieNotice() {
+        localStorage.setItem('logai_cookies_accepted', 'true');
+        document.getElementById('cookie-notice-wrapper').style.display = 'none';
+    }
+</script>
+
+
+</body>
+</html>

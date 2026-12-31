@@ -170,7 +170,7 @@
 </url>
 <url>
 <loc>https://log-ai.ru/ekspertiza/</loc>
-<lastmod>2026-12-31T09:33:46+05:00</lastmod>
+<lastmod>2026-12-31T12:13:02+05:00</lastmod>
 </url>
 <url>
 <loc>https://log-ai.ru/energomonitoring-integraciya-schyotchikov-i-korporativnyh-sistem/</loc>
@@ -378,7 +378,7 @@
 </url>
 <url>
 <loc>https://log-ai.ru/kak-perenesti-korporativnuyu-infrastrukturu-iz-oblaka-na-sobstvennye-servery/</loc>
-<lastmod>2026-12-22T20:16:05+05:00</lastmod>
+<lastmod>2026-12-31T12:13:42+05:00</lastmod>
 </url>
 <url>
 <loc>https://log-ai.ru/kak-perenesti-korporativnuyu-infrastrukturu-mezhdu-kubernetes-klasterami/</loc>
@@ -535,6 +535,10 @@
 <url>
 <loc>https://log-ai.ru/kak-vnedrit-avtomatizaciyu/</loc>
 <lastmod>2026-11-01T19:28:14+05:00</lastmod>
+</url>
+<url>
+<loc>https://log-ai.ru/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture/</loc>
+<lastmod>2026-12-31T12:32:17+05:00</lastmod>
 </url>
 <url>
 <loc>https://log-ai.ru/kak-vstroit-ii-v-sushchestvuyushchee-veb-prilozhenie/</loc>

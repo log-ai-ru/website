@@ -3402,8 +3402,7 @@ ARTICLE / 192
 Обновление Kubernetes требует согласованного изменения управляющих компонентов, рабочих узлов и инфраструктурных зависимостей с учётом совместимости версий. Последовательность обновления control plane и worker-узлов, использование Drain и Cordon, настройка PodDisruptionBudget и совместимость сетевых и системных компонентов определяют риски перехода между версиями кластера.
 
  
-ЧИТАТЬ →](/kak-obnovlyat-kubernetes-klaster-bez-ostanovki-korporativnyh-prilozheniy/)
-AD / LDAP      OIDC · SSO GATEWAY TOKEN · GROUPS_MAP      K8S RBAC ROLE · BINDING · SUBJECT
+ЧИТАТЬ →](/kak-obnovlyat-kubernetes-klaster-bez-ostanovki-korporativnyh-prilozheniy/) [AD / LDAP      OIDC · SSO GATEWAY TOKEN · GROUPS_MAP      K8S RBAC ROLE · BINDING · SUBJECT
 RBAC_AD_INTEGRATION // 193
 AD_LDAP · OIDC_SSO · RBAC_MAP
 
@@ -3415,8 +3414,7 @@ ARTICLE / 193
 Централизованное управление доступом к Kubernetes необходимо компаниям, в которых права сотрудников определяются корпоративной структурой и ролевой моделью. Интеграция с Active Directory через LDAP/OIDC, использование корпоративного SSO, сопоставление групп пользователей с Kubernetes RBAC и управление жизненным циклом доступа позволяют учитывать изменения должностей и своевременно отзывать права у уволенных сотрудников.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-integrirovat-kubernetes-rbac-s-korporativnym-active-directory-i-sso/)
 KUBERNETES  1C SERVER  RAC POD  CLUSTER · AUTO_SCALE      BARE METAL  FILE SERVER  LICENSE  POSTGRES
 1C_K8S_SPLIT // 194
 1C_K8S · SERVER_SPLIT · PG_CONNECT

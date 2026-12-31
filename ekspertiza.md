@@ -3426,8 +3426,7 @@ ARTICLE / 194
 Контейнеризация инфраструктуры 1С требует учёта особенностей платформы, требований к производительности, лицензирования и взаимодействия с СУБД. Рассматриваются возможности размещения серверных компонентов 1С в контейнерах, организация кластерных сервисов, подключение PostgreSQL, управление ресурсами и определение компонентов, для которых традиционная серверная архитектура остаётся более подходящей.
 
  
-ЧИТАТЬ →](/kubernetes-i-1s-kakie-komponenty-mozhno-konteynerizirovat-a-chto-ostavit-na-serverah/)
-RUSSIAN K8S DISTRIBUTIONS  DECKHOUSE MANAGED CLOUD  SHTURVAL ON-PREMISE  BOTSMAN HYBRID MODEL      ENTERPRISE INFRASTRUCTURE COMPATIBILITY · SUPPORT · UPDATES
+ЧИТАТЬ →](/kubernetes-i-1s-kakie-komponenty-mozhno-konteynerizirovat-a-chto-ostavit-na-serverah/) [RUSSIAN K8S DISTRIBUTIONS  DECKHOUSE MANAGED CLOUD  SHTURVAL ON-PREMISE  BOTSMAN HYBRID MODEL      ENTERPRISE INFRASTRUCTURE COMPATIBILITY · SUPPORT · UPDATES
 RU_K8S_DISTRO // 195
 RU_DISTRO · PLATFORM_SELECT · CORP_SUPPORT
 
@@ -3439,8 +3438,7 @@ ARTICLE / 195
 Российские дистрибутивы Kubernetes отличаются инструментами управления кластерами, интеграцией с отечественной инфраструктурой, поддерживаемыми компонентами и моделью технического сопровождения. Рассматриваются особенности Deckhouse, Штурвал и Боцман, совместимость с корпоративными системами, требования к инфраструктуре, обновление кластеров и критерии выбора платформы для промышленной эксплуатации.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/rossiyskie-distributivy-kubernetes-kak-vybrat-platformu-dlya-korporativnoy-infrastruktury/)
 GPU NODE  VRAM · 80 GB  CUDA CORES      NVIDIA DEVICE PLUGIN      LLM POD  INFERENCE  AUTO_SCALE
 GPU_LLM_DEPLOY // 196
 GPU_NODE · DEVICE_PLUGIN · LLM_INFERENCE

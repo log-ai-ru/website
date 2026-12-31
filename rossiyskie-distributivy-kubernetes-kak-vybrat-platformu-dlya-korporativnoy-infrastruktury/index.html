@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Российские дистрибутивы Kubernetes: выбор корпоративной среды | LOG-AI</title>
+
+    <meta name="description" content="Сравнение Deckhouse, Штурвал и Боцман: архитектура управления, совместимость с Astra Linux и РЕД ОС, сертификация ФСТЭК, закрытый контур и методика пилота.">
+    
+    <meta name="generator" content="Publii Open-Source CMS for Static Site">
+
+    <link rel="canonical" href="https://log-ai.ru/rossiyskie-distributivy-kubernetes-kak-vybrat-platformu-dlya-korporativnoy-infrastruktury/">
+    
+    <meta property="og:title" content="Российские дистрибутивы Kubernetes: выбор корпоративной среды | LOG-AI"><meta property="og:image" content="https://log-ai.ru/media/website/Log-ai-Logo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="LOG-AI"><meta property="og:description" content="Сравнение Deckhouse, Штурвал и Боцман: архитектура управления, совместимость с Astra Linux и РЕД ОС, сертификация ФСТЭК, закрытый контур и методика пилота."><meta property="og:url" content="https://log-ai.ru/rossiyskie-distributivy-kubernetes-kak-vybrat-platformu-dlya-korporativnoy-infrastruktury/"><meta property="og:type" content="article">
+
+
+
+    
+
+    <link rel="stylesheet" href="https://log-ai.ru/assets/css/style.css?v&#x3D;b1f5980528b3cc19f4018c94aea81f52">
+
+
+
+
+
+
+
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "@id": "https://log-ai.ru/rossiyskie-distributivy-kubernetes-kak-vybrat-platformu-dlya-korporativnoy-infrastruktury/#article",
+                    "mainEntityOfPage": {
+                        "@type": "WebPage",
+                        "@id": "https://log-ai.ru/rossiyskie-distributivy-kubernetes-kak-vybrat-platformu-dlya-korporativnoy-infrastruktury/"
+                    },
+                    "headline": "Российские дистрибутивы Kubernetes: выбор корпоративной среды | LOG-AI",
+                    "datePublished": "2026-12-31T08:57+05:00",
+                    "dateModified": "2026-12-31T09:08+05:00",
+                    "author": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "publisher": {
+                        "@id": "https://log-ai.ru/#organization"
+                    },
+                    "inLanguage": "ru-RU"
+                                    }
+                </script>
+
+
+
+
+
+    <noscript>
+        <style>
+            img[loading] {
+                opacity: 1;
+            }
+        </style>
+    </noscript>
+
+    <style>body, html, main, #page, .wrapper, .main { background: #000000 !important; background-color: #000000 !important; }</style>
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="/media/files/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/media/files/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/media/files/favicon-180.png">
+<meta name="yandex-verification" content="9d14e10b64f3b76c" />
+<meta name="google-site-verification" content="-rKktnoSCGCLZToW-jcZeKu5WvWFGuLKdLwwyCux0-M" />
+<link rel="alternate" type="text/markdown" href="https://log-ai.ru/rossiyskie-distributivy-kubernetes-kak-vybrat-platformu-dlya-korporativnoy-infrastruktury.md"><link rel="describedby" href="https://log-ai.ru/llms.txt"></head>
+
+<body class=" page-template">
+    <header class="top js-header">
+   <a class="logo" href="https://log-ai.ru/">
+         LOG-AI
+   </a>
+         <nav class="navbar js-navbar">
+            <button
+               class="navbar__toggle js-toggle"
+               aria-label="Menu"
+               aria-haspopup="true"
+               aria-expanded="false">
+               <span class="navbar__toggle-box">
+                  <span class="navbar__toggle-inner">Menu</span>
+               </span>
+            </button>
+          <ul class="navbar__menu">
+                   <li>
+                     <a
+                        href="https://log-ai.ru/"
+                           target="_self"
+      >
+                        Главная
+                    </a>
+      
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Услуги
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-obrabotki-zayavok-i-lidov/"
+                                          target="_self"
+                     >
+                                       Автоматизация обработки заявок и лидов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-biznes-processov-integracii-dannye-i-skvoznye-scenarii/"
+                                          target="_self"
+                     >
+                                       Автоматизация бизнес-процессов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/sbor-i-obrabotka-dannyh/"
+                                          target="_self"
+                     >
+                                       Сбор и обработка данных
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ii-dlya-biznesa-i-nejrosetej/"
+                                          target="_self"
+                     >
+                                       ИИ для бизнеса и нейросети
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/specializirovannye-cifrovye-sistemy/"
+                                          target="_self"
+                     >
+                                       Специализированные цифровые системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/individualnye-korporativnye-sistemy/"
+                                          target="_self"
+                     >
+                                       Корпоративные системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/tehnicheskoe-soprovozhdenie/"
+                                          target="_self"
+                     >
+                                       Техническое сопровождение
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/it-audit-i-predproektnoe-obsledovanie/"
+                                          title="/it-audit-i-predproektnoe-obsledovanie/"
+                                          target="_self"
+                     >
+                                       ИТ-аудит и предпроектное обследование
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          title="/oblachnyy-i-infrastrukturnyy-konsalting/"
+                                          target="_self"
+                     >
+                                       Облачный и инфраструктурный консалтинг
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Решения
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakie-sistemy-my-integriruem/"
+                                          target="_self"
+                     >
+                                       Какие системы мы интегрируем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-rabotaet-ii-v-biznese/"
+                                          target="_self"
+                     >
+                                       Как работает ИИ в бизнесе
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/resheniya-po-zadacham/"
+                                          target="_self"
+                     >
+                                       Решения по задачам
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-proizvodstva/"
+                                          target="_self"
+                     >
+                                       Для производства
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-logistiki-i-skladov/"
+                                          target="_self"
+                     >
+                                       Для логистики и складов
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-optovoy-torgovli/"
+                                          target="_self"
+                     >
+                                       Для оптовой торговли
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/avtomatizaciya-e-commerce/"
+                                          target="_self"
+                     >
+                                       Для e-commerce 
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Реализация
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-my-rabotaem/"
+                                          target="_self"
+                     >
+                                       Как мы работаем
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/dokumentaciya-sistemy/"
+                                          target="_self"
+                     >
+                                       Документация системы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/infrastruktura-i-razmeshchenie/"
+                                          target="_self"
+                     >
+                                       Инфраструктура и размещение
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="#"
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        Выбор
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kakuyu-avtomatizaciyu-vybrat/"
+                                          target="_self"
+                     >
+                                       Какую автоматизацию выбрать
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/chto-avtomatizirovat-v-biznese-v-pervuyu-ochered/"
+                                          target="_self"
+                     >
+                                       Что автоматизировать в бизнесе в первую очередь
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-podgotovit-biznes-k-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как подготовить бизнес к автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-vnedrit-avtomatizaciyu/"
+                                          target="_self"
+                     >
+                                       Как внедрить автоматизацию
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/kak-ocenit-rezultat-avtomatizacii/"
+                                          target="_self"
+                     >
+                                       Как оценить результат автоматизации
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/stoimost-razrabotki/"
+                                          target="_self"
+                     >
+                                       Стоимость разработки
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+                   <li class="has-submenu">
+                     <a
+                        href="# "
+                           target="_self"
+                           aria-haspopup="true"
+                        >
+                        О нас
+                    </a>
+      
+                         <ul class="navbar__submenu level-2" aria-hidden="true" >
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/inzhenernyy-sostav/"
+                                          target="_self"
+                     >
+                                       Инженерный состав
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/keysy/"
+                                          target="_self"
+                     >
+                                       Кейсы
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/glossariy/"
+                                          target="_self"
+                     >
+                                       Глоссарий
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/ekspertiza/"
+                                          target="_self"
+                     >
+                                       Экспертиза
+                                   </a>
+                     
+                              </li>
+                                  <li>
+                                    <a
+                                       href="https://log-ai.ru/bezopasnost-sistem-dannyh-i-infrastruktury/"
+                                          target="_self"
+                     >
+                                       Безопасность
+                                   </a>
+                     
+                              </li>
+                         </ul>
+               </li>
+          </ul>
+         </nav>
+</header>
+<main class="page">
+      <article class="content">
+         <div class="hero hero--noimage">
+            <header class="hero__content hero__content--centered">
+               <div class="wrapper">
+                  <h1>Российские дистрибутивы Kubernetes: как выбрать платформу для корпоративной инфраструктуры</h1>
+                </div>
+            </header>
+
+         </div>
+
+         <div class="entry-wrapper content__entry">           
+            <p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p> </p>
+<div style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 0; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="padding: 24px 26px; margin: 0 0 34px; border-left: 3px solid #14b8a6; background: #101717; box-sizing: border-box;">
+<p style="margin: 0 0 15px; color: #e5e7eb; font-size: 17px; line-height: 1.8;">Сравнительная таблица российских платформ на базе Kubernetes заполняется плюсами почти целиком. Веб-интерфейс, управление несколькими кластерами, мониторинг, сетевые политики, резервное копирование, вход через корпоративный каталог и установку без интернета заявляют и Deckhouse, и «Штурвал», и «Боцман». Выбрать по такой таблице нельзя: она отвечает, есть ли функция, и молчит о том, при каких условиях функция работает.</p>
+<p style="margin: 0; color: #d1d5db; font-size: 16px; line-height: 1.8;">Условия записаны в других документах. В примечаниях к релизу «Штурвала» 2.15.0 сказано, что эта версия несовместима с Astra Linux SE 1.8.1 и РОСА Хром с ядром 6.6: обновлённому сетевому модулю на базе Cilium нужен BTF (BPF Type Format, формат метаданных, описывающих типы данных для программ BPF). В конкретных сборках ядер этих систем нет необходимой поддержки BTF. Компаниям с такими узлами сначала придётся обновить операционную систему и только затем платформу. Для Astra Linux SE 1.8.1 документация прямо предписывает обновление до 1.8.2. Это нормальное устройство любого дистрибутива: новый релиз платформы приносит новую версию сетевого модуля, модуль меняет требования к ядру, ядро определяет версию ОС, а у ОС нередко есть собственный график согласования со службой информационной безопасности.</p>
+<div style="margin-top: 22px; padding: 15px 18px; border: 1px solid #28534e; background: #0b1414;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 2px; color: #14b8a6; margin-bottom: 7px;">КЛЮЧЕВОЙ ПРИНЦИП / PLATFORM SELECTION</div>
+<p style="margin: 0; color: #ffffff; font-size: 18px; line-height: 1.55; font-weight: 600;">Поэтому выбор платформы ближе к выбору поставщика проверенных сочетаний версий, чем к выбору набора функций.</p>
+</div>
+</div>
+<section style="margin: 0 0 38px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 19px;">
+<div style="width: 5px; height: 29px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="margin: 0; color: #ffffff; font-size: 24px; line-height: 1.3; font-weight: bold;">Дистрибутив, реестр и сертификат отвечают на разные вопросы</h2>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Kubernetes — открытая система, которая запускает контейнеры на группе машин и поддерживает их в описанном состоянии. Если узел выходит из строя, контроллеры рабочих нагрузок обнаруживают отклонение от желаемого состояния и создают замещающие Pod на доступных узлах, если это позволяют ресурсы и ограничения планирования. Самостоятельно созданный Pod без такого контроллера автоматически не восстанавливается. Сам Pod с прежней идентичностью на другой узел не переносится: новый экземпляр получает другой UID, даже если его имя совпадает с именем прежнего. Сетевой модуль, хранилище, мониторинг, приём внешнего трафика, установщик и порядок обновления Kubernetes в готовый комплект не складывает. <strong style="color: #ffffff;">Дистрибутив</strong> — это подобранный набор версий самого Kubernetes и окружающих компонентов, инструменты установки и обновления и сторона, которая за этот набор отвечает. Платформой обычно называют дистрибутив, дополненный управлением парком кластеров, веб-интерфейсом, ролевой моделью и каталогом сервисов. В отличие от управляемого Kubernetes в публичном облаке, рассматриваемые продукты устанавливаются в контуре заказчика, хотя могут работать и в облаке, а эксплуатация остаётся на заказчике и поставщике платформы.</p>
+<div style="margin: 26px 0 28px; padding: 18px 16px 15px; background: #0c1114; border: 1px solid #303a40; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;"><span style="font-family: monospace; font-size: 11px; letter-spacing: 1.5px; color: #14b8a6;">АРХИТЕКТУРА / ТРИ УРОВНЯ ПОСТАВКИ</span> <span style="font-family: monospace; font-size: 10px; color: #737f87;">LOG-AI / ENGINEERING VIEW</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="LOG-AI: архитектурное различие Kubernetes, дистрибутива и платформы. Показаны базовая система, комплект компонентов и надстроенный уровень управления парком кластеров."> <defs> <marker id="la-dist-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path> </marker> </defs> <rect x="1" y="1" width="898" height="428" fill="#0c1114" stroke="#26343a"></rect> <g font-family="Arial,Helvetica,sans-serif"> <text x="28" y="31" fill="#7f8b91" font-size="10" letter-spacing="2">СЛОИ ПРОДУКТА</text> <text x="870" y="31" fill="#14b8a6" font-family="monospace" font-size="10" text-anchor="end">LOG-AI / 001</text> <rect x="28" y="51" width="844" height="94" fill="#111c20" stroke="#14b8a6" stroke-width="1.2"></rect> <rect x="28" y="51" width="5" height="94" fill="#14b8a6"></rect> <text x="52" y="77" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="1.5">УРОВЕНЬ 03 / MANAGEMENT</text> <text x="52" y="105" fill="#ffffff" font-size="21" font-weight="700">Платформа</text> <text x="52" y="127" fill="#aab5ba" font-size="12">Управление парком кластеров · веб-интерфейс · роли · каталог сервисов</text> <rect x="692" y="73" width="157" height="49" fill="#142b2b" stroke="#39766d"></rect> <text x="770" y="93" fill="#14b8a6" font-size="10" text-anchor="middle" font-family="monospace">НАДСТРОЕННЫЙ</text> <text x="770" y="108" fill="#d6e8e4" font-size="10" text-anchor="middle">УРОВЕНЬ</text> <path d="M450 145 V168" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#la-dist-arrow)"></path> <rect x="28" y="174" width="844" height="94" fill="#141b20" stroke="#52636c"></rect> <rect x="28" y="174" width="5" height="94" fill="#74838b"></rect> <text x="52" y="200" fill="#9eafb7" font-family="monospace" font-size="10" letter-spacing="1.5">УРОВЕНЬ 02 / DISTRIBUTION</text> <text x="52" y="228" fill="#ffffff" font-size="21" font-weight="700">Дистрибутив</text> <text x="52" y="250" fill="#aab5ba" font-size="12">Подобранные версии компонентов · установка · обновление · ответственность поставщика</text> <rect x="692" y="196" width="157" height="49" fill="#1b2429" stroke="#53636b"></rect> <text x="770" y="216" fill="#c5d0d5" font-size="10" text-anchor="middle" font-family="monospace">СОГЛАСОВАННЫЙ</text> <text x="770" y="231" fill="#c5d0d5" font-size="10" text-anchor="middle">КОМПЛЕКТ</text> <path d="M450 268 V291" stroke="#89969c" stroke-width="1.5" marker-end="url(#la-dist-arrow)"></path> <rect x="28" y="297" width="844" height="94" fill="#171c20" stroke="#52636c"></rect> <rect x="28" y="297" width="5" height="94" fill="#74838b"></rect> <text x="52" y="323" fill="#9eafb7" font-family="monospace" font-size="10" letter-spacing="1.5">УРОВЕНЬ 01 / CORE</text> <text x="52" y="351" fill="#ffffff" font-size="21" font-weight="700">Kubernetes</text> <text x="52" y="373" fill="#aab5ba" font-size="12">Оркестрация контейнеров · желаемое состояние · контроллеры · планирование</text> <rect x="692" y="319" width="157" height="49" fill="#20272b" stroke="#53636b"></rect> <text x="770" y="339" fill="#c5d0d5" font-size="10" text-anchor="middle" font-family="monospace">БАЗОВАЯ</text> <text x="770" y="354" fill="#c5d0d5" font-size="10" text-anchor="middle">СИСТЕМА</text> <path d="M28 405 H872" stroke="#35434a" stroke-width="1"></path> <text x="28" y="418" fill="#718087" font-family="monospace" font-size="9" letter-spacing="1">РАСШИРЕНИЕ ФУНКЦИОНАЛЬНОСТИ И ОТВЕТСТВЕННОСТИ</text> <text x="872" y="418" fill="#14b8a6" font-family="monospace" font-size="9" text-anchor="end">LOG-AI</text> </g> </svg>
+<div style="margin-top: 10px; padding-top: 11px; border-top: 1px solid #29363b; color: #78868c; font-size: 12px; line-height: 1.55;">Схема показывает различие между базовой системой оркестрации, комплектом её компонентов и надстроенным управлением инфраструктурой.</div>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Слово «российский» применительно к таким продуктам означает то одно, то другое. Запись в реестре российского ПО Минцифры подтверждает включение продукта в реестр при выполнении установленных требований к происхождению программного обеспечения и правам на него. Она нужна прежде всего для закупок: Deckhouse числится там под номером 12338, «Штурвал» — под номером 13933. Сертификат ФСТЭК (Федеральной службы по техническому и экспортному контролю) подтверждает соответствие конкретного сертифицированного исполнения требованиям безопасности. Тесты соответствия CNCF (Cloud Native Computing Foundation, фонда, под управлением которого развивается Kubernetes) показывают, что программный интерфейс (API) кластера ведёт себя так же, как в других соответствующих дистрибутивах; Deckhouse публикует результаты таких тестов в документации. Ни одно из этих свойств не следует из другого и не говорит, насколько легко платформа обновляется и кто будет разбираться с аварией.</p>
+<div style="margin: 24px 0; padding: 17px 18px; background: #111719; border: 1px solid #354047; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6; margin-bottom: 14px;">ТРИ НЕЗАВИСИМЫХ КРИТЕРИЯ ПРОВЕРКИ</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; background: #171f23; border-top: 2px solid #14b8a6;">
+<div style="font-family: monospace; color: #14b8a6; font-size: 10px; margin-bottom: 7px;">01 / ПРОИСХОЖДЕНИЕ</div>
+<div style="font-size: 15px; color: #ffffff; font-weight: bold; margin-bottom: 5px;">Реестр Минцифры</div>
+<div style="font-size: 13px; color: #aab5ba; line-height: 1.5;">Включение продукта в реестр российского ПО.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; background: #171f23; border-top: 2px solid #89969c;">
+<div style="font-family: monospace; color: #aebbc1; font-size: 10px; margin-bottom: 7px;">02 / БЕЗОПАСНОСТЬ</div>
+<div style="font-size: 15px; color: #ffffff; font-weight: bold; margin-bottom: 5px;">Сертификат ФСТЭК</div>
+<div style="font-size: 13px; color: #aab5ba; line-height: 1.5;">Соответствие конкретного исполнения требованиям безопасности.</div>
+</div>
+<div style="flex: 1 1 190px; min-width: 0; padding: 13px; background: #171f23; border-top: 2px solid #89969c;">
+<div style="font-family: monospace; color: #aebbc1; font-size: 10px; margin-bottom: 7px;">03 / СОВМЕСТИМОСТЬ</div>
+<div style="font-size: 15px; color: #ffffff; font-weight: bold; margin-bottom: 5px;">Тесты CNCF</div>
+<div style="font-size: 13px; color: #aab5ba; line-height: 1.5;">Соответствие поведения Kubernetes API установленным требованиям.</div>
+</div>
+</div>
+<div style="margin-top: 13px; padding: 11px 13px; border-left: 2px solid #d59b49; background: #211d15; color: #e2c99e; font-size: 13px; line-height: 1.6;">Ни один из критериев не заменяет два других и не подтверждает качество сопровождения.</div>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Названия тоже требуют внимания. С версии 1.76 Deckhouse Kubernetes Platform называется Deckhouse Platform, набор редакций изменён, при этом в части документации сохраняются прежние обозначения. В техническом задании редакцию нужно называть так, как она указана в действующем коммерческом предложении и сертификате. Одного названия продукта для этого недостаточно: важны конкретное исполнение, версия и состав поставки.</p>
+<p style="margin: 0; color: #d1d5db;">Три продукта не исчерпывают рынок. В реестре ФСТЭК есть и другие сертифицированные средства контейнеризации, среди них Nova Container Platform, Platform V DropApp и операционные системы с соответствующими функциями. При подсчёте таких продуктов важно различать действующие сертификаты, отдельные исполнения и уникальные платформы. Критерии, разобранные дальше, применимы и к ним.</p>
+</section>
+<section style="margin: 0 0 42px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 20px;">
+<div style="width: 5px; height: 29px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="margin: 0; color: #ffffff; font-size: 24px; line-height: 1.3; font-weight: bold;">Где живёт управление: в каждом кластере или над кластерами</h2>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Архитектурное различие, сильнее всего влияющее на эксплуатацию, касается самой платформы: где находится система, которая создаёт кластеры, управляет их конфигурацией и обновляет их.</p>
+<p style="margin: 0 0 17px; color: #d1d5db;">Deckhouse строится как набор модулей внутри кластера. Контроллер платформы (программа, которая непрерывно приводит фактическое состояние к описанному) разворачивает сеть, балансировку, мониторинг, аутентификацию, хранение и другие функции, а администратор настраивает их через ресурсы Kubernetes, в том числе CRD ModuleConfig. Каждый кластер самодостаточен. Для управления многими кластерами есть отдельный инструмент — Deckhouse Commander. Платой за самодостаточность служат ресурсы, которые системные сервисы занимают в каждом кластере, сколько бы их ни было.</p>
+<p style="margin: 0 0 17px; color: #d1d5db;">«Штурвал» делит кластеры на два вида. Кластер управления создаёт клиентские кластеры и ведёт их жизненный цикл, собирает логи и метрики, управляет доступом; прикладные нагрузки в обычном сценарии на нём не размещают. Инфраструктурой он управляет через Cluster API — подпроект Kubernetes, в котором кластеры и машины описываются такими же объектами, как приложения, а контроллеры через модули-провайдеры создают виртуальные машины или настраивают физические серверы. Это самостоятельная система управления другими кластерами, а не перенесённый в неё управляющий слой самих клиентских кластеров.</p>
+<p style="margin: 0 0 22px; color: #d1d5db;">«Боцман» устроен похоже: один управляющий кластер ведёт жизненный цикл, версии и настройки подчинённых, а пулы рабочих узлов представлены объектами Cluster API. Дополнительно есть Nested-кластеры по схеме «Kubernetes как услуга», в которых узлы управляющего слоя скрыты от потребителя. Управляющий слой (control plane) — это компоненты, которые принимают команды и решают, где что запускать. В архитектуре с отдельным кластером управления нужно выяснить, где именно работает эта система, какие функции зависят от неё и что произойдёт при отказе управляющего кластера.</p>
+<div style="margin: 26px 0; padding: 19px 16px; background: #0c1114; border: 1px solid #303d43; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;"><span style="font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6;">CONTROL PLANE / АРХИТЕКТУРНЫЕ МОДЕЛИ</span> <span style="font-family: monospace; font-size: 10px; color: #829097;">LOG-AI / ARCH-002</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="LOG-AI: сравнение архитектур управления Kubernetes. Слева самодостаточные кластеры Deckhouse с собственными системными модулями. Справа управляющий кластер и два клиентских кластера в моделях Штурвала и Боцмана."> <rect x="1" y="1" width="898" height="428" fill="#0c1114" stroke="#26353b"></rect> <g font-family="Arial,Helvetica,sans-serif"> <text x="24" y="27" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="1.5">01 / SELF-MANAGED CLUSTERS</text> <text x="476" y="27" fill="#14b8a6" font-family="monospace" font-size="10" letter-spacing="1.5">02 / CENTRAL MANAGEMENT</text> <path d="M450 16 V410" stroke="#35434a" stroke-width="1" stroke-dasharray="3 5"></path> <g> <rect x="20" y="44" width="198" height="319" fill="#10191c" stroke="#49635f"></rect> <rect x="235" y="44" width="198" height="319" fill="#10191c" stroke="#49635f"></rect> <text x="119" y="66" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Кластер A</text> <text x="334" y="66" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Кластер B</text> <rect x="33" y="83" width="172" height="52" fill="#142b2b" stroke="#14b8a6"></rect> <text x="119" y="104" fill="#14b8a6" font-size="11" text-anchor="middle" font-weight="700">Системные модули</text> <text x="119" y="120" fill="#a9bbb7" font-size="9" text-anchor="middle">Сеть · мониторинг · доступ</text> <rect x="248" y="83" width="172" height="52" fill="#142b2b" stroke="#14b8a6"></rect> <text x="334" y="104" fill="#14b8a6" font-size="11" text-anchor="middle" font-weight="700">Системные модули</text> <text x="334" y="120" fill="#a9bbb7" font-size="9" text-anchor="middle">Сеть · мониторинг · доступ</text> <!-- Бирюзовые линии и наконечники в кластерах A и B --> <path d="M119 135 V157" stroke="#14b8a6" stroke-width="1.3" fill="none"></path> <path d="M114 151 L119 158 L124 151" stroke="#14b8a6" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M334 135 V157" stroke="#14b8a6" stroke-width="1.3" fill="none"></path> <path d="M329 151 L334 158 L339 151" stroke="#14b8a6" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path> <rect x="33" y="164" width="172" height="78" fill="#171f23" stroke="#526169"></rect> <rect x="248" y="164" width="172" height="78" fill="#171f23" stroke="#526169"></rect> <text x="119" y="193" fill="#ffffff" font-size="12" text-anchor="middle">Kubernetes</text> <text x="119" y="212" fill="#94a1a7" font-size="10" text-anchor="middle">Control plane</text> <text x="334" y="193" fill="#ffffff" font-size="12" text-anchor="middle">Kubernetes</text> <text x="334" y="212" fill="#94a1a7" font-size="10" text-anchor="middle">Control plane</text> <!-- Серые линии и наконечники к рабочим нагрузкам --> <path d="M119 242 V262" stroke="#68767e" stroke-width="1.2" fill="none"></path> <path d="M114 256 L119 263 L124 256" stroke="#68767e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M334 242 V262" stroke="#68767e" stroke-width="1.2" fill="none"></path> <path d="M329 256 L334 263 L339 256" stroke="#68767e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path> <rect x="33" y="270" width="172" height="65" fill="#151c20" stroke="#39464d"></rect> <rect x="248" y="270" width="172" height="65" fill="#151c20" stroke="#39464d"></rect> <text x="119" y="297" fill="#e1e6e8" font-size="11" text-anchor="middle">Рабочие нагрузки</text> <text x="119" y="314" fill="#87949b" font-size="10" text-anchor="middle">Приложения и данные</text> <text x="334" y="297" fill="#e1e6e8" font-size="11" text-anchor="middle">Рабочие нагрузки</text> <text x="334" y="314" fill="#87949b" font-size="10" text-anchor="middle">Приложения и данные</text> <text x="226" y="385" fill="#14b8a6" font-size="10" text-anchor="middle" font-family="monospace">DECKHOUSE</text> <text x="226" y="400" fill="#77868c" font-size="9" text-anchor="middle">Модули внутри каждого кластера</text> </g> <g> <rect x="475" y="44" width="405" height="101" fill="#142528" stroke="#14b8a6" stroke-width="1.3"></rect> <rect x="475" y="44" width="5" height="101" fill="#14b8a6"></rect> <text x="494" y="66" fill="#14b8a6" font-size="10" font-family="monospace" letter-spacing="1">MANAGEMENT CLUSTER</text> <text x="494" y="91" fill="#ffffff" font-size="16" font-weight="700">Управляющий кластер</text> <text x="494" y="111" fill="#a8b7bc" font-size="10">Жизненный цикл · конфигурация · доступ</text> <text x="494" y="127" fill="#a8b7bc" font-size="10">Логи · метрики · контроллеры Cluster API</text> <!-- Связи управляющего кластера с клиентскими --> <path d="M570 145 V174 H670 V190" stroke="#14b8a6" fill="none" stroke-width="1.5"></path> <path d="M665 183 L670 191 L675 183" stroke="#14b8a6" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M785 145 V174 H670" stroke="#14b8a6" fill="none" stroke-width="1.5"></path> <rect x="485" y="199" width="180" height="87" fill="#171f23" stroke="#526169"></rect> <rect x="687" y="199" width="180" height="87" fill="#171f23" stroke="#526169"></rect> <text x="575" y="222" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="700">Кластер A</text> <text x="575" y="243" fill="#aab5ba" font-size="10" text-anchor="middle">Собственный control plane</text> <text x="575" y="261" fill="#aab5ba" font-size="10" text-anchor="middle">Рабочие нагрузки</text> <text x="777" y="222" fill="#ffffff" font-size="13" text-anchor="middle" font-weight="700">Кластер B</text> <text x="777" y="243" fill="#aab5ba" font-size="10" text-anchor="middle">Собственный control plane</text> <text x="777" y="261" fill="#aab5ba" font-size="10" text-anchor="middle">Рабочие нагрузки</text> <!-- Серые линии и наконечники к пулам узлов --> <path d="M575 286 V307" stroke="#68767e" stroke-width="1.2" fill="none"></path> <path d="M570 301 L575 308 L580 301" stroke="#68767e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M777 286 V307" stroke="#68767e" stroke-width="1.2" fill="none"></path> <path d="M772 301 L777 308 L782 301" stroke="#68767e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path> <rect x="485" y="314" width="382" height="35" fill="#11191d" stroke="#39464d"></rect> <text x="676" y="336" fill="#aab5ba" font-size="11" text-anchor="middle">Пулы рабочих узлов / Cluster API</text> <text x="676" y="383" fill="#14b8a6" font-size="10" text-anchor="middle" font-family="monospace">ШТУРВАЛ / БОЦМАН</text> <text x="676" y="400" fill="#77868c" font-size="9" text-anchor="middle">Единая точка управления парком</text> </g> </g> </svg>
+<div style="margin-top: 11px; padding-top: 10px; border-top: 1px solid #29363b; color: #849197; font-size: 12px; line-height: 1.55;">Архитектурная схема показывает размещение платформенных функций. Каждый клиентский кластер сохраняет собственный Kubernetes control plane.</div>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Кластер управления даёт единую точку, где видны версии, права и состояние всего парка, и эта же точка становится отдельной критичной системой. Документация «Штурвала» говорит об этом прямо: при отказе кластера управления клиентские кластеры продолжают работать, но доступ к ним через платформу и по kubeconfig (файлу с адресом и учётными данными для подключения) отсутствует до восстановления или переключения на резервный кластер управления. Это не означает, что одновременно останавливаются приложения или сами Kubernetes control plane клиентских кластеров. Сбой затрагивает предусмотренный платформой путь доступа и централизованного управления.</p>
+<p style="margin: 0 0 17px; color: #d1d5db;">Снаружи такая авария выглядит спокойно: приложения отвечают, пользователи ничего не замечают, а дежурный инженер не может выполнить команды через штатный механизм доступа. Пока управляющий кластер недоступен, не работают и его контроллеры, отвечающие за управление жизненным циклом клиентских кластеров. Для этой схемы нужны резервная копия, проверенное восстановление, записанный порядок аварийного доступа и, если простой управления недопустим, резервный кластер управления. Само наличие резервного кластера ещё ничего не гарантирует: нужно регулярно проверять, что он действительно может принять управление и что его конфигурация не устарела.</p>
+<div style="margin: 25px 0; padding: 19px 16px; background: #0e1417; border: 1px solid #39434a; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 13px;"><span style="font-family: monospace; font-size: 10px; color: #d58b69; letter-spacing: 1.4px;">FAILURE DOMAIN / ОТКАЗ УПРАВЛЕНИЯ</span> <span style="font-family: monospace; font-size: 10px; color: #829097;">LOG-AI / RISK-003</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 310" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="LOG-AI: сценарий отказа управляющего кластера. Управление и штатный доступ становятся недоступными, но клиентские Kubernetes-кластеры и их приложения продолжают работать."> <defs> <marker id="lai-fail-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#89969c" stroke-width="1.2"></path> </marker> <marker id="lai-fail-arrow-teal" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path> </marker> </defs> <rect x="1" y="1" width="898" height="308" fill="#0c1114" stroke="#26353b"></rect> <g font-family="Arial,Helvetica,sans-serif"> <rect x="24" y="34" width="235" height="100" fill="#251a17" stroke="#b65c45"></rect> <rect x="24" y="34" width="5" height="100" fill="#b65c45"></rect> <text x="43" y="57" fill="#d78a70" font-family="monospace" font-size="10">01 / FAILURE</text> <text x="43" y="83" fill="#ffffff" font-size="17" font-weight="700">Управляющий кластер</text> <text x="43" y="105" fill="#d6b7ad" font-size="11">Недоступен</text> <text x="43" y="121" fill="#d6b7ad" font-size="10">Контроллеры не работают</text> <path d="M259 84 H301" stroke="#b65c45" stroke-width="1.5" stroke-dasharray="5 4"></path> <path d="M301 68 L317 100 M317 68 L301 100" stroke="#b65c45" stroke-width="2"></path> <text x="309" y="49" fill="#d78a70" font-size="9" text-anchor="middle">РАЗРЫВ</text> <rect x="331" y="34" width="238" height="100" fill="#171e22" stroke="#67757c"></rect> <text x="350" y="57" fill="#9eacb2" font-family="monospace" font-size="10">02 / MANAGEMENT</text> <text x="350" y="83" fill="#ffffff" font-size="16" font-weight="700">Штатный доступ</text> <text x="350" y="105" fill="#c0c9cd" font-size="11">Платформа и kubeconfig</text> <text x="350" y="121" fill="#d78a70" font-size="10">Недоступны</text> <path d="M569 84 H607" stroke="#89969c" stroke-width="1.5" marker-end="url(#lai-fail-arrow)"></path> <text x="595" y="71" fill="#7e8b91" font-size="7" text-anchor="middle">НЕ ЗАВИСИТ</text> <rect x="620" y="34" width="255" height="100" fill="#142320" stroke="#39766d"></rect> <rect x="620" y="34" width="5" height="100" fill="#14b8a6"></rect> <text x="640" y="57" fill="#14b8a6" font-family="monospace" font-size="10">03 / WORKLOADS</text> <text x="640" y="83" fill="#ffffff" font-size="17" font-weight="700">Клиентские кластеры</text> <text x="640" y="105" fill="#a9c5be" font-size="11">Kubernetes продолжает работать</text> <text x="640" y="121" fill="#a9c5be" font-size="10">Приложения отвечают</text> <path d="M747 134 V173" stroke="#14b8a6" stroke-width="1.3" marker-end="url(#lai-fail-arrow-teal)"></path> <rect x="620" y="183" width="255" height="44" fill="#142320" stroke="#39766d"></rect> <text x="747" y="210" fill="#d9e8e3" font-size="12" text-anchor="middle">Пользовательские запросы обслуживаются</text> <rect x="24" y="174" width="545" height="96" fill="#13191d" stroke="#46535a"></rect> <text x="43" y="198" fill="#14b8a6" font-family="monospace" font-size="10">ВОССТАНОВЛЕНИЕ УПРАВЛЕНИЯ</text> <text x="43" y="222" fill="#ffffff" font-size="13" font-weight="700">Резервная копия → проверенное восстановление</text> <text x="43" y="244" fill="#aab5ba" font-size="11">Аварийный доступ · переключение на резервный кластер</text> <text x="43" y="258" fill="#aab5ba" font-size="10">Проверка актуальности конфигурации резерва</text> <text x="24" y="294" fill="#829097" font-size="10" font-family="monospace">ОТКАЗ УПРАВЛЕНИЯ ≠ ОСТАНОВКА ПРИЛОЖЕНИЙ</text> <text x="875" y="294" fill="#14b8a6" font-size="10" text-anchor="end" font-family="monospace">LOG-AI</text> </g> </svg>
+<div style="margin-top: 11px; padding-top: 10px; border-top: 1px solid #29363b; color: #89959b; font-size: 12px; line-height: 1.55;">Разделение плоскостей управления и выполнения: авария управляющего кластера лишает администратора штатного управления, но сама по себе не выключает клиентские приложения.</div>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Второе следствие касается сети. Кластер управления должен дотягиваться до API клиентских кластеров, а при установке по SSH (протоколу защищённого удалённого входа) — и до самих машин: в таблице сетевых доступов «Штурвала» это порты 6443 и 22. Если кластеры стоят в сегментах, между которыми такие соединения запрещены, придётся заводить отдельный кластер управления в каждом сегменте либо выбирать схему, где кластер живёт сам по себе.</p>
+<p style="margin: 0 0 17px; color: #d1d5db;">Отсюда условие выбора. Когда кластеров два или три, они живут годами и различаются настройками, выделенный управляющий слой добавляет машины и сущности, которые могут окупаться слабо. Когда кластеры выдают командам по запросу, регулярно создают и удаляют и требуют от них единообразия, ручное сопровождение каждого становится дороже отдельной управляющей системы. Это не жёсткое правило по числу кластеров: решение зависит от частоты операций, требований к доступности управления и стоимости ручной эксплуатации.</p>
+</section>
+<section style="margin: 0 0 42px;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 20px;">
+<div style="width: 5px; height: 29px; background: #14b8a6; flex-shrink: 0;"> </div>
+<h2 style="margin: 0; color: #ffffff; font-size: 24px; line-height: 1.3; font-weight: bold;">Инфраструктура и ОС: смотреть в матрицу своей версии</h2>
+</div>
+<p style="margin: 0 0 22px; color: #d1d5db;">Сводка ниже относится к документации поставщиков, доступной на 24 декабря 2026 года, и к редакциям общего назначения, если не сказано иное. Поддержку нужно проверять именно для выбранной версии: перечень ОС или гипервизоров в документации продукта сам по себе не означает, что каждая комбинация с ними имеет одинаковый статус.</p>
+<div style="margin: 24px 0; padding: 18px 16px; background: #0c1114; border: 1px solid #303d43; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;"><span style="font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6;">INFRASTRUCTURE MATRIX / PLATFORM SCOPE</span> <span style="font-family: monospace; font-size: 10px; color: #829097;">LOG-AI / INFRA-004</span></div>
+<div style="display: flex; flex-direction: column; gap: 11px;">
+<div style="padding: 15px; background: #141d20; border-left: 3px solid #14b8a6;">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 9px;"><strong style="font-size: 17px; color: #ffffff;">Deckhouse Platform</strong> <span style="font-family: monospace; font-size: 10px; color: #14b8a6;">MULTI-INFRASTRUCTURE</span></div>
+<div style="font-size: 13px; color: #aab7bc; line-height: 1.7;"><strong style="color: #e5e7eb;">Инфраструктура:</strong> физические серверы, VMware vSphere, VMware Cloud Director, zVirt, OpenStack, Dynamix, Huawei Cloud и встроенная виртуализация. <br><strong style="color: #e5e7eb;">Облака:</strong> Yandex Cloud, VK Cloud, Selectel. <br><strong style="color: #e5e7eb;">ОС:</strong> Astra Linux SE, «Альт», РЕД ОС, РОСА, МОС ОС, Ubuntu, Debian и другие системы. <br><strong style="color: #e5e7eb;">Версии:</strong> ветка Kubernetes зависит от версии платформы и выбранной редакции; отдельно нужно различать стабильные версии и предварительную поддержку.</div>
+<div style="margin-top: 11px; padding-top: 9px; border-top: 1px solid #334147; color: #14b8a6; font-size: 11px;">Проверять матрицу совместимости конкретной редакции.</div>
+</div>
+<div style="padding: 15px; background: #141d20; border-left: 3px solid #82949c;">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 9px;"><strong style="font-size: 17px; color: #ffffff;">«Штурвал»</strong> <span style="font-family: monospace; font-size: 10px; color: #aab7bc;">KUBERNETES 1.36.5</span></div>
+<div style="font-size: 13px; color: #aab7bc; line-height: 1.7;"><strong style="color: #e5e7eb;">Инфраструктура:</strong> физические серверы, семейство oVirt, включая zVirt и РЕД Виртуализацию, VMware vSphere, VMware Cloud Director, OpenStack и Basis Dynamix. <br><strong style="color: #e5e7eb;">Облака:</strong> VK Cloud, Selectel и Yandex Cloud, причём статус поддержки последнего зависит от провайдера и версии платформы. <br><strong style="color: #e5e7eb;">ОС:</strong> Astra Linux SE, «Альт», РЕД ОС, РОСА, «ОСнова», Ubuntu, Debian и другие.</div>
+<div style="margin-top: 11px; padding-top: 9px; border-top: 1px solid #334147; color: #aab7bc; font-size: 11px;">Версия 2.15.0 использует Kubernetes 1.36.5.</div>
+</div>
+<div style="padding: 15px; background: #141d20; border-left: 3px solid #82949c;">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 9px;"><strong style="font-size: 17px; color: #ffffff;">«Боцман»</strong> <span style="font-family: monospace; font-size: 10px; color: #aab7bc;">EDITION-DEPENDENT</span></div>
+<div style="font-size: 13px; color: #aab7bc; line-height: 1.7;"><strong style="color: #e5e7eb;">Инфраструктура:</strong> физические серверы, VMware vSphere, средства виртуализации «Брест» и VMmanager. <br><strong style="color: #e5e7eb;">Облака:</strong> Yandex Cloud и VK Cloud. <br><strong style="color: #e5e7eb;">Версии Enterprise Edition:</strong> Kubernetes 1.32.8, 1.33.5 и 1.34.6; версии 1.30.7 и 1.31.3 доступны только для подчинённых кластеров. <br><strong style="color: #e5e7eb;">Special Edition:</strong> в опубликованной матрице указана версия 1.33.13. При этом вышедшая в ноябре 2026 года SE 1.5.0 основана на Kubernetes 1.33.8.</div>
+<div style="margin-top: 11px; padding-top: 9px; border-top: 1px solid #334147; color: #aab7bc; font-size: 11px;">Значения нельзя переносить из одной редакции в другую. Сверять конкретный релиз платформы.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Deckhouse Platform поддерживает физические серверы, VMware vSphere, VMware Cloud Director, zVirt, OpenStack, Dynamix, Huawei Cloud и встроенную виртуализацию. Среди российских облаков указаны Yandex Cloud, VK Cloud и Selectel. Для узлов перечислены Astra Linux SE, «Альт», РЕД ОС, РОСА, МОС ОС, Ubuntu, Debian и другие системы. Ветка Kubernetes зависит от версии платформы и выбранной редакции; отдельно нужно различать стабильные версии и предварительную поддержку. Номер последнего релиза платформы не заменяет проверку матрицы совместимости конкретной редакции.</p>
+<p style="margin: 0 0 17px; color: #d1d5db;">«Штурвал» работает на физических серверах, в семействе oVirt, включая zVirt и РЕД Виртуализацию, VMware vSphere, VMware Cloud Director, OpenStack и Basis Dynamix. Для облачной инфраструктуры указаны VK Cloud, Selectel и Yandex Cloud, причём статус поддержки последнего зависит от провайдера и версии платформы. В перечень ОС входят Astra Linux SE, «Альт», РЕД ОС, РОСА, «ОСнова», Ubuntu, Debian и другие. В версии 2.15.0 используется Kubernetes 1.36.5.</p>
+<p style="margin: 0 0 22px; color: #d1d5db;">«Боцман» поддерживает физические серверы, VMware vSphere, средства виртуализации «Брест» и VMmanager, а также Yandex Cloud и VK Cloud. Перечень ОС и версий Kubernetes различается между Enterprise Edition и Special Edition. В опубликованной матрице Enterprise Edition перечислены Kubernetes 1.32.8, 1.33.5 и 1.34.6; версии 1.30.7 и 1.31.3 доступны только для подчинённых кластеров. Для Special Edition в опубликованной матрице указана версия 1.33.13. При этом вышедшая в ноябре 2026 года SE 1.5.0 основана на Kubernetes 1.33.8. Поэтому при выборе версии нужно сверять не только редакцию, но и конкретный релиз платформы. Эти значения нельзя переносить из одной редакции в другую.</p>
+<div style="margin: 25px 0; padding: 18px; background: #111719; border: 1px solid #38434a; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; color: #d6a35c; letter-spacing: 1.5px; margin-bottom: 13px;">COMPATIBILITY ≠ FEATURE AVAILABILITY</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<div style="flex: 1 1 210px; min-width: 0; padding: 13px; background: #181f23; border: 1px solid #36434a;">
+<div style="font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 7px;">Поддержка гипервизора</div>
+<div style="font-size: 12px; color: #aab5ba; line-height: 1.6;">Подтверждает возможность работы платформы в указанной инфраструктуре.</div>
+</div>
+<div style="flex: 1 1 210px; min-width: 0; padding: 13px; background: #181f23; border: 1px solid #72552d;">
+<div style="font-size: 13px; color: #ffffff; font-weight: bold; margin-bottom: 7px;">Поддержка функции</div>
+<div style="font-size: 12px; color: #aab5ba; line-height: 1.6;">Требует отдельного подтверждения для конкретного гипервизора и конфигурации.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Таблица годится лишь для первого отсева. Поддержка гипервизора не означает поддержку на нём всех функций. У «Боцмана» графические ускорители (GPU) поддерживаются на физических серверах, VMware vSphere и в облаках, но не на «Бресте» и VMmanager. На «ОСнове» кластер управления «Штурвала» не устанавливается, а в клиентских кластерах недоступны постоянные тома, то есть диски, переживающие перезапуск приложения. Без них базу данных в кластере не разместить.</p>
+<p style="margin: 0 0 17px; color: #d1d5db;">Мелкие требования способны остановить установку. «Боцману» нужно ядро не ниже 5.7, а для ускорителей — не ниже 6.1. «Штурвал» требует одинаковой версии ядра на всех узлах кластера. Для версии 2.15.0 есть и более конкретное ограничение: Astra Linux SE 1.8.1 и РОСА Хром с ядром 6.6 несовместимы с обновлённым сетевым модулем на базе Cilium 1.20.4. Причина — отсутствие необходимой поддержки BTF в конкретных сборках ядер этих систем. Для Astra Linux SE 1.8.1 документация предписывает сначала обновить ОС до 1.8.2. Это ограничение нельзя обобщать на все версии Astra Linux и РОСА: оно относится к конкретным сочетаниям ОС, ядра и релиза платформы.</p>
+<div style="margin: 24px 0; padding: 17px 16px; background: #0d1417; border: 1px solid #39454c; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 13px;"><span style="font-family: monospace; font-size: 10px; color: #d58b69; letter-spacing: 1.4px;">KERNEL / BTF / CILIUM</span> <span style="font-family: monospace; font-size: 10px; color: #829097;">LOG-AI / DEPENDENCY-005</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 320" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="LOG-AI: цепочка совместимости сетевого модуля Cilium 1.20.4. Версия платформы задаёт версию сетевого компонента, которому требуется BTF в ядре Linux; конкретная сборка ядра ОС определяет наличие необходимой поддержки."> <defs> <marker id="lai-dep-arrow" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path></marker> </defs> <rect x="1" y="1" width="898" height="318" fill="#0c1114" stroke="#26353b"></rect> <g font-family="Arial,Helvetica,sans-serif"> <text x="24" y="27" fill="#839198" font-size="10" font-family="monospace" letter-spacing="1.5">DEPENDENCY CHAIN / VERSION-SPECIFIC</text> <rect x="24" y="54" width="190" height="91" fill="#172126" stroke="#54636b"></rect> <text x="119" y="79" fill="#aebbc1" font-size="10" text-anchor="middle" font-family="monospace">01 / PLATFORM</text> <text x="119" y="105" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">«Штурвал» 2.15.0</text> <text x="119" y="124" fill="#aab5ba" font-size="10" text-anchor="middle">Версия релиза</text> <path d="M214 99 H246" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-dep-arrow)"></path> <rect x="258" y="54" width="190" height="91" fill="#172126" stroke="#54636b"></rect> <text x="353" y="79" fill="#aebbc1" font-size="10" text-anchor="middle" font-family="monospace">02 / NETWORK</text> <text x="353" y="105" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Cilium 1.20.4</text> <text x="353" y="124" fill="#aab5ba" font-size="10" text-anchor="middle">Сетевой модуль</text> <path d="M448 99 H480" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-dep-arrow)"></path> <rect x="492" y="54" width="190" height="91" fill="#172126" stroke="#54636b"></rect> <text x="587" y="79" fill="#aebbc1" font-size="10" text-anchor="middle" font-family="monospace">03 / KERNEL</text> <text x="587" y="105" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Linux kernel</text> <text x="587" y="124" fill="#aab5ba" font-size="10" text-anchor="middle">Наличие поддержки BTF</text> <path d="M682 99 H714" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#lai-dep-arrow)"></path> <rect x="726" y="54" width="150" height="91" fill="#172126" stroke="#54636b"></rect> <text x="801" y="79" fill="#aebbc1" font-size="10" text-anchor="middle" font-family="monospace">04 / OS</text> <text x="801" y="105" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Сборка ОС</text> <text x="801" y="124" fill="#aab5ba" font-size="10" text-anchor="middle">Совместимость</text> <path d="M587 145 V182 H353 V202" stroke="#d58b69" stroke-width="1.4" fill="none"></path> <rect x="24" y="202" width="852" height="83" fill="#201a17" stroke="#80503b"></rect> <rect x="24" y="202" width="4" height="83" fill="#c37a55"></rect> <text x="44" y="226" fill="#d58b69" font-size="10" font-family="monospace" letter-spacing="1">КОНКРЕТНОЕ ОГРАНИЧЕНИЕ / RELEASE 2.15.0</text> <text x="44" y="249" fill="#ffffff" font-size="13" font-weight="700">Astra Linux SE 1.8.1 и РОСА Хром с ядром 6.6</text> <text x="44" y="270" fill="#d8b8aa" font-size="11">Для Astra Linux SE 1.8.1 документация предписывает обновление до 1.8.2.</text> <text x="876" y="304" fill="#14b8a6" font-size="9" font-family="monospace" text-anchor="end">LOG-AI</text> </g> </svg>
+<div style="margin-top: 10px; color: #89959b; font-size: 12px; line-height: 1.55;">Совместимость определяется всей цепочкой версий. Ограничение относится к указанным сочетаниям ОС, ядра и релиза, а не ко всем выпускам операционных систем.</div>
+</div>
+<p style="margin: 0 0 17px; color: #d1d5db;">Отдельно проверяют сетевые настройки. В «Штурвале» узлы управляющего слоя должны находиться в одной подсети и одном широковещательном сегменте. Требования «Боцмана» предполагают плоскую сеть для машин управляющего кластера, хотя для установки без общего сегмента канального уровня есть отдельная инструкция. Для кластера, растянутого на две площадки, это часто определяет конструкцию раньше, чем выбрана платформа.</p>
+<p style="margin: 0 0 17px; color: #d1d5db;">Хранилище проверяется по модели массива и версии его прошивки, а не по фамилии производителя в списке совместимости. Драйвер CSI (Container Storage Interface, стандартный интерфейс подключения хранилищ) должен уметь то, что нужно приложениям: расширять том без остановки, делать снимки, отсоединять диск от погибшего узла и подключать к живому. Именно на последней операции приложения с данными зависают при аварии, которую кластер без них пережил бы незаметно. Наличие CSI-драйвера в списке совместимости ещё не подтверждает работу всех этих операций. Их нужно проверять на конкретном массиве, прошивке и версии драйвера.</p>
+</section>
+<section style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 34px 0 12px; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 18px;"><span style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #14b8a6;">LOG-AI / SECURITY &amp; COMPLIANCE</span></div>
+<h2 style="margin: 0 0 22px; color: #fff; font-size: 25px; line-height: 1.3; font-weight: 650; letter-spacing: -0.5px;">Сертифицированная редакция живёт по своим правилам</h2>
+<p style="margin: 0 0 17px;">Требования к средствам контейнеризации утверждены приказом ФСТЭК № 118 от 4 июля 2022 года; они различают шесть классов защиты, первый из которых самый строгий. У рассматриваемых платформ есть сертификаты по четвёртому классу. Класс защиты средства контейнеризации нельзя приравнивать к классу защищённости или категории самой информационной системы, но и считать его область применения только заявлением поставщика неправильно.</p>
+<p style="margin: 0 0 17px;">Приказ ФСТЭК № 118 прямо устанавливает области применения средств контейнеризации четвёртого класса. К ним относятся значимые объекты КИИ первой категории, государственные информационные системы первого класса защищённости, АСУ ТП первого класса защищённости и информационные системы персональных данных, для которых требуется первый уровень защищённости. Это нормативное соответствие класса средства и перечисленных областей применения, а не автоматическое подтверждение соответствия конкретной информационной системы. Для использования в конкретном проекте всё равно нужно проверить сертифицированное исполнение, формуляр, состав инфраструктуры, архитектуру системы и остальные требования к её защите. Сертификат платформы не заменяет оценку защищённости и аттестацию информационной системы.</p>
+<div style="margin: 26px 0 24px; padding: 17px 19px; border: 1px solid #3b4148; border-left: 3px solid #14b8a6; background: #111719; box-sizing: border-box;">
+<div style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: #14b8a6; margin: 0 0 7px;">Ключевое различие</div>
+<p style="margin: 0; color: #f3f4f6; font-size: 17px; line-height: 1.55;">За одинаковым классом стоят разные условия эксплуатации.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px;">
+<div style="flex: 1 1 290px; min-width: 0; border: 1px solid #343b41; background: #111416; padding: 17px 18px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px;"><span style="font-size: 17px; font-weight: bold; color: #fff;">Deckhouse</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; border: 1px solid #28665f; padding: 3px 7px;">№ 4860</span></div>
+<p style="margin: 0 0 12px; color: #d1d5db; font-size: 14px; line-height: 1.65;">У Deckhouse сертификат № 4860 выдан на программное обеспечение под общим наименованием Deckhouse Platform Certified Security Edition. После переоформления 23 марта 2026 года сертификат распространяется на три исполнения: Kubernetes+Virtualization, Kubernetes и Virtualization. Коммерческие названия соответствующих поставок — Deckhouse Kubernetes Platform Certified Security Edition Pro, Deckhouse Kubernetes Platform Certified Security Edition Lite и Deckhouse Virtualization Platform Certified Security Edition.</p>
+<div style="height: 1px; background: #30383c; margin: 12px 0;"> </div>
+<p style="margin: 0; color: #d1d5db; font-size: 14px; line-height: 1.65;">Сертификат действует до 4 октября 2029 года и подтверждает четвёртый класс защиты средств контейнеризации и виртуализации, а также четвёртый уровень доверия. Поэтому формулировка «сертификат выдан на одну редакцию Certified Security Edition» уже недостаточна: при закупке нужно определить, какое из трёх исполнений требуется и какие модули входят в его сертифицированный состав.</p>
+</div>
+<div style="flex: 1 1 290px; min-width: 0; border: 1px solid #343b41; background: #111416; padding: 17px 18px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px;"><span style="font-size: 17px; font-weight: bold; color: #fff;">«Боцман»</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; border: 1px solid #28665f; padding: 3px 7px;">№ 5009</span></div>
+<p style="margin: 0 0 12px; color: #d1d5db; font-size: 14px; line-height: 1.65;">У «Боцмана» сертификат № 5009 выдан на платформу контейнеризации «Боцман», подтверждает четвёртый класс защиты и четвёртый уровень доверия. Он действует с 9 декабря 2025 года по 9 декабря 2030 года.</p>
+<div style="height: 1px; background: #30383c; margin: 12px 0;"> </div>
+<p style="margin: 0; color: #d1d5db; font-size: 14px; line-height: 1.65;">При этом нужно различать сам сертифицированный продукт и конкретную поставку Special Edition. Вышедшая в ноябре 2026 года SE 1.5.0 основана на Kubernetes 1.33.8 и получила поддержку Astra Linux SE 1.8. По функциональности она приблизилась к Enterprise Edition, но это не означает, что все возможности, ОС и конфигурации Enterprise Edition автоматически доступны в сертифицированном исполнении. Допустимые ОС, компоненты и условия эксплуатации нужно брать из формуляра SE 1.5.0 и эксплуатационной документации, а не переносить из общей матрицы Enterprise Edition. Установка в закрытом контуре — отдельная характеристика поставки и процесса развёртывания; сама по себе она не определяет перечень допустимых операционных систем.</p>
+</div>
+<div style="flex: 1 1 290px; min-width: 0; border: 1px solid #343b41; background: #111416; padding: 17px 18px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px;"><span style="font-size: 17px; font-weight: bold; color: #fff;">«Штурвал»</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; border: 1px solid #28665f; padding: 3px 7px;">№ 5045</span></div>
+<p style="margin: 0; color: #d1d5db; font-size: 14px; line-height: 1.65;">У «Штурвала» сертифицированный вариант называется «Штурвал. Кубербокс» и, по заявлению поставщика, повторяет функции корпоративной редакции. При этом в реестре ФСТЭК сертификат № 5045 записан на платформу JET KUBERBOX, заявитель — «Инфосистемы Джет». Поэтому название из коммерческих материалов не заменяет проверку реестровой записи и документации на сертифицированное исполнение.</p>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Сертифицированные исполнения Deckhouse привязаны к отдельной ветке платформы 1.73 LTS. На 24 декабря 2026 года версии в каналах обновлений различаются в зависимости от редакции платформы. Например, для Flant Edition в Alpha и Beta доступны версии 1.78.12, в Early Access и Stable — 1.78.11, в Rock Solid — 1.77.13. Для Certified Security Edition Lite и Pro на странице релизов указана версия 1.73.7. Это разные каналы и уровни готовности релизов, а не одна линейка, в которой самая новая версия автоматически считается стабильной. Сертифицированная ветка 1.73 развивается по собственному графику.</p>
+<p style="margin: 0 0 17px;">Последний случай показывает, почему поиск в реестре по названию из презентации может ничего не дать. Сверять нужно наименование в реестре, редакцию, версию, контрольные суммы дистрибутива по формуляру (основному эксплуатационному документу сертифицированного средства), список допустимых ОС и срок технической поддержки.</p>
+<p style="margin: 0 0 17px;">Сертификат платформы не аттестует информационную систему. Он подтверждает соответствие самого средства контейнеризации установленным требованиям в пределах конкретного сертифицированного исполнения. ОС, виртуализация, сегментация сети, порядок доступа и аттестация остаются отдельной работой. Добавление стороннего компонента или замена сетевого модуля меняют состав изделия. До такого изменения у поставщика нужно выяснить, сохраняются ли условия сертификата и допускается ли выбранная конфигурация формуляром.</p>
+<div style="margin: 24px 0 22px; padding: 17px 19px; background: #171411; border: 1px solid #55432a; border-left: 3px solid #d6a34a; box-sizing: border-box;">
+<div style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; color: #d6a34a; margin: 0 0 7px;">Отдельный контур проверки</div>
+<p style="margin: 0; color: #e5e7eb;">Отдельный вопрос — возраст веток Kubernetes.</p>
+</div>
+<p style="margin: 0 0 17px;">На 24 декабря 2026 года проект сопровождает три последние минорные ветки: 1.36, 1.37 и 1.38. Kubernetes 1.38 вышел 16 декабря 2026 года. При этом у версии есть несколько разных этапов жизненного цикла: активное сопровождение, maintenance mode и окончание поддержки (EOL). Например, для 1.36 переход в maintenance mode запланирован на 28 апреля 2027 года, а EOL — на 28 июня 2027 года. Для 1.37 эти даты — 28 августа и 28 октября 2027 года, для 1.38 — 28 декабря 2027 года и 28 февраля 2028 года соответственно. Примерно год patch support не означает, что весь этот срок версия находится в активном сопровождении: после перехода в maintenance mode режим исправлений меняется.</p>
+<p style="margin: 0 0 17px;">Поэтому 1.33 и 1.34 к декабрю 2026 года уже не входят в число веток, сопровождаемых сообществом. Это не повод автоматически отвергать платформу на такой ветке: перенос исправлений безопасности в старые версии входит в то, за что платят поставщику. Но работу эту стоит увидеть: список закрытых уязвимостей за последние месяцы, срок от публикации до исправления и перечень охваченных компонентов помимо самого Kubernetes, в том числе среды запуска контейнеров, сетевого модуля и приёма входящего трафика.</p>
+</section>
+<section style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 38px 0 12px; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 18px;"><span style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #14b8a6;">LOG-AI / RELEASE MANAGEMENT</span></div>
+<h2 style="margin: 0 0 22px; color: #fff; font-size: 25px; line-height: 1.3; font-weight: 650; letter-spacing: -0.5px;">Кто решает, когда изменится версия Kubernetes</h2>
+<p style="margin: 0 0 23px;">Обновление кластера складывается из двух изменений — версии платформы и версии Kubernetes, — и рассматриваемые продукты связывают их по-разному.</p>
+<div style="margin: 25px 0 28px; padding: 17px 16px 14px; border: 1px solid #343b41; background: #101416; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;"><span style="font-size: 13px; font-weight: bold; color: #f3f4f6;">Три модели управления обновлениями</span> <span style="font-family: monospace; font-size: 10px; color: #8b969b; letter-spacing: 1px;">PLATFORM / KUBERNETES</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 430" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="LOG-AI: три модели обновления Kubernetes. Deckhouse связывает версию платформы с настройкой канала и режима обновления, Штурвал выполняет обновление Kubernetes отдельным шагом при переходе платформы, Боцман управляет версиями платформы и Kubernetes по двум отдельным календарям."> <defs> <marker id="rel-arrow-teal" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path> </marker> <marker id="rel-arrow-gray" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#89949a" stroke-width="1.2"></path> </marker> </defs> <rect x="1" y="1" width="898" height="428" rx="3" fill="#101416" stroke="#303a3e"></rect> <g font-family="Arial,Helvetica,sans-serif"> <text x="22" y="29" fill="#14b8a6" font-size="10" letter-spacing="1.8">01 / DECKHOUSE</text> <text x="22" y="52" fill="#f3f4f6" font-size="15" font-weight="700">Канал и режим определяют поведение</text> <rect x="22" y="72" width="180" height="53" rx="2" fill="#18201f" stroke="#39766e"></rect> <text x="112" y="94" fill="#d9e8e5" font-size="12" text-anchor="middle">Релиз платформы</text> <text x="112" y="111" fill="#8ca7a1" font-size="10" text-anchor="middle">новая версия</text> <path d="M202 98 H246" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#rel-arrow-teal)"></path> <rect x="250" y="72" width="180" height="53" rx="2" fill="#18201f" stroke="#39766e"></rect> <text x="340" y="94" fill="#d9e8e5" font-size="12" text-anchor="middle">Канал обновлений</text> <text x="340" y="111" fill="#8ca7a1" font-size="10" text-anchor="middle">Alpha → Rock Solid</text> <path d="M430 98 H474" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#rel-arrow-teal)"></path> <rect x="478" y="72" width="180" height="53" rx="2" fill="#18201f" stroke="#39766e"></rect> <text x="568" y="94" fill="#d9e8e5" font-size="12" text-anchor="middle">Режим и окно</text> <text x="568" y="111" fill="#8ca7a1" font-size="10" text-anchor="middle">AutoPatch / подтверждение</text> <path d="M658 98 H702" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#rel-arrow-teal)"></path> <rect x="706" y="72" width="172" height="53" rx="2" fill="#142321" stroke="#14b8a6"></rect> <text x="792" y="94" fill="#f0fffc" font-size="12" text-anchor="middle">Обновление</text> <text x="792" y="111" fill="#8ccac1" font-size="10" text-anchor="middle">по заданным правилам</text> <line x1="22" y1="147" x2="878" y2="147" stroke="#303a3e"></line> <text x="22" y="174" fill="#14b8a6" font-size="10" letter-spacing="1.8">02 / ШТУРВАЛ</text> <text x="22" y="197" fill="#f3f4f6" font-size="15" font-weight="700">Kubernetes — отдельный шаг перехода</text> <rect x="22" y="217" width="230" height="55" rx="2" fill="#191d20" stroke="#59646a"></rect> <text x="137" y="239" fill="#e5e7eb" font-size="12" text-anchor="middle">Переход версии платформы</text> <text x="137" y="256" fill="#9ba5aa" font-size="10" text-anchor="middle">системные сервисы</text> <path d="M252 244 H330" fill="none" stroke="#89949a" stroke-width="1.5" marker-end="url(#rel-arrow-gray)"></path> <rect x="334" y="217" width="230" height="55" rx="2" fill="#191d20" stroke="#59646a"></rect> <text x="449" y="239" fill="#e5e7eb" font-size="12" text-anchor="middle">Отдельный шаг Kubernetes</text> <text x="449" y="256" fill="#9ba5aa" font-size="10" text-anchor="middle">если предусмотрен переходом</text> <path d="M564 244 H642" fill="none" stroke="#89949a" stroke-width="1.5" marker-end="url(#rel-arrow-gray)"></path> <rect x="646" y="217" width="232" height="55" rx="2" fill="#191d20" stroke="#59646a"></rect> <text x="762" y="239" fill="#e5e7eb" font-size="12" text-anchor="middle">Стратегия обновления узлов</text> <text x="762" y="256" fill="#9ba5aa" font-size="10" text-anchor="middle">RollingUpdate / InPlace</text> <line x1="22" y1="294" x2="878" y2="294" stroke="#303a3e"></line> <text x="22" y="321" fill="#14b8a6" font-size="10" letter-spacing="1.8">03 / БОЦМАН</text> <text x="22" y="344" fill="#f3f4f6" font-size="15" font-weight="700">Два независимых календаря</text> <rect x="22" y="362" width="230" height="45" rx="2" fill="#191d20" stroke="#59646a"></rect> <text x="137" y="389" fill="#e5e7eb" font-size="12" text-anchor="middle">Релизы платформы</text> <rect x="334" y="362" width="230" height="45" rx="2" fill="#191d20" stroke="#59646a"></rect> <text x="449" y="389" fill="#e5e7eb" font-size="12" text-anchor="middle">Ветки Kubernetes</text> <rect x="622" y="362" width="256" height="45" rx="2" fill="#142321" stroke="#14b8a6"></rect> <text x="750" y="389" fill="#d8f5ef" font-size="12" text-anchor="middle">Планирование двух обновлений</text> <path d="M137 407 V416 H594 V384 H622" fill="none" stroke="#89949a" stroke-width="1.3"></path> <path d="M449 407 V416" fill="none" stroke="#89949a" stroke-width="1.3"></path> <path d="M594 384 H622" fill="none" stroke="#89949a" stroke-width="1.3" marker-end="url(#rel-arrow-gray)"></path> </g> </svg>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #303a3e;"><span style="display: flex; align-items: center; gap: 7px; font-size: 11px; color: #9ca3a8;">Управляемая связь</span> <span style="display: flex; align-items: center; gap: 7px; font-size: 11px; color: #9ca3a8;">Отдельный шаг или зависимость</span></div>
+<div style="margin-top: 10px; text-align: right; font-family: monospace; font-size: 9px; letter-spacing: 1.4px; color: #667278;">LOG-AI / PLATFORM LIFECYCLE</div>
+</div>
+<h3 style="margin: 30px 0 13px; color: #fff; font-size: 19px; line-height: 1.4; font-weight: 650;">Deckhouse: каналы, окна и подтверждения</h3>
+<p style="margin: 0 0 17px;">Новые версии платформы приходят через каналы обновлений. Их пять: Alpha и Beta рассчитаны на кластеры разработки, в Early Access функции появляются не раньше чем через неделю после релиза, в Stable — через две, в Rock Solid — не раньше чем через месяц. Разумно держать тестовый кластер на канал раньше производственного, чтобы проблема проявилась сначала там. Эти интервалы описывают задержку между каналами, а не гарантируют отсутствие ошибок в релизе. Канал, режим и окно задаются конфигурацией:</p>
+<div style="margin: 17px 0 23px; border: 1px solid #343b41; background: #0d1113; box-sizing: border-box; overflow: hidden;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #30383c; background: #151a1c;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6;">ModuleConfig / deckhouse</span> <span style="font-family: monospace; font-size: 10px; color: #77848a;">YAML</span></div>
+<pre style="margin: 0; padding: 16px 17px; color: #d1d9dc; font-family: Consolas,Monaco,monospace; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; max-width: 100%; box-sizing: border-box;"><code>apiVersion: deckhouse.io/v1alpha1
+kind: ModuleConfig
+metadata:
+  name: deckhouse
+spec:
+  version: 1
+  settings:
+    releaseChannel: Stable
+    update:
+      mode: AutoPatch        # патчи ставятся сами, минорные версии ждут подтверждения
+      windows:
+        - days: [Sat]
+          from: "19:00"      # время окна задаётся по UTC
+          to: "22:00"</code></pre>
+</div>
+<p style="margin: 0 0 17px;">Версия Kubernetes настраивается отдельно: её можно зафиксировать или оставить значение Automatic, при котором смена версии по умолчанию в новом релизе платформы приводит к обновлению кластера. Это происходит не только при установке: версия по умолчанию может измениться между релизами платформы, а поддержка старой ветки — прекратиться. В производственной среде спокойнее явная версия, при условии что её пересматривают по расписанию, а не после уведомления о снятии ветки с поддержки.</p>
+<h3 style="margin: 30px 0 13px; color: #fff; font-size: 19px; line-height: 1.4; font-weight: 650;">«Штурвал»: версия Kubernetes приходит вместе с релизом</h3>
+<p style="margin: 0 0 17px;">При переходе на новую минорную версию платформы обновляются системные сервисы, а обновление Kubernetes выполняется отдельным шагом, если оно предусмотрено для этого перехода. Переход на 2.15.0 предусмотрен с версии 2.14.1, поэтому отставшей на несколько релизов инсталляции предстоит цепочка обновлений по карте версий.</p>
+<p style="margin: 0 0 17px;">Узлы обновляются по одной из стратегий: RollingUpdate заменяет машину новой из свежего шаблона, InPlace меняет компоненты на той же машине. При RollingUpdate шаблон виртуальной машины с целевой версией нужно заранее добавить в провайдер, иначе обновление остановится. Кластеры с локальными томами RawFile при этой стратегии обновление до 2.15.0 не завершают: для них документация предписывает использовать InPlace либо перейти на внешнее хранилище с CSI. Оба условия проверяются до начала работ и очень долго выясняются после.</p>
+<h3 style="margin: 30px 0 13px; color: #fff; font-size: 19px; line-height: 1.4; font-weight: 650;">«Боцман»: два календаря</h3>
+<p style="margin: 0 0 17px;">Версия Kubernetes меняется отдельно от платформы: сначала управляющий слой, затем пулы рабочих узлов, строго по одной минорной версии за шаг, понижение запрещено. Гибкость оплачивается необходимостью следить и за релизами платформы, и за сроками веток Kubernetes, которые она поддерживает.</p>
+<div style="margin: 20px 0 22px; padding: 17px 18px; border: 1px solid #55432a; border-left: 3px solid #d6a34a; background: #171411; box-sizing: border-box;">
+<div style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: #d6a34a; margin: 0 0 7px;">Ресурсное последствие</div>
+<p style="margin: 0; color: #e5e7eb;">У схемы есть аппаратная цена. На физических серверах для обновления нужны свободные машины: одна для управляющего слоя и по одной на каждый пул рабочих узлов. Возьмём кластер с тремя пулами: общие приложения, базы данных и вычисления на GPU. На время обновления понадобятся четыре дополнительные машины — одна для Control Plane и три для рабочих пулов. После обновления эти узлы можно удалить или использовать как резерв для следующих обновлений других кластеров. В виртуальной инфраструктуре вместо физических серверов потребуются свободные ресурсы для создания дополнительных узлов. Чтобы нагрузки с ускорителями могли переехать на резервный узел, на нём тоже нужен ускоритель. Дробление кластера на мелкие пулы, удобное в администрировании, здесь превращается в строку закупки или резервирования ресурсов.</p>
+</div>
+<h3 style="margin: 30px 0 13px; color: #fff; font-size: 19px; line-height: 1.4; font-weight: 650;">Что проверить до начала работ на любой платформе</h3>
+<div style="margin: 17px 0 22px; border: 1px solid #343b41; background: #0d1113; box-sizing: border-box; overflow: hidden;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #30383c; background: #151a1c;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6;">Pre-upgrade checks</span> <span style="font-family: monospace; font-size: 10px; color: #77848a;">BASH</span></div>
+<pre style="margin: 0; padding: 16px 17px; color: #d1d9dc; font-family: Consolas,Monaco,monospace; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; max-width: 100%; box-sizing: border-box;"><code># К каким устаревшим API обращались клиенты с момента запуска API-сервера
+kubectl get --raw /metrics | grep apiserver_requested_deprecated_apis
+
+# Версия ядра узла и наличие BTF, нужного части компонентов на eBPF
+uname -r
+ls -l /sys/kernel/btf/vmlinux</code></pre>
+</div>
+<p style="margin: 0 0 17px;">eBPF — механизм выполнения проверяемых программ внутри ядра Linux, на нём работает Cilium. Первая команда показывает обращения, зарегистрированные конкретным экземпляром API-сервера. Если запрос проходит через общий балансировщик, ответ обычно содержит метрики только того API-сервера, на который попало соединение. Поэтому проверку проводят по каждому экземпляру отдельно либо используют централизованный сбор метрик с детализацией по API-серверам.</p>
+<p style="margin: 0 0 17px;">Метрика не обнаружит неиспользуемые манифесты, шаблоны, лежащие в репозитории, или задачи, которые не запускались в период наблюдения. Поэтому манифесты, Helm-чарты и GitOps-репозитории проверяют отдельно. Наличие файла `/sys/kernel/btf/vmlinux` полезно проверить, но само по себе оно не гарантирует совместимость ядра со всеми eBPF-компонентами: имеют значение конфигурация и сборка ядра, а также требования конкретной версии сетевого модуля.</p>
+<p style="margin: 0 0 17px;">Значительная часть срывов возникает на стороне приложений. Единственная копия сервиса с PodDisruptionBudget (ограничением на одновременную остановку копий), запрещающим её выселение, не даёт освободить узел перед работами. Приложение, привязанное к локальному диску, не переезжает. Платформа такие ошибки проектирования не исправит.</p>
+<div style="margin: 24px 0 20px; padding: 18px 19px; border: 1px solid #633b3b; border-left: 3px solid #d35d5d; background: #191314; box-sizing: border-box;">
+<div style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: #e07878; margin: 0 0 8px;">Критическое ограничение</div>
+<p style="margin: 0; color: #f0e5e5; font-size: 16px; line-height: 1.7;">Отката версии Kubernetes в привычном смысле нет. После неудачного обновления остаются восстановление из резервной копии или переключение на второй кластер, причём копия etcd (базы, где кластер хранит своё состояние) возвращает объекты кластера, но не данные на томах приложений. План возврата должен учитывать оба слоя и проверяться восстановлением, а не только успешным завершением резервного копирования.</p>
+</div>
+</section>
+<section style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 38px 0 12px; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 18px;"><span style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #14b8a6;">LOG-AI / ENTERPRISE INTEGRATION</span></div>
+<h2 style="margin: 0 0 22px; color: #fff; font-size: 25px; line-height: 1.3; font-weight: 650; letter-spacing: -0.5px;">Интеграция с корпоративными системами</h2>
+<p style="margin: 0 0 17px;">Вход пользователей все три платформы умеют связывать с корпоративным каталогом по LDAP (протоколу доступа к службе каталогов) и с поставщиком удостоверений по OIDC (OpenID Connect, стандарту единого входа). «Штурвал» называет Active Directory, OpenLDAP, Samba DC, FreeIPA и MULTIDIRECTORY, а из поставщиков удостоверений — Keycloak и Blitz; в документации «Боцмана» описаны LDAP/AD, OIDC, Blitz и Dex; в Deckhouse настраиваются внешние провайдеры аутентификации и локальные пользователи. Отметка «интеграция есть» не отвечает, работают ли вложенные группы, через какое время уволенный сотрудник теряет доступ с учётом срока жизни выданного токена и как войти в кластер, когда каталог недоступен.</p>
+<p style="margin: 0 0 17px;">Здесь важно проверить не только блокировку учётной записи в каталоге, но и уже выданные токены, кэширование групп и ролей, существующие соединения и срок обновления данных аутентификации. Отключение пользователя в Active Directory само по себе не гарантирует немедленного прекращения всех уже открытых сессий. Это сценарии для пилота.</p>
+<p style="margin: 0 0 17px;">События безопасности обычно передают в SIEM — систему их сбора и анализа. «Штурвал» такую передачу предусматривает, для «Боцмана» описана выгрузка аудита в MaxPatrol. До подключения нужно оценить суточный объём: журнал обращений к API в оживлённом кластере велик, и без правил отбора SIEM получит поток служебных запросов, в котором значимое событие трудно найти и дорого хранить. В правилах отбора важно не потерять события изменения прав, создания привилегированных учётных записей, доступа к секретам и изменения критичных объектов.</p>
+<p style="margin: 0 0 17px;">Набор хранилищ различается заметнее, чем набор способов входа. У Deckhouse есть модули для сетевого файлового (NFS), объектного (S3) и блочного хранения, распределённой системы Ceph, массивов HPE, Huawei, NetApp и YADRO TATLIN.UNIFIED, а также программное хранилище на локальных дисках узлов. «Штурвал» 2.15.0 перевёл подключение Ceph на единый оператор (программу, управляющую сложным компонентом внутри кластера). В «Боцмане» описаны распределённое хранилище Longhorn, Ceph и драйвер vSphere. Доступность отдельных модулей может зависеть от редакции.</p>
+<p style="margin: 0 0 17px;">При выборе нужно проверять не только наличие драйвера, но и операции с томами: расширение, снимки, восстановление, повторное подключение после отказа узла и перенос данных. Одинаковый объект PersistentVolumeClaim в двух кластерах не делает сами данные автоматически переносимыми между разными системами хранения.</p>
+<div style="margin: 25px 0 29px; padding: 17px 16px 14px; border: 1px solid #343b41; background: #101416; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;"><span style="font-size: 13px; font-weight: bold; color: #f3f4f6;">Контуры корпоративной интеграции</span> <span style="font-family: monospace; font-size: 10px; color: #829096; letter-spacing: 1px;">IDENTITY / SECURITY / DATA</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 390" width="100%" style="height: auto; max-width: 100%; display: block;" role="img" aria-label="LOG-AI: интеграционные контуры Kubernetes-платформы. Корпоративный каталог и поставщик удостоверений обеспечивают вход, SIEM принимает события безопасности, системы хранения подключаются через драйверы и операторы, а внешний HTTP-трафик проходит через контроллер Ingress или Gateway API."> <defs> <marker id="integration-arrow-v2" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#14b8a6" stroke-width="1.2"></path> </marker> <marker id="integration-arrow-gray-v2" markerwidth="8" markerheight="8" refx="6" refy="3" orient="auto"> <path d="M0 0 L6 3 L0 6" fill="none" stroke="#7d898f" stroke-width="1.2"></path> </marker> </defs> <rect x="1" y="1" width="898" height="388" rx="3" fill="#101416" stroke="#303a3e"></rect> <g font-family="Arial,Helvetica,sans-serif"> <text x="22" y="27" fill="#14b8a6" font-size="10" letter-spacing="1.8">EXTERNAL SYSTEMS</text> <rect x="22" y="48" width="205" height="67" rx="2" fill="#171d20" stroke="#59646a"></rect> <text x="124" y="72" fill="#f0f3f4" font-size="13" text-anchor="middle" font-weight="700">Корпоративный каталог</text> <text x="124" y="94" fill="#9ba6ab" font-size="11" text-anchor="middle">LDAP / Active Directory</text> <rect x="22" y="137" width="205" height="67" rx="2" fill="#171d20" stroke="#59646a"></rect> <text x="124" y="161" fill="#f0f3f4" font-size="13" text-anchor="middle" font-weight="700">Поставщик удостоверений</text> <text x="124" y="183" fill="#9ba6ab" font-size="11" text-anchor="middle">OIDC / Keycloak / Dex</text> <rect x="22" y="226" width="205" height="67" rx="2" fill="#171d20" stroke="#59646a"></rect> <text x="124" y="250" fill="#f0f3f4" font-size="13" text-anchor="middle" font-weight="700">Система безопасности</text> <text x="124" y="272" fill="#9ba6ab" font-size="11" text-anchor="middle">SIEM / аудит</text> <rect x="22" y="315" width="205" height="52" rx="2" fill="#171d20" stroke="#59646a"></rect> <text x="124" y="337" fill="#f0f3f4" font-size="13" text-anchor="middle" font-weight="700">Внешний трафик</text> <text x="124" y="354" fill="#9ba6ab" font-size="10" text-anchor="middle">HTTP / HTTPS</text> <rect x="333" y="48" width="235" height="319" rx="3" fill="#14201f" stroke="#39766e" stroke-width="1.2"></rect> <text x="450" y="75" fill="#14b8a6" font-size="10" text-anchor="middle" letter-spacing="1.5">KUBERNETES PLATFORM</text> <rect x="354" y="94" width="193" height="48" rx="2" fill="#1a2927" stroke="#39766e"></rect> <text x="450" y="114" fill="#e2f1ee" font-size="12" text-anchor="middle">Аутентификация</text> <text x="450" y="130" fill="#91b5ae" font-size="10" text-anchor="middle">пользователи / группы / роли</text> <rect x="354" y="157" width="193" height="48" rx="2" fill="#1a2927" stroke="#39766e"></rect> <text x="450" y="177" fill="#e2f1ee" font-size="12" text-anchor="middle">Аудит и события</text> <text x="450" y="193" fill="#91b5ae" font-size="10" text-anchor="middle">API / изменения / секреты</text> <rect x="354" y="220" width="193" height="48" rx="2" fill="#1a2927" stroke="#39766e"></rect> <text x="450" y="240" fill="#e2f1ee" font-size="12" text-anchor="middle">Сетевой вход</text> <text x="450" y="256" fill="#91b5ae" font-size="10" text-anchor="middle">Ingress / Gateway API</text> <rect x="354" y="283" width="193" height="62" rx="2" fill="#1a2927" stroke="#39766e"></rect> <text x="450" y="307" fill="#e2f1ee" font-size="12" text-anchor="middle">Система хранения</text> <text x="450" y="325" fill="#91b5ae" font-size="10" text-anchor="middle">CSI / тома / снимки / данные</text> <!-- Входящие интеграции --> <path d="M227 81 H290 V118 H354" fill="none" stroke="#14b8a6" stroke-width="1.4" marker-end="url(#integration-arrow-v2)"></path> <path d="M227 170 H290 V118" fill="none" stroke="#14b8a6" stroke-width="1.4"></path> <path d="M227 259 H290 V181 H354" fill="none" stroke="#7d898f" stroke-width="1.3" marker-end="url(#integration-arrow-gray-v2)"></path> <path d="M227 341 H290 V244 H354" fill="none" stroke="#7d898f" stroke-width="1.3" marker-end="url(#integration-arrow-gray-v2)"></path> <rect x="675" y="48" width="203" height="67" rx="2" fill="#171d20" stroke="#59646a"></rect> <text x="776" y="72" fill="#f0f3f4" font-size="13" text-anchor="middle" font-weight="700">NFS / S3 / блочные</text> <text x="776" y="94" fill="#9ba6ab" font-size="11" text-anchor="middle">внешние хранилища</text> <rect x="675" y="137" width="203" height="67" rx="2" fill="#171d20" stroke="#59646a"></rect> <text x="776" y="161" fill="#f0f3f4" font-size="13" text-anchor="middle" font-weight="700">Ceph / Longhorn</text> <text x="776" y="183" fill="#9ba6ab" font-size="11" text-anchor="middle">распределённое хранение</text> <rect x="675" y="226" width="203" height="67" rx="2" fill="#171d20" stroke="#59646a"></rect> <text x="776" y="250" fill="#f0f3f4" font-size="13" text-anchor="middle" font-weight="700">HPE / Huawei / NetApp</text> <text x="776" y="272" fill="#9ba6ab" font-size="11" text-anchor="middle">массивы хранения</text> <rect x="675" y="315" width="203" height="52" rx="2" fill="#171d20" stroke="#59646a"></rect> <text x="776" y="337" fill="#f0f3f4" font-size="13" text-anchor="middle" font-weight="700">Локальные диски</text> <text x="776" y="354" fill="#9ba6ab" font-size="10" text-anchor="middle">узлы кластера</text> <!-- Исходящие подключения систем хранения --> <path d="M547 314 H610 V81 H675" fill="none" stroke="#14b8a6" stroke-width="1.2" marker-end="url(#integration-arrow-v2)"></path> <path d="M610 170 H675" fill="none" stroke="#14b8a6" stroke-width="1.2" marker-end="url(#integration-arrow-v2)"></path> <path d="M610 259 H675" fill="none" stroke="#14b8a6" stroke-width="1.2" marker-end="url(#integration-arrow-v2)"></path> <path d="M547 314 H630 V341 H675" fill="none" stroke="#14b8a6" stroke-width="1.2" marker-end="url(#integration-arrow-v2)"></path> </g> </svg>
+<div style="margin-top: 10px; text-align: right; font-family: monospace; font-size: 9px; letter-spacing: 1.4px; color: #667278;">LOG-AI / INTEGRATION MAP</div>
+</div>
+<h3 style="margin: 30px 0 13px; color: #fff; font-size: 19px; line-height: 1.4; font-weight: 650;">Закрытый контур</h3>
+<p style="margin: 0 0 17px;">Установка без интернета требует зеркала — внутреннего реестра с копиями образов и пакетов. Для «Штурвала» это отдельный хост с рекомендуемым диском 300 ГиБ, причём в закрытом контуре действует только корпоративная (Enterprise) лицензия. Первичное наполнение зеркала проходится один раз, а дальше нужен постоянный процесс: комплект новой версии получают снаружи, проверяют, переносят через границу контура.</p>
+<p style="margin: 0 0 17px;">Проверка не должна ограничиваться тем, что архив успешно распаковался, а образы появились в реестре. Нужно контролировать контрольные суммы и подписи, фиксировать digest образов, проверять происхождение пакетов и обновлять сведения об уязвимостях. Так же обновляется база уязвимостей сканера образов, иначе его отчёты будут бодро сообщать о состоянии полугодовой давности. Длительность этого переноса входит в срок устранения каждой уязвимости.</p>
+<h3 style="margin: 30px 0 13px; color: #fff; font-size: 19px; line-height: 1.4; font-weight: 650;">Входящий трафик</h3>
+<p style="margin: 0 0 17px;">Правила приёма внешних HTTP-запросов в Kubernetes традиционно описывались объектами Ingress. В марте 2026 года прекратилась поддержка самого распространённого их исполнителя, контроллера ingress-nginx от сообщества: новые релизы и исправления безопасности для него больше не выходят. Сам объект Ingress при этом остаётся частью Kubernetes API, а существующие конфигурации не перестают работать автоматически. Проблема именно в прекращении сопровождения конкретного контроллера.</p>
+<p style="margin: 0 0 17px;">Одним из основных направлений миграции стал Gateway API, более новый стандарт маршрутизации. Есть и другие поддерживаемые контроллеры Ingress, поэтому переход не обязательно означает замену всех объектов на Gateway API. При этом Gateway API не является прямой заменой ingress-nginx: нужно переносить правила маршрутизации и проверять настройки, которые раньше задавались аннотациями контроллера. Deckhouse предлагает балансировщик на Gateway API и руководство по переходу с ingress-nginx, «Штурвал» 2.15.0 перевёл на Gateway API кластер управления, оставив клиентским кластерам выбор. Для любой платформы нужно выяснить, какой контроллер принимает трафик, кто выпускает для него исправления и что станет с аннотациями приложений — настройками в описании объекта, многие из которых автоматически не переносятся.</p>
+<h3 style="margin: 30px 0 13px; color: #fff; font-size: 19px; line-height: 1.4; font-weight: 650;">Что переедет на другую платформу</h3>
+<p style="margin: 0 0 17px;">Соответствие стандарту делает переносимыми обычные объекты: развёртывания приложений, сервисы, запросы на тома, сетевые политики, маршруты Gateway API. Платформенные объекты остаются на месте: ModuleConfig в Deckhouse, ShturvalServicePatch в «Штурвале», ресурсы группы provisioning.bootsman.tech в «Боцмане». К ним добавляются настройки мониторинга, политики безопасности, права и классы хранения, и всё вместе составляет реальную цену смены поставщика.</p>
+<p style="margin: 0 0 17px;">Кроме собственных ресурсов платформы, при переносе нужно проверить сторонние CRD и операторы, admission webhooks, CSI-драйверы и сетевые настройки. Именно они нередко связывают приложение с конкретной реализацией платформы. Переносимость заметно повышает раздельное хранение в репозитории: описания приложений отдельно, настройки платформы отдельно.</p>
+</section>
+<section style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 38px 0 12px; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 18px;"><span style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #14b8a6;">LOG-AI / CAPACITY PLANNING</span></div>
+<h2 style="margin: 0 0 22px; color: #fff; font-size: 25px; line-height: 1.3; font-weight: 650; letter-spacing: -0.5px;">Сколько ресурсов занимает сама платформа</h2>
+<p style="margin: 0 0 17px;">Опубликованные требования поставщиков дают представление о масштабе, но считают разные вещи. Это ориентиры для разных конфигураций, а не три эквивалентных производственных стенда.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 23px 0 24px;">
+<div style="flex: 1 1 290px; min-width: 0; border: 1px solid #343b41; background: #111416; padding: 17px 18px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px;"><span style="font-size: 17px; font-weight: bold; color: #fff;">«Штурвал»</span> <span style="font-family: monospace; font-size: 10px; color: #14b8a6; border: 1px solid #28665f; padding: 3px 7px;">HA / CLOSED</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+<div style="flex: 1 1 75px; background: #18201f; padding: 9px 10px; border: 1px solid #31534e;">
+<div style="font-family: monospace; font-size: 10px; color: #91aaa5;">CPU</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9f4f1;">40</div>
+<div style="font-size: 10px; color: #8f9b9f;">vCPU</div>
+</div>
+<div style="flex: 1 1 75px; background: #18201f; padding: 9px 10px; border: 1px solid #31534e;">
+<div style="font-family: monospace; font-size: 10px; color: #91aaa5;">RAM</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9f4f1;">160</div>
+<div style="font-size: 10px; color: #8f9b9f;">ГиБ</div>
+</div>
+<div style="flex: 1 1 75px; background: #18201f; padding: 9px 10px; border: 1px solid #31534e;">
+<div style="font-family: monospace; font-size: 10px; color: #91aaa5;">DISK</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9f4f1;">1500</div>
+<div style="font-size: 10px; color: #8f9b9f;">ГиБ</div>
+</div>
+</div>
+<p style="margin: 0; color: #aeb8bc; font-size: 12px; line-height: 1.55;">Зеркало, три узла управляющего слоя и три рабочих узла. Вся конфигурация управляющего контура.</p>
+</div>
+<div style="flex: 1 1 290px; min-width: 0; border: 1px solid #343b41; background: #111416; padding: 17px 18px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px;"><span style="font-size: 17px; font-weight: bold; color: #fff;">«Боцман»</span> <span style="font-family: monospace; font-size: 10px; color: #aab3b7; border: 1px solid #59646a; padding: 3px 7px;">MINIMUM</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+<div style="flex: 1 1 75px; background: #191d20; padding: 9px 10px; border: 1px solid #424b50;">
+<div style="font-family: monospace; font-size: 10px; color: #a3adb2;">CPU</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9edef;">24</div>
+<div style="font-size: 10px; color: #8f9b9f;">vCPU</div>
+</div>
+<div style="flex: 1 1 75px; background: #191d20; padding: 9px 10px; border: 1px solid #424b50;">
+<div style="font-family: monospace; font-size: 10px; color: #a3adb2;">RAM</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9edef;">60</div>
+<div style="font-size: 10px; color: #8f9b9f;">ГБ</div>
+</div>
+<div style="flex: 1 1 75px; background: #191d20; padding: 9px 10px; border: 1px solid #424b50;">
+<div style="font-family: monospace; font-size: 10px; color: #a3adb2;">DISK</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9edef;">315</div>
+<div style="font-size: 10px; color: #8f9b9f;">ГБ</div>
+</div>
+</div>
+<p style="margin: 0; color: #aeb8bc; font-size: 12px; line-height: 1.55;">Минимум для шести узлов управляющего кластера. Без рабочего места администратора.</p>
+</div>
+<div style="flex: 1 1 290px; min-width: 0; border: 1px solid #343b41; background: #111416; padding: 17px 18px; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px;"><span style="font-size: 17px; font-weight: bold; color: #fff;">Deckhouse</span> <span style="font-family: monospace; font-size: 10px; color: #aab3b7; border: 1px solid #59646a; padding: 3px 7px;">NO HA</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+<div style="flex: 1 1 75px; background: #191d20; padding: 9px 10px; border: 1px solid #424b50;">
+<div style="font-family: monospace; font-size: 10px; color: #a3adb2;">CPU</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9edef;">14</div>
+<div style="font-size: 10px; color: #8f9b9f;">CPU</div>
+</div>
+<div style="flex: 1 1 75px; background: #191d20; padding: 9px 10px; border: 1px solid #424b50;">
+<div style="font-family: monospace; font-size: 10px; color: #a3adb2;">RAM</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9edef;">28</div>
+<div style="font-size: 10px; color: #8f9b9f;">ГБ</div>
+</div>
+<div style="flex: 1 1 75px; background: #191d20; padding: 9px 10px; border: 1px solid #424b50;">
+<div style="font-family: monospace; font-size: 10px; color: #a3adb2;">DISK</div>
+<div style="font-size: 21px; font-weight: bold; color: #e9edef;">420</div>
+<div style="font-size: 10px; color: #8f9b9f;">ГБ</div>
+</div>
+</div>
+<p style="margin: 0; color: #aeb8bc; font-size: 12px; line-height: 1.55;">Мастер-узел, входной и системный узел одного кластера. Без рабочих узлов.</p>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Для «Штурвала» отказоустойчивый кластер управления в закрытом контуре состоит из хоста зеркала (4 vCPU, 16 ГиБ памяти, 300 ГиБ диска), трёх узлов управляющего слоя (по 4 vCPU, 16 ГиБ и 100 ГиБ) и трёх рабочих (по 8 vCPU, 32 ГиБ и 300 ГиБ). В сумме это 40 виртуальных процессорных ядер (vCPU), 160 ГиБ памяти и 1500 ГиБ диска. В эту сумму входят ресурсы всего управляющего контура: сам кластер управления, его рабочие узлы и отдельный хост зеркала. Это не потребление программного обеспечения «Штурвала» и не ресурсы для бизнес-приложений. Если кластер только управляет другими, рабочим узлам может быть достаточно 16 ГиБ, и суммарная память сокращается до 112 ГиБ. Резервирование узлов управляющего слоя уже заложено в эту конфигурацию; мониторинг, резервные копии и внешние хранилища нужно считать отдельно.</p>
+<p style="margin: 0 0 17px;">У «Боцмана» минимум управляющего кластера — три мастер-узла по 4 vCPU, 8 ГБ и 45 ГБ диска и три рабочих по 4 vCPU, 12 ГБ и 60 ГБ, не считая рабочего места администратора. На шесть узлов получается 24 vCPU, 60 ГБ памяти и 315 ГБ диска. Это минимальные требования к узлам, а не готовая оценка ресурсов для производственной нагрузки. Для Control Plane отдельно важны быстродействие дисковой системы и задержки: медленное хранилище может ограничить работу etcd даже при достаточном объёме CPU и памяти. Для отказоустойчивой конфигурации также нужно учитывать запас ресурсов на потерю узла и обновление.</p>
+<p style="margin: 0 0 17px;">В документации Deckhouse есть пример для физических серверов с разделением ролей, без отказоустойчивости: мастер-узел на 6 CPU, 12 ГБ памяти и 60 ГБ диска, входной на 2 CPU, 4 ГБ и 60 ГБ, системный на 6 CPU, 12 ГБ и 300 ГБ. Без рабочих узлов выходит 14 CPU, 28 ГБ памяти и 420 ГБ на один кластер. Это пример размещения компонентов одного кластера, а не сопоставимый с предыдущими вариантами отказоустойчивый управляющий контур.</p>
+<div style="margin: 25px 0 24px; padding: 18px 19px; border: 1px solid #633b3b; border-left: 3px solid #d35d5d; background: #191314; box-sizing: border-box;">
+<div style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: #e07878; margin: 0 0 8px;">Несопоставимые исходные условия</div>
+<p style="margin: 0; color: #f0e5e5; font-size: 16px; line-height: 1.65;">Ставить 40, 24 и 14 в один столбец нельзя. Первая цифра описывает отказоустойчивую управляющую систему с отдельным зеркалом и рабочими узлами, вторая — минимальный порог управляющего кластера, третья — один кластер без резерва, в котором будут жить и приложения. Победитель подобного сравнения может оказаться просто поставщиком с самым скромным определением слова «минимум».</p>
+</div>
+<p style="margin: 0 0 17px;">Сопоставимой оценку делает расчёт одной и той же целевой конфигурации:</p>
+<div style="margin: 17px 0 23px; border: 1px solid #343b41; background: #0d1113; box-sizing: border-box; overflow: hidden;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #30383c; background: #151a1c;"><span style="font-family: monospace; font-size: 11px; color: #14b8a6;">Capacity model</span> <span style="font-family: monospace; font-size: 10px; color: #77848a;">RESOURCE SCOPE</span></div>
+<pre style="margin: 0; padding: 17px 18px; color: #d1d9dc; font-family: Consolas,Monaco,monospace; font-size: 13px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; max-width: 100%; box-sizing: border-box;"><code>ресурсы = кластер управления (если он есть)
+        + по каждому рабочему кластеру: управляющий слой, системные сервисы, агенты на узлах
+        + запас на отказ узла
+        + резерв на обновление
+        + зеркало образов и хранилище резервных копий
+        + мониторинг и логирование</code></pre>
+</div>
+<p style="margin: 0 0 17px;">Второе слагаемое растёт с числом кластеров, и при большом парке различие архитектур проявляется именно в нём. Измеряют его на пилоте: сначала на пустом кластере со всеми нужными модулями, затем под настоящим приложением. Хранение метрик и логов считают отдельно, поскольку оно определяется сроком хранения и числом источников.</p>
+<p style="margin: 0 0 17px;">В стоимость, кроме оборудования, входят лицензия и поддержка (единицы учёта различаются, например лицензия «Штурвала» ограничивает число рабочих узлов и vCPU), тестовый стенд, повторяющий производственный, работы по интеграциям, обучение и регулярные обновления. Порядок последней статьи легко прикинуть: если обновление одного кластера с проверками занимает 8 часов инженера, то три кластера и четыре обновления в год дают 96 часов. Это условная оценка без подготовки образов ОС, согласований и доработки приложений, объём которых зависит прежде всего от самой организации. Эффект корректно считать относительно нынешнего порядка работы: сколько времени уходит на выдачу кластера команде, установку исправлений и ответ на вопрос проверяющего о том, у кого был доступ.</p>
+</section>
+<section style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 38px 0 12px; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 18px;"><span style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #14b8a6;">LOG-AI / SERVICE &amp; SUPPORT</span></div>
+<h2 style="margin: 0 0 22px; color: #fff; font-size: 25px; line-height: 1.3; font-weight: 650; letter-spacing: -0.5px;">Сопровождение: что должно быть записано в договоре</h2>
+<p style="margin: 0 0 22px;">Бесплатные редакции (Deckhouse Platform Open, Community Edition у «Штурвала») подходят для знакомства и некритичных сред, но переносят разбор аварий на собственную команду. В коммерческом договоре стоит получить письменные ответы на следующие вопросы.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin: 0 0 25px;">
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px 17px; border: 1px solid #343b41; background: #111416; box-sizing: border-box;"><span style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #39766e; color: #14b8a6; font-family: monospace; font-size: 12px;">01</span>
+<div style="min-width: 0;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 4px;">Сроки поддержки и исправлений</div>
+<p style="margin: 0; color: #c5cdd0; font-size: 14px; line-height: 1.65;">До какой даты поддерживается устанавливаемая версия и в какие сроки выходят исправления уязвимостей. Ответ нужен отдельно для платформы, веток Kubernetes и сертифицированной редакции.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px 17px; border: 1px solid #343b41; background: #111416; box-sizing: border-box;"><span style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #39766e; color: #14b8a6; font-family: monospace; font-size: 12px;">02</span>
+<div style="min-width: 0;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 4px;">Реакция или восстановление</div>
+<p style="margin: 0; color: #c5cdd0; font-size: 14px; line-height: 1.65;">Что именно гарантировано: время реакции или время восстановления. Ответ в течение часа не означает, что через час кластер заработает.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px 17px; border: 1px solid #343b41; background: #111416; box-sizing: border-box;"><span style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #39766e; color: #14b8a6; font-family: monospace; font-size: 12px;">03</span>
+<div style="min-width: 0;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 4px;">Последняя линия поддержки</div>
+<p style="margin: 0; color: #c5cdd0; font-size: 14px; line-height: 1.65;">Кто составляет последнюю линию поддержки. При сопровождении через партнёра должно быть понятно, когда и как быстро вопрос доходит до разработчика.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px 17px; border: 1px solid #343b41; background: #111416; box-sizing: border-box;"><span style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #39766e; color: #14b8a6; font-family: monospace; font-size: 12px;">04</span>
+<div style="min-width: 0;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 4px;">Границы поддерживаемой конфигурации</div>
+<p style="margin: 0; color: #c5cdd0; font-size: 14px; line-height: 1.65;">Какая конфигурация считается неподдерживаемой. Обычно спор вызывают ручные изменения на узлах, сторонние операторы и замена компонентов из комплекта.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px 17px; border: 1px solid #343b41; background: #111416; box-sizing: border-box;"><span style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #39766e; color: #14b8a6; font-family: monospace; font-size: 12px;">05</span>
+<div style="min-width: 0;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 4px;">Диагностика в закрытом контуре</div>
+<p style="margin: 0; color: #c5cdd0; font-size: 14px; line-height: 1.65;">Как диагностические данные покинут закрытый контур. У «Боцмана» подготовка пакета для поддержки описана в документации, но разрешение на передачу остаётся внутренней процедурой заказчика.</p>
+</div>
+</div>
+<div style="display: flex; gap: 15px; align-items: flex-start; padding: 15px 17px; border: 1px solid #343b41; background: #111416; box-sizing: border-box;"><span style="flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #39766e; color: #14b8a6; font-family: monospace; font-size: 12px;">06</span>
+<div style="min-width: 0;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 4px;">Последствия окончания лицензии</div>
+<p style="margin: 0; color: #c5cdd0; font-size: 14px; line-height: 1.65;">Что перестаёт работать после окончания лицензии. Например, обновление Kubernetes в «Боцмане» требует действующей лицензии.</p>
+</div>
+</div>
+</div>
+<div style="padding: 17px 19px; border: 1px solid #39766e; background: #111918; margin: 0 0 20px; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6; margin: 0 0 7px;">CONTRACT / ACCEPTANCE</div>
+<p style="margin: 0; color: #e8f1ef; font-size: 15px; line-height: 1.65;">Поддержка должна описывать не только скорость ответа поставщика, но и границы его ответственности: какие версии, конфигурации и действия заказчика остаются в поддерживаемом состоянии.</p>
+</div>
+</section>
+<section style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 38px 0 12px; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 18px;"><span style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #14b8a6;">LOG-AI / VALIDATION PROTOCOL</span></div>
+<h2 style="margin: 0 0 22px; color: #fff; font-size: 25px; line-height: 1.3; font-weight: 650; letter-spacing: -0.5px;">Пилот, после которого есть что сравнивать</h2>
+<p style="margin: 0 0 23px;">Демонстрация показывает установку, а пилот должен показать эксплуатацию. Две платформы из короткого списка проверяют на одинаковом оборудовании с одним и тем же приложением, проходя шаги по порядку:</p>
+<div style="margin: 24px 0 27px; padding: 18px 17px; border: 1px solid #343b41; background: #101416; box-sizing: border-box;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 17px;"><span style="font-size: 13px; font-weight: bold; color: #f3f4f6;">Последовательность испытаний</span> <span style="font-family: monospace; font-size: 10px; letter-spacing: 1px; color: #829096;">PILOT / 06 TESTS</span></div>
+<div style="display: flex; flex-direction: column; gap: 0;">
+<div style="display: flex; gap: 14px; align-items: stretch;">
+<div style="width: 34px; flex: 0 0 34px; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #142321; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 12px;">01</div>
+<div style="width: 1px; flex: 1; background: #3a514d; min-height: 45px;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 2px 0 20px;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 5px;">Установка на целевой инфраструктуре</div>
+<p style="margin: 0; color: #b9c3c7; font-size: 14px; line-height: 1.65;">Установить платформу из эталонного образа ОС на целевой инфраструктуре, в закрытом контуре, если производственная среда будет закрытой.</p>
+</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: stretch;">
+<div style="width: 34px; flex: 0 0 34px; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #142321; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 12px;">02</div>
+<div style="width: 1px; flex: 1; background: #3a514d; min-height: 45px;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 2px 0 20px;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 5px;">Подключение корпоративных систем</div>
+<p style="margin: 0; color: #b9c3c7; font-size: 14px; line-height: 1.65;">Подключить каталог, хранилище, балансировщик и SIEM, проверить вход при отключённом каталоге.</p>
+</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: stretch;">
+<div style="width: 34px; flex: 0 0 34px; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #142321; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 12px;">03</div>
+<div style="width: 1px; flex: 1; background: #3a514d; min-height: 45px;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 2px 0 20px;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 5px;">Перенос настоящего приложения</div>
+<p style="margin: 0; color: #b9c3c7; font-size: 14px; line-height: 1.65;">Перенести настоящее приложение с данными, например сервис с базой или очередью сообщений.</p>
+</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: stretch;">
+<div style="width: 34px; flex: 0 0 34px; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #142321; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 12px;">04</div>
+<div style="width: 1px; flex: 1; background: #3a514d; min-height: 45px;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 2px 0 20px;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 5px;">Обновление под нагрузкой</div>
+<p style="margin: 0; color: #b9c3c7; font-size: 14px; line-height: 1.65;">Обновить платформу и Kubernetes под нагрузкой. Если ставить начинали с последней версии, стенд переустанавливают на предыдущую.</p>
+</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: stretch;">
+<div style="width: 34px; flex: 0 0 34px; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #142321; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 12px;">05</div>
+<div style="width: 1px; flex: 1; background: #3a514d; min-height: 45px;"> </div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 2px 0 20px;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 5px;">Проверка отказов</div>
+<p style="margin: 0; color: #b9c3c7; font-size: 14px; line-height: 1.65;">Отключить узел управляющего слоя, затем весь кластер управления, когда архитектура его предполагает.</p>
+</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: stretch;">
+<div style="width: 34px; flex: 0 0 34px; display: flex; flex-direction: column; align-items: center;">
+<div style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: #142321; border: 1px solid #14b8a6; color: #14b8a6; font-family: monospace; font-size: 12px;">06</div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 2px 0 2px;">
+<div style="font-size: 15px; font-weight: bold; color: #fff; margin: 0 0 5px;">Восстановление</div>
+<p style="margin: 0; color: #b9c3c7; font-size: 14px; line-height: 1.65;">Восстановить кластер из резервной копии на чистых машинах.</p>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 17px;">Фиксировать стоит длительность каждого шага, число ручных действий, расхождения документации с поведением системы, скорость и содержательность ответов поддержки, потребление ресурсов. Пороги приёмки задают до начала: за какое время восстанавливается управление, переживает ли обновление сервис с двумя и более копиями без перерыва, через сколько минут отозванные права перестают действовать. Для восстановления нужно отдельно проверить не только объекты Kubernetes, но и данные приложений на томах. Установленные после пилота критерии имеют свойство совпадать с результатами той платформы, которая понравилась.</p>
+<div style="margin: 24px 0 26px; padding: 18px 19px; border: 1px solid #39766e; background: #111918; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6; margin: 0 0 10px;">PILOT / EVIDENCE</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;"><span style="padding: 7px 10px; border: 1px solid #344d49; color: #d4e4e0; font-size: 12px;">Время выполнения</span> <span style="padding: 7px 10px; border: 1px solid #344d49; color: #d4e4e0; font-size: 12px;">Ручные действия</span> <span style="padding: 7px 10px; border: 1px solid #344d49; color: #d4e4e0; font-size: 12px;">Отказы и восстановление</span> <span style="padding: 7px 10px; border: 1px solid #344d49; color: #d4e4e0; font-size: 12px;">Поведение приложений</span> <span style="padding: 7px 10px; border: 1px solid #344d49; color: #d4e4e0; font-size: 12px;">Ресурсы</span> <span style="padding: 7px 10px; border: 1px solid #344d49; color: #d4e4e0; font-size: 12px;">Работа поддержки</span></div>
+</div>
+</section>
+<section style="width: 100%; max-width: 1100px; margin: 0 auto; padding: 38px 0 42px; box-sizing: border-box; color: #e5e7eb; font-family: Arial,Helvetica,sans-serif; font-size: 16px; line-height: 1.75;">
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 0 18px;"><span style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: #14b8a6;">LOG-AI / DECISION FRAMEWORK</span></div>
+<h2 style="margin: 0 0 22px; color: #fff; font-size: 25px; line-height: 1.3; font-weight: 650; letter-spacing: -0.5px;">В каком порядке отсекать варианты</h2>
+<p style="margin: 0 0 20px;">Сначала регуляторное требование. Если системе нужно сертифицированное средство контейнеризации, сравниваются только сертифицированные исполнения с их версиями, списком ОС и ограничениями, а возможности обычных редакций в расчёт не идут.</p>
+<p style="margin: 0 0 20px;">Затем матрица совместимости: инфраструктура, ОС и хранилище должны поддерживаться в производственном статусе, без пометок об эксперименте и без обещаний в плане развития. После этого модель управления соотносят с числом кластеров и сегментацией сети. Интерфейсы и каталоги сервисов имеет смысл сравнивать только между прошедшими эти фильтры.</p>
+<div style="margin: 25px 0 28px; padding: 18px 17px; border: 1px solid #343b41; background: #101416; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.5px; color: #14b8a6; margin: 0 0 16px;">SELECTION / FILTER ORDER</div>
+<div style="display: flex; flex-wrap: wrap; gap: 9px; align-items: stretch;">
+<div style="flex: 1 1 175px; min-width: 0; padding: 13px; border: 1px solid #39766e; background: #14201f; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">FILTER 01</div>
+<div style="font-size: 14px; font-weight: bold; color: #f3f7f6; margin-bottom: 5px;">Регуляторика</div>
+<div style="font-size: 12px; color: #aab8b5; line-height: 1.55;">Сертифицированное исполнение, версия, ОС и ограничения.</div>
+</div>
+<div style="display: flex; align-items: center; color: #71817e; font-size: 20px; padding: 0 1px;">→</div>
+<div style="flex: 1 1 175px; min-width: 0; padding: 13px; border: 1px solid #39766e; background: #14201f; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">FILTER 02</div>
+<div style="font-size: 14px; font-weight: bold; color: #f3f7f6; margin-bottom: 5px;">Совместимость</div>
+<div style="font-size: 12px; color: #aab8b5; line-height: 1.55;">Инфраструктура, операционная система, хранилище.</div>
+</div>
+<div style="display: flex; align-items: center; color: #71817e; font-size: 20px; padding: 0 1px;">→</div>
+<div style="flex: 1 1 175px; min-width: 0; padding: 13px; border: 1px solid #39766e; background: #14201f; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">FILTER 03</div>
+<div style="font-size: 14px; font-weight: bold; color: #f3f7f6; margin-bottom: 5px;">Архитектура</div>
+<div style="font-size: 12px; color: #aab8b5; line-height: 1.55;">Количество кластеров, сеть, модель управления.</div>
+</div>
+<div style="display: flex; align-items: center; color: #71817e; font-size: 20px; padding: 0 1px;">→</div>
+<div style="flex: 1 1 175px; min-width: 0; padding: 13px; border: 1px solid #39766e; background: #14201f; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; color: #14b8a6; margin-bottom: 7px;">FILTER 04</div>
+<div style="font-size: 14px; font-weight: bold; color: #f3f7f6; margin-bottom: 5px;">Эксплуатация</div>
+<div style="font-size: 12px; color: #aab8b5; line-height: 1.55;">Интерфейсы, каталог сервисов, поддержка и стоимость.</div>
+</div>
+</div>
+</div>
+<p style="margin: 0 0 20px;">Некоторые случаи меняют порядок. Если нужны GPU под обучение или выполнение моделей, кластер на двух площадках, виртуальные машины рядом с контейнерами или несколько сетевых интерфейсов у приложения, такое требование проверяют первым, поскольку оно способно исключить кандидата раньше прочих критериев. Возможен и другой исход: одному кластеру с несколькими сервисами без собственных данных, при отсутствии требований держать их в своём контуре, собственная платформа может не понадобиться вовсе, и управляемый Kubernetes российского облачного провайдера снимет большую часть эксплуатации.</p>
+<div style="margin: 27px 0 0; padding: 22px 21px; border: 1px solid #39766e; background: #111918; box-sizing: border-box;">
+<div style="font-family: monospace; font-size: 10px; letter-spacing: 1.6px; color: #14b8a6; margin: 0 0 11px;">LOG-AI / DECISION BASIS</div>
+<p style="margin: 0; color: #f0f5f3; font-size: 18px; line-height: 1.65; font-weight: 600;">Обоснованный выбор узнаётся по тому, чем на него ссылаются: строкой матрицы совместимости и протоколом пилота, а не столбцом с плюсами.</p>
+<div style="margin-top: 17px; height: 2px; width: 54px; background: #14b8a6;"> </div>
+</div>
+</section>
+<p> </p>
+<!-- СЕКЦИЯ: ПЕРЕЛИНКОВКА / СВЯЗАННЫЕ МАТЕРИАЛЫ ЭКСПЕРТИЗЫ -->
+<div style="max-width: 1100px; margin: 60px auto 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; padding: 0; box-sizing: border-box; width: 100%;"><!-- Технический маркер секции -->
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #14b8a6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;">НАВИГАЦИЯ // SUGGESTED_READING</div>
+<!-- Сетка ссылок (Честная ширина 1100px без сужения) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; width: 100%; box-sizing: border-box;"><!-- КАРТОЧКА 1: Про протоколы оборудования -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // БЕЗОПАСНОСТЬ ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Импортозамещение ПО: как заменить зарубежную систему</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/importozameshchenie-po-kak-zamenit-zarubezhnuyu-sistemu/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 2: Граница между MES и ERP -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // AI / RAG ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Как подготовить данные для корпоративного ИИ</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/kak-podgotovit-dannye-dlya-korporativnogo-ii/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+<!-- КАРТОЧКА 3: Полная связка производства с IT -->
+<div style="background: #000000; padding: 25px 25px 25px 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; position: relative;">
+<div style="position: relative; margin-bottom: 20px; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия: строго по высоте текста -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 11px; color: #aaaaaa; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;">[ Модуль // AI / RAG ]</div>
+<h4 style="margin: 0; color: #ffffff; font-size: 15px; font-weight: bold; line-height: 1.4;">Когда компании не нужен ИИ</h4>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/kogda-kompanii-ne-nuzhen-ii/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">читать материал ──►</a></div>
+</div>
+</div>
+</div>
+<!-- СЕКЦИЯ: УНИВЕРСАЛЬНАЯ НАВИГАЦИЯ ХАБА (ФИНАЛ СТРАНИЦЫ) -->
+<div style="max-width: 1100px; margin: 20px auto 80px auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: none; color: #ffffff; text-align: left; line-height: 1.6; border-top: 1px solid #165c52; padding: 40px 0 0 0; box-sizing: border-box; width: 100%;"><!-- ДВУХКОЛОННЫЙ СДЕРЖАННЫЙ НАВИГАТОР (Идеальное выравнивание в сетке 1100px) -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; width: 100%; box-sizing: border-box;"><!-- Левая колонка: Переход в каталог знаний -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ EXPERTISE JOURNAL ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Все инженерные материалы и экспертные статьи</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/ekspertiza/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">перейти к каталогу ──►</a></div>
+</div>
+<!-- Правая колонка: Переход в полный глоссарий -->
+<div style="background: #000000; padding: 0 25px 0 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; position: relative;">
+<div style="position: relative; padding-left: 20px; box-sizing: border-box; width: 100%;"><!-- Живая линия по высоте контента -->
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #165c52;"> </div>
+<div style="color: #14b8a6; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">[ CORE GLOSSARY ]</div>
+<p style="font-size: 14px; color: #aaaaaa; margin: 0 0 15px 0; line-height: 1.5;">Полный алфавитный справочник ИТ-терминов</p>
+</div>
+<div style="font-family: 'SF Mono', Monaco, monospace; font-size: 13px; padding-left: 20px;"><a href="/glossariy/" style="color: #14b8a6; text-decoration: none; border: none; padding: 0; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.7';" onmouseout="this.style.opacity='1';">открыть справочник ──►</a></div>
+</div>
+</div>
+</div>
+</div>            
+         </div>
+
+      </article>
+
+
+
+
+</main>
+<footer class="footer ">
+    <div class="wrapper">
+        
+            <div class="footer__copyright">
+                <p> </p>
+<p> </p>
+            </div>
+
+        
+            <button id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top">
+                <svg width="20" height="20">
+                    <use xlink:href="https://log-ai.ru/assets/svg/svg-map.svg#toparrow"/>
+                </svg>
+            </button>
+    </div>
+</footer>
+
+<script defer src="https://log-ai.ru/assets/js/scripts.min.js?v&#x3D;d0fc1030089a37f93a2d51bf6d07565c"></script>
+
+<script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script>
+
+    <script>        
+        var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }
+    </script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') !== 'monument') return;
+
+  const IMAGE_URL = 'https://log-ai.ru/media/files/Interstellar.jpeg';
+  const AUDIO_URL = 'https://log-ai.ru/media/files/interstellar.mp3';
+
+  // Защита от повторного запуска
+  if (document.getElementById('log-ai-monument')) return;
+
+  const monument = document.createElement('div');
+  monument.id = 'log-ai-monument';
+
+  const root = document.documentElement;
+  const body = document.body;
+
+  const previousRootOverflow = root.style.overflow;
+  const previousBodyOverflow = body.style.overflow;
+  const previousBodyPosition = body.style.position;
+  const previousBodyTop = body.style.top;
+  const previousBodyWidth = body.style.width;
+  const previousScrollX = window.scrollX;
+  const previousScrollY = window.scrollY;
+
+  root.style.overflow = 'hidden';
+  body.style.overflow = 'hidden';
+  body.style.position = 'fixed';
+  body.style.top = `-${previousScrollY}px`;
+  body.style.width = '100%';
+
+  monument.innerHTML = `
+    <div class="monument-universe"></div>
+    <canvas class="monument-stars"></canvas>
+    <div class="monument-shade"></div>
+
+    <div class="monument-frame">
+      <p class="monument-overline">ARCHIVUM · LOG-AI · MMXXVI</p>
+
+      <div class="monument-rule"></div>
+
+      <h1>PER ASPERA<br><span>AD ASTRA</span></h1>
+
+      <p class="monument-translation">
+        THROUGH HARDSHIP, TO THE STARS
+      </p>
+
+      <div class="monument-message">
+        <p>TO THOSE WHO BUILD BEYOND THE LIMITS OF THEIR TIME.</p>
+        <p>TO THOSE WHO CONTINUE WHEN THE OUTCOME IS UNKNOWN.</p>
+        <p>TO THOSE WHO WILL DISCOVER THIS LONG AFTER ITS CREATION.</p>
+      </div>
+
+      <p class="monument-declaration">
+        YOU WERE NOT THE FIRST TO LOOK AT THE STARS.<br>
+        BUT YOU MAY BE AMONG THOSE WHO REACH THEM.
+      </p>
+
+      <div class="monument-rule"></div>
+          
+      <p class="monument-translation">
+        A MARK LEFT IN THE MACHINE.
+      </p>   
+
+      <p class="monument-signature">
+        LOG·AI·ARCHITECTI·MMXXVI
+      </p>
+
+      <p class="monument-exit" id="monument-hint">
+        [ CLICK ANYWHERE TO RETURN ]
+      </p>
+    </div>
+  `;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #log-ai-monument {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      background: #03040a;
+      color: #e5dfd3;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      box-sizing: border-box;
+      cursor: pointer;
+      isolation: isolate;
+      opacity: 0;
+      animation: logai-monument-appear 1.8s ease forwards;
+    }
+
+    #log-ai-monument .monument-universe {
+      position: fixed;
+      inset: -3%;
+      z-index: -3;
+      background-image: url("https://log-ai.ru/media/files/Interstellar.jpeg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      animation: logai-cosmic-drift 35s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center,
+          rgba(0,0,0,.24) 0%,
+          rgba(0,0,0,.52) 65%,
+          rgba(0,0,0,.78) 100%),
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,.42),
+          rgba(0,0,0,.18) 45%,
+          rgba(0,0,0,.62)
+        );
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #log-ai-monument .monument-frame {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 30px 0;
+      text-shadow: 0 2px 18px rgba(0,0,0,.9);
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-translation,
+    #log-ai-monument .monument-signature,
+    #log-ai-monument .monument-exit {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    #log-ai-monument .monument-overline,
+    #log-ai-monument .monument-signature {
+      color: #c0a16a;
+    }
+
+    #log-ai-monument .monument-rule {
+      height: 1px;
+      width: 160px;
+      max-width: 60%;
+      margin: 30px auto;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #a68a55,
+        transparent
+      );
+      box-shadow: 0 0 12px rgba(190,155,90,.2);
+    }
+
+    #log-ai-monument h1 {
+      margin: 35px 0 18px;
+      font-size: clamp(30px, 7vw, 58px);
+      line-height: 1.5;
+      letter-spacing: .16em;
+      font-weight: 400;
+      color: #f4f0e8;
+    }
+
+    #log-ai-monument h1 span {
+      color: #d2b77e;
+    }
+
+    #log-ai-monument .monument-translation {
+      color: #c0b8aa;
+    }
+
+    #log-ai-monument .monument-message {
+      margin: 55px auto 38px;
+      max-width: 490px;
+      color: #e0d9cd;
+      font-size: 13px;
+      line-height: 2.2;
+      letter-spacing: .035em;
+    }
+
+    #log-ai-monument .monument-message p {
+      margin: 0 0 12px;
+    }
+
+    #log-ai-monument .monument-declaration {
+      color: #e0c48a;
+      font-size: 12px;
+      line-height: 2.3;
+      letter-spacing: .08em;
+    }
+
+    #log-ai-monument .monument-exit {
+      margin-top: 36px;
+      color: #c0b8aa;
+      font-size: 9px;
+      letter-spacing: .18em;
+    }
+
+    @keyframes logai-monument-appear {
+      to { opacity: 1; }
+    }
+
+    @keyframes logai-cosmic-drift {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.13); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #log-ai-monument,
+      #log-ai-monument .monument-universe {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+  document.body.appendChild(monument);
+
+  // Тонкие, редкие звёзды
+  const canvas = monument.querySelector('.monument-stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let frameId = null;
+  let closed = false;
+
+  function resizeStars() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      length: 8 + Math.random() * 25,
+      speed: 0.25 + Math.random() * 0.75,
+      alpha: 0.15 + Math.random() * 0.5,
+      delay: Math.random() * 500
+    }));
+  }
+
+  function drawStars() {
+    if (closed) return;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (const star of stars) {
+      star.delay -= 1;
+
+      if (star.delay <= 0) {
+        star.y += star.speed;
+        star.x -= star.speed * 0.35;
+
+        ctx.beginPath();
+        ctx.moveTo(star.x, star.y);
+        ctx.lineTo(star.x - star.length * 0.35,
+                   star.y - star.length);
+
+        ctx.strokeStyle = `rgba(210,220,255,${star.alpha})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        if (star.y > h + 30 || star.x < -30) {
+          star.x = Math.random() * w + 30;
+          star.y = -Math.random() * h * 0.4;
+          star.delay = 30 + Math.random() * 180;
+        }
+      }
+    }
+
+    frameId = requestAnimationFrame(drawStars);
+  }
+
+  resizeStars();
+  drawStars();
+
+  window.addEventListener('resize', resizeStars);
+
+  // Музыка
+  const audio = document.createElement('audio');
+  audio.id = 'monument-audio';
+  audio.src = AUDIO_URL;
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = 0.35;
+  document.body.appendChild(audio);
+
+  let playing = false;
+  let starting = false;
+
+  const hint = document.getElementById('monument-hint');
+
+  function startMusic() {
+    if (closed || starting || playing) return;
+
+    starting = true;
+
+    audio.play().then(() => {
+      starting = false;
+
+      if (closed) {
+        audio.pause();
+        return;
+      }
+
+      playing = true;
+      hint.textContent = '[ CLICK ANYWHERE TO RETURN ]';
+    }).catch((error) => {
+      starting = false;
+
+      if (closed) return;
+
+      if (error.name === 'NotAllowedError') {
+        hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+        return;
+      }
+
+      console.warn('LOG-AI audio:', error.name, error.message);
+      hint.textContent = '[ TAP TO AWAKEN THE SOUND ]';
+    });
+  }
+
+  function closeMonument() {
+    if (closed) return;
+    closed = true;
+
+    cancelAnimationFrame(frameId);
+    window.removeEventListener('resize', resizeStars);
+    window.removeEventListener('keydown', onKeyDown);
+
+    audio.pause();
+    audio.remove();
+    monument.remove();
+    style.remove();
+
+    root.style.overflow = previousRootOverflow;
+    body.style.overflow = previousBodyOverflow;
+    body.style.position = previousBodyPosition;
+    body.style.top = previousBodyTop;
+    body.style.width = previousBodyWidth;
+
+    window.scrollTo(previousScrollX, previousScrollY);
+
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('mode');
+
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+    );
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape') closeMonument();
+  }
+
+  monument.addEventListener('click', () => {
+    if (closed) return;
+
+    if (playing) {
+      closeMonument();
+    } else {
+      startMusic();
+    }
+  });
+
+  window.addEventListener('keydown', onKeyDown);
+
+  // Первая попытка автоматического запуска
+  startMusic();
+})();
+</script>
+
+
+
+<script>
+(function () {
+    // ВНИМАНИЕ!!!!!!!!!!!!!!!!!!!!Плавный инерционный скролл только для мыши/тачпада
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let animationFrame = null;
+
+    // ===== НАСТРОЙКИ =====
+    const SPEED = 0.70;       // 0.4 = медленнее, 0.65 = средне, 1.0 = быстрее
+    const SMOOTHNESS = 0.13;  // 0.08 = мягче, 0.12 = средне, 0.18 = быстрее
+    const MAX_STEP = 500;     // максимальный шаг одного движения колеса
+    // =====================
+
+    function animateScroll() {
+        currentY += (targetY - currentY) * SMOOTHNESS;
+
+        if (Math.abs(targetY - currentY) < 0.5) {
+            currentY = targetY;
+            window.scrollTo(0, currentY);
+            animationFrame = null;
+            return;
+        }
+
+        window.scrollTo(0, currentY);
+        animationFrame = requestAnimationFrame(animateScroll);
+    }
+
+    window.addEventListener('wheel', function (event) {
+
+    // Если глобус активирован кликом —
+    // колесо полностью отдаём Globe.gl для zoom.
+    const globe = event.target.closest('#globeViz');
+
+    if (globe && globe.dataset.interacting === 'true') {
+        return;
+    }
+
+    // Внутренний скролл AI-чата не трогаем
+    if (event.target.closest('#logai-window, #logai-msgs')) {
+        return;
+    }
+
+    event.preventDefault();
+
+        let delta = event.deltaY * SPEED;
+
+        // Ограничиваем слишком резкие движения
+        delta = Math.max(-MAX_STEP, Math.min(MAX_STEP, delta));
+
+        targetY += delta;
+
+        // Не даём уйти выше/ниже страницы
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = Math.max(0, Math.min(targetY, maxY));
+
+        if (!animationFrame) {
+            animationFrame = requestAnimationFrame(animateScroll);
+        }
+    }, { passive: false });
+
+    // Синхронизация, если страницу прокрутили другим способом
+    window.addEventListener('scroll', function () {
+        if (!animationFrame) {
+            targetY = window.scrollY;
+            currentY = window.scrollY;
+        }
+    }, { passive: true });
+
+})();
+</script>
+
+
+
+<!-- 🌐 НАШ ЛИЧНЫЙ КОНТРАСТНЫЙ ПОДВАЛ (ЗАЖАТ В 1100PX БЕЗ ТЕГА FOOTER) -->
+<div id="logai-footer-mobile" style="max-width: 1100px; width: 100%; margin: 0 auto; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; box-sizing: border-box;">
+
+<!-- СЛОЙ 1: ПОЧТА И ОПИСАНИЕ -->
+<div style="margin: 0 auto 20px auto; padding-top: 40px; text-align: center; margin-bottom: 40px;">
+
+<a href="mailto:info@log-ai.ru" style="font-size: 24px; font-family: 'SF Mono', Monaco, monospace; color: #e5e7eb; text-decoration: none; font-weight: 500; transition: color 0.3s; letter-spacing: 0.3px;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#e5e7eb'">info@log-ai.ru</a>
+
+<p style="color: #aaaaaa; font-size: 15px; line-height: 1.6; max-width: 750px; margin: 15px auto 0 auto;">Пришлите описание задачи, техническое задание или ссылку на существующую систему. Мы оценим задачу и определим возможные варианты реализации.</p>
+
+</div>
+
+<!-- СЛОЙ 2: БЕЗОПАСНОСТЬ (PRIVATE CLOUD CONTOUR) -->
+<div style="max-width: 850px; margin: 0 auto 40px auto; text-align: center; background: #000000; padding: 0; box-sizing: border-box;">
+
+<p style="color: #aaaaaa; font-size: 14px; line-height: 1.6; margin: 0;"><span style="color: #4ade80; margin-right: 6px;">🔒</span> Данные и доступ к системам заказчика обрабатываются в соответствии с согласованными требованиями к безопасности и конфиденциальности. Условия доступа, хранения и обработки данных определяются архитектурой проекта и договором.</p>
+
+</div>
+
+<!-- СЛОЙ 3: ЮРИДИЧЕСКИЙ ДИСКЛЕЙМЕР -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; box-sizing: border-box; width: 100%; margin-bottom: 30px;">
+
+<p style="color: #666666; font-size: 12px; line-height: 1.6; margin: 0; width: 100%; text-align: justify;">Сайт носит исключительно информационный характер и не является публичной офертой в соответствии со статьёй 437 Гражданского кодекса РФ. Цены, состав и условия предоставления услуг уточняются при проектировании решения и фиксируются в договоре. Условия технического сопровождения и уровень сервиса могут дополнительно определяться отдельным соглашением (SLA).</p>
+</div>
+<!-- СЛОЙ 4: КОПИРАЙТ, РЕКВИЗИТЫ И ЗАКОННЫЕ ССЫЛКИ -->
+<div style="border-top: 1px solid #111111; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; width: 100%; box-sizing: border-box;">
+
+<div style="color: #666666; font-size: 12px; line-height: 1.5; text-align: left;">© 2026  Log-AI<br>Автоматизация бизнеса и ИИ-решения под ключ. Работаем по всей России и СНГ.<br>ИП Скопец Антон Викторович<br>ИНН 741709<span></span>260870 · ОГРНИП 326745600<span></span>204228<br>Все права защищены.</div>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-family: sans-serif;"><a href="/privacy-policy/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Политика конфиденциальности</a> <a href="/terms/" style="color: #666666; font-size: 12px; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#aaaaaa'" onmouseout="this.style.color='#666666'">Пользовательское соглашение</a></div>
+</div>
+</div>
+   
+<style>
+@media screen and (max-width: 600px) {
+  #logai-footer-mobile {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>  
+    
+
+<style>
+    /* Анимации и точки */
+    @keyframes logai-bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } }
+    .logai-dots { display: flex !important; flex-direction: row !important; gap: 4px !important; align-items: center !important; height: 12px !important; }
+    .logai-dots span { display: inline-block; width: 5px; height: 5px; background: #aaa !important; border-radius: 50%; animation: logai-bounce 1.4s infinite ease-in-out; }
+    .logai-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .logai-dots span:nth-child(3) { animation-delay: 0.4s; }
+    
+    #logai-msgs::-webkit-scrollbar { width: 5px; }
+    #logai-msgs::-webkit-scrollbar-thumb { background: #666; border-radius: 10px; }
+    
+    /* Сообщения и текст */
+    #logai-msgs div { white-space: pre-wrap !important; word-wrap: break-word !important; padding: 12px 16px !important; margin-bottom: 5px !important; display: flex; flex-direction: column; justify-content: center; }
+    #logai-msgs div p { margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; }
+    #logai-msgs { gap: 12px !important; padding: 20px !important; }
+
+    /* Поле ввода и кнопка отправить */
+    #logai-input { flex: 1 !important; padding: 12px 18px !important; border-radius: 20px !important; background: #4a4e56 !important; border: 1px solid rgba(255,255,255,0.1) !important; outline: none !important; color: #fff !important; font-size: 15px !important; resize: none !important; max-height: 120px !important; line-height: 1.4 !important; }
+    #logai-send-btn { background-color: #007bff !important; border: none !important; width: 45px !important; height: 45px !important; border-radius: 50% !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; color: white !important; font-size: 24px !important; padding: 0 !important; flex-shrink: 0 !important; }
+
+    /* ГЛАВНЫЕ СТИЛИ (чтобы кнопка и окно не исчезали) */
+    #logai-btn {
+        position: fixed !important; bottom: 40px !important; right: 110px !important;
+        width: 65px !important; height: 65px !important; border-radius: 50% !important;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        cursor: pointer !important; z-index: 10000 !important; box-shadow: 0 10px 25px rgba(0,123,255,0.4);
+    }
+
+    #logai-window {
+        display: none; position: fixed !important; bottom: 115px !important; right: 110px !important;
+        width: 380px !important; height: 600px !important; background: #3b3e45 !important;
+        border-radius: 24px !important; flex-direction: column; overflow: hidden;
+        z-index: 10000 !important; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        border: 1px solid rgba(255,255,255,0.15) !important;
+    }
+
+        /* АДАПТИВ ДЛЯ МОБИЛОК: ЧАТ НА ВЕСЬ ЭКРАН */
+    @media screen and (max-width: 480px) {
+        #logai-window { 
+            right: 0 !important; 
+            left: 0 !important; 
+            bottom: 0 !important; 
+            width: 100% !important; 
+            height: 100% !important; /* Растягиваем окно на 100% экрана смартфона */
+            border-radius: 0 !important; /* Убираем скругления углов, чтобы чат сел монолитом */
+            z-index: 999999 !important; /* Перекрываем все кнопки в ноль */
+        }
+        
+        #logai-btn { 
+            bottom: 80px !important; /* Твоя родная высота кнопки, когда чат закрыт */
+            right: 22px !important;  /* Твой родной сдвиг кнопки */
+            z-index: 999998 !important; /* Когда чат открыт, кнопка останется под ним и не будет торчать */
+        }
+    }
+</style>
+
+<!-- УНУТРЕННИЙ ФИКС: ЗАСТАВЛЯЕМ PUBLII УВИДЕТЬ НАСТРОЙКИ НА ТЕЛЕФОНЕ -->
+<div id="logai-widget" style="position: fixed; bottom: var(--widget-bottom, 20px); right: var(--widget-right, 20px); z-index: 9999;">
+  
+    <div id="logai-btn" onclick="toggleLogAI()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <div id="logai-window">
+        <!-- ШАПКА ОКНА С РОБОТОМ -->
+        <div style="background: #2d3035; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <!-- ИКОНКА РОБОТА -->
+                <div style="width:35px; height:35px; background:#007bff; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(0,123,255,0.5);">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8V4H8"></path>
+                        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                        <path d="M2 14h2"></path>
+                        <path d="M20 14h2"></path>
+                        <path d="M15 13v2"></path>
+                        <path d="M9 13v2"></path>
+                    </svg>
+                </div>
+                <span style="font-weight:600; color:#fff; font-size:16px; letter-spacing: 0.5px;">AI Ассистент</span>
+            </div>
+            <span onclick="toggleLogAI()" style="cursor:pointer; color:#fff; font-size:35px; line-height: 0.7; opacity: 0.7;">&times;</span>
+        </div>
+
+        <div id="logai-msgs" style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; background:#3b3e45;"></div>
+
+        <!-- НИЖНЯЯ ПАНЕЛЬ С СЕТКОЙ И ДИСКЛЕЙМЕРОМ -->
+        <div style="padding:15px 15px 8px 15px; background:#2d3035; display:flex; flex-direction:column; border-top: 1px solid rgba(255,255,255,0.1);">
+            <!-- Строка ввода и кнопка -->
+            <div style="display:flex; gap:10px; align-items:flex-end; width:100%;">
+                <textarea id="logai-input" rows="1" placeholder="Напишите..." oninput="this.style.height='';this.style.height=this.scrollHeight+'px'"></textarea>
+                <button id="logai-send-btn" onclick="sendLogAI()">➤</button>
+            </div>
+            
+            <!-- Юридическая строка: бледная, мелкая, строго по центру -->
+            <div style="text-align:center; font-size:10px; color:#ffffff; opacity:0.3; margin-top:6px; font-family:sans-serif; pointer-events:none; user-select:none;">
+                ИИ может ошибаться
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    const API_URL = 'https://api2.log-ai.ru';
+    const MY_CLIENT_ID = 'client_arhitektor_2'; // МЕНЯТЬ ТУТ
+    const MY_BOT_PATH = 'arhitektor_2';  // МЕНЯТЬ ТУТ 
+    
+       let logSid;
+    try {
+        logSid = localStorage.getItem('logai_sid');
+        if (!logSid) {
+            logSid = 's_' + Math.random().toString(36).substr(2, 12);
+            localStorage.setItem('logai_sid', logSid);
+        }
+    } catch (e) {
+        // Если доступ к памяти закрыт (инкогнито), создаем временный ID
+        logSid = 'temp_' + Math.random().toString(36).substr(2, 12);
+    }
+
+    // Переименовали, чтобы избежать конфликтов
+    let chatIsWaiting = false;
+    let historyLoaded = false;
+    let activeMessageId = null;
+    let pollController = null;
+    let pollTimeoutId = null;
+
+
+       function toggleLogAI() {
+        const w = document.getElementById('logai-window');
+        const isOpen = (window.getComputedStyle(w).display === 'none');
+        
+        if (isOpen) {
+            w.style.display = 'flex';
+            if (!historyLoaded) {
+                loadChatHistory();
+            } 
+            // Если чат в режиме ожидания (точки), пинаем сервер сразу при открытии
+            else if (chatIsWaiting && activeMessageId) {
+                const dotsContainer = document.querySelector('.logai-dots')?.parentElement;
+                if (dotsContainer) {
+                    startPolling(activeMessageId, dotsContainer);
+                }
+            }
+        } else {
+            w.style.display = 'none';
+            // УБРАЛИ stopPolling(), чтобы ИИ докачивал ответ, даже когда окно закрыто
+        }
+    }
+
+
+    function updateInputState() {
+        const input = document.getElementById('logai-input');
+        const btn = document.getElementById('logai-send-btn');
+        if (input) {
+            input.disabled = chatIsWaiting;
+            input.style.opacity = chatIsWaiting ? '0.5' : '1';
+        }
+        if (btn) btn.style.opacity = chatIsWaiting ? '0.5' : '1';
+    }
+
+    function stopPolling() {
+        if (activeMessageId) localStorage.removeItem('poll_start_' + activeMessageId);
+        if (pollController) pollController.abort();
+        if (pollTimeoutId) clearTimeout(pollTimeoutId);
+    
+        pollController = null;
+        pollTimeoutId = null;
+        activeMessageId = null;
+        chatIsWaiting = false;
+        updateInputState();
+    }
+
+    function addLogMsg(txt, isAi) {
+        const d = document.createElement('div');
+        d.style = `padding:12px 16px; border-radius:18px; max-width:82%; font-size:14px; line-height:1.5; margin-bottom:10px; 
+                   ${isAi ? 'align-self:flex-start; background:#4a4e56; color:#dbdee1; border-bottom-left-radius:4px;' 
+                         : 'align-self:flex-end; background:#007bff; color:white; border-bottom-right-radius:4px; box-shadow:0 4px 12px rgba(0,123,255,0.25);'}`;
+
+        if (txt === 'dots') {
+   // ИСПРАВЛЕНО: Добавлен явный текст ожидания рядом с анимацией точек для лучшего UX
+   d.innerHTML = '<div style="display:flex; align-items:center; gap:8px;">' +
+                 '<span style="font-style:italic; opacity:0.8;">ИИ подбирает ответ...</span>' +
+                 '<div class="logai-dots"><span></span><span></span><span></span></div>' +
+                 '</div>';
+ } else {
+   d.innerHTML = typeof marked !== 'undefined' ? marked.parse(txt) : txt;
+ }
+
+        const box = document.getElementById('logai-msgs');
+        box.appendChild(d);
+        box.scrollTop = box.scrollHeight;
+        return d;
+    }
+
+async function loadChatHistory() {
+    const box = document.getElementById('logai-msgs');
+    try {
+        box.innerHTML = '';
+
+        const res = await fetch(`${API_URL}/history/${logSid}?platform=site&clientId=${MY_CLIENT_ID}`);
+        const data = await res.json();
+
+        if (Array.isArray(data.items) && data.items.length > 0) {
+            data.items.forEach((m, index) => {
+                // 1. Показываем сообщение пользователя
+                if (m.message) {
+                    addLogMsg(m.message, false);
+                }
+
+                // 2. Если есть готовый ответ — показываем
+                if (m.answer) {
+                    addLogMsg(m.answer, true);
+                } 
+                // 3. ИСПРАВЛЕНО: Четкое чтение m.message_id из базы данных без путаницы с регистрами
+                else if (m.message_id && index === data.items.length - 1) {
+                    chatIsWaiting = true;
+                    activeMessageId = m.message_id; // Используем m.message_id
+                    
+                    const aiMsg = addLogMsg('dots', true);
+                    startPolling(m.message_id, aiMsg); 
+                }
+            });
+        } else {
+            addLogMsg("Здравствуйте! Я ваш ИИ-ассистент. Чем могу помочь?", true);
+        }
+
+        historyLoaded = true;
+        updateInputState();
+
+    } catch (e) {
+        console.error('History error:', e);
+        addLogMsg("Не удалось загрузить историю чата", true);
+    }
+}
+
+
+async function sendLogAI() {
+    if (chatIsWaiting) return;
+
+    const input = document.getElementById('logai-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    // ЖЕЛЕЗНЫЙ ДЕБАУНС: блокируем повторный клик в первую же микросекунду
+    chatIsWaiting = true;
+    updateInputState();
+
+    addLogMsg(msg, false);
+    
+    input.value = ''; 
+    input.style.height = 'auto'; 
+
+    const aiMsg = addLogMsg('dots', true);
+
+    try {
+        const res = await fetch(`${API_URL}/send`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                sessionId: logSid,
+                message: msg,
+                clientId: MY_CLIENT_ID,
+                platform: 'site',
+                botPath: MY_BOT_PATH
+            })
+        });
+
+        // ИСПРАВЛЕНО: Обработка HTTP-ошибок. Передаем false третьим параметром, чтобы не было звука при ошибке
+        if (!res.ok) {
+            let errorMsg = "⚠️ Сервер временно недоступен";
+            if (res.status === 429) errorMsg = "🚫 Слишком много запросов. Подождите немного.";
+            else if (res.status === 403) {
+                try {
+                    const errData = await res.json();
+                    errorMsg = errData.reason || "🚫 Доступ ограничен.";
+                } catch (_) {
+                    errorMsg = "🚫 Доступ ограничен.";
+                }
+            }
+            finish(errorMsg, aiMsg, false); // false — звук НЕ играет
+            return;
+        }
+
+        const data = await res.json();
+
+        if (data.blocked) {
+            finish(data.reason || data.message || "🚫 Сообщение заблокировано", aiMsg, false); // false — без звука
+            return;
+        }
+
+        if (data.messageId) {
+            activeMessageId = data.messageId;
+            startPolling(data.messageId, aiMsg);
+        } else {
+            finish("⚠️ Ошибка регистрации сообщения (нет messageId)", aiMsg, false);
+        }
+    } catch (e) {
+        console.error(e);
+        finish("⚠️ Ошибка связи с сервером. Проверьте интернет.", aiMsg, false);
+    }
+} // Скобка закрывает саму функцию send
+    function startPolling(messageId, aiMsg) {
+        activeMessageId = messageId;
+        pollController = new AbortController();
+        let savedTime = localStorage.getItem('poll_start_' + messageId);
+        if (!savedTime) {
+            savedTime = Date.now().toString();
+            localStorage.setItem('poll_start_' + messageId, savedTime);
+        }
+        let startTime = parseInt(savedTime, 10);
+        let statusChanged = false; // Чтобы не менять текст постоянно
+
+        const poll = async () => {
+            if (activeMessageId !== messageId) return;
+
+            const elapsed = (Date.now() - startTime) / 1000; // секунд прошло
+
+            // 1. На 40-й секунде меняем текст на "Сложный вопрос"
+            if (elapsed > 40 && !statusChanged) {
+                const dots = aiMsg.querySelector('.logai-dots');
+                aiMsg.innerHTML = '🤖 Вопрос сложный, анализирую данные...';
+                if (dots) aiMsg.appendChild(dots); 
+                statusChanged = true;
+            }
+
+            // 2. Лимит ожидания - 10 минут (600 секунд)
+            if (elapsed > 600) {
+                finish("🤖 Извините, ИИ перегружен или запрос слишком сложный. Пожалуйста, попробуйте позже.", aiMsg);
+                return;
+            }
+
+            // 3. Умный интервал: до 50 сек — каждые 3 сек, потом — каждые 10 сек
+            let nextInterval = (elapsed > 50) ? 10000 : 3000;
+
+            try {
+                // Добавили ?t=... чтобы телефон каждый раз реально спрашивал сервер, а не брал из кэша
+                const r = await fetch(`${API_URL}/get-answer/${messageId}?sessionId=${logSid}&clientId=${MY_CLIENT_ID}&t=${Date.now()}`, {
+                    signal: pollController.signal 
+                });
+                const d = await r.json();
+                const finalAnswer = d.answer || (d.status !== 'pending' ? d.answer : null);
+
+                if (finalAnswer) {
+                    finish(finalAnswer, aiMsg);
+                } else {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    pollTimeoutId = setTimeout(poll, nextInterval);
+                }
+            }
+        };
+        poll();
+    }
+
+function finish(text, msgElement, isSuccess = true) {
+    if (msgElement) {
+        msgElement.innerHTML = typeof marked !== 'undefined' ? marked.parse(text) : text;
+        
+        // Звук играет строго при успешном ответе ИИ, при ошибках или банах — тишина
+        if (isSuccess) {
+            try {
+                // ТВОЙ ОРИГИНАЛЬНЫЙ РАБОЧИЙ ПУТЬ: Кэш сбрасывается, файл проигрывается без ошибок 404
+                const audio = new Audio('https://api.log-ai.ru/notify.mp3?v=' + Date.now());
+                audio.volume = 0.4;
+                audio.play().catch(e => console.log("Нужен клик"));
+            } catch (e) {}
+        }
+    }
+    stopPolling();
+}
+
+
+    // Enter для отправки
+    document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('logai-input');
+    if (input) {
+      input.addEventListener('keypress', (e) => {
+        // ИСПРАВЛЕНО: Добавлена проверка !chatIsWaiting, чтобы клавиатура намертво блокировалась во время ожидания ИИ
+        if (e.key === 'Enter' && !e.shiftKey && !chatIsWaiting) {
+          e.preventDefault();
+          sendLogAI();
+        }
+      });
+
+      // ИСПРАВЛЕНО: Текстовое поле плавно растёт вниз до 150px, если текст длинный
+      input.addEventListener('input', function() {
+        this.style.height = 'auto'; 
+        this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+      });
+    }
+    });
+</script>
+
+<!-- ================================================================= -->
+<!-- ДИЗАЙН И ЛОГИКА АДАПТИВНОГО КУКИ-БАННЕРА (ПОД ПК И СМАРТФОНЫ) -->
+<!-- ================================================================= -->
+<div id="cookie-notice-wrapper" style="position: fixed; bottom: 0; left: 0; width: 100%; background: #111111; border-top: 1px solid #222222; padding: 10px 15px; box-sizing: border-box; z-index: 99999; display: none; flex-direction: row; justify-content: space-between; align-items: center; gap: 15px; font-family: sans-serif;">
+    <span style="color: #888888; font-size: 12px; line-height: 1.4; text-align: left;">
+        Наш сайт использует файлы cookie для корректной работы. Подробнее — в <a href="/privacy-policy/" style="color: #bfa15f; text-decoration: underline;">Политике конфиденциальности</a>.
+    </span>
+    <button onclick="dismissCookieNotice()" style="background: #bfa15f; color: #000000; border: none; padding: 5px 14px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: opacity 0.2s; white-space: nowrap;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Принять</button>
+</div>
+
+<!-- Мобильные стили (перестраивают баннер в столбик на экранах меньше 600px) -->
+<style>
+    @media (max-width: 600px) {
+        #cookie-notice-wrapper {
+            flex-direction: column !important;
+            text-align: center !important;
+            gap: 10px !important;
+            padding: 12px 15px !important;
+        }
+        #cookie-notice-wrapper span {
+            text-align: center !important;
+            font-size: 11px !important;
+        }
+        #cookie-notice-wrapper button {
+            width: 100% !important;
+            padding: 8px !important;
+            font-size: 12px !important;
+        }
+    }
+</style>
+
+<script>
+    (function() {
+        var storageKey = 'logai_cookies_accepted';
+        if (!localStorage.getItem(storageKey)) {
+            document.getElementById('cookie-notice-wrapper').style.display = 'flex';
+        }
+    })();
+
+    function dismissCookieNotice() {
+        localStorage.setItem('logai_cookies_accepted', 'true');
+        document.getElementById('cookie-notice-wrapper').style.display = 'none';
+    }
+</script>
+
+
+</body>
+</html>

@@ -3390,8 +3390,7 @@ ARTICLE / 191
 Совместное использование Kubernetes-кластера несколькими подразделениями требует разделения вычислительных ресурсов, сетевого взаимодействия и административных полномочий. Для организации изолированной среды применяются Namespaces, Resource Quotas, Limit Ranges, Network Policies и механизмы изоляции workloads, позволяющие безопасно размещать несколько команд в одном кластере без создания отдельной инфраструктуры для каждой из них.
 
  
-ЧИТАТЬ →](/multitenantnost-v-kubernetes-kak-izolirovat-komandy-i-podrazdeleniya-v-odnom-klastere/)
-CONTROL PLANE      DRAIN CORDON      WORKER NODES
+ЧИТАТЬ →](/multitenantnost-v-kubernetes-kak-izolirovat-komandy-i-podrazdeleniya-v-odnom-klastere/) [CONTROL PLANE      DRAIN CORDON      WORKER NODES
 K8S_ROLLING_UPDATE // 192
 K8S_UPGRADE · DRAIN_CORDON · ZERO_DOWNTIME
 
@@ -3403,8 +3402,7 @@ ARTICLE / 192
 Обновление Kubernetes требует согласованного изменения управляющих компонентов, рабочих узлов и инфраструктурных зависимостей с учётом совместимости версий. Последовательность обновления control plane и worker-узлов, использование Drain и Cordon, настройка PodDisruptionBudget и совместимость сетевых и системных компонентов определяют риски перехода между версиями кластера.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-obnovlyat-kubernetes-klaster-bez-ostanovki-korporativnyh-prilozheniy/)
 AD / LDAP      OIDC · SSO GATEWAY TOKEN · GROUPS_MAP      K8S RBAC ROLE · BINDING · SUBJECT
 RBAC_AD_INTEGRATION // 193
 AD_LDAP · OIDC_SSO · RBAC_MAP

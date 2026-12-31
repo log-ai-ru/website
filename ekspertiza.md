@@ -3438,8 +3438,7 @@ ARTICLE / 195
 Российские дистрибутивы Kubernetes отличаются инструментами управления кластерами, интеграцией с отечественной инфраструктурой, поддерживаемыми компонентами и моделью технического сопровождения. Рассматриваются особенности Deckhouse, Штурвал и Боцман, совместимость с корпоративными системами, требования к инфраструктуре, обновление кластеров и критерии выбора платформы для промышленной эксплуатации.
 
  
-ЧИТАТЬ →](/rossiyskie-distributivy-kubernetes-kak-vybrat-platformu-dlya-korporativnoy-infrastruktury/)
-GPU NODE  VRAM · 80 GB  CUDA CORES      NVIDIA DEVICE PLUGIN      LLM POD  INFERENCE  AUTO_SCALE
+ЧИТАТЬ →](/rossiyskie-distributivy-kubernetes-kak-vybrat-platformu-dlya-korporativnoy-infrastruktury/) [GPU NODE  VRAM · 80 GB  CUDA CORES      NVIDIA DEVICE PLUGIN      LLM POD  INFERENCE  AUTO_SCALE
 GPU_LLM_DEPLOY // 196
 GPU_NODE · DEVICE_PLUGIN · LLM_INFERENCE
 
@@ -3451,8 +3450,7 @@ ARTICLE / 196
 Размещение языковых моделей в Kubernetes требует организации доступа контейнеров к GPU, распределения вычислительных ресурсов и управления нагрузкой между экземплярами моделей. Рассматриваются GPU-узлы, NVIDIA Device Plugin, передача ускорителей в контейнеры, конфигурация инференс-сервисов, масштабирование экземпляров и особенности использования видеопамяти при одновременной обработке запросов.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-razvernut-lokalnye-ii-modeli-v-kubernetes-s-ispolzovaniem-gpu/)
 ADMIN REQUEST ACCESS      PAM VAULT  TEMP_CREDS  SESSION_LOG      CRITICAL INFRA DB · SERVERS
 PAM_DEPLOYMENT // 197
 PAM_VAULT · TEMP_ACCESS · SESSION_AUDIT

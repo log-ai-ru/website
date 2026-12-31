@@ -3414,8 +3414,7 @@ ARTICLE / 193
 Централизованное управление доступом к Kubernetes необходимо компаниям, в которых права сотрудников определяются корпоративной структурой и ролевой моделью. Интеграция с Active Directory через LDAP/OIDC, использование корпоративного SSO, сопоставление групп пользователей с Kubernetes RBAC и управление жизненным циклом доступа позволяют учитывать изменения должностей и своевременно отзывать права у уволенных сотрудников.
 
  
-ЧИТАТЬ →](/kak-integrirovat-kubernetes-rbac-s-korporativnym-active-directory-i-sso/)
-KUBERNETES  1C SERVER  RAC POD  CLUSTER · AUTO_SCALE      BARE METAL  FILE SERVER  LICENSE  POSTGRES
+ЧИТАТЬ →](/kak-integrirovat-kubernetes-rbac-s-korporativnym-active-directory-i-sso/) [KUBERNETES  1C SERVER  RAC POD  CLUSTER · AUTO_SCALE      BARE METAL  FILE SERVER  LICENSE  POSTGRES
 1C_K8S_SPLIT // 194
 1C_K8S · SERVER_SPLIT · PG_CONNECT
 
@@ -3427,8 +3426,7 @@ ARTICLE / 194
 Контейнеризация инфраструктуры 1С требует учёта особенностей платформы, требований к производительности, лицензирования и взаимодействия с СУБД. Рассматриваются возможности размещения серверных компонентов 1С в контейнерах, организация кластерных сервисов, подключение PostgreSQL, управление ресурсами и определение компонентов, для которых традиционная серверная архитектура остаётся более подходящей.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kubernetes-i-1s-kakie-komponenty-mozhno-konteynerizirovat-a-chto-ostavit-na-serverah/)
 RUSSIAN K8S DISTRIBUTIONS  DECKHOUSE MANAGED CLOUD  SHTURVAL ON-PREMISE  BOTSMAN HYBRID MODEL      ENTERPRISE INFRASTRUCTURE COMPATIBILITY · SUPPORT · UPDATES
 RU_K8S_DISTRO // 195
 RU_DISTRO · PLATFORM_SELECT · CORP_SUPPORT

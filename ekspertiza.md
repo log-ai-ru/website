@@ -3462,8 +3462,7 @@ ARTICLE / 197
 Привилегированные учётные записи администраторов предоставляют доступ к критичным системам, базам данных и инфраструктурным компонентам, поэтому требуют отдельного контроля. Внедрение Privileged Access Management (PAM) предполагает централизованное хранение паролей, выдачу временных полномочий, контроль административных сессий, регистрацию действий пользователей и построение соответствующей архитектуры управления доступом.
 
  
-ЧИТАТЬ →](/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture/)
-SYS ADMIN      SoD GATE      CONF DATA
+ЧИТАТЬ →](/kak-vnedrit-pam-dlya-upravleniya-privilegirovannym-dostupom-k-korporativnoy-infrastrukture/) [SYS ADMIN      SoD GATE      CONF DATA
 ADMIN_ACCESS_LIMIT // 198
 SoD_ARCH · JIT_ACCESS · DATA_AUDIT
 
@@ -3475,8 +3474,7 @@ ARTICLE / 198
 Административные полномочия на уровне серверов и баз данных не должны автоматически предоставлять доступ ко всей корпоративной информации. Для разделения таких полномочий применяются разграничение доступа к данным, временное предоставление привилегий, аудит операций и архитектура разделения обязанностей, позволяющая отделить техническое администрирование от работы с конфиденциальной информацией.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-avtomatizirovat-soglasovanie-dogovorov/)
 REMOTE  BRANCH      ZERO TRUST       CORP APPS DATA
 ZERO_TRUST_ARCH // 199
 IDENTITY · MICROSEG · CONTINUOUS

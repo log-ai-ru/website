@@ -3474,8 +3474,7 @@ ARTICLE / 198
 Административные полномочия на уровне серверов и баз данных не должны автоматически предоставлять доступ ко всей корпоративной информации. Для разделения таких полномочий применяются разграничение доступа к данным, временное предоставление привилегий, аудит операций и архитектура разделения обязанностей, позволяющая отделить техническое администрирование от работы с конфиденциальной информацией.
 
  
-ЧИТАТЬ →](/kak-avtomatizirovat-soglasovanie-dogovorov/)
-REMOTE  BRANCH      ZERO TRUST       CORP APPS DATA
+ЧИТАТЬ →](/kak-avtomatizirovat-soglasovanie-dogovorov/) [REMOTE  BRANCH      ZERO TRUST       CORP APPS DATA
 ZERO_TRUST_ARCH // 199
 IDENTITY · MICROSEG · CONTINUOUS
 
@@ -3487,8 +3486,7 @@ ARTICLE / 199
 Традиционная модель доверия на основании подключения к корпоративной сети не обеспечивает достаточного контроля доступа при распределённой инфраструктуре. Архитектура Zero Trust строится на проверке идентичности пользователей и устройств, контекстной авторизации, микросегментации сети и непрерывной оценке условий доступа к корпоративным приложениям.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-vnedrit-zero-trust-v-korporativnoy-infrastrukture-s-udalyonnymi-sotrudnikami-i-filialami/)
 USER VLAN 10 WORKSTATIONS      FIREWALL ACL INSPECTION      CORE / DMZ VLAN 100 CRITICAL APPS
 NETWORK_SEGMENTATION // 200
 VLAN_SEGMENT · FW_ACL · DMZ_ISOLATION

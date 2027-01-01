@@ -3486,8 +3486,7 @@ ARTICLE / 199
 Традиционная модель доверия на основании подключения к корпоративной сети не обеспечивает достаточного контроля доступа при распределённой инфраструктуре. Архитектура Zero Trust строится на проверке идентичности пользователей и устройств, контекстной авторизации, микросегментации сети и непрерывной оценке условий доступа к корпоративным приложениям.
 
  
-ЧИТАТЬ →](/kak-vnedrit-zero-trust-v-korporativnoy-infrastrukture-s-udalyonnymi-sotrudnikami-i-filialami/)
-USER VLAN 10 WORKSTATIONS      FIREWALL ACL INSPECTION      CORE / DMZ VLAN 100 CRITICAL APPS
+ЧИТАТЬ →](/kak-vnedrit-zero-trust-v-korporativnoy-infrastrukture-s-udalyonnymi-sotrudnikami-i-filialami/) [USER VLAN 10 WORKSTATIONS      FIREWALL ACL INSPECTION      CORE / DMZ VLAN 100 CRITICAL APPS
 NETWORK_SEGMENTATION // 200
 VLAN_SEGMENT · FW_ACL · DMZ_ISOLATION
 
@@ -3499,8 +3498,7 @@ ARTICLE / 200
 Общая корпоративная сеть без чётких границ доступа увеличивает последствия компрометации отдельных устройств и сервисов. Защита строится на проектировании сетевых сегментов, использовании VLAN, межсетевых экранов, ACL и DMZ, а также настройке правил взаимодействия между подразделениями, серверными зонами и критичными информационными системами.
 
  
-ЧИТАТЬ →
-
+ЧИТАТЬ →](/kak-razdelit-korporativnuyu-set-na-segmenty-dlya-zashchity-sistem-raznyh-podrazdeleniy/)
 SERVICE ACCT TOKEN / KEY      AUTO ROTATE LIFECYCLE      INVENTORY AUDIT LEAST PRIV
 SVC_ACCOUNT_CONTROL // 201
 SVC_ACCOUNTS · AUTO_ROTATION · LIFECYCLE_AUDIT
